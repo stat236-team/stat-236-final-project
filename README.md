@@ -1,5 +1,9 @@
 # STAT 236 Final Project — Dream / Signal
 
+**Live project hub:** https://stat236-team.github.io/
+
+The hub links the interactive [dream feasibility study](https://stat236-team.github.io/site/) and [citation-intent pilot](https://stat236-team.github.io/citation_pilot/site/).
+
 An uncertainty-forward feasibility study for a STAT 236 group project: can public dream reports reveal a collective response to a major event?
 
 This spike chooses **24 February–2 March 2022**, the first week of Russia's full-scale invasion of Ukraine, and compares it with the previous week, the following week, and the same calendar dates in 2021.
