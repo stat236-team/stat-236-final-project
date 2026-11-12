@@ -1,0 +1,9 @@
+# Raw social-media archives are local analysis inputs and are not redistributed.
+data/raw/week_*/
+data/raw/reddit_dreams_*.json
+
+# Python and editor artifacts
+__pycache__/
+*.pyc
+.DS_Store
+

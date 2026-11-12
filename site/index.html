@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="An exploratory, uncertainty-forward analysis of dream reports around the 2022 invasion of Ukraine." />
+    <title>STAT 236 Final Project — Dreams at the edge of an event</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#analysis">Skip to analysis</a>
+    <header class="hero">
+      <nav aria-label="Page sections">
+        <a class="wordmark" href="#top">DREAM / SIGNAL</a>
+        <div>
+          <a href="#compare">Compare</a>
+          <a href="#long-view">Long view</a>
+          <a href="#verdict">Verdict</a>
+        </div>
+      </nav>
+      <div id="top" class="hero-grid">
+        <div>
+          <p class="eyebrow">A one-week feasibility study · r/Dreams</p>
+          <h1>Did a world event enter people’s dreams?</h1>
+          <p class="lede">We looked at the week Russia invaded Ukraine. The tempting story is a sudden collective shift. The data tell a quieter—and more useful—story.</p>
+        </div>
+        <aside class="hero-note" aria-label="Central conclusion">
+          <span class="signal-dot" aria-hidden="true"></span>
+          <p>Signal detected?</p>
+          <strong>Not convincingly.</strong>
+          <small>The week can be analyzed. A causal claim cannot yet be defended.</small>
+        </aside>
+      </div>
+      <div class="hero-rule" aria-hidden="true"></div>
+      <div class="week-stamp">
+        <span>SELECTED WINDOW</span>
+        <b>24 FEB — 02 MAR 2022</b>
+        <span>UTC · PUBLIC POSTS</span>
+      </div>
+    </header>
+
+    <main id="analysis">
+      <section class="metric-strip" aria-label="Study summary">
+        <article><strong id="doc-count">244</strong><span>dream reports</span></article>
+        <article><strong id="author-count">205</strong><span>unique authors</span></article>
+        <article><strong id="auc-value">0.500</strong><span>week-classifier AUC</span></article>
+        <article><strong id="stable-value">0.793</strong><span>topic stability</span></article>
+      </section>
+
+      <section id="compare" class="section two-col">
+        <div class="section-intro">
+          <p class="eyebrow">01 · THEME CHECK</p>
+          <h2>Choose a comparison week.</h2>
+          <p>Each dot is the share of reports containing at least one word from a transparent theme dictionary. Lines show 95% Wilson intervals.</p>
+          <div class="control" role="group" aria-label="Comparison week">
+            <button data-week="Preceding week" class="active">Week before</button>
+            <button data-week="Following week">Week after</button>
+            <button data-week="2021 comparison">Same dates, 2021</button>
+          </div>
+          <div id="theme-callout" class="callout" aria-live="polite"></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-head">
+            <h3>Theme prevalence</h3>
+            <div class="legend"><span class="legend-selected">Selected</span><span class="legend-compare">Comparison</span></div>
+          </div>
+          <div id="theme-chart" class="chart" role="img" aria-label="Theme prevalence comparison chart"></div>
+          <p class="chart-note">Exploratory dictionaries—not clinical dream scales. Multiple-testing correction is shown in the detail panel.</p>
+        </div>
+      </section>
+
+      <section class="section dark-section">
+        <div class="section-intro compact">
+          <p class="eyebrow">02 · LITERAL LANGUAGE</p>
+          <h2>The word “gun” rose. The evidence did not.</h2>
+          <p>Click a term to see its path across all four windows. Rare words create wide uncertainty, so a dramatic-looking percentage can still be weak evidence.</p>
+          <div id="term-buttons" class="term-buttons" role="group" aria-label="Event term"></div>
+        </div>
+        <div class="term-layout">
+          <div id="term-chart" class="chart term-chart" role="img" aria-label="Event term prevalence across comparison weeks"></div>
+          <aside id="term-detail" class="stat-note" aria-live="polite"></aside>
+        </div>
+      </section>
+
+      <section id="long-view" class="section two-col long-view">
+        <div class="section-intro">
+          <p class="eyebrow">03 · THE LONG VIEW</p>
+          <h2>The published spike leaks backward in time.</h2>
+          <p>The published 44,213-report study tracks two war-related topics monthly. Because its curves use a centered five-month smoother, January and February already incorporate later months—excellent for a broad story, dangerous for pinpointing an event.</p>
+          <div class="annotation">
+            <span>Key implication</span>
+            <p>A beautiful line chart is not an event study. We need unsmoothed weekly estimates, pre-trend checks, and placebo dates.</p>
+          </div>
+        </div>
+        <div class="chart-card wide-card">
+          <div class="chart-head">
+            <h3>Published topic importance</h3>
+            <div class="legend"><span class="legend-topic-a">Nuke / war</span><span class="legend-topic-b">Soldiers / Russia</span></div>
+          </div>
+          <div id="monthly-chart" class="chart" role="img" aria-label="Monthly standardized war-topic importance from January 2019 through August 2022"></div>
+          <p class="chart-note">Within-topic standardized importance; centered five-month smoothing. Source: Das et al. (2025) supplementary data.</p>
+        </div>
+      </section>
+
+      <section id="verdict" class="section verdict">
+        <div>
+          <p class="eyebrow">04 · FEASIBILITY VERDICT</p>
+          <h2>Keep the dream project. Change the claim.</h2>
+        </div>
+        <div class="verdict-grid">
+          <article class="verdict-card good"><span>HIGH</span><h3>Buildability</h3><p>Public data, reproducible pipeline, and an interactive story all work. No API key is required for this prototype.</p></article>
+          <article class="verdict-card medium"><span>MEDIUM</span><h3>Descriptive insight</h3><p>Multi-week and monthly patterns are promising, especially when the interface exposes model sensitivity and uncertainty.</p></article>
+          <article class="verdict-card low"><span>LOW</span><h3>Single-week causality</h3><p>This sample is too noisy and self-selected to say the invasion caused a dream-content shift.</p></article>
+        </div>
+        <div class="recommended-design">
+          <p>Recommended research question</p>
+          <blockquote>Which apparent event-linked shifts in collective dream reports survive alternative models, time windows, and placebo dates?</blockquote>
+        </div>
+      </section>
+
+      <section class="section methods">
+        <div>
+          <p class="eyebrow">METHOD NOTES</p>
+          <h2>What this prototype does—and does not—contain.</h2>
+        </div>
+        <div class="method-list">
+          <details open><summary>Sample</summary><p>Public r/Dreams submissions with one of six dream-related flairs and at least five tokens. Four seven-day windows are compared. The archive is independently maintained and may have gaps.</p></details>
+          <details><summary>Measurements</summary><p>Auditable keyword themes, exact event terms, TF-IDF classification, and an eight-topic NMF sensitivity check. These are feasibility measurements, not validated psychological scales.</p></details>
+          <details><summary>Privacy</summary><p>Only aggregates leave the analysis layer. This site excludes post text, usernames, and post IDs.</p></details>
+          <details><summary>Sources</summary><p><a id="paper-link" href="#">Paper</a> · <a id="data-link" href="#">Figshare data</a> · <a id="archive-link" href="#">Archive API documentation</a></p></details>
+        </div>
+      </section>
+    </main>
+
+    <footer><span>STAT 236 · FEASIBILITY SPIKE</span><span>Built to invite skepticism.</span></footer>
+    <div id="tooltip" class="tooltip" role="status" aria-live="polite"></div>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
