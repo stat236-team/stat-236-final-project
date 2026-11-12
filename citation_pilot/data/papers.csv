@@ -1,0 +1,16 @@
+slug,title,arxiv,year,citations,openalex_id,authors,included
+attention,Attention Is All You Need,1706.03762,2017,136165,https://openalex.org/W2626778328,"Ashish Vaswani, Noam Shazeer, Niki Parmar",True
+bert,BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding,1810.04805,2018,76628,https://openalex.org/W2896457183,"Jacob Devlin, Ming-Wei Chang, Kenton Lee",True
+transformer-xl,Transformer-XL: Attentive Language Models Beyond a Fixed-Length Context,1901.02860,2019,1679,https://openalex.org/W2911109671,"Dai, Zihang, Yang, Zhilin, Yang, Yiming",False
+xlnet,XLNet: Generalized Autoregressive Pretraining for Language Understanding,1906.08237,2019,7499,https://openalex.org/W2950813464,"Zhilin Yang, Dai, Zihang, Yiming Yang",True
+roberta,RoBERTa: A Robustly Optimized BERT Pretraining Approach,1907.11692,2019,33501,https://openalex.org/W2965373594,"Liu, Yinhan, Ott, Myle, Goyal, Naman",True
+t5,Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer,1910.10683,2019,13433,https://openalex.org/W2981852735,"Colin Raffel, Noam Shazeer, Roberts, Adam",True
+gpt3,Language Models are Few-Shot Learners,2005.14165,2020,33697,https://openalex.org/W3030163527,"Brown, Tom B., Benjamin Mann, Nick Ryder",True
+switch,Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity,2101.03961,2021,1664,https://openalex.org/W3119866685,"William Fedus, Barret Zoph, Noam Shazeer",False
+lora,LoRA: Low-Rank Adaptation of Large Language Models,2106.09685,2021,14446,https://openalex.org/W3168867926,"J. Edward Hu, Yelong Shen, Phillip Wallis",True
+instructgpt,Training language models to follow instructions with human feedback,2203.02155,2022,8070,https://openalex.org/W4226278401,"Long Ouyang, Jeff Wu, Xu Jiang",True
+chinchilla,Training Compute-Optimal Large Language Models,2203.15556,2022,4617,https://openalex.org/W7133225605,"Jordan Hoffmann, Sebastian Borgeaud, Arthur Mensch",False
+palm,PaLM: Scaling Language Modeling with Pathways,2204.02311,2022,5408,https://openalex.org/W4224308101,"Aakanksha Chowdhery, Sharan Narang, Jacob Devlin",True
+llama,LLaMA: Open and Efficient Foundation Language Models,2302.13971,2023,23723,https://openalex.org/W4322718191,"Hugo Touvron, Thibaut Lavril, Gautier Izacard",True
+gpt4,GPT-4 Technical Report,2303.08774,2023,38229,https://openalex.org/W4327810158,"OpenAI, Achiam, Josh, Adler, Steven",True
+llama2,Llama 2: Open Foundation and Fine-Tuned Chat Models,2307.09288,2023,19635,https://openalex.org/W4384918448,"Hugo Touvron, Martin, Louis, Stone, Kevin",True

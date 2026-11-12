@@ -7,3 +7,6 @@ __pycache__/
 *.pyc
 .DS_Store
 
+# Downloaded scholarly full text used only to extract citation contexts
+citation_pilot/cache/
+

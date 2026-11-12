@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="A compact pilot of citation intent among highly cited Transformer and language-model papers." />
+    <title>STAT 236 Citation Intent Pilot</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <p class="kicker">STAT 236 · CITATION INTENT PILOT</p>
+      <h1>How do landmark language-model papers use one another?</h1>
+      <p class="lede">A deliberately small network of canonical Transformer and foundation-model papers. Node size is OpenAlex citation count; each arrow is a citation; color is the dominant intent found across its citation contexts.</p>
+    </header>
+
+    <main>
+      <section class="controls" aria-label="Network controls">
+        <div>
+          <span class="control-label">Minimum citations</span>
+          <div class="button-group" id="thresholds">
+            <button class="active" data-threshold="5000">5k</button>
+            <button data-threshold="10000">10k</button>
+            <button data-threshold="20000">20k</button>
+          </div>
+        </div>
+        <div>
+          <span class="control-label">Citation intent</span>
+          <div class="button-group" id="intents">
+            <button class="active" data-intent="all">All</button>
+            <button data-intent="method/uses">Method / uses</button>
+            <button data-intent="result/compare">Result / compare</button>
+            <button data-intent="background/motivate">Background</button>
+          </div>
+        </div>
+        <p id="live-count" class="live-count" aria-live="polite"></p>
+      </section>
+
+      <section class="network-layout">
+        <div class="network-wrap">
+          <svg id="network" role="img" aria-labelledby="network-title network-desc">
+            <title id="network-title">Citation network of influential language-model papers</title>
+            <desc id="network-desc">Papers are arranged by publication year. Directed curved edges connect a citing paper to the paper it cites.</desc>
+          </svg>
+          <div class="legend" aria-label="Intent legend">
+            <span class="method">Method / uses</span>
+            <span class="result">Result / compare</span>
+            <span class="background">Background / motivate</span>
+          </div>
+        </div>
+        <aside id="detail" class="detail" aria-live="polite">
+          <p class="detail-label">SELECT AN EDGE OR PAPER</p>
+          <h2>Read the relationship, not just the arrow.</h2>
+          <p>Click a paper to isolate its lineage. Click a citation arrow to inspect its dominant intent and an extracted citation context.</p>
+        </aside>
+      </section>
+
+      <section class="threshold-warning">
+        <div>
+          <p class="kicker">THE THRESHOLD IS PART OF THE RESULT</p>
+          <h2>A clean cutoff removes important ideas.</h2>
+        </div>
+        <p>At 5,000 citations, the pilot retains 12 papers and 29 internal citation edges. Raising the cutoff to 20,000 leaves only six papers and eight edges—and eliminates every edge whose dominant intent is comparison. Meanwhile, Chinchilla falls just below the default cutoff despite its central role in scaling research.</p>
+        <div id="excluded" class="excluded"></div>
+      </section>
+
+      <section class="verdict">
+        <p class="kicker">PILOT VERDICT</p>
+        <h2>Feasible, if “intent” stays human-auditable.</h2>
+        <div class="verdict-grid">
+          <article><strong>Good signal</strong><p>All 29 retained edges yielded at least one context; 135 compact contexts were extracted from open paper text.</p></article>
+          <article><strong>Main insight</strong><p>The same edge can serve several functions. BERT cites Attention both as architecture and as motivation/comparison.</p></article>
+          <article><strong>Main risk</strong><p>Five of 29 edge labels changed when the context window changed from a full paragraph to 80 words. A final project needs double-coded validation.</p></article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Metadata: OpenAlex</span>
+      <span>Contexts: open arXiv HTML via ar5iv</span>
+      <span>Counts retrieved 12 Nov 2026</span>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
