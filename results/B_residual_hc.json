@@ -1,0 +1,72 @@
+{
+ "dropped_words": [
+  "apocalypse",
+  "corona",
+  "coronavirus",
+  "covid",
+  "disease",
+  "distancing",
+  "epidemic",
+  "hospital",
+  "infected",
+  "isolation",
+  "lockdown",
+  "mask",
+  "masks",
+  "outbreak",
+  "pandemic",
+  "paper",
+  "quarantine",
+  "quarantined",
+  "sick",
+  "social",
+  "symptoms",
+  "toilet",
+  "vaccine",
+  "virus",
+  "zombie",
+  "zombies"
+ ],
+ "covid_year_lag_no_pandemic_words": {
+  "w1": "2020-03-01",
+  "w0": "2019-03-01",
+  "n1": 12563,
+  "n0": 8457,
+  "HC+": 23.87,
+  "null_mean": 3.96,
+  "null_max": 8.51,
+  "perm_p": 0.005,
+  "bonferroni_hits": 6,
+  "top_words": [
+   "thanos-",
+   "starts-",
+   "hours-",
+   "does+",
+   "rings-",
+   "idea-",
+   "board-",
+   "mean+"
+  ]
+ },
+ "placebo_2019_06_no_pandemic_words": {
+  "w1": "2019-06-01",
+  "w0": "2018-06-01",
+  "n1": 8831,
+  "n0": 5335,
+  "HC+": 13.58,
+  "null_mean": 3.43,
+  "null_max": 6.93,
+  "perm_p": 0.005,
+  "bonferroni_hits": 7,
+  "top_words": [
+   "involving-",
+   "i'd-",
+   "pick-",
+   "theme-",
+   "i've-",
+   "can't-",
+   "begin-",
+   "idk+"
+  ]
+ }
+}

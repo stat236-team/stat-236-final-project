@@ -1,0 +1,302 @@
+{
+ "rows": [
+  {
+   "type": "placebo_year_lag",
+   "w1": "2019-01-01",
+   "w0": "2018-01-01",
+   "n1": 7919,
+   "n0": 4412,
+   "HC+": 12.19,
+   "null_mean": 3.32,
+   "null_max": 8.33,
+   "perm_p": 0.005,
+   "bonferroni_hits": 3,
+   "top_words": [
+    "i've-",
+    "wasn't-",
+    "shy-",
+    "concrete-",
+    "foreign-",
+    "couldn+",
+    "life-",
+    "that's-"
+   ]
+  },
+  {
+   "type": "placebo_year_lag",
+   "w1": "2019-02-01",
+   "w0": "2018-02-01",
+   "n1": 8257,
+   "n0": 4586,
+   "HC+": 5.43,
+   "null_mean": 3.17,
+   "null_max": 6.78,
+   "perm_p": 0.0299,
+   "bonferroni_hits": 0,
+   "top_words": [
+    "posted-",
+    "concrete-",
+    "ideas-",
+    "symbolism-",
+    "wasn't-",
+    "thanos+",
+    "can't-",
+    "old-"
+   ]
+  },
+  {
+   "type": "placebo_year_lag",
+   "w1": "2019-03-01",
+   "w0": "2018-03-01",
+   "n1": 8457,
+   "n0": 4691,
+   "HC+": 6.1,
+   "null_mean": 3.06,
+   "null_max": 5.79,
+   "perm_p": 0.005,
+   "bonferroni_hits": 0,
+   "top_words": [
+    "symbolism-",
+    "chips-",
+    "aged-",
+    "buddy-",
+    "explicitly-",
+    "ideas-",
+    "boarding-",
+    "swirling-"
+   ]
+  },
+  {
+   "type": "placebo_year_lag",
+   "w1": "2019-04-01",
+   "w0": "2018-04-01",
+   "n1": 8673,
+   "n0": 4838,
+   "HC+": 8.83,
+   "null_mean": 3.24,
+   "null_max": 6.48,
+   "perm_p": 0.005,
+   "bonferroni_hits": 1,
+   "top_words": [
+    "involving-",
+    "aged-",
+    "reassuring-",
+    "grades-",
+    "indoor-",
+    "begin-",
+    "buddy-",
+    "free-"
+   ]
+  },
+  {
+   "type": "placebo_year_lag",
+   "w1": "2019-05-01",
+   "w0": "2018-05-01",
+   "n1": 9083,
+   "n0": 5186,
+   "HC+": 10.42,
+   "null_mean": 3.33,
+   "null_max": 8.03,
+   "perm_p": 0.005,
+   "bonferroni_hits": 3,
+   "top_words": [
+    "involving-",
+    "can't-",
+    "begin-",
+    "pick-",
+    "entry-",
+    "idk+",
+    "chips-",
+    "help-"
+   ]
+  },
+  {
+   "type": "placebo_year_lag",
+   "w1": "2019-06-01",
+   "w0": "2018-06-01",
+   "n1": 8831,
+   "n0": 5335,
+   "HC+": 13.56,
+   "null_mean": 3.55,
+   "null_max": 8.88,
+   "perm_p": 0.005,
+   "bonferroni_hits": 7,
+   "top_words": [
+    "involving-",
+    "i'd-",
+    "pick-",
+    "theme-",
+    "i've-",
+    "can't-",
+    "begin-",
+    "idk+"
+   ]
+  },
+  {
+   "type": "placebo_year_lag",
+   "w1": "2019-07-01",
+   "w0": "2018-07-01",
+   "n1": 8704,
+   "n0": 5530,
+   "HC+": 10.31,
+   "null_mean": 3.26,
+   "null_max": 7.37,
+   "perm_p": 0.005,
+   "bonferroni_hits": 5,
+   "top_words": [
+    "involving-",
+    "pick-",
+    "i've-",
+    "i'd-",
+    "can't-",
+    "idk+",
+    "couldn+",
+    "theme-"
+   ]
+  },
+  {
+   "type": "placebo_year_lag",
+   "w1": "2019-08-01",
+   "w0": "2018-08-01",
+   "n1": 8311,
+   "n0": 5557,
+   "HC+": 11.93,
+   "null_mean": 3.26,
+   "null_max": 8.53,
+   "perm_p": 0.005,
+   "bonferroni_hits": 3,
+   "top_words": [
+    "pick-",
+    "sort-",
+    "can't-",
+    "i've-",
+    "theme-",
+    "responding-",
+    "personally-",
+    "defensive-"
+   ]
+  },
+  {
+   "type": "placebo_year_lag",
+   "w1": "2019-09-01",
+   "w0": "2018-09-01",
+   "n1": 8003,
+   "n0": 5750,
+   "HC+": 9.61,
+   "null_mean": 3.14,
+   "null_max": 8.38,
+   "perm_p": 0.005,
+   "bonferroni_hits": 1,
+   "top_words": [
+    "he's-",
+    "we're-",
+    "care-",
+    "shop-",
+    "i've-",
+    "theme-",
+    "sort-",
+    "dim-"
+   ]
+  },
+  {
+   "type": "placebo_year_lag",
+   "w1": "2019-10-01",
+   "w0": "2018-10-01",
+   "n1": 8727,
+   "n0": 6327,
+   "HC+": 9.71,
+   "null_mean": 3.48,
+   "null_max": 7.59,
+   "perm_p": 0.005,
+   "bonferroni_hits": 0,
+   "top_words": [
+    "he's-",
+    "women-",
+    "can't-",
+    "sort-",
+    "shop-",
+    "care-",
+    "momentum-",
+    "cuddling-"
+   ]
+  },
+  {
+   "type": "placebo_year_lag",
+   "w1": "2019-11-01",
+   "w0": "2018-11-01",
+   "n1": 9652,
+   "n0": 6840,
+   "HC+": 9.99,
+   "null_mean": 3.9,
+   "null_max": 9.76,
+   "perm_p": 0.005,
+   "bonferroni_hits": 0,
+   "top_words": [
+    "wednesday+",
+    "entry+",
+    "turns-",
+    "high-",
+    "background-",
+    "chamber-",
+    "shop-",
+    "nyc-"
+   ]
+  },
+  {
+   "type": "covid_year_lag",
+   "w1": "2020-03-01",
+   "w0": "2019-03-01",
+   "n1": 12563,
+   "n0": 8457,
+   "HC+": 31.21,
+   "null_mean": 4.0,
+   "null_max": 7.73,
+   "perm_p": 0.005,
+   "bonferroni_hits": 13,
+   "top_words": [
+    "quarantine+",
+    "covid+",
+    "coronavirus+",
+    "pandemic+",
+    "virus+",
+    "lockdown+",
+    "corona+",
+    "thanos-"
+   ]
+  },
+  {
+   "type": "covid_vs_preceding",
+   "w1": "2020-03-01",
+   "w0": "2019-11-01",
+   "n1": 12563,
+   "n0": 9652,
+   "HC+": 12.62,
+   "null_mean": 4.25,
+   "null_max": 8.05,
+   "perm_p": 0.005,
+   "bonferroni_hits": 8,
+   "top_words": [
+    "quarantine+",
+    "covid+",
+    "pandemic+",
+    "coronavirus+",
+    "virus+",
+    "lockdown+",
+    "corona+",
+    "christmas-"
+   ]
+  }
+ ],
+ "summary": {
+  "n_placebos": 11,
+  "placebo_HC_min_median_max": [
+   5.43,
+   9.99,
+   13.56
+  ],
+  "placebo_share_perm_p<0.05": 1.0,
+  "covid_year_lag_HC": 31.21,
+  "covid_vs_preceding_HC": 12.62,
+  "covid_over_max_placebo": 2.301622418879056
+ }
+}
