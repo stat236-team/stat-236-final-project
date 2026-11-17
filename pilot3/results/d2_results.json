@@ -1,0 +1,246 @@
+{
+ "monthly_summary": {
+  "as is": {
+   "words": {
+    "change_MarJun2020_vs_2019": 0.00015961655491698867,
+    "pct_change": 2.588100693322641,
+    "placebo_changes_2019_vs_2018": [
+     0.000168,
+     0.000222,
+     0.000221,
+     0.000206,
+     0.0002,
+     0.000264,
+     0.000318,
+     0.000281,
+     0.000214
+    ],
+    "placebo_min": 0.0001682914272030673,
+    "placebo_max": 0.00031796534163475165,
+    "more_alike_than_all_placebos": true,
+    "more_different_than_all_placebos": false
+   },
+   "themes": {
+    "change_MarJun2020_vs_2019": -0.0032448284327984134,
+    "pct_change": -1.9851333934558817,
+    "placebo_changes_2019_vs_2018": [
+     0.002386,
+     0.000782,
+     0.001406,
+     0.002822,
+     0.001113,
+     0.001796,
+     0.001266,
+     0.001536,
+     0.000886
+    ],
+    "placebo_min": 0.0007819551974534988,
+    "placebo_max": 0.0028218872845172938,
+    "more_alike_than_all_placebos": true,
+    "more_different_than_all_placebos": false
+   },
+   "meaning": {
+    "change_MarJun2020_vs_2019": -0.005297414958476909,
+    "pct_change": -0.8955876551276508,
+    "placebo_changes_2019_vs_2018": [
+     0.001718,
+     -0.002232,
+     0.000141,
+     0.00066,
+     0.00324,
+     0.007727,
+     0.005965,
+     0.003071,
+     0.000758
+    ],
+    "placebo_min": -0.0022324502468109575,
+    "placebo_max": 0.007727472484111764,
+    "more_alike_than_all_placebos": true,
+    "more_different_than_all_placebos": false
+   }
+  },
+  "covid words removed": {
+   "words": {
+    "change_MarJun2020_vs_2019": 0.0001664735046828375,
+    "pct_change": 2.6857155452118673,
+    "placebo_changes_2019_vs_2018": [
+     0.00015,
+     0.000136,
+     0.000193,
+     0.000227,
+     0.000204,
+     0.000328,
+     0.000361,
+     0.000358,
+     0.000236
+    ],
+    "placebo_min": 0.00013597940613027746,
+    "placebo_max": 0.000361165985525754,
+    "more_alike_than_all_placebos": false,
+    "more_different_than_all_placebos": false
+   },
+   "themes": {
+    "change_MarJun2020_vs_2019": -0.003495597466826428,
+    "pct_change": -2.1350456742657147,
+    "placebo_changes_2019_vs_2018": [
+     0.002856,
+     0.001042,
+     0.001515,
+     0.002584,
+     0.000445,
+     0.001596,
+     0.000722,
+     0.000801,
+     -0.000116
+    ],
+    "placebo_min": -0.00011620409786700092,
+    "placebo_max": 0.002856365218758594,
+    "more_alike_than_all_placebos": true,
+    "more_different_than_all_placebos": false
+   },
+   "meaning": {
+    "change_MarJun2020_vs_2019": -0.006771108508109913,
+    "pct_change": -1.144726455822335,
+    "placebo_changes_2019_vs_2018": [
+     0.002068,
+     -0.002245,
+     -9.9e-05,
+     0.000424,
+     0.002943,
+     0.0079,
+     0.005163,
+     0.002664,
+     0.000226
+    ],
+    "placebo_min": -0.002244973182678245,
+    "placebo_max": 0.007899774610996224,
+    "more_alike_than_all_placebos": true,
+    "more_different_than_all_placebos": false
+   }
+  }
+ },
+ "same_people": {
+  "COVID cohort (Mar-Jun 2019 & 2020)": {
+   "people": 293,
+   "as is": {
+    "words": {
+     "self_distance": 0.9307388912872991,
+     "stranger_distance": 0.9606944194203875,
+     "change_score": 0.9688188798357327
+    },
+    "themes": {
+     "self_distance": 0.6483805775642395,
+     "stranger_distance": 0.6703382730484009,
+     "change_score": 0.9672437906265259
+    },
+    "meaning": {
+     "self_distance": 0.6006073355674744,
+     "stranger_distance": 0.6500678658485413,
+     "change_score": 0.9239147901535034
+    }
+   },
+   "covid words removed": {
+    "words": {
+     "self_distance": 0.9306935739666943,
+     "stranger_distance": 0.9621034085410369,
+     "change_score": 0.9673529536477027
+    },
+    "themes": {
+     "self_distance": 0.6484139561653137,
+     "stranger_distance": 0.6616684794425964,
+     "change_score": 0.9799679517745972
+    },
+    "meaning": {
+     "self_distance": 0.599673330783844,
+     "stranger_distance": 0.6485098600387573,
+     "change_score": 0.924694299697876
+    }
+   }
+  },
+  "Normal cohort (Mar-Jun 2018 & 2019)": {
+   "people": 157,
+   "as is": {
+    "words": {
+     "self_distance": 0.943015383500036,
+     "stranger_distance": 0.9623388780985007,
+     "change_score": 0.9799202806430868
+    },
+    "themes": {
+     "self_distance": 0.6428912281990051,
+     "stranger_distance": 0.6707063317298889,
+     "change_score": 0.9585285782814026
+    },
+    "meaning": {
+     "self_distance": 0.5999664068222046,
+     "stranger_distance": 0.6605556011199951,
+     "change_score": 0.9082755446434021
+    }
+   },
+   "covid words removed": {
+    "words": {
+     "self_distance": 0.9429974340816734,
+     "stranger_distance": 0.9590002506633448,
+     "change_score": 0.9833130214819004
+    },
+    "themes": {
+     "self_distance": 0.6427577137947083,
+     "stranger_distance": 0.6743646264076233,
+     "change_score": 0.953130841255188
+    },
+    "meaning": {
+     "self_distance": 0.599828839302063,
+     "stranger_distance": 0.654679536819458,
+     "change_score": 0.9162173867225647
+    }
+   }
+  },
+  "difference_COVID_minus_normal": {
+   "as is": {
+    "words": {
+     "diff": -0.011101400807354111,
+     "ci95": [
+      -0.026467812466582585,
+      0.007516118593137329
+     ]
+    },
+    "themes": {
+     "diff": 0.008715212345123291,
+     "ci95": [
+      -0.04010629281401634,
+      0.05427533760666847
+     ]
+    },
+    "meaning": {
+     "diff": 0.01563924551010132,
+     "ci95": [
+      -0.024168530479073524,
+      0.05657932534813881
+     ]
+    }
+   },
+   "covid words removed": {
+    "words": {
+     "diff": -0.015960067834197678,
+     "ci95": [
+      -0.031704402749151234,
+      0.0016891167768632606
+     ]
+    },
+    "themes": {
+     "diff": 0.02683711051940918,
+     "ci95": [
+      -0.022817445918917656,
+      0.08069009333848953
+     ]
+    },
+    "meaning": {
+     "diff": 0.00847691297531128,
+     "ci95": [
+      -0.033029571175575256,
+      0.049517642706632614
+     ]
+    }
+   }
+  }
+ }
+}

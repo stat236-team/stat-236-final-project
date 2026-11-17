@@ -1,0 +1,70 @@
+{
+ "docs": 102653,
+ "vocab": 15969,
+ "lexicon_words_in_vocab": {
+  "covid": [
+   "corona",
+   "coronavirus",
+   "covid",
+   "distancing",
+   "epidemic",
+   "infected",
+   "infection",
+   "lockdown",
+   "mask",
+   "masked",
+   "masks",
+   "outbreak",
+   "pandemic",
+   "quarantine",
+   "quarantined",
+   "vaccinated",
+   "vaccine",
+   "vaccines",
+   "virus",
+   "viruses"
+  ],
+  "politics": [
+   "biden",
+   "campaign",
+   "capitol",
+   "coup",
+   "election",
+   "harris",
+   "president",
+   "presidential",
+   "protest",
+   "protests",
+   "riot",
+   "riots",
+   "trump",
+   "trump's",
+   "vote",
+   "voted"
+  ],
+  "christmas": [
+   "christmas",
+   "claus",
+   "elf",
+   "elves",
+   "gifts",
+   "holiday",
+   "holidays",
+   "ornaments",
+   "presents",
+   "santa",
+   "xmas"
+  ],
+  "halloween": [
+   "costume",
+   "costumes",
+   "halloween",
+   "pumpkin",
+   "pumpkins",
+   "thanksgiving",
+   "treating",
+   "trick",
+   "turkey"
+  ]
+ }
+}

@@ -1,0 +1,231 @@
+<title>Dream Signal Pilot</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a single night-sky reading column; each finding = claim on top, one chart under it. */
+:root{
+  --bg:#f3f3fa; --surface:#ffffff; --ink:#1d1b3a; --muted:#625f86; --line:#dcdbec;
+  --night:#2b2766; --event:#e0573c; --normal:#9b98c2; --up:#3f7d5c; --down:#b5473a; --band:rgba(224,87,60,.12);
+  --display:"Sora",ui-sans-serif,system-ui,sans-serif; --body:"Inter",ui-sans-serif,system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12112a; --surface:#1b1a3a; --ink:#ecebff; --muted:#a6a3cf; --line:#2f2d5a;
+  --night:#c9c5ff; --event:#ff7a5c; --normal:#6f6ca3; --up:#6fc497; --down:#ff8a78; --band:rgba(255,122,92,.14); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12112a; --surface:#1b1a3a; --ink:#ecebff; --muted:#a6a3cf; --line:#2f2d5a;
+  --night:#c9c5ff; --event:#ff7a5c; --normal:#6f6ca3; --up:#6fc497; --down:#ff8a78; --band:rgba(255,122,92,.14); color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+.wrap{max-width:860px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:44px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:clamp(28px,5vw,42px);color:var(--night)}
+h2{font-size:24px}
+h3{font-size:16px}
+p{margin:0;max-width:65ch}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lede{font-size:18px;color:var(--muted)}
+.hero{display:flex;flex-direction:column;gap:14px}
+.verdicts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.verdict{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.pill{align-self:flex-start;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:99px}
+.yes{background:color-mix(in srgb,var(--up) 18%,transparent);color:var(--up)}
+.maybe{background:color-mix(in srgb,var(--event) 16%,transparent);color:var(--event)}
+.unk{background:color-mix(in srgb,var(--normal) 22%,transparent);color:var(--muted)}
+section{display:flex;flex-direction:column;gap:14px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.how div{border-top:3px solid var(--night);padding-top:10px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.how b{font-family:var(--display)}
+.how span{color:var(--muted);font-size:14px}
+.chart{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto}
+.chart svg{display:block;width:100%;height:auto;min-width:520px}
+svg text{fill:var(--muted);font-family:var(--body);font-size:12px}
+svg .lab{fill:var(--ink);font-weight:600;font-size:13px}
+svg .num{font-family:var(--mono);font-size:11px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.note{font-size:14px;color:var(--muted)}
+.callout{border-left:3px solid var(--event);padding:4px 0 4px 14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+td.c{font-family:var(--mono)}
+.meter{display:inline-block;width:80px;height:8px;background:var(--line);border-radius:4px;vertical-align:middle;margin-right:8px;position:relative;overflow:hidden}
+.meter span{position:absolute;left:0;top:0;bottom:0;background:var(--normal)}
+.tabs{display:flex;gap:8px}
+.tabs button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:5px 12px;border-radius:99px;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--night);color:var(--bg);border-color:var(--night)}
+.tabs button:focus-visible{outline:2px solid var(--event);outline-offset:2px}
+ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;max-width:65ch}
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+</style>
+
+<div class="wrap">
+  <header class="hero">
+    <span class="eyebrow">STAT 236 · r/Dreams pilot · 102,653 posts, 2018–2021</span>
+    <h1>Did world events change what people dream?</h1>
+    <p class="lede">We compared dreams posted during events with dreams from normal times, measured three ways, and checked every result against ordinary "placebo" periods to see whether it beats normal year-to-year change.</p>
+  </header>
+
+  <section aria-label="Main findings">
+    <div class="verdicts">
+      <div class="verdict"><span class="pill yes">Yes</span><h3>COVID changed dreams, and not only through the word "covid"</h3><p class="note">About 2× bigger than any normal year, at all three levels, even after deleting pandemic words.</p></div>
+      <div class="verdict"><span class="pill maybe">Maybe</span><h3>Lockdown dreams were a bit more alike</h3><p class="note">Themes and meaning got more similar in spring 2020, but the dip may have started in late 2019.</p></div>
+      <div class="verdict"><span class="pill unk">Can't tell yet</span><h3>Election and Jan 6</h3><p class="note">Our 4-week test couldn't even detect Christmas, so "no effect" here means "not enough data".</p></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="eyebrow">How we measured</span>
+    <h2>Three ways to read a dream</h2>
+    <div class="how">
+      <div><b>Words</b><span>Count every word. Did the word mix shift? (Higher Criticism, DELVE)</span></div>
+      <div><b>Themes</b><span>Group words into 12 themes like "teeth falling out" or "cars & travel". Did the theme mix shift? (Topic-SCORE)</span></div>
+      <div><b>Meaning</b><span>A language model turns each dream into numbers that capture what it's about, even when the words differ.</span></div>
+    </div>
+    <p class="note callout">The key comparison: an event period vs the same months a year earlier. Online communities change every year anyway, so we ran the same test on 11 ordinary year pairs. A real effect has to land far beyond those.</p>
+  </section>
+
+  <section>
+    <span class="eyebrow">Finding 1 · COVID, Mar–Jun 2020 vs 2019</span>
+    <h2>The COVID shift is far outside normal change</h2>
+    <p>Each grey dot is one normal year pair. The red dot is COVID. Further right means a bigger change. The lower row in each pair uses dreams with pandemic words deleted, and it barely moves.</p>
+    <div class="legend"><span><i style="background:var(--normal)"></i>Normal year (placebo)</span><span><i style="background:var(--event)"></i>COVID lockdowns</span></div>
+    <div class="chart"><svg id="covid" viewBox="0 0 760 330" role="img" aria-label="COVID change score compared with normal years at three levels"></svg></div>
+    <p class="note">The "few big words" test tells the other half of the story. With pandemic words in, it is enormous. With them deleted, COVID falls back inside the normal range (beats 8 of 11 normal years). So the single words that changed most were people literally naming the pandemic, while the broad shift stays.</p>
+  </section>
+
+  <section>
+    <span class="eyebrow">Finding 2 · What changed</span>
+    <h2>More dreams about loved ones and death, fewer about travel</h2>
+    <p>Change in the average share of each theme, Mar–Jun 2020 vs the same months of 2019 (percentage points).</p>
+    <div class="chart"><svg id="themes" viewBox="0 0 760 360" role="img" aria-label="Change in theme shares during COVID"></svg></div>
+    <p class="note">These shifts hold with pandemic words deleted. Caveat: the community grew about 33% in 2020 and question-style posts ("what does this mean?") rose, so part of this may be who was posting rather than what they dreamed.</p>
+  </section>
+
+  <section>
+    <span class="eyebrow">Finding 3 · Short events</span>
+    <h2>Four weeks of posts is too little to see an event</h2>
+    <p>For short events we compared the 4 weeks after with the 4 weeks before, against 47 ordinary 4-week pairs. Christmas should be easy to detect, and it was not.</p>
+    <div class="chart">
+      <table>
+        <thead><tr><th>Event</th><th>Role</th><th>Words</th><th>Themes</th><th>Meaning</th></tr></thead>
+        <tbody id="short"></tbody>
+      </table>
+    </div>
+    <p class="note">Each cell: how many of 47 normal periods the event beat. A real effect would be 47/47. Why Christmas fails: only 3.5% of posts mention it (vs 1.5% before), and a 4-week window holds about 1,500 posts. Fix: longer windows or more years of data.</p>
+  </section>
+
+  <section>
+    <span class="eyebrow">Finding 4 · Did the world dream alike?</span>
+    <h2>Spring 2020 dreams were slightly more similar to each other</h2>
+    <div class="tabs" role="group" aria-label="Level"><button id="t-meaning" aria-pressed="true">Meaning</button><button id="t-themes" aria-pressed="false">Themes</button></div>
+    <div class="chart"><svg id="alike" viewBox="0 0 760 280" role="img" aria-label="Monthly spread of dreams"></svg></div>
+    <p class="note">Lower = dreams more alike. Same number of posts each month. Red band = Mar–Jun 2020. Themes −2.0% and meaning −0.9% vs 2019, beyond every normal year change, and still there with pandemic words deleted. But the meaning curve starts falling in late 2019, before COVID, so this needs a pre-trend check.</p>
+  </section>
+
+  <section>
+    <span class="eyebrow">Finding 5 · Same people</span>
+    <h2>Did individuals change, or just who was posting?</h2>
+    <div class="grid2">
+      <div class="verdict"><span class="pill unk">Inconclusive</span><p>293 people posted in both spring 2019 and spring 2020. 157 posted in both spring 2018 and 2019. Their dreams changed by about the same amount, but the groups are small and the error bars are wide.</p></div>
+      <div class="verdict"><span class="pill unk">Side fact</span><p>A person's dream a year later is only slightly more similar to their own earlier dream than to a stranger's dream.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="eyebrow">Next steps</span>
+    <h2>What would make this convincing</h2>
+    <ol>
+      <li>Separate "dreams changed" from "posters changed": filter out question posts and use the larger same-people group (708 people who posted Nov 2019–Feb 2020 and Mar–Jun 2020).</li>
+      <li>Check for a pre-trend: was the late-2019 dip already underway?</li>
+      <li>More data (2016–2026) and longer windows, so short events and Ukraine (2022) can be tested.</li>
+    </ol>
+  </section>
+
+  <footer>Data: r/Dreams via Arctic Shift, cleaned exactly as in Sumin's pilot; usernames hashed, no post text shown. Code and numbers: pilot3/ on the ingrid-dream branch.</footer>
+</div>
+
+<script>
+const D={"d1":[{"ev":"COVID lockdowns","ver":"as is","lv":{"HC":{"e":19.32,"p":[12.09,10.5,10.32,11.67,12.42,11.39,9.98,12.75,14.06,13.6,14.71]},"DELVE_z":{"e":12.31,"p":[3.19,2.87,1.51,2.89,3.24,4.1,4.85,6.21,4.89,4.36,6.72]},"themes_z":{"e":7.06,"p":[0.92,1.46,0.74,0.83,1.87,1.2,3.35,2.75,2.52,2.52,3.42]},"meaning_z":{"e":21.46,"p":[9.33,4.56,4.9,1.63,2.0,5.23,4.63,7.04,6.33,10.13,11.42]}}},{"ev":"COVID lockdowns","ver":"obvious words removed","lv":{"HC":{"e":19.19,"p":[12.07,10.5,10.33,11.65,12.36,11.37,9.91,12.76,14.06,13.61,14.66]},"DELVE_z":{"e":11.92,"p":[3.17,2.86,1.49,2.9,3.25,4.1,4.85,6.21,4.9,4.35,6.7]},"themes_z":{"e":7.1,"p":[0.93,1.46,0.74,0.83,1.88,1.21,3.36,2.77,2.53,2.53,3.42]},"meaning_z":{"e":22.22,"p":[9.34,4.57,4.89,1.61,2.0,5.26,4.64,7.1,6.32,10.05,11.4]}}},{"ev":"Christmas 2018","ver":"as is","lv":{"HC":{"e":4.14,"p":[4.31,3.6,3.47,5.4,3.18,4.94,2.99,3.12,2.8,3.2,6.28,3.21,6.83,6.62,5.81,5.5,4.82,9.56,5.75,5.46,4.93,6.0,6.51,6.39,5.96,5.68,6.15,5.62,6.67,4.2,5.76,5.06,4.24,6.85,6.38,5.54,7.79,6.71,5.75,4.76,7.04,4.76,6.21,6.17,5.83,5.88,7.38]},"DELVE_z":{"e":-0.67,"p":[0.9,-1.13,0.21,-0.6,-1.7,-0.83,-1.04,-0.58,0.13,-0.07,1.4,0.04,0.36,-0.59,0.37,-1.03,-0.06,-0.07,-1.43,1.39,0.23,2.74,2.54,0.85,2.01,0.71,-0.54,-0.51,1.41,0.77,1.59,-0.15,-0.17,0.31,-0.1,0.61,2.06,-0.27,2.62,-0.17,4.19,1.14,1.03,1.48,-0.24,-0.07,1.4]},"themes_z":{"e":2.27,"p":[0.89,-1.48,-0.18,-0.36,-0.22,-0.34,0.55,1.4,-1.29,-0.86,0.1,-0.74,0.6,0.17,0.63,0.63,-0.1,-0.41,-0.47,-0.07,-0.27,0.89,0.55,-0.98,-0.31,0.35,0.93,0.88,0.61,6.66,1.94,1.92,-0.78,-0.73,-0.88,-1.39,0.53,-0.57,0.29,-0.27,0.87,0.13,-0.48,-1.05,-0.66,-0.47,1.56]},"meaning_z":{"e":1.57,"p":[2.34,0.17,-0.34,-0.58,0.1,-0.02,-0.27,0.83,-1.09,-0.92,-0.53,0.18,0.32,-0.01,0.64,1.39,-0.68,0.92,0.36,1.22,0.03,2.9,0.67,0.82,3.64,0.62,2.02,-0.8,2.06,3.36,4.68,2.29,-0.68,-1.23,-0.47,-1.29,2.79,0.16,2.36,-1.12,1.87,0.14,-0.41,0.42,2.17,0.56,3.57]}}},{"ev":"Christmas 2018","ver":"obvious words removed","lv":{"HC":{"e":4.07,"p":[4.32,3.6,3.49,5.38,3.13,4.92,2.97,3.13,2.81,3.21,6.29,3.18,6.84,6.61,5.83,5.52,4.83,9.55,5.75,5.39,4.95,5.97,6.51,6.36,5.96,5.72,6.18,5.64,6.7,4.19,5.79,5.04,4.24,6.87,6.4,5.57,7.78,6.71,5.75,4.76,7.07,4.76,6.2,6.2,5.82,5.88,7.37]},"DELVE_z":{"e":-0.71,"p":[0.9,-1.12,0.21,-0.59,-1.7,-0.83,-1.04,-0.58,0.14,-0.07,1.4,0.03,0.36,-0.59,0.37,-1.03,-0.06,-0.07,-1.43,1.39,0.23,2.74,2.54,0.85,2.01,0.72,-0.54,-0.51,1.41,0.77,1.59,-0.15,-0.17,0.31,-0.1,0.61,2.06,-0.27,2.62,-0.17,4.19,1.14,1.04,1.48,-0.23,-0.06,1.4]},"themes_z":{"e":2.27,"p":[0.89,-1.47,-0.18,-0.35,-0.22,-0.34,0.55,1.4,-1.29,-0.86,0.1,-0.74,0.6,0.17,0.63,0.63,-0.1,-0.41,-0.47,-0.07,-0.28,0.89,0.55,-0.98,-0.31,0.35,0.93,0.87,0.61,6.66,1.93,1.92,-0.78,-0.73,-0.88,-1.39,0.53,-0.57,0.29,-0.27,0.87,0.12,-0.48,-1.05,-0.66,-0.47,1.57]},"meaning_z":{"e":1.6,"p":[2.33,0.21,-0.36,-0.55,0.1,0.02,-0.28,0.85,-1.1,-0.94,-0.51,0.17,0.33,0.01,0.66,1.42,-0.69,0.93,0.36,1.22,0.03,2.88,0.69,0.81,3.61,0.65,2.03,-0.78,2.09,3.36,4.68,2.3,-0.64,-1.24,-0.47,-1.29,2.8,0.12,2.37,-1.09,1.87,0.14,-0.4,0.45,2.18,0.58,3.55]}}},{"ev":"Christmas 2019","ver":"as is","lv":{"HC":{"e":4.97,"p":[4.31,3.6,3.47,5.4,3.18,4.94,2.99,3.12,2.8,3.2,6.28,3.21,6.83,6.62,5.81,5.5,4.82,9.56,5.75,5.46,4.93,6.0,6.51,6.39,5.96,5.68,6.15,5.62,6.67,4.2,5.76,5.06,4.24,6.85,6.38,5.54,7.79,6.71,5.75,4.76,7.04,4.76,6.21,6.17,5.83,5.88,7.38]},"DELVE_z":{"e":0.66,"p":[0.9,-1.13,0.21,-0.6,-1.7,-0.83,-1.04,-0.58,0.13,-0.07,1.4,0.04,0.36,-0.59,0.37,-1.03,-0.06,-0.07,-1.43,1.39,0.23,2.74,2.54,0.85,2.01,0.71,-0.54,-0.51,1.41,0.77,1.59,-0.15,-0.17,0.31,-0.1,0.61,2.06,-0.27,2.62,-0.17,4.19,1.14,1.03,1.48,-0.24,-0.07,1.4]},"themes_z":{"e":-0.1,"p":[0.89,-1.48,-0.18,-0.36,-0.22,-0.34,0.55,1.4,-1.29,-0.86,0.1,-0.74,0.6,0.17,0.63,0.63,-0.1,-0.41,-0.47,-0.07,-0.27,0.89,0.55,-0.98,-0.31,0.35,0.93,0.88,0.61,6.66,1.94,1.92,-0.78,-0.73,-0.88,-1.39,0.53,-0.57,0.29,-0.27,0.87,0.13,-0.48,-1.05,-0.66,-0.47,1.56]},"meaning_z":{"e":0.06,"p":[2.34,0.17,-0.34,-0.58,0.1,-0.02,-0.27,0.83,-1.09,-0.92,-0.53,0.18,0.32,-0.01,0.64,1.39,-0.68,0.92,0.36,1.22,0.03,2.9,0.67,0.82,3.64,0.62,2.02,-0.8,2.06,3.36,4.68,2.29,-0.68,-1.23,-0.47,-1.29,2.79,0.16,2.36,-1.12,1.87,0.14,-0.41,0.42,2.17,0.56,3.57]}}},{"ev":"Christmas 2019","ver":"obvious words removed","lv":{"HC":{"e":4.92,"p":[4.32,3.6,3.49,5.38,3.13,4.92,2.97,3.13,2.81,3.21,6.29,3.18,6.84,6.61,5.83,5.52,4.83,9.55,5.75,5.39,4.95,5.97,6.51,6.36,5.96,5.72,6.18,5.64,6.7,4.19,5.79,5.04,4.24,6.87,6.4,5.57,7.78,6.71,5.75,4.76,7.07,4.76,6.2,6.2,5.82,5.88,7.37]},"DELVE_z":{"e":0.64,"p":[0.9,-1.12,0.21,-0.59,-1.7,-0.83,-1.04,-0.58,0.14,-0.07,1.4,0.03,0.36,-0.59,0.37,-1.03,-0.06,-0.07,-1.43,1.39,0.23,2.74,2.54,0.85,2.01,0.72,-0.54,-0.51,1.41,0.77,1.59,-0.15,-0.17,0.31,-0.1,0.61,2.06,-0.27,2.62,-0.17,4.19,1.14,1.04,1.48,-0.23,-0.06,1.4]},"themes_z":{"e":-0.09,"p":[0.89,-1.47,-0.18,-0.35,-0.22,-0.34,0.55,1.4,-1.29,-0.86,0.1,-0.74,0.6,0.17,0.63,0.63,-0.1,-0.41,-0.47,-0.07,-0.28,0.89,0.55,-0.98,-0.31,0.35,0.93,0.87,0.61,6.66,1.93,1.92,-0.78,-0.73,-0.88,-1.39,0.53,-0.57,0.29,-0.27,0.87,0.12,-0.48,-1.05,-0.66,-0.47,1.57]},"meaning_z":{"e":-0.04,"p":[2.33,0.21,-0.36,-0.55,0.1,0.02,-0.28,0.85,-1.1,-0.94,-0.51,0.17,0.33,0.01,0.66,1.42,-0.69,0.93,0.36,1.22,0.03,2.88,0.69,0.81,3.61,0.65,2.03,-0.78,2.09,3.36,4.68,2.3,-0.64,-1.24,-0.47,-1.29,2.8,0.12,2.37,-1.09,1.87,0.14,-0.4,0.45,2.18,0.58,3.55]}}},{"ev":"2020 US election","ver":"as is","lv":{"HC":{"e":6.17,"p":[4.26,3.57,3.48,5.35,3.21,4.9,3.01,3.13,2.81,3.22,6.26,3.21,6.74,6.61,5.81,5.53,4.85,9.52,5.72,5.46,4.95,5.96,6.52,6.4,5.94,5.7,6.16,5.66,6.68,4.19,5.77,5.08,4.22,6.84,6.37,5.55,7.82,6.74,5.78,4.76,7.03,4.77,6.24,6.15,5.83,5.86,7.36]},"DELVE_z":{"e":0.54,"p":[0.89,-1.13,0.21,-0.6,-1.69,-0.83,-1.04,-0.57,0.13,-0.07,1.4,0.04,0.36,-0.59,0.37,-1.03,-0.06,-0.08,-1.43,1.39,0.23,2.74,2.55,0.85,2.01,0.71,-0.54,-0.51,1.41,0.77,1.59,-0.15,-0.17,0.31,-0.1,0.61,2.06,-0.27,2.62,-0.17,4.18,1.14,1.04,1.48,-0.24,-0.08,1.4]},"themes_z":{"e":1.37,"p":[0.89,-1.48,-0.18,-0.35,-0.22,-0.34,0.55,1.4,-1.29,-0.86,0.1,-0.74,0.6,0.17,0.63,0.63,-0.1,-0.41,-0.47,-0.07,-0.27,0.89,0.55,-0.98,-0.31,0.35,0.93,0.87,0.61,6.66,1.93,1.92,-0.79,-0.73,-0.88,-1.39,0.54,-0.57,0.3,-0.27,0.87,0.13,-0.48,-1.05,-0.66,-0.47,1.56]},"meaning_z":{"e":0.76,"p":[2.37,0.18,-0.34,-0.58,0.1,-0.0,-0.28,0.85,-1.11,-0.92,-0.55,0.18,0.31,-0.01,0.65,1.37,-0.67,0.95,0.37,1.23,0.02,2.9,0.67,0.8,3.61,0.62,1.99,-0.8,2.04,3.4,4.7,2.3,-0.69,-1.22,-0.47,-1.28,2.8,0.16,2.35,-1.13,1.87,0.13,-0.38,0.42,2.22,0.54,3.64]}}},{"ev":"2020 US election","ver":"obvious words removed","lv":{"HC":{"e":6.2,"p":[4.22,3.58,3.49,5.37,3.22,4.92,2.99,3.11,2.82,3.23,6.28,3.19,6.72,6.62,5.79,5.5,4.83,9.49,5.73,5.47,4.94,5.94,6.54,6.39,5.94,5.68,6.18,5.67,6.7,4.2,5.76,5.08,4.22,6.86,6.33,5.54,7.78,6.76,5.76,4.75,7.01,4.77,6.24,6.17,5.81,5.84,7.35]},"DELVE_z":{"e":0.54,"p":[0.89,-1.13,0.2,-0.59,-1.68,-0.82,-1.04,-0.58,0.15,-0.05,1.39,0.02,0.36,-0.59,0.38,-1.03,-0.06,-0.08,-1.43,1.39,0.23,2.75,2.55,0.85,2.01,0.71,-0.54,-0.51,1.42,0.78,1.59,-0.15,-0.17,0.31,-0.1,0.61,2.06,-0.27,2.62,-0.16,4.19,1.14,1.04,1.48,-0.24,-0.08,1.4]},"themes_z":{"e":1.38,"p":[0.88,-1.48,-0.18,-0.35,-0.22,-0.35,0.55,1.39,-1.29,-0.87,0.1,-0.74,0.6,0.17,0.63,0.63,-0.1,-0.41,-0.47,-0.07,-0.27,0.89,0.55,-0.98,-0.31,0.35,0.93,0.88,0.62,6.67,1.93,1.92,-0.78,-0.73,-0.89,-1.39,0.54,-0.56,0.29,-0.27,0.87,0.13,-0.48,-1.05,-0.67,-0.48,1.57]},"meaning_z":{"e":0.83,"p":[2.36,0.17,-0.34,-0.59,0.1,0.01,-0.29,0.87,-1.15,-0.91,-0.54,0.14,0.32,-0.02,0.64,1.34,-0.64,0.96,0.37,1.24,0.02,2.92,0.68,0.77,3.65,0.6,2.03,-0.82,2.02,3.39,4.7,2.31,-0.72,-1.2,-0.46,-1.29,2.8,0.15,2.32,-1.15,1.89,0.11,-0.37,0.42,2.21,0.51,3.58]}}},{"ev":"Jan 6 Capitol riot","ver":"as is","lv":{"HC":{"e":5.37,"p":[4.32,3.6,3.49,5.38,3.13,4.92,2.97,3.13,2.81,3.21,6.29,3.18,6.84,6.61,5.83,5.52,4.83,9.55,5.75,5.39,4.95,5.97,6.51,6.36,5.96,5.72,6.18,5.64,6.7,4.19,5.79,5.04,4.24,6.87,6.4,5.57,7.78,6.71,5.75,4.76,7.07,4.76,6.2,6.2,5.82,5.88,7.37]},"DELVE_z":{"e":0.23,"p":[0.9,-1.12,0.21,-0.59,-1.7,-0.83,-1.04,-0.58,0.14,-0.07,1.4,0.03,0.36,-0.59,0.37,-1.03,-0.06,-0.07,-1.43,1.39,0.23,2.74,2.54,0.85,2.01,0.72,-0.54,-0.51,1.41,0.77,1.59,-0.15,-0.17,0.31,-0.1,0.61,2.06,-0.27,2.62,-0.17,4.19,1.14,1.04,1.48,-0.23,-0.06,1.4]},"themes_z":{"e":-0.51,"p":[0.89,-1.47,-0.18,-0.35,-0.22,-0.34,0.55,1.4,-1.29,-0.86,0.1,-0.74,0.6,0.17,0.63,0.63,-0.1,-0.41,-0.47,-0.07,-0.28,0.89,0.55,-0.98,-0.31,0.35,0.93,0.87,0.61,6.66,1.93,1.92,-0.78,-0.73,-0.88,-1.39,0.53,-0.57,0.29,-0.27,0.87,0.12,-0.48,-1.05,-0.66,-0.47,1.57]},"meaning_z":{"e":-0.87,"p":[2.33,0.21,-0.36,-0.55,0.1,0.02,-0.28,0.85,-1.1,-0.94,-0.51,0.17,0.33,0.01,0.66,1.42,-0.69,0.93,0.36,1.22,0.03,2.88,0.69,0.81,3.61,0.65,2.03,-0.78,2.09,3.36,4.68,2.3,-0.64,-1.24,-0.47,-1.29,2.8,0.12,2.37,-1.09,1.87,0.14,-0.4,0.45,2.18,0.58,3.55]}}},{"ev":"Jan 6 Capitol riot","ver":"obvious words removed","lv":{"HC":{"e":5.38,"p":[4.27,3.61,3.5,5.39,3.14,4.94,2.95,3.11,2.82,3.22,6.31,3.17,6.82,6.61,5.81,5.5,4.81,9.52,5.76,5.4,4.95,5.96,6.52,6.35,5.96,5.71,6.2,5.66,6.71,4.21,5.78,5.05,4.24,6.89,6.36,5.56,7.74,6.73,5.73,4.75,7.05,4.76,6.2,6.22,5.8,5.86,7.36]},"DELVE_z":{"e":0.23,"p":[0.89,-1.12,0.21,-0.59,-1.69,-0.83,-1.04,-0.58,0.15,-0.05,1.4,0.01,0.36,-0.59,0.38,-1.03,-0.06,-0.07,-1.43,1.39,0.23,2.75,2.54,0.85,2.01,0.72,-0.54,-0.51,1.42,0.77,1.59,-0.14,-0.17,0.31,-0.1,0.61,2.06,-0.27,2.62,-0.16,4.19,1.14,1.04,1.48,-0.23,-0.05,1.4]},"themes_z":{"e":-0.51,"p":[0.88,-1.47,-0.18,-0.35,-0.23,-0.35,0.54,1.4,-1.29,-0.86,0.11,-0.75,0.6,0.17,0.63,0.63,-0.1,-0.41,-0.47,-0.07,-0.27,0.89,0.55,-0.98,-0.31,0.35,0.93,0.88,0.62,6.67,1.93,1.92,-0.78,-0.73,-0.89,-1.39,0.53,-0.56,0.29,-0.27,0.87,0.12,-0.48,-1.05,-0.66,-0.47,1.57]},"meaning_z":{"e":-0.87,"p":[2.32,0.2,-0.37,-0.55,0.1,0.03,-0.3,0.87,-1.13,-0.93,-0.5,0.13,0.34,-0.0,0.66,1.4,-0.66,0.93,0.36,1.23,0.02,2.91,0.69,0.78,3.65,0.63,2.06,-0.79,2.08,3.34,4.69,2.31,-0.68,-1.22,-0.47,-1.31,2.8,0.11,2.35,-1.12,1.88,0.13,-0.4,0.45,2.17,0.55,3.49]}}}],"themes":[["Lucid dreaming",0.23],["Babies, death & loved ones",0.76],["Music & sounds",0.16],["Teeth falling out",0.31],["Water, planes & crashing",-0.49],["Fights & action",-0.1],["School & friends",-0.11],["Food & eating",-0.6],["Sleep paralysis & waking",0.2],["Telling the future & meaning",0.09],["Cars & travel",-0.52]],"mon":{"m":["2018-01","2018-02","2018-03","2018-04","2018-05","2018-06","2018-07","2018-08","2018-09","2018-10","2018-11","2018-12","2019-01","2019-02","2019-03","2019-04","2019-05","2019-06","2019-07","2019-08","2019-09","2019-10","2019-11","2019-12","2020-01","2020-02","2020-03","2020-04","2020-05","2020-06","2020-07","2020-08","2020-09","2020-10","2020-11","2020-12","2021-01","2021-02","2021-03","2021-04","2021-05","2021-06","2021-07","2021-08","2021-09","2021-10","2021-11","2021-12"],"themes":[0.1607,0.1584,0.1673,0.1576,0.1664,0.1569,0.1611,0.1616,0.1623,0.1582,0.1632,0.1624,0.1621,0.1601,0.165,0.1663,0.1614,0.1611,0.1645,0.1634,0.1599,0.1603,0.1677,0.1617,0.1612,0.1599,0.1607,0.1588,0.1618,0.1597,0.167,0.1637,0.1639,0.1627,0.1653,0.1633,0.1639,0.1636,0.1662,0.1643,0.1649,0.1625,0.1637,0.1627,0.1668,0.1628,0.1659,0.1648],"meaning":[0.5923,0.5915,0.5928,0.5958,0.5939,0.583,0.594,0.5892,0.5866,0.5907,0.5951,0.5892,0.5994,0.5927,0.5955,0.5917,0.5852,0.5936,0.5988,0.5954,0.5958,0.5943,0.5883,0.5861,0.5847,0.5868,0.5814,0.5856,0.5876,0.5902,0.5936,0.59,0.5924,0.5942,0.5964,0.5899,0.5872,0.5882,0.5824,0.5952,0.5833,0.5878,0.5964,0.5927,0.6071,0.5915,0.595,0.5936]},"sparse":{"COVID lockdowns|as is":{"event":1654955248.72,"placebo_median":4.06,"placebo_max":218.13,"beats":"11/11"},"COVID lockdowns|removed":{"event":14.39,"placebo_median":4.07,"placebo_max":218.22,"beats":"8/11"}}};
+const NS="http://www.w3.org/2000/svg";
+function el(t,a,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e}
+
+// Finding 1: strip charts
+(function(){
+  const svg=document.getElementById("covid");
+  const asis=D.d1.find(d=>d.ev==="COVID lockdowns"&&d.ver==="as is");
+  const rem=D.d1.find(d=>d.ev==="COVID lockdowns"&&d.ver!=="as is");
+  const rows=[["DELVE_z","Words: overall mix"],["themes_z","Themes"],["meaning_z","Meaning"]];
+  const x0=180,x1=720;
+  rows.forEach(([k,label],i)=>{
+    const y=30+i*100;
+    const vals=[...asis.lv[k].p,asis.lv[k].e,...rem.lv[k].p,rem.lv[k].e];
+    const max=Math.ceil(Math.max(...vals)*1.1);
+    const sx=v=>x0+(Math.max(0,v)/max)*(x1-x0);
+    const ratio=(asis.lv[k].e/Math.max(...asis.lv[k].p)).toFixed(1);
+    const t=el("text",{x:0,y:y-6,class:"lab"},label);
+    t.append(el("tspan",{class:"num",dx:10},ratio+"× the biggest normal year"));
+    svg.append(t);
+    [[asis,"all words",0],[rem,"covid words deleted",26]].forEach(([d,tag,dy])=>{
+      const yy=y+14+dy;
+      svg.append(el("text",{x:x0-12,y:yy+4,"text-anchor":"end",class:"num"},tag));
+      svg.append(el("line",{x1:x0,x2:x1,y1:yy,y2:yy,stroke:"var(--line)","stroke-width":1}));
+      d.lv[k].p.forEach(v=>svg.append(el("circle",{cx:sx(v),cy:yy,r:5,fill:"var(--normal)","fill-opacity":.75})));
+      svg.append(el("circle",{cx:sx(d.lv[k].e),cy:yy,r:7,fill:"var(--event)"}));
+    });
+    [0,max/2,max].forEach(t=>svg.append(el("text",{x:sx(t),y:y+60,"text-anchor":"middle",class:"num"},t.toFixed(0))));
+  });
+  svg.append(el("text",{x:450,y:322,"text-anchor":"middle"},"change score (higher = bigger change than chance would give)"));
+})();
+
+// Finding 2: diverging bars
+(function(){
+  const svg=document.getElementById("themes");
+  const T=[...D.themes].sort((a,b)=>b[1]-a[1]);
+  const cx=470,half=230,max=0.8,bh=26;
+  const sx=v=>cx+(v/max)*half;
+  T.forEach(([name,v],i)=>{
+    const y=14+i*30;
+    svg.append(el("text",{x:cx-half-12,y:y+bh/2+4,"text-anchor":"end",class:"lab"},name));
+    const xa=Math.min(cx,sx(v)),w=Math.abs(sx(v)-cx);
+    svg.append(el("rect",{x:xa,y:y+4,width:Math.max(w,1),height:bh-8,rx:3,fill:v>=0?"var(--up)":"var(--down)"}));
+    svg.append(el("text",{x:v>=0?sx(v)+6:sx(v)-6,y:y+bh/2+4,"text-anchor":v>=0?"start":"end",class:"num"},(v>0?"+":"")+v.toFixed(2)));
+  });
+  svg.append(el("line",{x1:cx,x2:cx,y1:8,y2:14+T.length*30,stroke:"var(--muted)","stroke-width":1}));
+})();
+
+// Finding 3: table
+(function(){
+  const tb=document.getElementById("short");
+  const evs=["Christmas 2018","Christmas 2019","2020 US election","Jan 6 Capitol riot"];
+  const role={"Christmas 2018":"should detect","Christmas 2019":"should detect","2020 US election":"test","Jan 6 Capitol riot":"test"};
+  evs.forEach(ev=>{
+    const d=D.d1.find(x=>x.ev===ev&&x.ver==="as is");
+    const tr=document.createElement("tr");
+    const cell=k=>{const n=d.lv[k].p.filter(v=>d.lv[k].e>v).length;return `<td class="c"><span class="meter"><span style="width:${(n/47*100).toFixed(0)}%"></span></span>${n}/47</td>`};
+    tr.innerHTML=`<td>${ev}</td><td>${role[ev]}</td>${cell("DELVE_z")}${cell("themes_z")}${cell("meaning_z")}`;
+    tb.append(tr);
+  });
+})();
+
+// Finding 4: line chart with tabs
+function drawAlike(key){
+  const svg=document.getElementById("alike");svg.replaceChildren();
+  const M=D.mon.m,V=D.mon[key];
+  const x0=56,x1=740,y0=230,y1=20;
+  const lo=Math.min(...V),hi=Math.max(...V),pad=(hi-lo)*.1;
+  const sx=i=>x0+i*(x1-x0)/(M.length-1),sy=v=>y0-(v-(lo-pad))/((hi+pad)-(lo-pad))*(y0-y1);
+  const a=M.indexOf("2020-03"),b=M.indexOf("2020-06");
+  svg.append(el("rect",{x:sx(a)-6,y:y1,width:sx(b)-sx(a)+12,height:y0-y1,fill:"var(--band)"}));
+  [lo,(lo+hi)/2,hi].forEach(t=>{svg.append(el("line",{x1:x0,x2:x1,y1:sy(t),y2:sy(t),stroke:"var(--line)"}));svg.append(el("text",{x:x0-8,y:sy(t)+4,"text-anchor":"end",class:"num"},t.toFixed(3)))});
+  svg.append(el("path",{d:V.map((v,i)=>(i?"L":"M")+sx(i)+","+sy(v)).join(" "),fill:"none",stroke:"var(--night)","stroke-width":2.2}));
+  V.forEach((v,i)=>svg.append(el("circle",{cx:sx(i),cy:sy(v),r:i>=a&&i<=b?4:2.5,fill:i>=a&&i<=b?"var(--event)":"var(--night)"})));
+  M.forEach((m,i)=>{if(m.endsWith("-01"))svg.append(el("text",{x:sx(i),y:y0+20,"text-anchor":"middle",class:"num"},m.slice(0,4)))});
+  svg.append(el("text",{x:sx(a)-8,y:y1+14,"text-anchor":"end",class:"num"},"lockdowns →"));
+}
+drawAlike("meaning");
+["meaning","themes"].forEach(k=>document.getElementById("t-"+k).addEventListener("click",()=>{
+  document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-pressed",String(b.id==="t-"+k)));drawAlike(k)}));
+</script>

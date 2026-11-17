@@ -1,0 +1,41 @@
+event,version,level,event_score,placebo_median,placebo_max,beats
+COVID lockdowns,as is,Words: a few words (Higher Criticism),19.32,12.09,14.71,11/11
+COVID lockdowns,as is,Words: overall mix (DELVE),12.31,4.1,6.72,11/11
+COVID lockdowns,as is,Themes (Topic-SCORE),7.06,1.87,3.41,11/11
+COVID lockdowns,as is,Meaning (embeddings),21.46,5.23,11.42,11/11
+COVID lockdowns,obvious words removed,Words: a few words (Higher Criticism),19.19,12.07,14.66,11/11
+COVID lockdowns,obvious words removed,Words: overall mix (DELVE),11.92,4.1,6.7,11/11
+COVID lockdowns,obvious words removed,Themes (Topic-SCORE),7.1,1.88,3.42,11/11
+COVID lockdowns,obvious words removed,Meaning (embeddings),22.22,5.26,11.4,11/11
+Christmas 2018,as is,Words: a few words (Higher Criticism),4.14,5.75,9.56,8/47
+Christmas 2018,as is,Words: overall mix (DELVE),-0.67,0.21,4.19,6/47
+Christmas 2018,as is,Themes (Topic-SCORE),2.27,-0.1,6.66,46/47
+Christmas 2018,as is,Meaning (embeddings),1.57,0.36,4.68,34/47
+Christmas 2018,obvious words removed,Words: a few words (Higher Criticism),4.07,5.75,9.55,8/47
+Christmas 2018,obvious words removed,Words: overall mix (DELVE),-0.71,0.21,4.19,6/47
+Christmas 2018,obvious words removed,Themes (Topic-SCORE),2.27,-0.1,6.66,46/47
+Christmas 2018,obvious words removed,Meaning (embeddings),1.6,0.36,4.68,34/47
+Christmas 2019,as is,Words: a few words (Higher Criticism),4.97,5.75,9.56,16/47
+Christmas 2019,as is,Words: overall mix (DELVE),0.66,0.21,4.19,29/47
+Christmas 2019,as is,Themes (Topic-SCORE),-0.1,-0.1,6.66,24/47
+Christmas 2019,as is,Meaning (embeddings),0.06,0.36,4.68,17/47
+Christmas 2019,obvious words removed,Words: a few words (Higher Criticism),4.92,5.75,9.55,14/47
+Christmas 2019,obvious words removed,Words: overall mix (DELVE),0.64,0.21,4.19,29/47
+Christmas 2019,obvious words removed,Themes (Topic-SCORE),-0.09,-0.1,6.66,24/47
+Christmas 2019,obvious words removed,Meaning (embeddings),-0.04,0.36,4.68,14/47
+2020 US election,as is,Words: a few words (Higher Criticism),6.17,5.72,9.52,33/47
+2020 US election,as is,Words: overall mix (DELVE),0.54,0.21,4.18,28/47
+2020 US election,as is,Themes (Topic-SCORE),1.37,-0.1,6.66,42/47
+2020 US election,as is,Meaning (embeddings),0.76,0.37,4.7,29/47
+2020 US election,obvious words removed,Words: a few words (Higher Criticism),6.2,5.73,9.49,33/47
+2020 US election,obvious words removed,Words: overall mix (DELVE),0.54,0.2,4.19,28/47
+2020 US election,obvious words removed,Themes (Topic-SCORE),1.38,-0.1,6.67,42/47
+2020 US election,obvious words removed,Meaning (embeddings),0.83,0.37,4.7,30/47
+Jan 6 Capitol riot,as is,Words: a few words (Higher Criticism),5.37,5.75,9.55,17/47
+Jan 6 Capitol riot,as is,Words: overall mix (DELVE),0.23,0.21,4.19,24/47
+Jan 6 Capitol riot,as is,Themes (Topic-SCORE),-0.51,-0.1,6.66,12/47
+Jan 6 Capitol riot,as is,Meaning (embeddings),-0.87,0.36,4.68,5/47
+Jan 6 Capitol riot,obvious words removed,Words: a few words (Higher Criticism),5.38,5.73,9.52,17/47
+Jan 6 Capitol riot,obvious words removed,Words: overall mix (DELVE),0.23,0.21,4.19,24/47
+Jan 6 Capitol riot,obvious words removed,Themes (Topic-SCORE),-0.51,-0.1,6.67,12/47
+Jan 6 Capitol riot,obvious words removed,Meaning (embeddings),-0.87,0.36,4.69,5/47

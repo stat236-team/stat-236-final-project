@@ -1,0 +1,115 @@
+{
+ "K": 12,
+ "vocab": 4186,
+ "runtime_s": 5.6,
+ "themes": [
+  {
+   "theme": 0,
+   "top_words": "dreaming life lucid different real having does i've vivid world lot night",
+   "anchor_words": "lucid dreaming dreamers different life places world vivid reality experience journal interested",
+   "avg_weight": 0.0578,
+   "stability_half1": 0.807,
+   "stability_half2": 0.787,
+   "name": "Lucid dreaming"
+  },
+  {
+   "theme": 1,
+   "top_words": "night woke mean weird having life does baby girl people friend house",
+   "anchor_words": "baby birth night girl babies friend mean woke died dead boyfriend child",
+   "avg_weight": 0.1225,
+   "stability_half1": 0.774,
+   "stability_half2": 0.901,
+   "name": "Babies, death & loved ones"
+  },
+  {
+   "theme": 2,
+   "top_words": "woke started saw looked heard room playing weird came house song music",
+   "anchor_words": "song heard playing music play played singing sounded listen songs woke hearing",
+   "avg_weight": 0.0756,
+   "stability_half1": 0.898,
+   "stability_half2": 0.786,
+   "name": "Music & sounds"
+  },
+  {
+   "theme": 3,
+   "top_words": "falling teeth mean having does night mouth fall wake dreaming i've pain",
+   "anchor_words": "falling teeth mouth pulling fall mean tooth pain loose jaw having does",
+   "avg_weight": 0.0236,
+   "stability_half1": 0.947,
+   "stability_half2": 0.894,
+   "name": "Teeth falling out"
+  },
+  {
+   "theme": 4,
+   "top_words": "place water people i've way house room end mean away looking wake",
+   "anchor_words": "plane water swimming start end little says look crashing far run walk",
+   "avg_weight": 0.1151,
+   "stability_half1": 0.165,
+   "stability_half2": 0.732,
+   "name": "Water, planes & crashing"
+  },
+  {
+   "theme": 5,
+   "top_words": "fight people movie new weird trying started woke guy kill watching killed",
+   "anchor_words": "fight movie fighting copy hero action weak poster kill killed punch chasing",
+   "avg_weight": 0.0551,
+   "stability_half1": 0.638,
+   "stability_half2": 0.687,
+   "name": "Fights & action"
+  },
+  {
+   "theme": 6,
+   "top_words": "school having years friend life girl night does mean friends real i've",
+   "anchor_words": "school friend girl years friends high class day year good ago having",
+   "avg_weight": 0.0988,
+   "stability_half1": 0.94,
+   "stability_half2": 0.595,
+   "name": "School & friends"
+  },
+  {
+   "theme": 7,
+   "top_words": "started looked room woke house saw looking weird door man people look",
+   "anchor_words": "eat food looked room store eating small bowl looking saw big white",
+   "avg_weight": 0.1372,
+   "stability_half1": 0.909,
+   "stability_half2": 0.44,
+   "name": "Food & eating"
+  },
+  {
+   "theme": 8,
+   "top_words": "woke sleep night wake bed real happened weird room dreaming started feeling",
+   "anchor_words": "sleep paralysis awake bed asleep sleeping woke wake happened eyes body night",
+   "avg_weight": 0.1266,
+   "stability_half1": 0.948,
+   "stability_half2": 0.7,
+   "name": "Sleep paralysis & waking"
+  },
+  {
+   "theme": 9,
+   "top_words": "real control people life place does dreaming different color hospital familiar having",
+   "anchor_words": "color control familiar hospital english personal dance final edit chocolate media line",
+   "avg_weight": 0.0407,
+   "stability_half1": 0.415,
+   "stability_half2": 0.277,
+   "name": "Mixed / unclear"
+  },
+  {
+   "theme": 10,
+   "top_words": "people tell weird night want black family house away trying came room",
+   "anchor_words": "tell future characters people events pregnant language death favorite changing attack black",
+   "avg_weight": 0.0737,
+   "stability_half1": 0.771,
+   "stability_half2": 0.205,
+   "name": "Telling the future & meaning"
+  },
+  {
+   "theme": 11,
+   "top_words": "car woke people started saw looked weird told knew school house tried",
+   "anchor_words": "car driving knew looked drive saw told drove asked bus woke station",
+   "avg_weight": 0.0733,
+   "stability_half1": 0.706,
+   "stability_half2": 0.796,
+   "name": "Cars & travel"
+  }
+ ]
+}
