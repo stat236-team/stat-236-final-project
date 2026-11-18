@@ -1,0 +1,505 @@
+{
+ "network": {
+  "nodes": 102653,
+  "dropped_small_components": 0,
+  "knn": 15,
+  "edges": 1345750,
+  "degree_median": 20.0,
+  "degree_p99": 104.0,
+  "degree_max": 702.0,
+  "top_eigenvalues": [
+   46.29,
+   40.87,
+   39.65,
+   39.51,
+   38.89,
+   37.14,
+   36.79,
+   36.59,
+   35.8,
+   35.48,
+   35.2,
+   34.89,
+   34.5,
+   34.35,
+   34.27,
+   34.19,
+   34.1,
+   33.92,
+   33.89,
+   33.55
+  ],
+  "eigengap_K": 5
+ },
+ "score": {
+  "K": 12,
+  "modularity": 0.37448132570508663,
+  "communities": [
+   {
+    "id": 0,
+    "share": 0.6153448998080914,
+    "words": [
+     "room",
+     "woke",
+     "looked",
+     "door",
+     "started",
+     "people",
+     "house",
+     "saw",
+     "dark",
+     "outside"
+    ],
+    "top_theme": "Struggling to wake / nightmares",
+    "top_theme_share": 0.2586318805705511,
+    "question_share": 0.17075371633922776,
+    "nightmare_share": 0.04524514382509855
+   },
+   {
+    "id": 1,
+    "share": 0.11884698937196185,
+    "words": [
+     "dog",
+     "cat",
+     "cats",
+     "pet",
+     "wolf",
+     "dogs",
+     "animal",
+     "animals",
+     "spider",
+     "spiders"
+    ],
+    "top_theme": "Babies, death & loved ones",
+    "top_theme_share": 0.21934426229508197,
+    "question_share": 0.1507377049180328,
+    "nightmare_share": 0.028442622950819674
+   },
+   {
+    "id": 2,
+    "share": 0.07096723914547066,
+    "words": [
+     "lucid",
+     "dreaming",
+     "nightmares",
+     "example",
+     "wake",
+     "experience",
+     "experiences",
+     "usually",
+     "i've",
+     "control"
+    ],
+    "top_theme": "Lucid dreaming",
+    "top_theme_share": 0.40864790665751544,
+    "question_share": 0.41647220315717226,
+    "nightmare_share": 0.018531228551818806
+   },
+   {
+    "id": 3,
+    "share": 0.049019512337681315,
+    "words": [
+     "song",
+     "songs",
+     "trump",
+     "taste",
+     "music",
+     "fish",
+     "cheese",
+     "chicken",
+     "funny",
+     "ate"
+    ],
+    "top_theme": "Music & sounds",
+    "top_theme_share": 0.2543720190779014,
+    "question_share": 0.10135135135135136,
+    "nightmare_share": 0.00794912559618442
+   },
+   {
+    "id": 4,
+    "share": 0.043271993999201196,
+    "words": [
+     "girl",
+     "relationship",
+     "love",
+     "girlfriend",
+     "crush",
+     "met",
+     "kissed",
+     "she's",
+     "dating",
+     "kiss"
+    ],
+    "top_theme": "Babies, death & loved ones",
+    "top_theme_share": 0.35704637550652857,
+    "question_share": 0.2595677622692481,
+    "nightmare_share": 0.003376857271499325
+   },
+   {
+    "id": 5,
+    "share": 0.029117512396130654,
+    "words": [
+     "journal",
+     "remembering",
+     "tips",
+     "vivid",
+     "nightmares",
+     "memories",
+     "deja",
+     "memory",
+     "sleep",
+     "medication"
+    ],
+    "top_theme": "Lucid dreaming",
+    "top_theme_share": 0.43994647039143525,
+    "question_share": 0.5095349615255939,
+    "nightmare_share": 0.0117096018735363
+   },
+   {
+    "id": 6,
+    "share": 0.028240772310599786,
+    "words": [
+     "relationship",
+     "boyfriend",
+     "cheating",
+     "he's",
+     "dating",
+     "cheated",
+     "dated",
+     "romantic",
+     "crush",
+     "love"
+    ],
+    "top_theme": "Babies, death & loved ones",
+    "top_theme_share": 0.4715419110037944,
+    "question_share": 0.28837530182821663,
+    "nightmare_share": 0.013797861331493619
+   },
+   {
+    "id": 7,
+    "share": 0.013638179108257917,
+    "words": [
+     "places",
+     "locations",
+     "place",
+     "location",
+     "map",
+     "city",
+     "exist",
+     "cities",
+     "mall",
+     "different"
+    ],
+    "top_theme": "Lucid dreaming",
+    "top_theme_share": 0.6878571428571428,
+    "question_share": 0.3442857142857143,
+    "nightmare_share": 0.0014285714285714286
+   },
+   {
+    "id": 8,
+    "share": 0.010189668105169844,
+    "words": [
+     "grandmother",
+     "grandma",
+     "deceased",
+     "passed",
+     "died",
+     "cancer",
+     "aunt",
+     "funeral",
+     "dead",
+     "mom"
+    ],
+    "top_theme": "Babies, death & loved ones",
+    "top_theme_share": 0.46367112810707456,
+    "question_share": 0.2552581261950287,
+    "nightmare_share": 0.020076481835564052
+   },
+   {
+    "id": 9,
+    "share": 0.008786883968320459,
+    "words": [
+     "snake",
+     "snakes",
+     "bite",
+     "biting",
+     "tail",
+     "pet",
+     "yellow",
+     "green",
+     "symbolism",
+     "animals"
+    ],
+    "top_theme": "Babies, death & loved ones",
+    "top_theme_share": 0.3902439024390244,
+    "question_share": 0.19955654101995565,
+    "nightmare_share": 0.019955654101995565
+   },
+   {
+    "id": 10,
+    "share": 0.006838572667140756,
+    "words": [
+     "grandfather",
+     "passed",
+     "deceased",
+     "grandpa",
+     "father",
+     "dad",
+     "cancer",
+     "died",
+     "grandparents",
+     "uncle"
+    ],
+    "top_theme": "Babies, death & loved ones",
+    "top_theme_share": 0.5327635327635327,
+    "question_share": 0.22507122507122507,
+    "nightmare_share": 0.014245014245014245
+   },
+   {
+    "id": 11,
+    "share": 0.005737776781974224,
+    "words": [
+     "teeth",
+     "tooth",
+     "loose",
+     "mouth",
+     "jaw",
+     "falling",
+     "tongue",
+     "spit",
+     "losing",
+     "pulling"
+    ],
+    "top_theme": "Teeth falling out",
+    "top_theme_share": 0.5008488964346349,
+    "question_share": 0.2869269949066214,
+    "nightmare_share": 0.022071307300509338
+   }
+  ]
+ },
+ "baseline_spectral": {
+  "modularity": 0.5860948224796836,
+  "ari_vs_score": 0.12499114802648725
+ },
+ "vs_themes": {
+  "ari": 0.0320690263894218,
+  "nmi": 0.08027801864207888,
+  "ari_baseline_vs_themes": 0.05776896459343089,
+  "note": "themes = each post's largest Topic-SCORE theme",
+  "ari_random_split_check": -5.0488447024042174e-05
+ },
+ "covid_test_hard": {
+  "event": 10.044256099076508,
+  "placebo_values": [
+   1.6455540502394654,
+   0.40587702226982775,
+   -0.22347712518623686,
+   -0.10146450238723594,
+   0.2703602262806794,
+   -0.4840900439970953,
+   1.5524799858513667,
+   0.7961698938771288,
+   1.3014003174234428,
+   2.8595814277958964,
+   1.3846794599070795
+  ],
+  "beats_n_placebos": 11,
+  "n_placebos": 11,
+  "ratio_to_max_placebo": 3.512491723943809
+ },
+ "covid_share_change_pts": [
+  {
+   "community": 0,
+   "change": -2.3766595416878533,
+   "placebo_max_abs": 1.9255667197318194,
+   "beyond_all_placebos": true
+  },
+  {
+   "community": 1,
+   "change": 0.082394433993567,
+   "placebo_max_abs": 0.9561376592497992,
+   "beyond_all_placebos": false
+  },
+  {
+   "community": 2,
+   "change": 1.6018145568587037,
+   "placebo_max_abs": 0.6269519680561109,
+   "beyond_all_placebos": true
+  },
+  {
+   "community": 3,
+   "change": -0.7656169484287039,
+   "placebo_max_abs": 1.5064837507607787,
+   "beyond_all_placebos": false
+  },
+  {
+   "community": 4,
+   "change": -0.4354810813996801,
+   "placebo_max_abs": 0.7276967803160262,
+   "beyond_all_placebos": false
+  },
+  {
+   "community": 5,
+   "change": 0.8354655669741293,
+   "placebo_max_abs": 0.48598198101696966,
+   "beyond_all_placebos": true
+  },
+  {
+   "community": 6,
+   "change": 0.5801988016980182,
+   "placebo_max_abs": 0.5196076838197456,
+   "beyond_all_placebos": true
+  },
+  {
+   "community": 7,
+   "change": 0.2796816285649425,
+   "placebo_max_abs": 0.5102853996327366,
+   "beyond_all_placebos": false
+  },
+  {
+   "community": 8,
+   "change": 0.04063032301484283,
+   "placebo_max_abs": 0.18820361656070578,
+   "beyond_all_placebos": false
+  },
+  {
+   "community": 9,
+   "change": 0.015941786769212152,
+   "placebo_max_abs": 0.18823515520298506,
+   "beyond_all_placebos": false
+  },
+  {
+   "community": 10,
+   "change": -0.033033539214038544,
+   "placebo_max_abs": 0.18146191408825443,
+   "beyond_all_placebos": false
+  },
+  {
+   "community": 11,
+   "change": 0.17466401285685887,
+   "placebo_max_abs": 0.338205199842972,
+   "beyond_all_placebos": false
+  }
+ ],
+ "mixed": {
+  "mean_purity": 0.353063187074795,
+  "share_pure_over_0_8": 0.028805782587941902,
+  "share_mixed_under_0_5": 0.8490350988280908,
+  "agrees_with_hard_label": 0.3509200900119821,
+  "vertex_to_community_overlap": [
+   0.212,
+   0.366,
+   0.05,
+   0.246,
+   0.628,
+   0.627,
+   0.049,
+   0.704,
+   0.598,
+   0.701,
+   0.724,
+   0.742
+  ],
+  "matched_theme_corr": [
+   {
+    "community": 0,
+    "theme": "Cars & travel",
+    "r": 0.2595466167953856
+   },
+   {
+    "community": 1,
+    "theme": "Water, sky & landscapes",
+    "r": 0.23412870220425633
+   },
+   {
+    "community": 2,
+    "theme": "Sleep paralysis & waking",
+    "r": 0.436738538229041
+   },
+   {
+    "community": 3,
+    "theme": "Teeth falling out",
+    "r": 0.10433995669377091
+   },
+   {
+    "community": 4,
+    "theme": "Music & sounds",
+    "r": 0.22097348541850204
+   },
+   {
+    "community": 5,
+    "theme": "Telling the future & meaning",
+    "r": 0.15617233148353313
+   },
+   {
+    "community": 6,
+    "theme": "Fights & school drama",
+    "r": 0.15449642419847526
+   },
+   {
+    "community": 7,
+    "theme": "Lucid dreaming",
+    "r": 0.3677147694941233
+   },
+   {
+    "community": 8,
+    "theme": "Mixed / unclear",
+    "r": 0.049973066239129005
+   },
+   {
+    "community": 9,
+    "theme": "Food & eating",
+    "r": 0.08033435218894938
+   },
+   {
+    "community": 10,
+    "theme": "Babies, death & loved ones",
+    "r": 0.19911566111935206
+   },
+   {
+    "community": 11,
+    "theme": "Struggling to wake / nightmares",
+    "r": 0.20259921629843006
+   }
+  ],
+  "theme_ent_corr": 0.05598626513730949
+ },
+ "covid_test_mixed": {
+  "event": 14.71445274194677,
+  "placebo_values": [
+   1.7867980726339783,
+   0.053999935905407026,
+   -1.0579628559197891,
+   -0.8081015778488388,
+   0.4422342841465847,
+   0.847610491224397,
+   1.4971381868226594,
+   1.7434139820255217,
+   2.8424054958369758,
+   3.554557665022335,
+   1.4472937515442974
+  ],
+  "beats_n_placebos": 11,
+  "n_placebos": 11,
+  "ratio_to_max_placebo": 4.139601640659925
+ },
+ "covid_entropy_change": {
+  "event": -0.0023834072112587368,
+  "placebo_values": [
+   0.004757663354108654,
+   0.005215924858447796,
+   0.001623135838589862,
+   0.002450542765692454,
+   0.012902431789743485,
+   0.01077466994488252,
+   0.010003207026417327,
+   0.0076466767930378765,
+   0.00560869676403053,
+   0.0033065038777777556,
+   0.0008247702091463971
+  ],
+  "n_lower_than_event": 0,
+  "n_placebos": 11,
+  "note": "negative = posts purer (more single-type) in spring 2020 than 2019"
+ }
+}

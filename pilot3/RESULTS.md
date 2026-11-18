@@ -8,7 +8,7 @@ Code: `pilot3/`:
 - `common.py` fixes events and word lists.
 - `build.py` builds the three levels.
 - `d1.py` / `d2.py` run the two directions.
-- `emergence.py` and `sestm.py` are the follow-ups.
+- `emergence.py`, `sestm.py` and `community.py` are the follow-ups.
 
 Figures and numbers are in `pilot3/results/`.
 
@@ -96,6 +96,50 @@ Each row compares with the same months one year earlier, against the same 11 pla
   drifts up slowly, peaks in late 2019 (before COVID) and dips in summer 2020. The 2020 shift is toward
   *death / loved ones* content, not toward more frightening dreams.
 
+## Community detection (`community.py`, Ch 3)
+
+Three networks, all with **SCORE** (eigenvector ratios cancel each node's degree, which is the DCBM fix for hub nodes):
+
+| Network | Nodes / links | What the communities are | Agreement with Topic-SCORE themes |
+|---|---|---|---|
+| **Posts** (each linked to its 15 nearest in meaning) | 102,653 / 1.35M; degrees 20 (median) to 695 (hubs) | 12 dream types: one big "everyday narrative" type (59%) plus clean small ones: lucid/sleep experience, dream recall & journals, relationships/cheating, romance, pets/animals, deceased grandparents, snakes, teeth, places/maps | ARI 0.04, NMI 0.08 (random = 0) |
+| **Posts, Mixed-SCORE** (each post a mix of 12 pure types) | same | Dreams are mostly **mixtures**: 83% of posts have no type above 50%; only 3% are above 80% | Best matches r = 0.45 (teeth), 0.31 (lucid, sleep paralysis); most are below 0.2 |
+| **Words** (linked if they co-occur above chance, PPMI, 20 nearest) | 2,000 / 30k; modularity 0.32 | Mostly **writing registers**, not topics: narration verbs (woke, saw, told), description (eyes, black, face), casual asides (weird, kinda, sorry). A few content clusters: water/sky/falling, home/car/road, life/family/love | ARI 0.04, NMI 0.16 |
+
+* **Method checks:** SCORE modularity 0.39 vs normalized-spectral baseline 0.59 (ARI between them 0.13). The baseline cuts
+  the network more evenly; SCORE isolates small, very coherent types and leaves one large catch-all. Choosing K by
+  eigengap gives K = 5, so the eigenvalues give no sharp K; 12 was used to match themes.
+* **Three methods, three views:** words → themes (Topic-SCORE), meaning → dream types (post network), and co-occurrence →
+  registers (word network) **barely agree** (ARI ≈ 0.04). They capture different structure. Only the most distinctive
+  motifs (teeth, water/sky, cars/roads, death/family) appear in all of them.
+
+**COVID test (Mar–Jun 2020 vs 2019, same 11 placebo year-pairs):**
+
+| Statistic | As is | COVID words removed |
+|---|---|---|
+| Community shares (hard SCORE) | 11/11, 2.8× largest placebo | 11/11, 3.5× |
+| Mixed-SCORE memberships | 11/11, 2.8× | 11/11, 4.1× |
+| Mixedness (membership entropy) | lower than all 11 placebo changes | lower than all 11 |
+
+* **Which types moved beyond every placebo year:**
+  * Lucid / sleep-experience posts: +1.7 pts (42% are Question/Help).
+  * Dream recall, journals & tips: +0.7 (51% Question/Help).
+  * Relationships / cheating: +0.5.
+  * The everyday-narrative type: −2.0.
+* **Not beyond placebos:** deceased grandparents (+0.1) and animals, teeth, snakes.
+* **Reading:** the network view agrees there was a real COVID shift, and it survives removing COVID words. But
+  it puts the shift mainly in **talking about dreaming itself** (vivid dreams, recall, lucid, tips): question-style
+  posts, which rise steadily from 2018 (see `community_timeline.png`). This is the same composition caveat as above,
+  now seen from a second angle. The *death / loved ones* rise from themes does **not** appear as a distinct community
+  shift.
+* **Posts became more single-type in spring 2020** (lower entropy than in any placebo year). This fits Direction 2 (dreams
+  more alike), but it may also come from the rise in question posts, which are purer.
+* **Word network, new links:** no 2020 change stands out. The strongest gained links (e.g. walk+sick, try+breath)
+  are at noise level for 290k pairs, and single-year changes mostly reflect regression to the mean.
+
+Figures: `community_timeline.png`, `community_vs_themes.png` (heatmaps), `community_covid.png`; `_covid` versions use
+COVID-masked embeddings. Numbers: `community_posts*.json`, `community_monthly*.csv`, `community_words.json`.
+
 ## What to do next
 
 1. **Control subreddit** (difference-in-differences) to separate "dreams changed" from "Reddit / posting
@@ -104,5 +148,5 @@ Each row compares with the same months one year earlier, against the same 11 pla
    (Nov 2019–Feb 2020 → Mar–Jun 2020), and a pre-trend check.
 3. **Theme stability:** themes shift with small preprocessing changes. Average over several fits, or report
    only themes that are stable across fits.
-4. Dream-type communities (Ch 3) and LLM content ratings (Ch 7) as independent checks.
+4. LLM content ratings (Ch 7) as an independent check; reply network (needs comments data).
 5. More years (2016–17, 2022–24): Ukraine, AI, and two-year placebos.
