@@ -30,6 +30,8 @@ STOP = set(ENGLISH_STOP_WORDS) | {"dream", "dreams", "dreamt", "dreamed", "like"
                                   "m", "d", "it's", "i'm", "don't", "didn't"}
 TOKEN = r"(?u)\b[a-z][a-z']+[a-z]\b"
 URL = re.compile(r"https?://\S+|www\.\S+")
+# curly apostrophes (common on phones, and more common over time) would split "haven’t" into "haven"
+APOS = str.maketrans({"\u2019": "'", "\u2018": "'", "\u02bc": "'", "\u2032": "'"})
 
 # ---------------- obvious event words (fixed in advance) ----------------
 LEX = {
@@ -87,6 +89,21 @@ EVENTS = [
          A=("2020-11-03", "2020-12-01"), B=("2020-10-06", "2020-11-03"), base=["halloween"], event=["politics"]),
     dict(name="Jan 6 Capitol riot", role="test", design="adjacent",
          A=("2021-01-06", "2021-02-03"), B=("2020-12-09", "2021-01-06"), base=["christmas"], event=["politics"]),
+]
+
+
+# Follow-up events: later phases of the pandemic, all 1-year comparisons so the yearlag placebos apply.
+EXTRA_EVENTS = [
+    dict(name="COVID onset (reference)", role="reference", design="yearlag",
+         A=("2020-03-01", "2020-07-01"), B=("2019-03-01", "2019-07-01"), base=[], event=["covid"]),
+    dict(name="COVID winter wave", role="test", design="yearlag",
+         A=("2020-11-01", "2021-03-01"), B=("2019-11-01", "2020-03-01"), base=[], event=["covid"]),
+    dict(name="Vaccine spring 2021 vs 2020", role="test", design="yearlag",
+         A=("2021-03-01", "2021-07-01"), B=("2020-03-01", "2020-07-01"), base=[], event=["covid"]),
+    dict(name="Late 2021 vs late 2020", role="test", design="yearlag",
+         A=("2021-07-01", "2021-11-01"), B=("2020-07-01", "2020-11-01"), base=[], event=["covid"]),
+    dict(name="2021 vs 2019 (2-year gap)", role="recovery", design="yearlag",
+         A=("2021-03-01", "2021-07-01"), B=("2019-03-01", "2019-07-01"), base=[], event=["covid"]),
 ]
 
 

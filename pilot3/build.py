@@ -15,7 +15,7 @@ import scipy.sparse as sp
 from sklearn.feature_extraction.text import CountVectorizer
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
-from common import (LEX, OUT, STOP, TOKEN, WORK, in_lex, lex_union, load_clean, mask_text)  # noqa: E402
+from common import (APOS, LEX, OUT, STOP, TOKEN, WORK, in_lex, lex_union, load_clean, mask_text)  # noqa: E402
 import topicscore  # noqa: E402
 from topicscore import estimate_W, match_topics, topic_score  # noqa: E402
 
@@ -43,7 +43,7 @@ def rkey(r):
 def words():
     df = load_clean()
     cv = CountVectorizer(lowercase=True, token_pattern=TOKEN, stop_words=list(STOP), min_df=20, max_df=0.5)
-    X = cv.fit_transform(df.text).tocsr().astype(np.int32)
+    X = cv.fit_transform(df.text.str.translate(APOS)).tocsr().astype(np.int32)
     vocab = cv.get_feature_names_out()
     sp.save_npz(os.path.join(WORK, "X_words.npz"), X)
     np.save(os.path.join(WORK, "vocab.npy"), vocab)

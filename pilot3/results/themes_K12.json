@@ -1,103 +1,130 @@
 {
  "K": 12,
- "vocab": 4186,
- "runtime_s": 5.6,
+ "vocab": 4184,
+ "runtime_s": 8.6,
  "themes": [
   {
    "theme": 0,
-   "top_words": "dreaming life lucid different real having does i've vivid world lot night",
-   "anchor_words": "lucid dreaming dreamers different life places world vivid reality experience journal interested",
-   "avg_weight": 0.0578,
-   "stability_half1": 0.807,
-   "stability_half2": 0.787
+   "top_words": "i've does having dreaming life night real wake mean different can't years",
+   "anchor_words": "i've dreaming places different life can't lot lucid wake does locations day",
+   "avg_weight": 0.1099,
+   "stability_half1": 0.796,
+   "stability_half2": 0.829,
+   "name": "Lucid dreaming",
+   "match_to_previous_version": 0.834
   },
   {
    "theme": 1,
-   "top_words": "night woke mean weird having life does baby girl people friend house",
-   "anchor_words": "baby birth night girl babies friend mean woke died dead boyfriend child",
-   "avg_weight": 0.1225,
-   "stability_half1": 0.774,
-   "stability_half2": 0.901
+   "top_words": "night woke mean i've weird life having does baby real started told",
+   "anchor_words": "baby babies night love birth life dead happy woke told girl ago",
+   "avg_weight": 0.1235,
+   "stability_half1": 0.92,
+   "stability_half2": 0.847,
+   "name": "Babies, death & loved ones",
+   "match_to_previous_version": 0.97
   },
   {
    "theme": 2,
-   "top_words": "woke started saw looked heard room playing weird came house song music",
-   "anchor_words": "song heard playing music play played singing sounded listen songs woke hearing",
-   "avg_weight": 0.0756,
-   "stability_half1": 0.898,
-   "stability_half2": 0.786
+   "top_words": "woke started playing weird girl night saw room looked friend looking song",
+   "anchor_words": "playing song play played music video singing hear heard background talking songs",
+   "avg_weight": 0.1098,
+   "stability_half1": 0.903,
+   "stability_half2": 0.79,
+   "name": "Music & sounds",
+   "match_to_previous_version": 0.845
   },
   {
    "theme": 3,
-   "top_words": "falling teeth mean having does night mouth fall wake dreaming i've pain",
-   "anchor_words": "falling teeth mouth pulling fall mean tooth pain loose jaw having does",
-   "avg_weight": 0.0236,
-   "stability_half1": 0.947,
-   "stability_half2": 0.894
+   "top_words": "teeth falling mouth mean does having i've pulling night fall pain blood",
+   "anchor_words": "teeth falling mouth pulling mean losing does fall loose tooth having jaw",
+   "avg_weight": 0.0167,
+   "stability_half1": 0.909,
+   "stability_half2": 0.751,
+   "name": "Teeth falling out",
+   "match_to_previous_version": 0.922
   },
   {
    "theme": 4,
-   "top_words": "place water people i've way house room end mean away looking wake",
-   "anchor_words": "plane water swimming start end little says look crashing far run walk",
-   "avg_weight": 0.1151,
-   "stability_half1": 0.165,
-   "stability_half2": 0.732
+   "top_words": "water black white saw looked sky red large small house giant dark",
+   "anchor_words": "water sky black large ocean red ground giant air sun white blue",
+   "avg_weight": 0.0488,
+   "stability_half1": 0.542,
+   "stability_half2": 0.725,
+   "name": "Water, sky & landscapes",
+   "match_to_previous_version": 0.525,
+   "previous_name": "Water, planes & crashing"
   },
   {
    "theme": 5,
-   "top_words": "fight people movie new weird trying started woke guy kill watching killed",
-   "anchor_words": "fight movie fighting copy hero action weak poster kill killed punch chasing",
-   "avg_weight": 0.0551,
-   "stability_half1": 0.638,
-   "stability_half2": 0.687
+   "top_words": "school guy people fight girl family mean old he's friend says end",
+   "anchor_words": "fight school he's says guy leave comes gets starts goes kill teacher",
+   "avg_weight": 0.049,
+   "stability_half1": 0.364,
+   "stability_half2": 0.44,
+   "name": "Fights & school drama",
+   "match_to_previous_version": 0.528,
+   "previous_name": "Fights & action"
   },
   {
    "theme": 6,
-   "top_words": "school having years friend life girl night does mean friends real i've",
-   "anchor_words": "school friend girl years friends high class day year good ago having",
-   "avg_weight": 0.0988,
-   "stability_half1": 0.94,
-   "stability_half2": 0.595
+   "top_words": "i've wake night can't trying having does room woke nightmare mean help",
+   "anchor_words": "try start can't nightmare wake trying little hear head help normally face",
+   "avg_weight": 0.1623,
+   "stability_half1": 0.846,
+   "stability_half2": 0.826,
+   "name": "Struggling to wake / nightmares",
+   "match_to_previous_version": 0.729,
+   "previous_name": "School & friends"
   },
   {
    "theme": 7,
-   "top_words": "started looked room woke house saw looking weird door man people look",
-   "anchor_words": "eat food looked room store eating small bowl looking saw big white",
-   "avg_weight": 0.1372,
-   "stability_half1": 0.909,
-   "stability_half2": 0.44
+   "top_words": "room house started looked looking woke saw man food eat trying look",
+   "anchor_words": "food eat chicken store cheese pizza cream eating bowl cake looking restaurant",
+   "avg_weight": 0.0988,
+   "stability_half1": 0.915,
+   "stability_half2": 0.785,
+   "name": "Food & eating",
+   "match_to_previous_version": 0.958
   },
   {
    "theme": 8,
-   "top_words": "woke sleep night wake bed real happened weird room dreaming started feeling",
-   "anchor_words": "sleep paralysis awake bed asleep sleeping woke wake happened eyes body night",
-   "avg_weight": 0.1266,
-   "stability_half1": 0.948,
-   "stability_half2": 0.7
+   "top_words": "woke sleep dreaming night started looked wake real saw lucid eyes weird",
+   "anchor_words": "sleep woke lucid eyes dreaming body couldn't bed paralysis asleep awake tried",
+   "avg_weight": 0.0814,
+   "stability_half1": 0.608,
+   "stability_half2": 0.773,
+   "name": "Sleep paralysis & waking",
+   "match_to_previous_version": 0.819
   },
   {
    "theme": 9,
-   "top_words": "real control people life place does dreaming different color hospital familiar having",
-   "anchor_words": "color control familiar hospital english personal dance final edit chocolate media line",
-   "avg_weight": 0.0407,
-   "stability_half1": 0.415,
-   "stability_half2": 0.277
+   "top_words": "people control color hospital familiar english real place personal chased final dance",
+   "anchor_words": "color familiar hospital english control personal dance final media edit chased chocolate",
+   "avg_weight": 0.0219,
+   "stability_half1": 0.632,
+   "stability_half2": 0.395,
+   "name": "Mixed / unclear",
+   "match_to_previous_version": 0.806
   },
   {
    "theme": 10,
-   "top_words": "people tell weird night want black family house away trying came room",
-   "anchor_words": "tell future characters people events pregnant language death favorite changing attack black",
-   "avg_weight": 0.0737,
-   "stability_half1": 0.771,
-   "stability_half2": 0.205
+   "top_words": "people tell want weird told school family came old years future bad",
+   "anchor_words": "people tell future want talked events free apparently characters death understand making",
+   "avg_weight": 0.0551,
+   "stability_half1": 0.811,
+   "stability_half2": 0.263,
+   "name": "Telling the future & meaning",
+   "match_to_previous_version": 0.845
   },
   {
    "theme": 11,
-   "top_words": "car woke people started saw looked weird told knew school house tried",
-   "anchor_words": "car driving knew looked drive saw told drove asked bus woke station",
-   "avg_weight": 0.0733,
-   "stability_half1": 0.706,
-   "stability_half2": 0.796
+   "top_words": "woke car people started house saw weird looked night told room came",
+   "anchor_words": "car driving house started drive woke told passenger knew saw ended couldn't",
+   "avg_weight": 0.1227,
+   "stability_half1": 0.895,
+   "stability_half2": 0.905,
+   "name": "Cars & travel",
+   "match_to_previous_version": 0.877
   }
  ]
 }

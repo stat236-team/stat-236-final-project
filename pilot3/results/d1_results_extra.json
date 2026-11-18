@@ -1,0 +1,1592 @@
+[
+ {
+  "event": "COVID onset (reference)",
+  "role": "reference",
+  "design": "yearlag",
+  "version": "as is",
+  "removed": [],
+  "n_placebos": 11,
+  "event_result": {
+   "nA": 10511,
+   "nB": 7057,
+   "HC": 19.28933553589473,
+   "HC_sparse": 1654584002.1678758,
+   "HC_istar": 6204,
+   "DELVE_z": 12.261410038151705,
+   "themes_z": 7.385270395148386,
+   "meaning_z": 21.46134074446917,
+   "words_up": [
+    "quarantine",
+    "covid",
+    "coronavirus",
+    "pandemic",
+    "virus",
+    "lockdown",
+    "corona",
+    "mean",
+    "does",
+    "distancing"
+   ],
+   "words_down": [
+    "thanos",
+    "hours",
+    "idea",
+    "make",
+    "starts",
+    "rings",
+    "grad",
+    "evening",
+    "half",
+    "car"
+   ],
+   "theme_diff": [
+    0.005006961524486542,
+    0.00628836452960968,
+    -0.000911615788936615,
+    0.0019246023148298264,
+    -0.002763945609331131,
+    -0.0021823570132255554,
+    -0.0012899786233901978,
+    -0.002562388777732849,
+    0.0037399008870124817,
+    0.00031595490872859955,
+    0.002136051654815674,
+    -0.009795963764190674
+   ]
+  },
+  "levels": {
+   "HC": {
+    "event": 19.28933553589473,
+    "placebo_median": 11.603113913370294,
+    "placebo_max": 14.705393228423972,
+    "placebo_values": [
+     11.603,
+     10.1,
+     10.155,
+     11.319,
+     12.214,
+     11.149,
+     9.963,
+     12.624,
+     14.052,
+     13.467,
+     14.705
+    ],
+    "beats_n_placebos": 11,
+    "times_largest_placebo": 1.3117184448091113
+   },
+   "HC_sparse": {
+    "event": 1654584002.1678758,
+    "placebo_median": 3.2465506928967924,
+    "placebo_max": 218.07454674283863,
+    "placebo_values": [
+     3.247,
+     2.66,
+     2.77,
+     16.043,
+     218.075,
+     22.023,
+     4.108,
+     3.529,
+     2.779,
+     1.714,
+     0.935
+    ],
+    "beats_n_placebos": 11,
+    "times_largest_placebo": 7587240.358312063
+   },
+   "DELVE_z": {
+    "event": 12.261410038151705,
+    "placebo_median": 3.307482115187053,
+    "placebo_max": 6.030981417972173,
+    "placebo_values": [
+     1.638,
+     1.672,
+     0.847,
+     2.233,
+     2.319,
+     3.307,
+     3.763,
+     5.486,
+     3.578,
+     3.58,
+     6.031
+    ],
+    "beats_n_placebos": 11,
+    "times_largest_placebo": 2.0330704388531213
+   },
+   "themes_z": {
+    "event": 7.385270395148386,
+    "placebo_median": 0.9265750215080453,
+    "placebo_max": 2.568387996885199,
+    "placebo_values": [
+     1.021,
+     0.124,
+     -1.225,
+     -0.785,
+     -0.874,
+     -0.66,
+     0.927,
+     1.307,
+     2.568,
+     1.915,
+     1.782
+    ],
+    "beats_n_placebos": 11,
+    "times_largest_placebo": 2.8754496610733424
+   },
+   "meaning_z": {
+    "event": 21.46134074446917,
+    "placebo_median": 5.233410524428711,
+    "placebo_max": 11.41841408176575,
+    "placebo_values": [
+     9.326,
+     4.561,
+     4.898,
+     1.63,
+     2.004,
+     5.233,
+     4.626,
+     7.042,
+     6.331,
+     10.132,
+     11.418
+    ],
+    "beats_n_placebos": 11,
+    "times_largest_placebo": 1.8795377878913264
+   }
+  }
+ },
+ {
+  "event": "COVID onset (reference)",
+  "role": "reference",
+  "design": "yearlag",
+  "version": "obvious words removed",
+  "removed": [
+   "covid"
+  ],
+  "n_placebos": 11,
+  "event_result": {
+   "nA": 10511,
+   "nB": 7057,
+   "HC": 19.157960662718942,
+   "HC_sparse": 14.391603195298647,
+   "HC_istar": 6189,
+   "DELVE_z": 11.90787818004142,
+   "themes_z": 7.357173228112899,
+   "meaning_z": 22.217040606969313,
+   "words_up": [
+    "mean",
+    "does",
+    "lol",
+    "minecraft",
+    "soulmate",
+    "poll",
+    "jog",
+    "social",
+    "com",
+    "deer"
+   ],
+   "words_down": [
+    "thanos",
+    "hours",
+    "idea",
+    "make",
+    "starts",
+    "rings",
+    "grad",
+    "evening",
+    "half",
+    "car"
+   ],
+   "theme_diff": [
+    0.004951111972332001,
+    0.006312325596809387,
+    -0.0008633360266685486,
+    0.0019261743873357773,
+    -0.0027433745563030243,
+    -0.0021914206445217133,
+    -0.001202210783958435,
+    -0.0026671290397644043,
+    0.003731459379196167,
+    0.00032298825681209564,
+    0.0021089091897010803,
+    -0.009780645370483398
+   ]
+  },
+  "levels": {
+   "HC": {
+    "event": 19.157960662718942,
+    "placebo_median": 11.5805015815447,
+    "placebo_max": 14.651849027991977,
+    "placebo_values": [
+     11.581,
+     10.102,
+     10.157,
+     11.294,
+     12.157,
+     11.126,
+     9.89,
+     12.633,
+     14.051,
+     13.475,
+     14.652
+    ],
+    "beats_n_placebos": 11,
+    "times_largest_placebo": 1.3075455955161805
+   },
+   "HC_sparse": {
+    "event": 14.391603195298647,
+    "placebo_median": 3.255366230469133,
+    "placebo_max": 218.15910991542427,
+    "placebo_values": [
+     3.255,
+     2.665,
+     2.777,
+     16.05,
+     218.159,
+     22.031,
+     4.111,
+     3.532,
+     2.781,
+     1.718,
+     0.942
+    ],
+    "beats_n_placebos": 8,
+    "times_largest_placebo": 0.0659683806047704
+   },
+   "DELVE_z": {
+    "event": 11.90787818004142,
+    "placebo_median": 3.3036579438339118,
+    "placebo_max": 6.008259838680381,
+    "placebo_values": [
+     1.622,
+     1.662,
+     0.834,
+     2.242,
+     2.32,
+     3.304,
+     3.769,
+     5.492,
+     3.58,
+     3.569,
+     6.008
+    ],
+    "beats_n_placebos": 11,
+    "times_largest_placebo": 1.9819179762133585
+   },
+   "themes_z": {
+    "event": 7.357173228112899,
+    "placebo_median": 0.9244768782016073,
+    "placebo_max": 2.5662831478327246,
+    "placebo_values": [
+     1.025,
+     0.129,
+     -1.224,
+     -0.785,
+     -0.872,
+     -0.659,
+     0.924,
+     1.306,
+     2.566,
+     1.919,
+     1.788
+    ],
+    "beats_n_placebos": 11,
+    "times_largest_placebo": 2.866859502360904
+   },
+   "meaning_z": {
+    "event": 22.217040606969313,
+    "placebo_median": 5.257246437296999,
+    "placebo_max": 11.400095702277422,
+    "placebo_values": [
+     9.343,
+     4.572,
+     4.886,
+     1.613,
+     2.005,
+     5.257,
+     4.643,
+     7.1,
+     6.321,
+     10.053,
+     11.4
+    ],
+    "beats_n_placebos": 11,
+    "times_largest_placebo": 1.9488468506918732
+   }
+  }
+ },
+ {
+  "event": "COVID winter wave",
+  "role": "test",
+  "design": "yearlag",
+  "version": "as is",
+  "removed": [],
+  "n_placebos": 11,
+  "event_result": {
+   "nA": 8406,
+   "nB": 8070,
+   "HC": 9.59485361975398,
+   "HC_sparse": 23046240666.345734,
+   "HC_istar": 2949,
+   "DELVE_z": 4.7746904567450965,
+   "themes_z": 2.3540126435754,
+   "meaning_z": 9.850947467323909,
+   "words_up": [
+    "covid",
+    "pandemic",
+    "idk",
+    "recurring",
+    "rubbed",
+    "consciousness",
+    "flair",
+    "inability",
+    "spoken",
+    "restaurants"
+   ],
+   "words_down": [
+    "live",
+    "zombie",
+    "woke",
+    "anybody",
+    "custody",
+    "town",
+    "murderer",
+    "counting",
+    "contains",
+    "growing"
+   ],
+   "theme_diff": [
+    0.007148444652557373,
+    0.0008080899715423584,
+    -0.0021843835711479187,
+    -0.0009627006947994232,
+    -0.0013403892517089844,
+    -0.0009453035891056061,
+    -0.00020612776279449463,
+    0.001597873866558075,
+    -0.0026555657386779785,
+    0.0007197801023721695,
+    0.002070479094982147,
+    -0.004168182611465454
+   ]
+  },
+  "levels": {
+   "HC": {
+    "event": 9.59485361975398,
+    "placebo_median": 11.603113913370294,
+    "placebo_max": 14.705393228423972,
+    "placebo_values": [
+     11.603,
+     10.1,
+     10.155,
+     11.319,
+     12.214,
+     11.149,
+     9.963,
+     12.624,
+     14.052,
+     13.467,
+     14.705
+    ],
+    "beats_n_placebos": 0,
+    "times_largest_placebo": 0.652471747658413
+   },
+   "HC_sparse": {
+    "event": 23046240666.345734,
+    "placebo_median": 3.2465506928967924,
+    "placebo_max": 218.07454674283863,
+    "placebo_values": [
+     3.247,
+     2.66,
+     2.77,
+     16.043,
+     218.075,
+     22.023,
+     4.108,
+     3.529,
+     2.779,
+     1.714,
+     0.935
+    ],
+    "beats_n_placebos": 11,
+    "times_largest_placebo": 105680562.03974456
+   },
+   "DELVE_z": {
+    "event": 4.7746904567450965,
+    "placebo_median": 3.307482115187053,
+    "placebo_max": 6.030981417972173,
+    "placebo_values": [
+     1.638,
+     1.672,
+     0.847,
+     2.233,
+     2.319,
+     3.307,
+     3.763,
+     5.486,
+     3.578,
+     3.58,
+     6.031
+    ],
+    "beats_n_placebos": 9,
+    "times_largest_placebo": 0.791693776823228
+   },
+   "themes_z": {
+    "event": 2.3540126435754,
+    "placebo_median": 0.9265750215080453,
+    "placebo_max": 2.568387996885199,
+    "placebo_values": [
+     1.021,
+     0.124,
+     -1.225,
+     -0.785,
+     -0.874,
+     -0.66,
+     0.927,
+     1.307,
+     2.568,
+     1.915,
+     1.782
+    ],
+    "beats_n_placebos": 10,
+    "times_largest_placebo": 0.916533111987059
+   },
+   "meaning_z": {
+    "event": 9.850947467323909,
+    "placebo_median": 5.233410524428711,
+    "placebo_max": 11.41841408176575,
+    "placebo_values": [
+     9.326,
+     4.561,
+     4.898,
+     1.63,
+     2.004,
+     5.233,
+     4.626,
+     7.042,
+     6.331,
+     10.132,
+     11.418
+    ],
+    "beats_n_placebos": 9,
+    "times_largest_placebo": 0.8627246653329069
+   }
+  }
+ },
+ {
+  "event": "COVID winter wave",
+  "role": "test",
+  "design": "yearlag",
+  "version": "obvious words removed",
+  "removed": [
+   "covid"
+  ],
+  "n_placebos": 11,
+  "event_result": {
+   "nA": 8406,
+   "nB": 8070,
+   "HC": 9.452521957129726,
+   "HC_sparse": 8.56761999464267,
+   "HC_istar": 2939,
+   "DELVE_z": 4.581404357899376,
+   "themes_z": 2.2802522775200695,
+   "meaning_z": 10.145894966908683,
+   "words_up": [
+    "idk",
+    "recurring",
+    "rubbed",
+    "consciousness",
+    "flair",
+    "inability",
+    "spoken",
+    "restaurants",
+    "alt",
+    "nightmare"
+   ],
+   "words_down": [
+    "live",
+    "zombie",
+    "woke",
+    "anybody",
+    "custody",
+    "town",
+    "murderer",
+    "counting",
+    "contains",
+    "growing"
+   ],
+   "theme_diff": [
+    0.007089965045452118,
+    0.000839918851852417,
+    -0.002128802239894867,
+    -0.0009594615548849106,
+    -0.0013272203505039215,
+    -0.0009518824517726898,
+    -0.00015132129192352295,
+    0.001487739384174347,
+    -0.002661287784576416,
+    0.0007286444306373596,
+    0.0020640790462493896,
+    -0.004149250686168671
+   ]
+  },
+  "levels": {
+   "HC": {
+    "event": 9.452521957129726,
+    "placebo_median": 11.5805015815447,
+    "placebo_max": 14.651849027991977,
+    "placebo_values": [
+     11.581,
+     10.102,
+     10.157,
+     11.294,
+     12.157,
+     11.126,
+     9.89,
+     12.633,
+     14.051,
+     13.475,
+     14.652
+    ],
+    "beats_n_placebos": 0,
+    "times_largest_placebo": 0.6451419161548094
+   },
+   "HC_sparse": {
+    "event": 8.56761999464267,
+    "placebo_median": 3.255366230469133,
+    "placebo_max": 218.15910991542427,
+    "placebo_values": [
+     3.255,
+     2.665,
+     2.777,
+     16.05,
+     218.159,
+     22.031,
+     4.111,
+     3.532,
+     2.781,
+     1.718,
+     0.942
+    ],
+    "beats_n_placebos": 8,
+    "times_largest_placebo": 0.03927234575702182
+   },
+   "DELVE_z": {
+    "event": 4.581404357899376,
+    "placebo_median": 3.3036579438339118,
+    "placebo_max": 6.008259838680381,
+    "placebo_values": [
+     1.622,
+     1.662,
+     0.834,
+     2.242,
+     2.32,
+     3.304,
+     3.769,
+     5.492,
+     3.58,
+     3.569,
+     6.008
+    ],
+    "beats_n_placebos": 9,
+    "times_largest_placebo": 0.7625176808108234
+   },
+   "themes_z": {
+    "event": 2.2802522775200695,
+    "placebo_median": 0.9244768782016073,
+    "placebo_max": 2.5662831478327246,
+    "placebo_values": [
+     1.025,
+     0.129,
+     -1.224,
+     -0.785,
+     -0.872,
+     -0.659,
+     0.924,
+     1.306,
+     2.566,
+     1.919,
+     1.788
+    ],
+    "beats_n_placebos": 10,
+    "times_largest_placebo": 0.8885427469084175
+   },
+   "meaning_z": {
+    "event": 10.145894966908683,
+    "placebo_median": 5.257246437296999,
+    "placebo_max": 11.400095702277422,
+    "placebo_values": [
+     9.343,
+     4.572,
+     4.886,
+     1.613,
+     2.005,
+     5.257,
+     4.643,
+     7.1,
+     6.321,
+     10.053,
+     11.4
+    ],
+    "beats_n_placebos": 10,
+    "times_largest_placebo": 0.8899833152174166
+   }
+  }
+ },
+ {
+  "event": "Vaccine spring 2021 vs 2020",
+  "role": "test",
+  "design": "yearlag",
+  "version": "as is",
+  "removed": [],
+  "n_placebos": 11,
+  "event_result": {
+   "nA": 8456,
+   "nB": 10511,
+   "HC": 12.215810205779473,
+   "HC_sparse": 61936051.3244343,
+   "HC_istar": 4345,
+   "DELVE_z": 7.720855236587362,
+   "themes_z": 1.2066984238791594,
+   "meaning_z": 4.6120906880050025,
+   "words_up": [
+    "recurring",
+    "nightmare",
+    "hello",
+    "introducing",
+    "liminal",
+    "electrical",
+    "mumble",
+    "bra",
+    "passport",
+    "guides"
+   ],
+   "words_down": [
+    "quarantine",
+    "coronavirus",
+    "virus",
+    "corona",
+    "lockdown",
+    "wasnt",
+    "reason",
+    "fucking",
+    "outside",
+    "reoccurring"
+   ],
+   "theme_diff": [
+    0.0030322447419166565,
+    0.0020948946475982666,
+    -0.0009177103638648987,
+    -0.00034589506685733795,
+    0.001668401062488556,
+    0.0004293471574783325,
+    -0.003537893295288086,
+    -0.004910886287689209,
+    0.002248123288154602,
+    -0.00037420913577079773,
+    0.00016264617443084717,
+    0.000545598566532135
+   ]
+  },
+  "levels": {
+   "HC": {
+    "event": 12.215810205779473,
+    "placebo_median": 11.603113913370294,
+    "placebo_max": 14.705393228423972,
+    "placebo_values": [
+     11.603,
+     10.1,
+     10.155,
+     11.319,
+     12.214,
+     11.149,
+     9.963,
+     12.624,
+     14.052,
+     13.467,
+     14.705
+    ],
+    "beats_n_placebos": 7,
+    "times_largest_placebo": 0.8307027235536688
+   },
+   "HC_sparse": {
+    "event": 61936051.3244343,
+    "placebo_median": 3.2465506928967924,
+    "placebo_max": 218.07454674283863,
+    "placebo_values": [
+     3.247,
+     2.66,
+     2.77,
+     16.043,
+     218.075,
+     22.023,
+     4.108,
+     3.529,
+     2.779,
+     1.714,
+     0.935
+    ],
+    "beats_n_placebos": 11,
+    "times_largest_placebo": 284013.2067199549
+   },
+   "DELVE_z": {
+    "event": 7.720855236587362,
+    "placebo_median": 3.307482115187053,
+    "placebo_max": 6.030981417972173,
+    "placebo_values": [
+     1.638,
+     1.672,
+     0.847,
+     2.233,
+     2.319,
+     3.307,
+     3.763,
+     5.486,
+     3.578,
+     3.58,
+     6.031
+    ],
+    "beats_n_placebos": 11,
+    "times_largest_placebo": 1.2801988103593567
+   },
+   "themes_z": {
+    "event": 1.2066984238791594,
+    "placebo_median": 0.9265750215080453,
+    "placebo_max": 2.568387996885199,
+    "placebo_values": [
+     1.021,
+     0.124,
+     -1.225,
+     -0.785,
+     -0.874,
+     -0.66,
+     0.927,
+     1.307,
+     2.568,
+     1.915,
+     1.782
+    ],
+    "beats_n_placebos": 7,
+    "times_largest_placebo": 0.46982715436397365
+   },
+   "meaning_z": {
+    "event": 4.6120906880050025,
+    "placebo_median": 5.233410524428711,
+    "placebo_max": 11.41841408176575,
+    "placebo_values": [
+     9.326,
+     4.561,
+     4.898,
+     1.63,
+     2.004,
+     5.233,
+     4.626,
+     7.042,
+     6.331,
+     10.132,
+     11.418
+    ],
+    "beats_n_placebos": 3,
+    "times_largest_placebo": 0.40391692357436265
+   }
+  }
+ },
+ {
+  "event": "Vaccine spring 2021 vs 2020",
+  "role": "test",
+  "design": "yearlag",
+  "version": "obvious words removed",
+  "removed": [
+   "covid"
+  ],
+  "n_placebos": 11,
+  "event_result": {
+   "nA": 8456,
+   "nB": 10511,
+   "HC": 12.101885414917735,
+   "HC_sparse": 24.289191714003945,
+   "HC_istar": 4334,
+   "DELVE_z": 7.502718339216339,
+   "themes_z": 1.213532410115849,
+   "meaning_z": 3.9970622701959044,
+   "words_up": [
+    "recurring",
+    "nightmare",
+    "hello",
+    "introducing",
+    "liminal",
+    "electrical",
+    "mumble",
+    "bra",
+    "passport",
+    "guides"
+   ],
+   "words_down": [
+    "wasnt",
+    "reason",
+    "fucking",
+    "outside",
+    "reoccurring",
+    "started",
+    "obviously",
+    "sex",
+    "tiny",
+    "bolt"
+   ],
+   "theme_diff": [
+    0.0030241310596466064,
+    0.002091333270072937,
+    -0.0009101852774620056,
+    -0.00034632906317710876,
+    0.0016702264547348022,
+    0.00042776018381118774,
+    -0.003550887107849121,
+    -0.004922017455101013,
+    0.0022540464997291565,
+    -0.00037029385566711426,
+    0.0001788102090358734,
+    0.0005489513278007507
+   ]
+  },
+  "levels": {
+   "HC": {
+    "event": 12.101885414917735,
+    "placebo_median": 11.5805015815447,
+    "placebo_max": 14.651849027991977,
+    "placebo_values": [
+     11.581,
+     10.102,
+     10.157,
+     11.294,
+     12.157,
+     11.126,
+     9.89,
+     12.633,
+     14.051,
+     13.475,
+     14.652
+    ],
+    "beats_n_placebos": 6,
+    "times_largest_placebo": 0.8259630161215419
+   },
+   "HC_sparse": {
+    "event": 24.289191714003945,
+    "placebo_median": 3.255366230469133,
+    "placebo_max": 218.15910991542427,
+    "placebo_values": [
+     3.255,
+     2.665,
+     2.777,
+     16.05,
+     218.159,
+     22.031,
+     4.111,
+     3.532,
+     2.781,
+     1.718,
+     0.942
+    ],
+    "beats_n_placebos": 10,
+    "times_largest_placebo": 0.1113370499330528
+   },
+   "DELVE_z": {
+    "event": 7.502718339216339,
+    "placebo_median": 3.3036579438339118,
+    "placebo_max": 6.008259838680381,
+    "placebo_values": [
+     1.622,
+     1.662,
+     0.834,
+     2.242,
+     2.32,
+     3.304,
+     3.769,
+     5.492,
+     3.58,
+     3.569,
+     6.008
+    ],
+    "beats_n_placebos": 11,
+    "times_largest_placebo": 1.2487339996374378
+   },
+   "themes_z": {
+    "event": 1.213532410115849,
+    "placebo_median": 0.9244768782016073,
+    "placebo_max": 2.5662831478327246,
+    "placebo_values": [
+     1.025,
+     0.129,
+     -1.224,
+     -0.785,
+     -0.872,
+     -0.659,
+     0.924,
+     1.306,
+     2.566,
+     1.919,
+     1.788
+    ],
+    "beats_n_placebos": 7,
+    "times_largest_placebo": 0.4728754935482082
+   },
+   "meaning_z": {
+    "event": 3.9970622701959044,
+    "placebo_median": 5.257246437296999,
+    "placebo_max": 11.400095702277422,
+    "placebo_values": [
+     9.343,
+     4.572,
+     4.886,
+     1.613,
+     2.005,
+     5.257,
+     4.643,
+     7.1,
+     6.321,
+     10.053,
+     11.4
+    ],
+    "beats_n_placebos": 2,
+    "times_largest_placebo": 0.3506165539818585
+   }
+  }
+ },
+ {
+  "event": "Late 2021 vs late 2020",
+  "role": "test",
+  "design": "yearlag",
+  "version": "as is",
+  "removed": [],
+  "n_placebos": 11,
+  "event_result": {
+   "nA": 7179,
+   "nB": 8860,
+   "HC": 6.897996817517191,
+   "HC_sparse": 110.91315557819055,
+   "HC_istar": 3895,
+   "DELVE_z": 6.173407774943458,
+   "themes_z": 2.000400592015477,
+   "meaning_z": 4.028999153525761,
+   "words_up": [
+    "nightmare",
+    "emperor",
+    "afghanistan",
+    "vibes",
+    "abyss",
+    "cloak",
+    "wtf",
+    "ptsd",
+    "bezos",
+    "diploma"
+   ],
+   "words_down": [
+    "quarantine",
+    "friends",
+    "gotten",
+    "donald",
+    "usually",
+    "trump",
+    "coronavirus",
+    "separate",
+    "past",
+    "house"
+   ],
+   "theme_diff": [
+    -0.0025933533906936646,
+    -0.0026777461171150208,
+    0.00012315064668655396,
+    -0.00036544911563396454,
+    -0.00048360973596572876,
+    0.00010902062058448792,
+    0.000910341739654541,
+    0.0050537437200546265,
+    0.0034389421343803406,
+    0.0007480550557374954,
+    0.0019093714654445648,
+    -0.006311424076557159
+   ]
+  },
+  "levels": {
+   "HC": {
+    "event": 6.897996817517191,
+    "placebo_median": 11.603113913370294,
+    "placebo_max": 14.705393228423972,
+    "placebo_values": [
+     11.603,
+     10.1,
+     10.155,
+     11.319,
+     12.214,
+     11.149,
+     9.963,
+     12.624,
+     14.052,
+     13.467,
+     14.705
+    ],
+    "beats_n_placebos": 0,
+    "times_largest_placebo": 0.46907938539066685
+   },
+   "HC_sparse": {
+    "event": 110.91315557819055,
+    "placebo_median": 3.2465506928967924,
+    "placebo_max": 218.07454674283863,
+    "placebo_values": [
+     3.247,
+     2.66,
+     2.77,
+     16.043,
+     218.075,
+     22.023,
+     4.108,
+     3.529,
+     2.779,
+     1.714,
+     0.935
+    ],
+    "beats_n_placebos": 10,
+    "times_largest_placebo": 0.508602022724749
+   },
+   "DELVE_z": {
+    "event": 6.173407774943458,
+    "placebo_median": 3.307482115187053,
+    "placebo_max": 6.030981417972173,
+    "placebo_values": [
+     1.638,
+     1.672,
+     0.847,
+     2.233,
+     2.319,
+     3.307,
+     3.763,
+     5.486,
+     3.578,
+     3.58,
+     6.031
+    ],
+    "beats_n_placebos": 11,
+    "times_largest_placebo": 1.023615784413936
+   },
+   "themes_z": {
+    "event": 2.000400592015477,
+    "placebo_median": 0.9265750215080453,
+    "placebo_max": 2.568387996885199,
+    "placebo_values": [
+     1.021,
+     0.124,
+     -1.225,
+     -0.785,
+     -0.874,
+     -0.66,
+     0.927,
+     1.307,
+     2.568,
+     1.915,
+     1.782
+    ],
+    "beats_n_placebos": 10,
+    "times_largest_placebo": 0.7788545167013138
+   },
+   "meaning_z": {
+    "event": 4.028999153525761,
+    "placebo_median": 5.233410524428711,
+    "placebo_max": 11.41841408176575,
+    "placebo_values": [
+     9.326,
+     4.561,
+     4.898,
+     1.63,
+     2.004,
+     5.233,
+     4.626,
+     7.042,
+     6.331,
+     10.132,
+     11.418
+    ],
+    "beats_n_placebos": 2,
+    "times_largest_placebo": 0.3528510285819582
+   }
+  }
+ },
+ {
+  "event": "Late 2021 vs late 2020",
+  "role": "test",
+  "design": "yearlag",
+  "version": "obvious words removed",
+  "removed": [
+   "covid"
+  ],
+  "n_placebos": 11,
+  "event_result": {
+   "nA": 7179,
+   "nB": 8860,
+   "HC": 6.731392506421256,
+   "HC_sparse": 15.21856645975701,
+   "HC_istar": 3881,
+   "DELVE_z": 6.115656351840143,
+   "themes_z": 2.0445857188032153,
+   "meaning_z": 4.334364217947903,
+   "words_up": [
+    "nightmare",
+    "emperor",
+    "afghanistan",
+    "vibes",
+    "abyss",
+    "cloak",
+    "wtf",
+    "ptsd",
+    "bottoms",
+    "bezos"
+   ],
+   "words_down": [
+    "friends",
+    "gotten",
+    "donald",
+    "usually",
+    "trump",
+    "separate",
+    "past",
+    "house",
+    "life",
+    "biting"
+   ],
+   "theme_diff": [
+    -0.0025723055005073547,
+    -0.002686142921447754,
+    9.269267320632935e-05,
+    -0.0003665238618850708,
+    -0.00048740580677986145,
+    0.00011759251356124878,
+    0.0008758306503295898,
+    0.005147799849510193,
+    0.0034338831901550293,
+    0.0007370207458734512,
+    0.0019074007868766785,
+    -0.0063388049602508545
+   ]
+  },
+  "levels": {
+   "HC": {
+    "event": 6.731392506421256,
+    "placebo_median": 11.5805015815447,
+    "placebo_max": 14.651849027991977,
+    "placebo_values": [
+     11.581,
+     10.102,
+     10.157,
+     11.294,
+     12.157,
+     11.126,
+     9.89,
+     12.633,
+     14.051,
+     13.475,
+     14.652
+    ],
+    "beats_n_placebos": 0,
+    "times_largest_placebo": 0.45942273180409554
+   },
+   "HC_sparse": {
+    "event": 15.21856645975701,
+    "placebo_median": 3.255366230469133,
+    "placebo_max": 218.15910991542427,
+    "placebo_values": [
+     3.255,
+     2.665,
+     2.777,
+     16.05,
+     218.159,
+     22.031,
+     4.111,
+     3.532,
+     2.781,
+     1.718,
+     0.942
+    ],
+    "beats_n_placebos": 8,
+    "times_largest_placebo": 0.0697590234286202
+   },
+   "DELVE_z": {
+    "event": 6.115656351840143,
+    "placebo_median": 3.3036579438339118,
+    "placebo_max": 6.008259838680381,
+    "placebo_values": [
+     1.622,
+     1.662,
+     0.834,
+     2.242,
+     2.32,
+     3.304,
+     3.769,
+     5.492,
+     3.58,
+     3.569,
+     6.008
+    ],
+    "beats_n_placebos": 11,
+    "times_largest_placebo": 1.0178748116831362
+   },
+   "themes_z": {
+    "event": 2.0445857188032153,
+    "placebo_median": 0.9244768782016073,
+    "placebo_max": 2.5662831478327246,
+    "placebo_values": [
+     1.025,
+     0.129,
+     -1.224,
+     -0.785,
+     -0.872,
+     -0.659,
+     0.924,
+     1.306,
+     2.566,
+     1.919,
+     1.788
+    ],
+    "beats_n_placebos": 10,
+    "times_largest_placebo": 0.7967108853634904
+   },
+   "meaning_z": {
+    "event": 4.334364217947903,
+    "placebo_median": 5.257246437296999,
+    "placebo_max": 11.400095702277422,
+    "placebo_values": [
+     9.343,
+     4.572,
+     4.886,
+     1.613,
+     2.005,
+     5.257,
+     4.643,
+     7.1,
+     6.321,
+     10.053,
+     11.4
+    ],
+    "beats_n_placebos": 2,
+    "times_largest_placebo": 0.3802041957491653
+   }
+  }
+ },
+ {
+  "event": "2021 vs 2019 (2-year gap)",
+  "role": "recovery",
+  "design": "yearlag",
+  "version": "as is",
+  "removed": [],
+  "n_placebos": 11,
+  "event_result": {
+   "nA": 8456,
+   "nB": 7057,
+   "HC": 53.00940879319872,
+   "HC_sparse": 3070673.3247577357,
+   "HC_istar": 56,
+   "DELVE_z": 22.734249090899457,
+   "themes_z": 10.632820270158213,
+   "meaning_z": 34.9819398368457,
+   "words_up": [
+    "covid",
+    "pandemic",
+    "lol",
+    "recurring",
+    "vaccine",
+    "partner",
+    "online",
+    "quarantine",
+    "verbal",
+    "hello"
+   ],
+   "words_down": [
+    "shit",
+    "door",
+    "small",
+    "turn",
+    "starts",
+    "little",
+    "pretty",
+    "post",
+    "tiny",
+    "walking"
+   ],
+   "theme_diff": [
+    0.009248316287994385,
+    0.00836636871099472,
+    -0.00439906120300293,
+    0.0016940031200647354,
+    -0.00015720725059509277,
+    -0.001783117651939392,
+    -0.005582645535469055,
+    -0.007401473820209503,
+    0.005202099680900574,
+    0.00021393783390522003,
+    0.0024134814739227295,
+    -0.007814250886440277
+   ]
+  },
+  "levels": {
+   "HC": {
+    "event": 53.00940879319872,
+    "placebo_median": 11.603113913370294,
+    "placebo_max": 14.705393228423972,
+    "placebo_values": [
+     11.603,
+     10.1,
+     10.155,
+     11.319,
+     12.214,
+     11.149,
+     9.963,
+     12.624,
+     14.052,
+     13.467,
+     14.705
+    ],
+    "beats_n_placebos": 11,
+    "times_largest_placebo": 3.6047596939289686
+   },
+   "HC_sparse": {
+    "event": 3070673.3247577357,
+    "placebo_median": 3.2465506928967924,
+    "placebo_max": 218.07454674283863,
+    "placebo_values": [
+     3.247,
+     2.66,
+     2.77,
+     16.043,
+     218.075,
+     22.023,
+     4.108,
+     3.529,
+     2.779,
+     1.714,
+     0.935
+    ],
+    "beats_n_placebos": 11,
+    "times_largest_placebo": 14080.84240284486
+   },
+   "DELVE_z": {
+    "event": 22.734249090899457,
+    "placebo_median": 3.307482115187053,
+    "placebo_max": 6.030981417972173,
+    "placebo_values": [
+     1.638,
+     1.672,
+     0.847,
+     2.233,
+     2.319,
+     3.307,
+     3.763,
+     5.486,
+     3.578,
+     3.58,
+     6.031
+    ],
+    "beats_n_placebos": 11,
+    "times_largest_placebo": 3.769577041499741
+   },
+   "themes_z": {
+    "event": 10.632820270158213,
+    "placebo_median": 0.9265750215080453,
+    "placebo_max": 2.568387996885199,
+    "placebo_values": [
+     1.021,
+     0.124,
+     -1.225,
+     -0.785,
+     -0.874,
+     -0.66,
+     0.927,
+     1.307,
+     2.568,
+     1.915,
+     1.782
+    ],
+    "beats_n_placebos": 11,
+    "times_largest_placebo": 4.13988084473729
+   },
+   "meaning_z": {
+    "event": 34.9819398368457,
+    "placebo_median": 5.233410524428711,
+    "placebo_max": 11.41841408176575,
+    "placebo_values": [
+     9.326,
+     4.561,
+     4.898,
+     1.63,
+     2.004,
+     5.233,
+     4.626,
+     7.042,
+     6.331,
+     10.132,
+     11.418
+    ],
+    "beats_n_placebos": 11,
+    "times_largest_placebo": 3.0636426027594252
+   }
+  }
+ },
+ {
+  "event": "2021 vs 2019 (2-year gap)",
+  "role": "recovery",
+  "design": "yearlag",
+  "version": "obvious words removed",
+  "removed": [
+   "covid"
+  ],
+  "n_placebos": 11,
+  "event_result": {
+   "nA": 8456,
+   "nB": 7057,
+   "HC": 51.114968203691745,
+   "HC_sparse": 85.65136104139958,
+   "HC_istar": 54,
+   "DELVE_z": 22.609165750840553,
+   "themes_z": 10.617872308914416,
+   "meaning_z": 35.49313880445249,
+   "words_up": [
+    "lol",
+    "recurring",
+    "partner",
+    "online",
+    "verbal",
+    "hello",
+    "nightmare",
+    "abt",
+    "ptsd",
+    "tiktok"
+   ],
+   "words_down": [
+    "shit",
+    "door",
+    "small",
+    "turn",
+    "starts",
+    "little",
+    "pretty",
+    "post",
+    "tiny",
+    "walking"
+   ],
+   "theme_diff": [
+    0.009188473224639893,
+    0.008387856185436249,
+    -0.00434943288564682,
+    0.0016956198960542679,
+    -0.0001370944082736969,
+    -0.0017910301685333252,
+    -0.005514949560165405,
+    -0.007507629692554474,
+    0.005200877785682678,
+    0.00022303685545921326,
+    0.0024035871028900146,
+    -0.007799230515956879
+   ]
+  },
+  "levels": {
+   "HC": {
+    "event": 51.114968203691745,
+    "placebo_median": 11.5805015815447,
+    "placebo_max": 14.651849027991977,
+    "placebo_values": [
+     11.581,
+     10.102,
+     10.157,
+     11.294,
+     12.157,
+     11.126,
+     9.89,
+     12.633,
+     14.051,
+     13.475,
+     14.652
+    ],
+    "beats_n_placebos": 11,
+    "times_largest_placebo": 3.488636014883714
+   },
+   "HC_sparse": {
+    "event": 85.65136104139958,
+    "placebo_median": 3.255366230469133,
+    "placebo_max": 218.15910991542427,
+    "placebo_values": [
+     3.255,
+     2.665,
+     2.777,
+     16.05,
+     218.159,
+     22.031,
+     4.111,
+     3.532,
+     2.781,
+     1.718,
+     0.942
+    ],
+    "beats_n_placebos": 10,
+    "times_largest_placebo": 0.3926096007386757
+   },
+   "DELVE_z": {
+    "event": 22.609165750840553,
+    "placebo_median": 3.3036579438339118,
+    "placebo_max": 6.008259838680381,
+    "placebo_values": [
+     1.622,
+     1.662,
+     0.834,
+     2.242,
+     2.32,
+     3.304,
+     3.769,
+     5.492,
+     3.58,
+     3.569,
+     6.008
+    ],
+    "beats_n_placebos": 11,
+    "times_largest_placebo": 3.763013977072985
+   },
+   "themes_z": {
+    "event": 10.617872308914416,
+    "placebo_median": 0.9244768782016073,
+    "placebo_max": 2.5662831478327246,
+    "placebo_values": [
+     1.025,
+     0.129,
+     -1.224,
+     -0.785,
+     -0.872,
+     -0.659,
+     0.924,
+     1.306,
+     2.566,
+     1.919,
+     1.788
+    ],
+    "beats_n_placebos": 11,
+    "times_largest_placebo": 4.1374515972181065
+   },
+   "meaning_z": {
+    "event": 35.49313880445249,
+    "placebo_median": 5.257246437296999,
+    "placebo_max": 11.400095702277422,
+    "placebo_values": [
+     9.343,
+     4.572,
+     4.886,
+     1.613,
+     2.005,
+     5.257,
+     4.643,
+     7.1,
+     6.321,
+     10.053,
+     11.4
+    ],
+    "beats_n_placebos": 11,
+    "times_largest_placebo": 3.113407091605551
+   }
+  }
+ }
+]

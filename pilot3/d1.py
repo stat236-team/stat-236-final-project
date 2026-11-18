@@ -23,10 +23,13 @@ import scipy.sparse as sp
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "src"))
-from common import EVENTS, OUT, WORK, in_lex, lex_union, load_clean, placebo_windows, window_idx  # noqa: E402
+from common import EVENTS, EXTRA_EVENTS, OUT, WORK, in_lex, lex_union, load_clean, placebo_windows, window_idx  # noqa: E402
 from hc import hc_stat, two_prop_z  # noqa: E402
 
 N_PERM = 200
+EXTRA = os.environ.get("PILOT_EVENTS") == "extra"
+RUN_EVENTS = EXTRA_EVENTS if EXTRA else EVENTS
+SFX = "_extra" if EXTRA else ""
 df = load_clean()
 X_all = sp.load_npz(os.path.join(WORK, "X_words.npz")).tocsr()
 vocab = np.load(os.path.join(WORK, "vocab.npy"), allow_pickle=True)
@@ -57,11 +60,12 @@ def higher_criticism(X, g):
     ok = (x1 + x0) >= 5
     z, p = two_prop_z(x1[ok], n1, x0[ok], n0)
     H, istar, _ = hc_stat(p)
+    Hs, _, _ = hc_stat(p, alpha0=0.01, plus=False)       # sparse version: only the top 1% of p-values
     words = vocab_cur[ok]
     order = np.argsort(p)
     up = [str(words[j]) for j in order if z[j] > 0][:10]
     down = [str(words[j]) for j in order if z[j] < 0][:10]
-    return float(H), int(istar), up, down
+    return float(H), int(istar), up, down, float(Hs)
 
 
 def delve_stat_fn(X):
@@ -123,23 +127,24 @@ def compare(A, B, removal):
     vocab_cur = vocab[cols]
     X = X_all[idx][:, cols].tocsr()
     keep = np.asarray(X.sum(1)).ravel() >= 2                 # DELVE needs >= 2 counted words per post
-    H, istar, up, down = higher_criticism(X, g)
+    H, istar, up, down, Hs = higher_criticism(X, g)
     dz, _ = perm_z(delve_stat_fn(X[keep]), g[keep], rng)
     W = TH[f"W_{rkey(removal)}"][idx]
     tz, _ = perm_z(theme_stat_fn(W), g, rng)
     theme_diff = (W[g == 1].mean(0) - W[g == 0].mean(0)).tolist()
     E = emb(rkey(removal))[idx]
     mz, _ = perm_z(meaning_stat_fn(E), g, rng)
-    out = dict(nA=len(ia), nB=len(ib), HC=H, HC_istar=istar, DELVE_z=dz, themes_z=tz, meaning_z=mz,
+    out = dict(nA=len(ia), nB=len(ib), HC=H, HC_sparse=Hs, HC_istar=istar, DELVE_z=dz, themes_z=tz, meaning_z=mz,
                words_up=up, words_down=down, theme_diff=theme_diff)
     cache[key] = out
     return out
 
 
-LEVELS = [("HC", "Words: a few words (Higher Criticism)"), ("DELVE_z", "Words: overall mix (DELVE)"),
+LEVELS = [("HC", "Words: a few words (Higher Criticism)"),
+          ("HC_sparse", "Words: very few words (sparse HC, top 1%)"), ("DELVE_z", "Words: overall mix (DELVE)"),
           ("themes_z", "Themes (Topic-SCORE)"), ("meaning_z", "Meaning (embeddings)")]
 results, rows = [], []
-for ev in EVENTS:
+for ev in RUN_EVENTS:
     plac = placebo_windows(ev["design"])
     for version, removal in [("as is", tuple(ev["base"])), ("obvious words removed", tuple(ev["base"] + ev["event"]))]:
         r = compare(ev["A"], ev["B"], removal)
@@ -160,11 +165,11 @@ for ev in EVENTS:
         print(ev["name"], version, {lv: round(r[lv], 2) for lv, _ in LEVELS},
               {lv: round(entry["levels"][lv]["placebo_max"], 2) for lv, _ in LEVELS}, flush=True)
 
-json.dump(results, open(os.path.join(OUT, "d1_results.json"), "w"), indent=1)
-pd.DataFrame(rows).to_csv(os.path.join(OUT, "d1_table.csv"), index=False)
+json.dump(results, open(os.path.join(OUT, f"d1_results{SFX}.json"), "w"), indent=1)
+pd.DataFrame(rows).to_csv(os.path.join(OUT, f"d1_table{SFX}.csv"), index=False)
 
 # figure: each panel = one level; each row = event x version; grey = placebos, red = event
-fig, axes = plt.subplots(1, 4, figsize=(17, 6), sharey=True)
+fig, axes = plt.subplots(1, len(LEVELS), figsize=(20, 6), sharey=True)
 labels = [f"{e['event']} ({e['version']})" for e in results]
 for ax, (lv, label) in zip(axes, LEVELS):
     for i, e in enumerate(results):
@@ -179,5 +184,5 @@ axes[0].set_yticklabels(labels, fontsize=8)
 axes[0].invert_yaxis()
 fig.suptitle("Red = event, grey = placebo dates (normal change). Red far right of grey = real signal.", fontsize=11)
 plt.tight_layout()
-plt.savefig(os.path.join(OUT, "d1_events_vs_placebos.png"), dpi=130)
+plt.savefig(os.path.join(OUT, f"d1_events_vs_placebos{SFX}.png"), dpi=130)
 print("saved")
