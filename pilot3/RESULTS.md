@@ -104,13 +104,13 @@ Three networks, all with **SCORE** (eigenvector ratios cancel each node's degree
 |---|---|---|---|
 | **Posts** (each linked to its 15 nearest in meaning) | 102,653 / 1.35M; degrees 20 (median) to 695 (hubs) | 12 dream types: one big "everyday narrative" type (59%) plus clean small ones: lucid/sleep experience, dream recall & journals, relationships/cheating, romance, pets/animals, deceased grandparents, snakes, teeth, places/maps | ARI 0.04, NMI 0.08 (random = 0) |
 | **Posts, Mixed-SCORE** (each post a mix of 12 pure types) | same | Dreams are mostly **mixtures**: 83% of posts have no type above 50%; only 3% are above 80% | Best matches r = 0.45 (teeth), 0.31 (lucid, sleep paralysis); most are below 0.2 |
-| **Words** (linked if they co-occur above chance, PPMI, 20 nearest) | 2,000 / 30k; modularity 0.32 | Mostly **writing registers**, not topics: narration verbs (woke, saw, told), description (eyes, black, face), casual asides (weird, kinda, sorry). A few content clusters: water/sky/falling, home/car/road, life/family/love | ARI 0.04, NMI 0.16 |
+| **Words** (linked if they co-occur above chance, PPMI, 20 nearest) | 2,000 / 30k; modularity 0.32 | Dream **ingredients**, labelled by each community's best-connected words: clothes & colors, nature & landscapes, family, kids, fights & weapons, fear & screaming, sleep paralysis, driving, rooms & doorways, storytelling verbs, casual slang, writing the post | ARI 0.04, NMI 0.16 |
 
 * **Method checks:** SCORE modularity 0.39 vs normalized-spectral baseline 0.59 (ARI between them 0.13). The baseline cuts
   the network more evenly; SCORE isolates small, very coherent types and leaves one large catch-all. Choosing K by
   eigengap gives K = 5, so the eigenvalues give no sharp K; 12 was used to match themes.
 * **Three methods, three views:** words → themes (Topic-SCORE), meaning → dream types (post network), and co-occurrence →
-  registers (word network) **barely agree** (ARI ≈ 0.04). They capture different structure. Only the most distinctive
+  ingredients (word network) **barely agree** (ARI ≈ 0.04). They capture different structure. Only the most distinctive
   motifs (teeth, water/sky, cars/roads, death/family) appear in all of them.
 
 **COVID test (Mar–Jun 2020 vs 2019, same 11 placebo year-pairs):**
