@@ -1,6 +1,8 @@
-# Did the world change what we dream? (STAT 236 final project)
+# Do dreams have types? (STAT 236 final project)
 
-A recent paper ([Das et al. 2025, *EPJ Data Science*](https://arxiv.org/abs/2307.04167)) claims that dream reports on Reddit's r/Dreams shifted after COVID-19 and the war in Ukraine. That claim rests on smoothed topic-trend charts **with no statistical test and no comparison group**. Our project tests it with STAT 236 tools: **Higher Criticism** (Ch. 2), **Topic-SCORE and LDA** (Ch. 4), and text models over time (Ch. 7).
+Our final project asks whether dream reports form stable, discrete types or overlapping ingredients. We compare four views of 102,653 public r/Dreams posts: a semantic post network with SCORE, Mixed-SCORE memberships, Topic-SCORE themes, and a positive-PMI word network. The main result is that sharp motifs are locally real, most individual reports are mixtures, and the apparent structure depends strongly on how similarity is defined.
+
+The repository also contains an earlier event-study pilot motivated by [Das et al. 2025, *EPJ Data Science*](https://arxiv.org/abs/2307.04167). That work tests COVID-related changes with Higher Criticism, Topic-SCORE, LDA, empirical placebo years, and text models over time. It remains useful supporting analysis, but it is no longer the webpage's organizing question.
 
 This README has two parts:
 
@@ -10,7 +12,7 @@ This README has two parts:
 | **[Part 2: Final project plan](#part-2-final-project-plan)** | What we will do for the report and webpage, due **Sun Dec 6, 2026** | 📋 To do |
 | **[Part 3: Starting your own pilot](#part-3-starting-your-own-pilot)** | Datasets you can choose from, what's already established, and pitfalls to avoid | 📚 Reference |
 
-**The pilot in one paragraph.** The COVID signal is real and strong at the word level. Higher Criticism gives HC+ = 31.2, which is 2.3× the largest of 11 pre-COVID placebo years. But the signal is mostly people *literally naming* the pandemic, topic models miss it entirely, and normal community drift is large enough that it must be calibrated against placebo years rather than a simple permutation test. That leaves a clear headline and an honest, method-driven story for the final project.
+**The final-project answer in one paragraph.** SCORE finds a large everyday-story community and eleven recognizable specialist communities, but Mixed-SCORE finds that 83.3% of posts have no community membership above 50%. Post communities and Topic-SCORE themes barely agree (ARI 0.036), as do word communities and themes (ARI 0.039). Even K is a modeling decision: the largest eigengap suggests five communities, while twelve were used for a controlled comparison with twelve text themes. The project therefore treats method disagreement and mixed membership as results, not defects.
 
 ## Latest integrated direction: Dream Community Atlas
 
@@ -21,11 +23,11 @@ python3 src/build_dream_atlas.py
 python3 -m http.server 8765 --directory site
 ```
 
-The site's central finding is now about the geometry of the archive rather than COVID:
+The interactive site is organized as a statistical argument rather than a gallery of charts:
 
-> **Dream reports form one large, heterogeneous mainstream surrounded by small specialist islands. Teeth and snake posts are 145× and 88× more likely, respectively, to link within their own communities than random mixing predicts, while the everyday-story community is only 1.5×.**
+> **Dream types are locally real, globally mixed, and method-dependent.**
 
-The map uses Ingrid's exact embedded visualization bundle: 620 sampled nodes, 2,043 sampled links, the original layout, and twelve community hulls. Hard SCORE makes the islands visible, but Mixed-SCORE finds that 83.3% of posts have no community membership above 50%. Post communities and Topic-SCORE themes agree only weakly (ARI 0.036), while the word co-occurrence network produces narrative ingredients rather than dream types. The interactive site makes those three distinct statistical objects directly explorable. The completed COVID pilot remains below as supporting work, not the website's organizing story.
+The map uses Ingrid's exact embedded visualization bundle: 620 sampled nodes, 2,043 sampled links, the original layout, and twelve community hulls. The site also corrects an easy interpretive trap: a rare community's chance-adjusted lift can be enormous simply because its baseline share is tiny. It therefore lets readers switch from lift to implied link retention before moving to Mixed-SCORE, cross-community bridges, the word graph, cross-method ARI, and the K = 5 versus K = 12 modeling choice. The completed COVID pilot remains below as supporting work.
 
 ---
 

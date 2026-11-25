@@ -3,58 +3,86 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="An interactive map of the hidden community structure in public dream reports." />
-  <title>Dream Community Atlas · STAT 236</title>
+  <meta name="description" content="An interactive statistical atlas of dream-report communities and mixed membership." />
+  <title>Dreamspace · STAT 236</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <a class="skip" href="#map">Skip to the map</a>
+  <a class="skip" href="#question">Skip to the analysis</a>
   <header class="hero" id="top">
-    <nav><a class="wordmark" href="#top">DREAM / ATLAS</a><div><a href="#map">Map</a><a href="#mixtures">Mixtures</a><a href="#words">Words</a><a href="#methods">Methods</a></div></nav>
-    <div class="hero-copy">
-      <p class="kicker">STAT 236 · COMMUNITY DETECTION</p>
-      <h1>What shape does a<br /><em>dream archive</em> make?</h1>
-      <p class="lede">Ingrid’s network reveals a broad continent of everyday stories surrounded by small, vivid islands—teeth, snakes, deceased grandparents, lucid dreaming. But the borders are porous: most individual dreams blend several communities.</p>
+    <nav><a class="wordmark" href="#top">DREAMSPACE</a><div><a href="#atlas">Atlas</a><a href="#mixtures">Mixtures</a><a href="#methods">Methods</a><a href="#notes">Notes</a></div></nav>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">STAT 236 · NETWORKS + TEXT</p>
+        <h1>Does every dream<br />have a <em>type?</em></h1>
+        <p class="lede">We mapped 102,653 public dream reports three different ways. From far away, the archive breaks into vivid islands. Up close, those boundaries nearly disappear.</p>
+        <a class="start-link" href="#question">Enter the dreamspace <span>↓</span></a>
+      </div>
+      <div class="hero-map" aria-hidden="true"><svg id="hero-network" viewBox="0 0 760 620"></svg><div class="orbit-label label-a">TEETH</div><div class="orbit-label label-b">SNAKES</div><div class="orbit-label label-c">LUCID</div></div>
     </div>
-    <div class="hero-stats">
-      <div><strong id="hero-posts">102,653</strong><span>public posts analyzed</span></div>
-      <div><strong>620</strong><span>posts in the displayed sample</span></div>
-      <div><strong id="hero-same">64.7%</strong><span>displayed links stay within a community</span></div>
-      <div><strong id="hero-mixed">83.3%</strong><span>lack a majority community</span></div>
-    </div>
+    <div class="hero-meta"><span>102,653 posts</span><span>1,345,684 semantic links</span><span>12 SCORE communities</span><span>2018–2021</span></div>
   </header>
+
   <main>
-    <section class="section" id="map">
-      <div class="section-copy"><p class="kicker">01 · INGRID’S COMMUNITY MAP</p><h2>A continent, with specialist islands.</h2><p>This is the actual sampled layout behind Ingrid’s plot—not a replacement bubble chart. Each dot is a post, each faint line joins semantic neighbors, and each translucent boundary encloses one SCORE community. Click a community to isolate it.</p></div>
-      <div class="map-layout"><div class="visual-card network-card"><svg id="post-network" viewBox="0 0 760 540" role="img" aria-label="Sampled semantic network of dream posts"></svg></div><aside class="detail-card" id="community-detail" aria-live="polite"></aside></div>
-      <div class="community-legend" id="community-legend"></div>
-      <div class="insight-strip"><article><strong>58.7%</strong><span>Everyday stories form a broad, weakly bounded sea.</span></article><article><strong>145×</strong><span>Teeth posts link within their own community far more than chance.</span></article><article><strong>88×</strong><span>Snakes are another small but unusually cohesive motif.</span></article><article><strong>1.5×</strong><span>The everyday community is large precisely because it is less specialized.</span></article></div>
+    <section class="opening section" id="question">
+      <p class="chapter">THE QUESTION</p>
+      <blockquote>Are dream categories real structures in language—or artifacts of how we choose to represent the text?</blockquote>
+      <p class="opening-note">We answer by comparing a post network, Mixed-SCORE memberships, Topic-SCORE themes, and a word co-occurrence network. The disagreement between them is not noise. It is the result.</p>
     </section>
-    <section class="section dark-section" id="islands">
-      <div class="section-copy light-copy"><p class="kicker">02 · HOW TIGHT IS EACH ISLAND?</p><h2>Size and coherence are almost opposites.</h2><p>The bar is within-community link lift: observed links divided by what random mixing would predict. The smallest concrete motifs are the tightest; the largest group acts as connective tissue.</p></div>
-      <div class="visual-card dark-card"><svg id="cohesion-chart" viewBox="0 0 980 560" role="img" aria-label="Within-community link lift by dream community"></svg></div>
-      <p class="verdict-line">The map is not twelve equally crisp “types of dream.” It is <strong>one heterogeneous mainstream plus a few highly recognizable motifs.</strong></p>
+
+    <section class="atlas-section" id="atlas">
+      <div class="section atlas-intro">
+        <div><p class="chapter">ACT I · FROM FAR AWAY</p><h2>Twelve islands appear.</h2></div>
+        <p>Posts are linked to their 15 nearest semantic neighbors. SCORE divides out node popularity before finding communities, preventing a handful of hub posts—with as many as 695 links—from dominating the map.</p>
+      </div>
+      <div class="atlas-shell">
+        <div class="atlas-toolbar"><div class="view-tabs" id="map-tabs" role="group" aria-label="Map view"><button type="button" data-view="atlas" aria-pressed="true">All posts</button><button type="button" data-view="islands" aria-pressed="false">Specialist islands</button><button type="button" data-view="bridges" aria-pressed="false">Unexpected bridges</button></div><p id="map-caption">The exact 620-node sample layout from Ingrid’s analysis.</p></div>
+        <div class="atlas-stage"><svg id="post-network" viewBox="0 0 960 680" role="img" aria-label="Interactive semantic network of dream reports"></svg><aside id="community-detail" aria-live="polite"></aside></div>
+        <div class="community-rail" id="community-rail"></div>
+      </div>
     </section>
-    <section class="section" id="mixtures">
-      <div class="section-copy"><p class="kicker">03 · HARD LABELS HIDE THE GEOMETRY</p><h2>Most dreams sit between communities.</h2><p>Mixed-SCORE gives every post a membership vector rather than forcing one label. The histogram shows its largest membership; the examples reveal how a “community” label compresses a richer blend.</p></div>
-      <div class="mixture-layout"><div class="visual-card"><svg id="purity-chart" viewBox="0 0 560 330" role="img" aria-label="Histogram of largest community membership"></svg></div><div class="mix-panel"><div class="mix-tabs" id="mix-tabs"></div><div id="mix-example"></div><p class="caveat">Aggregate membership vectors at four purity quantiles; no post text or user identity is shown.</p></div></div>
-      <div class="finding-grid"><article><span id="under-half">83.3%</span><h3>No majority type</h3><p>The largest membership stays below 50%.</p></article><article><span id="over-eighty">2.8%</span><h3>Very pure</h3><p>Only a small tail exceeds 80% in one type.</p></article><article><span id="hard-agree">—</span><h3>Hard-label agreement</h3><p>The forced label is only one summary of the mixed representation.</p></article></div>
+
+    <section class="section paradox-section">
+      <div class="section-heading"><div><p class="chapter">A STATISTICAL TRAP</p><h2>“145× tighter” is true.<br />It is not the whole truth.</h2></div><p>Rare groups have tiny chance baselines, so their lift can look enormous. Switch the chart from chance-adjusted lift to the implied share of links that stay inside each community. Teeth remain coherent—but the dramatic gap largely closes.</p></div>
+      <div class="metric-toggle" id="cohesion-tabs"><button type="button" data-metric="retention" aria-pressed="true">Link retention · comparable</button><button type="button" data-metric="lift" aria-pressed="false">Chance-adjusted lift · size-sensitive</button></div>
+      <div class="cohesion-layout"><div class="chart-frame"><svg id="cohesion-chart" viewBox="0 0 900 580" role="img" aria-label="Community cohesion comparison"></svg></div><aside class="takeaway"><span class="takeaway-number" id="cohesion-number">81%</span><h3 id="cohesion-title">of teeth links stay with teeth</h3><p id="cohesion-note">The famous 145× lift is mostly the ratio against a 0.6% chance baseline. Retention is the fairer cross-community comparison.</p><div class="formula"><span>retention</span><b>=</b><span>community share</span><b>×</b><span>lift</span></div></aside></div>
     </section>
-    <section class="section word-section" id="words">
-      <div class="section-copy"><p class="kicker">04 · A SECOND NETWORK, BUILT FROM WORDS</p><h2>The vocabulary organizes differently.</h2><p>Here nodes are words and links are strong positive co-occurrences. Click a word community. These are narrative ingredients—rooms, colors, family, fear, driving—not the same objects as post-level dream types.</p></div>
-      <div class="word-layout"><div class="visual-card word-card"><svg id="word-network" viewBox="0 0 820 620" role="img" aria-label="Word co-occurrence network"></svg></div><aside class="word-detail"><p class="mini-label">SELECTED WORD COMMUNITY</p><h3 id="word-community-name">Rooms &amp; doorways</h3><div id="word-list"></div><p id="word-note"></p></aside></div>
+
+    <section class="mixture-section" id="mixtures">
+      <div class="section mixture-inner">
+        <div class="section-heading light"><div><p class="chapter">ACT II · UP CLOSE</p><h2>The islands dissolve.</h2></div><p>Hard SCORE must give every post one color. Mixed-SCORE asks a harder question: how much does each dream belong to each community?</p></div>
+        <div class="mixture-hero"><div class="big-stat"><strong id="mixed-stat">83.3%</strong><span>of dreams have no community above 50%</span></div><div class="purity-copy"><p>Only <b>2.8%</b> are more than 80% one type. The hard label agrees with the largest mixed membership only <b>32.0%</b> of the time.</p><p class="soft">So the clean colors in the network are a useful summary—not a literal taxonomy of dreams.</p></div></div>
+        <div class="mixture-grid"><div class="dark-chart"><svg id="purity-chart" viewBox="0 0 640 360" role="img" aria-label="Distribution of largest community membership"></svg></div><div class="mix-explorer"><p class="micro">EXPLORE FOUR REAL MEMBERSHIP PROFILES</p><div class="mix-tabs" id="mix-tabs"></div><div id="mix-example" aria-live="polite"></div></div></div>
+      </div>
     </section>
-    <section class="section methods-section" id="methods">
-      <div class="section-copy"><p class="kicker">05 · THREE QUESTIONS, THREE ANSWERS</p><h2>Disagreement is the scientific result.</h2><p>Community detection is not a single ground truth. Each representation asks what should count as “near”: whole posts, word distributions, or co-occurring vocabulary.</p></div>
-      <div class="lens-grid"><article><p class="mini-label">POST GRAPH · SCORE</p><strong id="score-mod">0.392</strong><span>modularity</span><p>Finds dream-report types from semantic-neighbor geometry.</p></article><article><p class="mini-label">POSTS × WORDS · TOPIC-SCORE</p><strong id="post-ari">0.036</strong><span>ARI with post communities</span><p>Finds recurring distributions of words across documents.</p></article><article><p class="mini-label">WORD GRAPH · PPMI</p><strong id="word-ari">0.039</strong><span>ARI with text themes</span><p>Finds vocabularies that tend to appear together.</p></article></div>
-      <div class="closing-note"><strong>Our strongest conclusion</strong><span>Dream reports have real local structure, especially around vivid motifs, but no single partition captures the archive. Mixed memberships and low cross-method agreement suggest that dreams combine narrative ingredients rather than arriving as clean textbook categories.</span></div>
+
+    <section class="section bridges-section">
+      <div class="section-heading"><div><p class="chapter">THE BRIDGES</p><h2>Some boundaries are crossed more than chance predicts.</h2></div><p>These are the strongest cross-community link lifts in the full post network. They reveal neighboring experiences the hard partition separates.</p></div>
+      <div class="bridge-list" id="bridge-list"></div>
     </section>
-    <section class="section methods-note"><div><p class="kicker">METHOD NOTES</p><h2>Scope, choices, and privacy.</h2></div><div class="notes-list"><details open><summary>What is shown?</summary><p>The large map uses Ingrid’s exact embedded aggregate bundle: 620 sampled post nodes, 2,043 sampled links, SCORE labels, original coordinates, and community hulls. It is a readable sample of a network built from 102,653 cleaned posts.</p></details><details><summary>How was the post graph built?</summary><p>Posts were represented with TF–IDF/SVD embeddings and linked to semantic neighbors. SCORE handles degree heterogeneity. Twelve communities were used to compare against twelve Topic-SCORE themes; the eigengap suggests five, so K = 12 is an analytical choice.</p></details><details><summary>What population does this describe?</summary><p>People who chose to post publicly to r/Dreams—not all dreams and not a representative sample. The page publishes aggregate model outputs only: no usernames, post IDs, or post text.</p></details></div></section>
+
+    <section class="methods-section" id="methods">
+      <div class="section methods-inner">
+        <div class="section-heading"><div><p class="chapter">ACT III · CHANGE THE LENS</p><h2>Three methods.<br />Three different maps.</h2></div><p>Each method defines similarity differently. Low agreement shows that “the structure” is not independent of the representation.</p></div>
+        <div class="agreement-strip"><div><strong>0.036</strong><span>ARI · post communities vs. text themes</span></div><div><strong>0.039</strong><span>ARI · word communities vs. text themes</span></div><div><strong>0.133</strong><span>ARI · SCORE vs. spectral clustering</span></div></div>
+        <div class="method-tabs" id="method-tabs" role="group" aria-label="Method lens"><button type="button" data-method="words" aria-pressed="true">Word ingredients</button><button type="button" data-method="spectrum" aria-pressed="false">Choosing K</button></div>
+        <div class="method-panel" id="word-panel"><div class="word-stage"><svg id="word-network" viewBox="0 0 900 650" role="img" aria-label="Word co-occurrence network"></svg></div><aside class="word-detail"><p class="micro">SELECTED INGREDIENT</p><h3 id="word-community-name">Rooms &amp; doorways</h3><div id="word-list"></div><p id="word-note"></p></aside></div>
+        <div class="method-panel" id="spectrum-panel" hidden><div class="spectrum-stage"><svg id="spectrum-chart" viewBox="0 0 900 460" role="img" aria-label="Leading eigenvalues and selected community counts"></svg></div><aside class="spectrum-note"><p class="micro">A MODELING CHOICE</p><strong>5 ≠ 12</strong><p>The largest eigengap suggests five communities. We used twelve to compare directly with twelve Topic-SCORE themes. That makes the comparison interpretable, but K = 12 should not be mistaken for a uniquely data-determined truth.</p></aside></div>
+      </div>
+    </section>
+
+    <section class="section conclusion">
+      <p class="chapter">THE ANSWER</p>
+      <h2>Dream types are locally real,<br /><em>globally mixed,</em><br />and method-dependent.</h2>
+      <div class="conclusion-grid"><div><span>01</span><p>Sharp motifs such as teeth, snakes, and lucid dreaming form recognizable neighborhoods.</p></div><div><span>02</span><p>Most individual reports blend several neighborhoods rather than occupying one pure type.</p></div><div><span>03</span><p>Post geometry, topic mixtures, and word co-occurrence expose different—and complementary—structures.</p></div></div>
+    </section>
+
+    <section class="notes-section" id="notes"><div class="section notes-inner"><div><p class="chapter">METHOD + SCOPE</p><h2>What this analysis can claim.</h2></div><div class="notes-list"><details open><summary>Data and population</summary><p>102,653 cleaned public r/Dreams posts from 2018–2021. This describes people who chose to post—not all dreams or a representative sample of people. Only aggregate model outputs appear here.</p></details><details><summary>Post network</summary><p>TF–IDF/SVD semantic representations, a 15-nearest-neighbor graph, then SCORE under a degree-corrected block-model perspective. The displayed map is Ingrid’s exact 620-node, 2,043-edge sample with original coordinates and hulls.</p></details><details><summary>Mixed membership</summary><p>Mixed-SCORE represents posts as combinations of pure vertices. Purity is the largest component of that vector. It is descriptive evidence about overlap, not an independently validated psychological taxonomy.</p></details><details><summary>Reproducibility</summary><p>The site is rebuilt from committed aggregate JSON/CSV outputs. Raw post text, usernames, and post IDs are excluded for privacy.</p></details></div></div></section>
   </main>
-  <footer><span>STAT 236 · DREAM COMMUNITY ATLAS</span><span>Team data · public r/Dreams archive · aggregate outputs only</span></footer>
+  <footer><span>DREAMSPACE · STAT 236 · FALL 2026</span><span>Public r/Dreams archive · aggregate outputs only</span></footer>
   <div id="tooltip" class="tooltip" role="status"></div>
   <script src="data.js"></script><script src="app.js"></script>
 </body>

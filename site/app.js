@@ -2,148 +2,198 @@
   const D = window.DREAM_ATLAS;
   const N = D.ingridNetwork;
   const NS = "http://www.w3.org/2000/svg";
-  const colors = ["#9b9dcc", "#5bbce8", "#a081f4", "#dda052", "#f0b03f", "#ee78ad", "#ff7a61", "#59c8be", "#85d052", "#86a9ed", "#d7e342", "#df83d5"];
-  let selectedCommunity = 0;
-  let selectedWordCommunity = 0;
+  const colors = ["#999ccc", "#5cc4e9", "#9d82f4", "#dfa152", "#f1ae43", "#ef7fb4", "#ff8066", "#5bc9be", "#87d254", "#86a9ed", "#dce64a", "#df84d7"];
+  const short = ["Everyday stories", "Water & disasters", "Lucid & sleep", "Animals & demons", "Songs & food", "Romance", "Partners & family", "Recall & tips", "Places & maps", "Deceased grandparents", "Snakes", "Teeth"];
+  let mapView = "atlas";
+  let cohesionMetric = "retention";
   let selectedMix = 1;
+  let selectedWord = 0;
 
   const $ = (id) => document.getElementById(id);
-  const svgEl = (name, attrs = {}) => {
+  const el = (name, attrs = {}) => {
     const node = document.createElementNS(NS, name);
     Object.entries(attrs).forEach(([key, value]) => node.setAttribute(key, value));
     return node;
   };
-  const fmt = (value, digits = 1) => Number(value).toLocaleString(undefined, { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  const fmt = (v, digits = 1) => Number(v).toLocaleString(undefined, { minimumFractionDigits: digits, maximumFractionDigits: digits });
   const tooltip = $("tooltip");
-  const tip = (event, html) => { tooltip.innerHTML = html; tooltip.style.left = `${event.clientX}px`; tooltip.style.top = `${event.clientY}px`; tooltip.classList.add("show"); };
+  const showTip = (event, html) => { tooltip.innerHTML = html; tooltip.style.left = `${event.clientX}px`; tooltip.style.top = `${event.clientY}px`; tooltip.classList.add("show"); };
   const hideTip = () => tooltip.classList.remove("show");
-  const path = (points, sx, sy) => points.map((point, i) => `${i ? "L" : "M"}${sx(point[0]).toFixed(1)},${sy(point[1]).toFixed(1)}`).join(" ") + " Z";
+  const hullPath = (points, sx, sy) => points.map((p, i) => `${i ? "L" : "M"}${sx(p[0]).toFixed(1)},${sy(p[1]).toFixed(1)}`).join(" ") + " Z";
+  const centroid = (community) => {
+    const nodes = N.post.nodes.filter((node) => node[2] === community);
+    return [nodes.reduce((s, n) => s + n[0], 0) / nodes.length, nodes.reduce((s, n) => s + n[1], 0) / nodes.length];
+  };
 
-  $("hero-posts").textContent = D.meta.posts.toLocaleString();
-  $("hero-same").textContent = `${fmt(N.post.same_comm_link_share * 100)}%`;
-  $("hero-mixed").textContent = `${fmt(D.mixture.underHalf)}%`;
-  $("under-half").textContent = `${fmt(D.mixture.underHalf)}%`;
-  $("over-eighty").textContent = `${fmt(D.mixture.overEighty)}%`;
-  $("hard-agree").textContent = `${fmt(D.mixture.hardAgreement)}%`;
-  $("score-mod").textContent = D.network.scoreModularity.toFixed(3);
-  $("post-ari").textContent = D.methodAgreement.postVsThemeAri.toFixed(3);
-  $("word-ari").textContent = D.methodAgreement.wordVsThemeAri.toFixed(3);
+  function renderHero() {
+    const svg = $("hero-network");
+    const sx = (x) => 25 + x * 700, sy = (y) => 25 + (1 - y) * 570;
+    N.post.hulls.forEach((hull, c) => svg.appendChild(el("path", { d: hullPath(hull, sx, sy), fill: colors[c], "fill-opacity": ".16", stroke: colors[c], "stroke-opacity": ".2", "stroke-width": "20", "stroke-linejoin": "round", class: "hero-hull" })));
+    N.post.nodes.forEach(([x, y, c], i) => svg.appendChild(el("circle", { cx: sx(x), cy: sy(y), r: c > 8 ? 3.1 : 2.1, fill: colors[c], "fill-opacity": c === 0 ? ".48" : ".88", class: "hero-dot", style: `animation-delay:${Math.min(i * .0015, .65)}s` })));
+  }
 
   function renderPostNetwork() {
     const svg = $("post-network");
     const nodes = N.post.nodes;
-    const sx = (x) => 40 + x * 680;
-    const sy = (y) => 25 + (1 - y) * 490;
-    N.post.hulls.forEach((hull, community) => {
-      const shape = svgEl("path", { d: path(hull, sx, sy), fill: colors[community], "fill-opacity": ".15", stroke: colors[community], "stroke-opacity": ".24", "stroke-width": "22", "stroke-linejoin": "round", class: "post-hull", "data-community": community });
-      shape.addEventListener("click", () => selectCommunity(community));
-      svg.appendChild(shape);
+    const sx = (x) => 55 + x * 840, sy = (y) => 40 + (1 - y) * 600;
+    const hulls = el("g", { class: "post-hulls" });
+    N.post.hulls.forEach((hull, c) => {
+      const shape = el("path", { d: hullPath(hull, sx, sy), fill: colors[c], "fill-opacity": ".14", stroke: colors[c], "stroke-opacity": ".2", "stroke-width": "24", "stroke-linejoin": "round", class: "post-hull", "data-community": c });
+      shape.addEventListener("click", () => selectCommunity(c)); hulls.appendChild(shape);
     });
-    const edges = svgEl("g", { class: "post-edges" });
-    N.post.edges.forEach(([a, b]) => edges.appendChild(svgEl("line", { x1: sx(nodes[a][0]), y1: sy(nodes[a][1]), x2: sx(nodes[b][0]), y2: sy(nodes[b][1]), "data-a": nodes[a][2], "data-b": nodes[b][2] })));
+    svg.appendChild(hulls);
+    const edges = el("g", { class: "post-edges" });
+    N.post.edges.forEach(([a, b]) => edges.appendChild(el("line", { x1: sx(nodes[a][0]), y1: sy(nodes[a][1]), x2: sx(nodes[b][0]), y2: sy(nodes[b][1]), class: "post-edge", "data-a": nodes[a][2], "data-b": nodes[b][2] })));
     svg.appendChild(edges);
-    nodes.forEach(([x, y, community]) => {
-      const dot = svgEl("circle", { cx: sx(x), cy: sy(y), r: "3.8", fill: colors[community], class: "post-node", "data-community": community, tabindex: "0" });
-      dot.addEventListener("click", () => selectCommunity(community));
-      dot.addEventListener("pointermove", (event) => tip(event, `<b>${D.communities[community].label}</b><br>sampled post`));
-      dot.addEventListener("pointerleave", hideTip);
-      svg.appendChild(dot);
+    const dots = el("g", { class: "post-dots" });
+    nodes.forEach(([x, y, c]) => {
+      const dot = el("circle", { cx: sx(x), cy: sy(y), r: "3.7", fill: colors[c], class: "post-dot", "data-community": c });
+      dot.addEventListener("click", () => selectCommunity(c));
+      dot.addEventListener("pointermove", (event) => showTip(event, `<b>${D.communities[c].label}</b><br>sampled post`)); dot.addEventListener("pointerleave", hideTip); dots.appendChild(dot);
     });
-    $("community-legend").innerHTML = D.communities.map((community, id) => `<button type="button" data-community="${id}"><i style="background:${colors[id]}"></i><span>${community.label}</span><strong>${fmt(community.share)}%</strong></button>`).join("");
-    $("community-legend").querySelectorAll("button").forEach((button) => button.addEventListener("click", () => selectCommunity(Number(button.dataset.community))));
-    selectCommunity(0);
+    svg.appendChild(dots);
+    const labels = el("g", { class: "island-labels", display: "none" });
+    [2, 9, 10, 11].forEach((c) => { const [x, y] = centroid(c); const label = el("text", { x: sx(x), y: sy(y) - 28, "text-anchor": "middle", class: "island-label" }); label.textContent = short[c]; labels.appendChild(label); });
+    svg.appendChild(labels);
+    renderBridgeLayer(svg, sx, sy);
+    $("community-rail").innerHTML = D.communities.map((c, id) => `<button type="button" data-community="${id}"><i style="background:${colors[id]}"></i><span>${c.label}</span></button>`).join("");
+    $("community-rail").querySelectorAll("button").forEach((button) => button.addEventListener("click", () => selectCommunity(Number(button.dataset.community))));
+    renderOverviewDetail();
+  }
+
+  function renderBridgeLayer(svg, sx, sy) {
+    const group = el("g", { class: "bridge-layer", display: "none" });
+    const points = D.communities.map((_, c) => { const [x, y] = centroid(c); return { x: sx(x), y: sy(y), c }; });
+    const links = N.communityLinks.filter((d) => d.lift >= .9).sort((a, b) => a.lift - b.lift);
+    links.forEach((link) => {
+      const a = points[link.a], b = points[link.b];
+      group.appendChild(el("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y, "stroke-width": 1 + link.lift * 1.4 }));
+      if (link.lift >= 1.1) { const t = el("text", { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 - 7, "text-anchor": "middle", class: "bridge-lift" }); t.textContent = `${link.lift.toFixed(1)}×`; group.appendChild(t); }
+    });
+    points.forEach((p) => {
+      const r = 10 + Math.sqrt(D.communities[p.c].share) * 3.2;
+      group.appendChild(el("circle", { cx: p.x, cy: p.y, r, fill: colors[p.c] }));
+      const label = el("text", { x: p.x, y: p.y + r + 16, class: "bridge-label" }); label.textContent = short[p.c]; group.appendChild(label);
+    });
+    svg.appendChild(group);
+  }
+
+  function renderOverviewDetail() {
+    $("community-detail").innerHTML = `<span class="community-id">THE FULL MAP</span><h3>One sea.<br>Eleven islands.</h3><div class="detail-share">64.7% <small>of sampled links stay within a community</small></div><div class="detail-measures"><div><span>Displayed posts</span><strong>${N.post.nodes.length}</strong></div><div><span>Displayed links</span><strong>${N.post.edges.length.toLocaleString()}</strong></div><div><span>Full-network nodes</span><strong>${D.meta.posts.toLocaleString()}</strong></div><div><span>Median degree</span><strong>${D.network.degreeMedian}</strong></div></div><p class="detail-reading">Select a community below, or use the view controls to expose specialist islands and cross-community bridges.</p>`;
   }
 
   function selectCommunity(id) {
-    selectedCommunity = id;
-    document.querySelectorAll(".post-node").forEach((node) => node.classList.toggle("dim", Number(node.dataset.community) !== id));
-    document.querySelectorAll(".post-hull").forEach((node) => node.classList.toggle("active", Number(node.dataset.community) === id));
-    document.querySelectorAll(".post-edges line").forEach((line) => line.classList.toggle("dim", Number(line.dataset.a) !== id && Number(line.dataset.b) !== id));
-    document.querySelectorAll("#community-legend button").forEach((button) => button.classList.toggle("active", Number(button.dataset.community) === id));
+    setMapView("atlas");
+    document.querySelectorAll(".post-dot").forEach((n) => n.classList.toggle("dim", Number(n.dataset.community) !== id));
+    document.querySelectorAll(".post-hull").forEach((n) => { n.classList.toggle("dim", Number(n.dataset.community) !== id); n.classList.toggle("active", Number(n.dataset.community) === id); });
+    document.querySelectorAll(".post-edge").forEach((n) => n.classList.toggle("dim", Number(n.dataset.a) !== id && Number(n.dataset.b) !== id));
+    document.querySelectorAll("#community-rail button").forEach((n) => n.classList.toggle("active", Number(n.dataset.community) === id));
     const c = D.communities[id];
-    $("community-detail").innerHTML = `<span class="community-id">COMMUNITY ${String(id + 1).padStart(2, "0")}</span><h3>${c.label}</h3><div class="detail-share">${fmt(c.share)}% <small>of all posts</small></div><div class="word-list">${c.words.slice(0, 9).map((word) => `<span>${word}</span>`).join("")}</div><div class="detail-measures"><div><span>Within-community link lift</span><strong>${fmt(c.withinLift, 2)}×</strong></div><div><span>Question / help posts</span><strong>${fmt(c.questionShare)}%</strong></div><div><span>Nightmare flair</span><strong>${fmt(c.nightmareShare)}%</strong></div><div><span>Closest Topic-SCORE theme</span><strong>${fmt(c.topThemeShare)}%</strong></div></div><p class="detail-signal">${c.withinLift > 40 ? "A tiny but extremely cohesive specialist island." : c.withinLift < 3 ? "A broad, heterogeneous community that connects much of the map." : "A recognizable community with meaningful internal concentration."}</p>`;
+    $("community-detail").innerHTML = `<span class="community-id">COMMUNITY ${String(id + 1).padStart(2, "0")}</span><h3>${c.label}</h3><div class="detail-share">${fmt(c.share)}% <small>of posts</small></div><div class="word-tags">${c.words.slice(0, 8).map((w) => `<span>${w}</span>`).join("")}</div><div class="detail-measures"><div><span>Link retention</span><strong>${fmt(c.withinRetention, 0)}%</strong></div><div><span>Chance-adjusted lift</span><strong>${fmt(c.withinLift, 2)}×</strong></div><div><span>Question / help posts</span><strong>${fmt(c.questionShare)}%</strong></div><div><span>Closest text-theme share</span><strong>${fmt(c.topThemeShare)}%</strong></div></div><p class="detail-reading">${c.id === 0 ? "The central community is broad rather than meaningless: it holds ordinary narrative structure shared across many kinds of dreams." : c.withinRetention >= 75 ? "A strongly self-retaining neighborhood—even after replacing the eye-catching lift with an absolute link rate." : "A recognizable neighborhood whose boundary remains porous."}</p>`;
+  }
+
+  function setMapView(view) {
+    mapView = view;
+    $("map-tabs").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.view === view));
+    document.querySelector(".bridge-layer").setAttribute("display", view === "bridges" ? "block" : "none");
+    document.querySelector(".island-labels").setAttribute("display", view === "islands" ? "block" : "none");
+    document.querySelectorAll(".post-dot,.post-edge,.post-hull").forEach((n) => n.classList.remove("dim", "active"));
+    document.querySelector(".post-hulls").style.opacity = view === "bridges" ? ".09" : "1";
+    document.querySelector(".post-edges").style.opacity = view === "bridges" ? ".025" : "1";
+    document.querySelector(".post-dots").style.opacity = view === "bridges" ? ".08" : "1";
+    if (view === "islands") {
+      document.querySelectorAll('.post-dot[data-community="0"],.post-hull[data-community="0"]').forEach((n) => n.classList.add("dim"));
+      $("map-caption").textContent = "The smallest motifs separate most visibly from the everyday-story sea.";
+    } else if (view === "bridges") {
+      $("map-caption").textContent = "Only cross-community pairs at or above chance are shown; width encodes lift.";
+    } else {
+      $("map-caption").textContent = "The exact 620-node sample layout from Ingrid’s analysis.";
+    }
+    document.querySelectorAll("#community-rail button").forEach((n) => n.classList.remove("active"));
+    renderOverviewDetail();
   }
 
   function renderCohesion() {
-    const svg = $("cohesion-chart");
-    const data = [...D.communities].sort((a, b) => b.withinLift - a.withinLift);
-    const W = 980, H = 560, left = 235, right = 75, top = 24, bottom = 44;
-    const max = 150;
-    const x = (v) => left + v / max * (W - left - right);
-    const y = (i) => top + (i + .5) * (H - top - bottom) / data.length;
-    [0, 50, 100, 150].forEach((value) => {
-      svg.appendChild(svgEl("line", { class: "grid-line", x1: x(value), x2: x(value), y1: top, y2: H - bottom }));
-      const label = svgEl("text", { class: "chart-label", x: x(value), y: H - 14, "text-anchor": "middle" }); label.textContent = `${value}×`; svg.appendChild(label);
-    });
+    const svg = $("cohesion-chart"); svg.replaceChildren();
+    const data = [...D.communities].sort((a, b) => cohesionMetric === "retention" ? b.withinRetention - a.withinRetention : b.withinLift - a.withinLift);
+    const W = 900, H = 580, left = 225, right = 70, top = 22, bottom = 44;
+    const scale = cohesionMetric === "retention" ? (v) => v / 100 : (v) => Math.log10(v) / Math.log10(150);
+    const ticks = cohesionMetric === "retention" ? [0, 25, 50, 75, 100] : [1, 5, 25, 150];
+    const x = (v) => left + scale(v) * (W - left - right), y = (i) => top + (i + .5) * (H - top - bottom) / data.length;
+    ticks.forEach((v) => { svg.appendChild(el("line", { class: "grid-line", x1: x(v), x2: x(v), y1: top, y2: H - bottom })); const t = el("text", { class: "chart-label", x: x(v), y: H - 14, "text-anchor": "middle" }); t.textContent = cohesionMetric === "retention" ? `${v}%` : `${v}×`; svg.appendChild(t); });
     data.forEach((d, i) => {
-      const label = svgEl("text", { class: "chart-label", x: left - 12, y: y(i) + 4, "text-anchor": "end" }); label.textContent = d.label; svg.appendChild(label);
-      const width = x(d.withinLift) - left;
-      const bar = svgEl("rect", { x: left, y: y(i) - 8, width, height: 16, rx: 3, fill: colors[d.id] });
-      bar.addEventListener("pointermove", (event) => tip(event, `<b>${d.label}</b><br>${fmt(d.withinLift, 2)}× within-community lift<br>${fmt(d.share)}% of posts`)); bar.addEventListener("pointerleave", hideTip); svg.appendChild(bar);
-      const value = svgEl("text", { class: "bar-value", x: Math.min(x(d.withinLift) + 8, W - right + 5), y: y(i) + 4 }); value.textContent = `${fmt(d.withinLift, 2)}×`; svg.appendChild(value);
+      const value = cohesionMetric === "retention" ? d.withinRetention : d.withinLift;
+      const lab = el("text", { class: "chart-label", x: left - 12, y: y(i) + 4, "text-anchor": "end" }); lab.textContent = d.label; svg.appendChild(lab);
+      const bar = el("rect", { x: left, y: y(i) - 8, width: Math.max(2, x(value) - left), height: 16, rx: 2, fill: colors[d.id] });
+      bar.addEventListener("click", () => updateCohesionCallout(d)); bar.addEventListener("pointermove", (event) => showTip(event, `<b>${d.label}</b><br>${fmt(d.withinRetention, 0)}% retention · ${fmt(d.withinLift, 2)}× lift`)); bar.addEventListener("pointerleave", hideTip); svg.appendChild(bar);
+      const v = el("text", { class: "bar-value", x: Math.min(x(value) + 7, W - right + 8), y: y(i) + 4 }); v.textContent = cohesionMetric === "retention" ? `${fmt(value, 0)}%` : `${fmt(value, 2)}×`; svg.appendChild(v);
     });
+  }
+
+  function updateCohesionCallout(c) {
+    $("cohesion-number").textContent = cohesionMetric === "retention" ? `${fmt(c.withinRetention, 0)}%` : `${fmt(c.withinLift, 2)}×`;
+    $("cohesion-title").textContent = cohesionMetric === "retention" ? `of ${c.label.toLowerCase()} links stay inside` : `the chance-adjusted lift for ${c.label.toLowerCase()}`;
+    $("cohesion-note").textContent = `This community is ${fmt(c.share)}% of posts. Its two cohesion numbers answer different questions and should be reported together.`;
   }
 
   function renderPurity() {
-    const svg = $("purity-chart");
-    const hist = N.purityHistogram;
-    const max = Math.max(...hist);
-    const left = 48, right = 530, top = 24, bottom = 270;
-    const bw = (right - left) / hist.length;
-    hist.forEach((count, i) => {
-      const height = count / max * (bottom - top);
-      const rect = svgEl("rect", { x: left + i * bw + 1, y: bottom - height, width: bw - 2, height, fill: i < 10 ? "#9a7cf3" : "#f07b61", rx: 2 });
-      rect.addEventListener("pointermove", (event) => tip(event, `<b>${i * 5}–${(i + 1) * 5}% largest membership</b><br>${count.toLocaleString()} posts`)); rect.addEventListener("pointerleave", hideTip); svg.appendChild(rect);
-    });
-    [0, .5, 1].forEach((value) => { const label = svgEl("text", { class: "chart-label", x: left + value * (right - left), y: bottom + 22, "text-anchor": "middle" }); label.textContent = `${value * 100}%`; svg.appendChild(label); });
-    const axis = svgEl("text", { class: "axis-title", x: (left + right) / 2, y: 318, "text-anchor": "middle" }); axis.textContent = "largest single-community membership"; svg.appendChild(axis);
-    const note = svgEl("text", { class: "hist-note", x: right, y: top + 16, "text-anchor": "end" }); note.textContent = `${fmt(D.mixture.underHalf)}% below 50%`; svg.appendChild(note);
-    $("mix-tabs").innerHTML = N.purityExamples.map((example, i) => `<button type="button" data-mix="${i}" aria-pressed="${i === selectedMix}">${["Very mixed", "Typical", "Fairly pure", "Very pure"][i]}</button>`).join("");
-    $("mix-tabs").querySelectorAll("button").forEach((button) => button.addEventListener("click", () => { selectedMix = Number(button.dataset.mix); renderMixExample(); }));
-    renderMixExample();
+    const svg = $("purity-chart"), hist = N.purityHistogram, max = Math.max(...hist);
+    const left = 54, right = 610, top = 28, bottom = 290, bw = (right - left) / hist.length;
+    hist.forEach((count, i) => { const h = count / max * (bottom - top); const bar = el("rect", { x: left + i * bw + 1, y: bottom - h, width: bw - 2, height: h, rx: 2, fill: i < 10 ? "#9c82ff" : "#ff8066", "fill-opacity": i < 10 ? ".72" : ".95" }); bar.addEventListener("pointermove", (event) => showTip(event, `<b>${i * 5}–${(i + 1) * 5}% largest membership</b><br>${count.toLocaleString()} posts`)); bar.addEventListener("pointerleave", hideTip); svg.appendChild(bar); });
+    [0, .5, 1].forEach((v) => { const t = el("text", { class: "chart-label", x: left + v * (right - left), y: bottom + 23, "text-anchor": "middle" }); t.textContent = `${v * 100}%`; svg.appendChild(t); });
+    const axis = el("text", { class: "axis-title", x: (left + right) / 2, y: 345, "text-anchor": "middle" }); axis.textContent = "largest single-community membership"; svg.appendChild(axis);
+    const note = el("text", { class: "hist-note", x: right, y: top + 15, "text-anchor": "end" }); note.textContent = "83.3% have no majority community"; svg.appendChild(note);
+    $("mix-tabs").innerHTML = N.purityExamples.map((e, i) => `<button type="button" data-mix="${i}" aria-pressed="${i === selectedMix}">${["very mixed", "typical", "fairly pure", "very pure"][i]}</button>`).join("");
+    $("mix-tabs").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { selectedMix = Number(b.dataset.mix); renderMix(); })); renderMix();
   }
 
-  function renderMixExample() {
-    const example = N.purityExamples[selectedMix];
-    $("mix-tabs").querySelectorAll("button").forEach((button) => button.setAttribute("aria-pressed", button.dataset.mix === String(selectedMix)));
-    const rows = example.mix.map((value, id) => ({ value, id })).filter((d) => d.value > .005).sort((a, b) => b.value - a.value);
-    $("mix-example").innerHTML = `<p class="mini-label">LARGEST SHARE · ${Math.round(example.purity * 100)}%</p><div class="stacked-bar">${rows.map((d) => `<i style="width:${d.value * 100}%;background:${colors[d.id]}" title="${D.communities[d.id].label}: ${Math.round(d.value * 100)}%"></i>`).join("")}</div><div class="mix-rows">${rows.map((d) => `<div><i style="background:${colors[d.id]}"></i><span>${D.communities[d.id].label}</span><strong>${Math.round(d.value * 100)}%</strong></div>`).join("")}</div>`;
+  function renderMix() {
+    $("mix-tabs").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.mix === String(selectedMix)));
+    const e = N.purityExamples[selectedMix]; const rows = e.mix.map((value, id) => ({ value, id })).filter((d) => d.value > .005).sort((a, b) => b.value - a.value);
+    $("mix-example").innerHTML = `<p class="micro">LARGEST MEMBERSHIP · ${Math.round(e.purity * 100)}%</p><div class="mix-stack">${rows.map((d) => `<i style="width:${d.value * 100}%;background:${colors[d.id]}"></i>`).join("")}</div><div class="mix-rows">${rows.map((d) => `<div><i style="background:${colors[d.id]}"></i><span>${D.communities[d.id].label}</span><strong>${Math.round(d.value * 100)}%</strong></div>`).join("")}</div>`;
+  }
+
+  function renderBridgeList() {
+    const links = N.communityLinks.filter((d) => d.lift >= .9).sort((a, b) => b.lift - a.lift);
+    $("bridge-list").innerHTML = links.map((d) => `<div class="bridge-row"><span class="from">${D.communities[d.a].label}</span><strong>${d.lift.toFixed(1)}×</strong><span class="to">${D.communities[d.b].label}</span></div>`).join("");
   }
 
   function renderWordNetwork() {
-    const svg = $("word-network");
-    const W = N.words;
-    const groups = Array.from({ length: 12 }, (_, community) => ({ community, ids: W.nodes.map((node, id) => [node, id]).filter(([node]) => node[2] === community).map(([, id]) => id) }));
-    const cells = groups.map((g, i) => ({ ...g, x: 105 + (i % 4) * 200, y: 110 + Math.floor(i / 4) * 195 }));
-    const positions = {};
-    cells.forEach((group) => group.ids.forEach((id, i) => { const angle = -Math.PI / 2 + 2 * Math.PI * i / group.ids.length; positions[id] = { x: group.x + 54 * Math.cos(angle), y: group.y + 54 * Math.sin(angle), angle }; }));
-    cells.forEach((group) => { const circle = svgEl("circle", { cx: group.x, cy: group.y, r: 76, fill: colors[group.community], "fill-opacity": ".11", stroke: colors[group.community], "stroke-opacity": ".32", class: "word-hull", "data-community": group.community }); circle.addEventListener("click", () => selectWordCommunity(group.community)); svg.appendChild(circle); });
-    const edgeGroup = svgEl("g", { class: "word-edges" });
-    W.edges.forEach(([a, b]) => edgeGroup.appendChild(svgEl("line", { x1: positions[a].x, y1: positions[a].y, x2: positions[b].x, y2: positions[b].y, "data-a": W.nodes[a][2], "data-b": W.nodes[b][2] })));
-    svg.appendChild(edgeGroup);
-    W.nodes.forEach((node, id) => {
-      const [,, community, word] = node; const p = positions[id]; const right = Math.cos(p.angle) >= 0;
-      const group = svgEl("g", { class: "word-node", "data-community": community, tabindex: "0" });
-      group.appendChild(svgEl("circle", { cx: p.x, cy: p.y, r: 3.5, fill: colors[community] }));
-      const label = svgEl("text", { x: p.x + (right ? 6 : -6), y: p.y + 4, "text-anchor": right ? "start" : "end", fill: colors[community] }); label.textContent = word; group.appendChild(label);
-      group.addEventListener("click", () => selectWordCommunity(community)); svg.appendChild(group);
-    });
-    cells.forEach((group) => { const label = svgEl("text", { x: group.x, y: group.y - 82, "text-anchor": "middle", class: "word-group-label" }); label.textContent = N.wordNames[group.community]; svg.appendChild(label); });
-    selectWordCommunity(0);
+    const svg = $("word-network"), W = N.words;
+    const groups = Array.from({ length: 12 }, (_, c) => ({ c, ids: W.nodes.map((n, i) => [n, i]).filter(([n]) => n[2] === c).map(([, i]) => i), x: 110 + (c % 4) * 225, y: 112 + Math.floor(c / 4) * 205 }));
+    const pos = {};
+    groups.forEach((g) => g.ids.forEach((id, i) => { const a = -Math.PI / 2 + 2 * Math.PI * i / g.ids.length; pos[id] = { x: g.x + 56 * Math.cos(a), y: g.y + 56 * Math.sin(a), a }; }));
+    groups.forEach((g) => { const h = el("circle", { cx: g.x, cy: g.y, r: 78, fill: colors[g.c], "fill-opacity": ".1", stroke: colors[g.c], "stroke-opacity": ".28", class: "word-hull", "data-community": g.c }); h.addEventListener("click", () => selectWordCommunity(g.c)); svg.appendChild(h); });
+    W.edges.forEach(([a, b]) => svg.appendChild(el("line", { x1: pos[a].x, y1: pos[a].y, x2: pos[b].x, y2: pos[b].y, class: "word-edge", "data-a": W.nodes[a][2], "data-b": W.nodes[b][2] })));
+    W.nodes.forEach((node, id) => { const [,, c, word] = node, p = pos[id], right = Math.cos(p.a) >= 0; const g = el("g", { class: "word-node", "data-community": c }); g.appendChild(el("circle", { cx: p.x, cy: p.y, r: 3.2, fill: colors[c] })); const t = el("text", { x: p.x + (right ? 6 : -6), y: p.y + 4, "text-anchor": right ? "start" : "end", fill: colors[c] }); t.textContent = word; g.appendChild(t); g.addEventListener("click", () => selectWordCommunity(c)); svg.appendChild(g); });
+    groups.forEach((g) => { const t = el("text", { x: g.x, y: g.y - 84, "text-anchor": "middle", class: "word-group-label" }); t.textContent = N.wordNames[g.c]; svg.appendChild(t); }); selectWordCommunity(0);
   }
 
   function selectWordCommunity(id) {
-    selectedWordCommunity = id;
-    document.querySelectorAll(".word-node,.word-hull").forEach((node) => node.classList.toggle("dim", Number(node.dataset.community) !== id));
-    document.querySelectorAll(".word-edges line").forEach((line) => line.classList.toggle("dim", Number(line.dataset.a) !== id && Number(line.dataset.b) !== id));
-    const words = N.words.nodes.filter((node) => node[2] === id).map((node) => node[3]);
-    $("word-community-name").textContent = N.wordNames[id];
-    $("word-list").innerHTML = words.map((word) => `<span style="border-color:${colors[id]}">${word}</span>`).join("");
-    $("word-note").textContent = `These ${words.length} words cluster by co-occurrence. This word community is not meant to match post community ${id + 1}; the two graphs encode different relations.`;
+    selectedWord = id;
+    document.querySelectorAll(".word-node,.word-hull").forEach((n) => n.classList.toggle("dim", Number(n.dataset.community) !== id));
+    document.querySelectorAll(".word-edge").forEach((n) => n.classList.toggle("dim", Number(n.dataset.a) !== id && Number(n.dataset.b) !== id));
+    const words = N.words.nodes.filter((n) => n[2] === id).map((n) => n[3]);
+    $("word-community-name").textContent = N.wordNames[id]; $("word-list").innerHTML = words.map((w) => `<span style="border-color:${colors[id]}">${w}</span>`).join("");
+    $("word-note").textContent = `${fmt(N.wordSameCommunityShare * 100)}% of displayed word links stay within a word community, yet these groups agree very little with Topic-SCORE themes (ARI ${D.methodAgreement.wordVsThemeAri.toFixed(3)}).`;
   }
 
-  renderPostNetwork();
-  renderCohesion();
-  renderPurity();
-  renderWordNetwork();
+  function renderSpectrum() {
+    const svg = $("spectrum-chart"), values = D.network.topEigenvalues.slice(0, 20); const W = 900, H = 460, left = 65, right = 35, top = 38, bottom = 60;
+    const min = Math.min(...values) - 1, max = Math.max(...values) + 1; const x = (i) => left + i * (W - left - right) / (values.length - 1), y = (v) => H - bottom - (v - min) / (max - min) * (H - top - bottom);
+    [35, 40, 45].forEach((v) => { svg.appendChild(el("line", { class: "grid-line", x1: left, x2: W - right, y1: y(v), y2: y(v) })); const t = el("text", { class: "chart-label", x: left - 10, y: y(v) + 4, "text-anchor": "end" }); t.textContent = v; svg.appendChild(t); });
+    const p = values.map((v, i) => `${i ? "L" : "M"}${x(i)},${y(v)}`).join(" "); svg.appendChild(el("path", { d: p, class: "eigen-line" }));
+    values.forEach((v, i) => { svg.appendChild(el("circle", { cx: x(i), cy: y(v), r: 4, class: "eigen-dot" })); if ([0, 4, 11, 19].includes(i)) { const t = el("text", { class: "chart-label", x: x(i), y: H - 30, "text-anchor": "middle" }); t.textContent = i + 1; svg.appendChild(t); } });
+    [5, 12].forEach((k) => { svg.appendChild(el("line", { x1: x(k - 1), x2: x(k - 1), y1: top, y2: H - bottom, class: "k-marker", "stroke-opacity": k === 5 ? "1" : ".45" })); const t = el("text", { x: x(k - 1) + 7, y: top + (k === 5 ? 14 : 32), class: "k-label" }); t.textContent = k === 5 ? "eigengap → K=5" : "analysis uses K=12"; svg.appendChild(t); });
+  }
+
+  function setMethod(method) {
+    $("method-tabs").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.method === method));
+    $("word-panel").hidden = method !== "words"; $("spectrum-panel").hidden = method !== "spectrum";
+  }
+
+  renderHero(); renderPostNetwork(); renderCohesion(); renderPurity(); renderBridgeList(); renderWordNetwork(); renderSpectrum();
+  $("map-tabs").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => setMapView(b.dataset.view)));
+  $("cohesion-tabs").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { cohesionMetric = b.dataset.metric; $("cohesion-tabs").querySelectorAll("button").forEach((n) => n.setAttribute("aria-pressed", n === b)); renderCohesion(); updateCohesionCallout(D.communities[11]); }));
+  $("method-tabs").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => setMethod(b.dataset.method)));
 })();

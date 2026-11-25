@@ -78,6 +78,9 @@ def main() -> None:
                 "questionShare": round(item["question_share"] * 100, 2),
                 "nightmareShare": round(item["nightmare_share"] * 100, 2),
                 "withinLift": ingrid["net"]["cmap"]["within"][cid],
+                "withinRetention": round(
+                    item["share"] * ingrid["net"]["cmap"]["within"][cid] * 100, 2
+                ),
                 "covidChange": round(changes[cid]["change"], 3),
                 "placeboMax": round(changes[cid]["placebo_max_abs"], 3),
                 "beyondPlacebos": changes[cid]["beyond_all_placebos"],
@@ -111,6 +114,7 @@ def main() -> None:
             "degreeMedian": posts["network"]["degree_median"],
             "degreeMax": posts["network"]["degree_max"],
             "eigengapK": posts["network"]["eigengap_K"],
+            "topEigenvalues": posts["network"]["top_eigenvalues"],
             "scoreModularity": round(posts["score"]["modularity"], 3),
             "spectralModularity": round(posts["baseline_spectral"]["modularity"], 3),
             "scoreVsSpectralAri": round(posts["baseline_spectral"]["ari_vs_score"], 3),
@@ -122,6 +126,7 @@ def main() -> None:
             "purityHistogram": ingrid["net"]["purity_hist"],
             "purityExamples": ingrid["net"]["purity_examples"],
             "communityLinks": ingrid["net"]["cmap"]["edges"],
+            "wordSameCommunityShare": ingrid["net"]["words"]["same_comm_link_share"],
         },
         "mixture": {
             "meanPurity": round(posts["mixed"]["mean_purity"] * 100, 1),
