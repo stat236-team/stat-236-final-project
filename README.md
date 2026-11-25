@@ -72,6 +72,7 @@ The fetch command creates the four local archive folders described in `data/raw/
 
 ## Data and attribution
 
+- Team data folder: [Google Drive](https://drive.google.com/drive/folders/1aUGU5QwdWOwcRnI5l6hLxeiR-L3VNv8w?usp=sharing).
 - Das, A. et al. (2025), [“Dream content discovery from social media using natural language processing”](https://link.springer.com/article/10.1140/epjds/s13688-025-00554-w), *EPJ Data Science* 14, 40.
 - Published supplementary dataset: [Figshare, version 3](https://figshare.com/articles/dataset/Data_Dream_Content_Discovery_from_Social_Media_with_an_Unsupervised_Mixed-Method_Approach/23618064/3), CC BY 4.0.
 - Archive access for the feasibility sample: [Arctic Shift API documentation](https://github.com/ArthurHeitmann/arctic_shift/blob/master/api/README.md). It is independently maintained and not the corpus distributed by the paper authors.
