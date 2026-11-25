@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 from pathlib import Path
 
 
@@ -46,11 +47,21 @@ def load_monthly(relative: str):
     ]
 
 
+def load_ingrid_bundle():
+    """Recover the aggregate visualization bundle embedded by the team report."""
+    source = (ROOT / "pilot3" / "summary.html").read_text()
+    match = re.search(r"const D=(\{.*?\});\n", source, re.DOTALL)
+    if not match:
+        raise RuntimeError("Could not find the embedded report data in pilot3/summary.html")
+    return json.loads(match.group(1))["comm"]
+
+
 def main() -> None:
     posts = load_json("pilot3/results/community_posts.json")
     words = load_json("pilot3/results/community_words.json")
     report = load_json("results/report/report_data.json")
     course = load_json("results/course_methods/summary.json")
+    ingrid = load_ingrid_bundle()
 
     changes = {item["community"]: item for item in posts["covid_share_change_pts"]}
     communities = []
@@ -66,6 +77,7 @@ def main() -> None:
                 "topThemeShare": round(item["top_theme_share"] * 100, 2),
                 "questionShare": round(item["question_share"] * 100, 2),
                 "nightmareShare": round(item["nightmare_share"] * 100, 2),
+                "withinLift": ingrid["net"]["cmap"]["within"][cid],
                 "covidChange": round(changes[cid]["change"], 3),
                 "placeboMax": round(changes[cid]["placebo_max_abs"], 3),
                 "beyondPlacebos": changes[cid]["beyond_all_placebos"],
@@ -102,6 +114,14 @@ def main() -> None:
             "scoreModularity": round(posts["score"]["modularity"], 3),
             "spectralModularity": round(posts["baseline_spectral"]["modularity"], 3),
             "scoreVsSpectralAri": round(posts["baseline_spectral"]["ari_vs_score"], 3),
+        },
+        "ingridNetwork": {
+            "post": ingrid["net"]["post"],
+            "words": ingrid["net"]["words"],
+            "wordNames": ingrid["wnames"],
+            "purityHistogram": ingrid["net"]["purity_hist"],
+            "purityExamples": ingrid["net"]["purity_examples"],
+            "communityLinks": ingrid["net"]["cmap"]["edges"],
         },
         "mixture": {
             "meanPurity": round(posts["mixed"]["mean_purity"] * 100, 1),

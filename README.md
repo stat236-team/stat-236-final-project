@@ -21,11 +21,11 @@ python3 src/build_dream_atlas.py
 python3 -m http.server 8765 --directory site
 ```
 
-The central finding is more precise than “COVID changed dreams”:
+The site's central finding is now about the geometry of the archive rather than COVID:
 
-> **Spring 2020 changed the composition of what people posted about dreaming, especially toward lucid-dream questions, recall, journals and tips. It did not produce an unusual increase in the deceased-relative, animal, snake or teeth communities.**
+> **Dream reports form one large, heterogeneous mainstream surrounded by small specialist islands. Teeth and snake posts are 145× and 88× more likely, respectively, to link within their own communities than random mixing predicts, while the everyday-story community is only 1.5×.**
 
-The network analysis also gives a strong methods result for the class. Hard SCORE produces twelve visually coherent communities, but Mixed-SCORE finds that 83.3% of posts have no community membership above 50%. Post communities and Topic-SCORE themes agree only weakly (ARI 0.036) because they capture different objects: semantic neighborhoods of posts versus recurring word distributions. The site makes this disagreement—and the placebo calibration—directly explorable.
+The map uses Ingrid's exact embedded visualization bundle: 620 sampled nodes, 2,043 sampled links, the original layout, and twelve community hulls. Hard SCORE makes the islands visible, but Mixed-SCORE finds that 83.3% of posts have no community membership above 50%. Post communities and Topic-SCORE themes agree only weakly (ARI 0.036), while the word co-occurrence network produces narrative ingredients rather than dream types. The interactive site makes those three distinct statistical objects directly explorable. The completed COVID pilot remains below as supporting work, not the website's organizing story.
 
 ---
 
