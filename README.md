@@ -12,6 +12,21 @@ This README has two parts:
 
 **The pilot in one paragraph.** The COVID signal is real and strong at the word level. Higher Criticism gives HC+ = 31.2, which is 2.3× the largest of 11 pre-COVID placebo years. But the signal is mostly people *literally naming* the pandemic, topic models miss it entirely, and normal community drift is large enough that it must be calibrated against placebo years rather than a simple permutation test. That leaves a clear headline and an honest, method-driven story for the final project.
 
+## Latest integrated direction: Dream Community Atlas
+
+The interactive site in [`site/`](site/) combines Ingrid's SCORE/Mixed-SCORE community analysis with the full-corpus audit and long-run motif results. Build its aggregate data with:
+
+```bash
+python3 src/build_dream_atlas.py
+python3 -m http.server 8765 --directory site
+```
+
+The central finding is more precise than “COVID changed dreams”:
+
+> **Spring 2020 changed the composition of what people posted about dreaming, especially toward lucid-dream questions, recall, journals and tips. It did not produce an unusual increase in the deceased-relative, animal, snake or teeth communities.**
+
+The network analysis also gives a strong methods result for the class. Hard SCORE produces twelve visually coherent communities, but Mixed-SCORE finds that 83.3% of posts have no community membership above 50%. Post communities and Topic-SCORE themes agree only weakly (ARI 0.036) because they capture different objects: semantic neighborhoods of posts versus recurring word distributions. The site makes this disagreement—and the placebo calibration—directly explorable.
+
 ---
 
 # Part 1: Pilot study (completed)
