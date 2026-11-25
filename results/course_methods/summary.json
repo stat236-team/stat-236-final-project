@@ -1,0 +1,317 @@
+{
+ "docs": 143788,
+ "vocab": 3000,
+ "K": 12,
+ "scree_singular_values": [
+  379.19,
+  174.95,
+  157.21,
+  151.7,
+  143.94,
+  141.57,
+  140.35,
+  135.19,
+  133.59,
+  132.55,
+  132.12,
+  131.17,
+  129.35,
+  128.77,
+  127.76,
+  127.71,
+  126.75,
+  126.17,
+  125.38,
+  124.69
+ ],
+ "scree_ratios_s_k_over_s_k+1": [
+  2.167,
+  1.113,
+  1.036,
+  1.054,
+  1.017,
+  1.009,
+  1.038,
+  1.012,
+  1.008,
+  1.003,
+  1.007,
+  1.014,
+  1.005,
+  1.008,
+  1.0,
+  1.008,
+  1.005,
+  1.006,
+  1.005
+ ],
+ "topics": {
+  "Topic-SCORE": [
+   "tooth loose jaw spit teeth tongue pulling mouth growing gap",
+   "snakes snake pet bite biting bears fox pets rat animals",
+   "pregnancy pregnant birth babies baby positive born afterlife belly cancer",
+   "song sing music singing piano guitar listened songs radio listening",
+   "hero zombies enemy killer soldiers serial virus weapons army zombie",
+   "egg eggs cream ice milk chicken pizza chocolate cake bowl",
+   "swimming swim swam whale shore underwater shark sea pond ocean",
+   "vehicle highway passenger driving road drive cars wheel driver train",
+   "cheated sex sexual sexually guilty relationship romantic boyfriend weve dating",
+   "study project posts community link books interested app science art",
+   "awakening false paralysis hallucinations sleep awake tired paralyzed loop wake",
+   "owl glowing bright orange blue tree grass golden grey purple"
+  ],
+  "NMF anchor words": [
+   "tooth teeth loose losing jaw upper tongue gap crack lose",
+   "paralysis sleep paralyzed numb demon episodes awakening suffer hallucinations astral",
+   "snakes snake task aura east pit avoid biting jungle symbolism",
+   "cream ice facial chocolate sell content wallet cake selling heaven",
+   "fish tank shark dock swimming pond stream whale captured catching",
+   "cheating cheated relationships dating flirting boyfriend girlfriend suspicious relationship partner",
+   "elementary playground classmates graduated schools school halls classmate grade locations",
+   "spiders spider crawling training thousands baseball winter crawl bugs bug",
+   "song songs singing guitar listened sing band music radio piano",
+   "chicken spirits suicidal ticket theatre meat cooking gift fired dreamers",
+   "moon planets blew earth horizon crashing sun rocket sky planet",
+   "cat cats kittens kitten fur injured birth cute lion grey"
+  ],
+  "LDA": [
+   "kittens static cats demon cat louder pain kitten entity numb",
+   "terrors paralysis nightmares awakening sleep ptsd inception rem asleep hallucinations",
+   "cancer pregnancy pregnant deceased friendship abusive dated cheated birth funeral",
+   "ships whale ship zombies zombie apocalypse boat bombs captain aliens",
+   "wolf tiger bird owl deer goat wolves lion birds bear",
+   "snakes snake trump tooth song pokemon songs trains mario player",
+   "drivers passenger driving car driver dads drives drive parked truck",
+   "shooter gun manager officers pistol stall wallet shotgun rifle walmart",
+   "deja dreamers alternate lucidity simulation astral theory dimensions projection parallel",
+   "attic basement elevator rooms floors furniture staircase haunted mansion tornado",
+   "penis dick blonde curly tattoo kiss blond kissing dress kissed",
+   "graduated classes elementary teachers teacher classmates class students schools exam"
+  ]
+ },
+ "method_agreement_cosine": {
+  "Topic-SCORE vs NMF anchor words": [
+   0.05,
+   0.44,
+   0.44,
+   0.46,
+   0.48,
+   0.52,
+   0.52,
+   0.67,
+   0.76,
+   0.77,
+   0.9,
+   0.91
+  ],
+  "Topic-SCORE vs LDA": [
+   0.02,
+   0.06,
+   0.34,
+   0.41,
+   0.53,
+   0.57,
+   0.7,
+   0.71,
+   0.76,
+   0.86,
+   0.9,
+   0.95
+  ],
+  "NMF anchor words vs LDA": [
+   0.17,
+   0.25,
+   0.27,
+   0.3,
+   0.35,
+   0.37,
+   0.38,
+   0.47,
+   0.47,
+   0.58,
+   0.76,
+   0.89
+  ]
+ },
+ "split_half_stability_cosine": {
+  "Topic-SCORE": [
+   0.03,
+   0.63,
+   0.64,
+   0.69,
+   0.8,
+   0.8,
+   0.82,
+   0.89,
+   0.91,
+   0.91,
+   0.94,
+   0.99
+  ],
+  "NMF anchor words": [
+   0.2,
+   0.21,
+   0.23,
+   0.33,
+   0.71,
+   0.78,
+   0.79,
+   0.94,
+   0.95,
+   0.96,
+   0.97,
+   0.99
+  ],
+  "LDA": [
+   0.5,
+   0.55,
+   0.62,
+   0.67,
+   0.73,
+   0.76,
+   0.77,
+   0.86,
+   0.87,
+   0.88,
+   0.95,
+   0.96
+  ]
+ },
+ "prevalence_2022_over_2016_Topic-SCORE": {
+  "vehicle, highway, passenger, driving": 0.92,
+  "owl, glowing, bright, orange": 0.95,
+  "swimming, swim, swam, whale": 0.98,
+  "pregnancy, pregnant, birth, babies": 0.98,
+  "egg, eggs, cream, ice": 1.0,
+  "study, project, posts, community": 1.02,
+  "cheated, sex, sexual, sexually": 1.03,
+  "tooth, loose, jaw, spit": 1.03,
+  "awakening, false, paralysis, hallucinations": 1.05,
+  "song, sing, music, singing": 1.05,
+  "snakes, snake, pet, bite": 1.08,
+  "hero, zombies, enemy, killer": 1.15
+ },
+ "prevalence_2022_over_2016_LDA": {
+  "shooter, gun, manager, officers": 0.84,
+  "wolf, tiger, bird, owl": 0.9,
+  "penis, dick, blonde, curly": 0.94,
+  "drivers, passenger, driving, car": 0.95,
+  "deja, dreamers, alternate, lucidity": 0.96,
+  "attic, basement, elevator, rooms": 0.97,
+  "ships, whale, ship, zombies": 1.0,
+  "cancer, pregnancy, pregnant, deceased": 1.04,
+  "kittens, static, cats, demon": 1.05,
+  "graduated, classes, elementary, teachers": 1.05,
+  "terrors, paralysis, nightmares, awakening": 1.13,
+  "snakes, snake, trump, tooth": 1.19
+ },
+ "words_down_2016_to_2022": [
+  "guys",
+  "thanks",
+  "girl",
+  "sort",
+  "large",
+  "standing",
+  "little",
+  "walk",
+  "edit",
+  "old",
+  "notice",
+  "street",
+  "began",
+  "awesome",
+  "girlfriend",
+  "walking",
+  "trump",
+  "sitting",
+  "small",
+  "face"
+ ],
+ "words_up_2016_to_2022": [
+  "idk",
+  "irl",
+  "lmao",
+  "lol",
+  "covid",
+  "context",
+  "tho",
+  "trauma",
+  "cuz",
+  "wanna",
+  "kinda",
+  "yall",
+  "pov",
+  "void",
+  "ppl",
+  "specific",
+  "partner",
+  "toxic",
+  "minecraft",
+  "brain"
+ ],
+ "hc_by_year_pair": {
+  "2016 vs 2017": {
+   "plain_HC": 8.4,
+   "share_|z|>3": 0.006,
+   "empirical_null_delta_sigma": [
+    -0.28,
+    1.09
+   ],
+   "empirical_null_HC": 0.9
+  },
+  "2017 vs 2018": {
+   "plain_HC": 13.0,
+   "share_|z|>3": 0.01,
+   "empirical_null_delta_sigma": [
+    -0.38,
+    1.05
+   ],
+   "empirical_null_HC": 5.1
+  },
+  "2018 vs 2019": {
+   "plain_HC": 22.2,
+   "share_|z|>3": 0.016,
+   "empirical_null_delta_sigma": [
+    -0.44,
+    1.14
+   ],
+   "empirical_null_HC": 7.6
+  },
+  "2019 vs 2020": {
+   "plain_HC": 33.5,
+   "share_|z|>3": 0.025,
+   "empirical_null_delta_sigma": [
+    -0.59,
+    1.16
+   ],
+   "empirical_null_HC": 9.7
+  },
+  "2020 vs 2021": {
+   "plain_HC": 36.7,
+   "share_|z|>3": 0.031,
+   "empirical_null_delta_sigma": [
+    -0.53,
+    1.16
+   ],
+   "empirical_null_HC": 10.3
+  },
+  "2021 vs 2022": {
+   "plain_HC": 7.0,
+   "share_|z|>3": 0.008,
+   "empirical_null_delta_sigma": [
+    -0.03,
+    1.06
+   ],
+   "empirical_null_HC": 4.7
+  },
+  "2016 vs 2022": {
+   "plain_HC": 611.0,
+   "share_|z|>3": 0.288,
+   "empirical_null_delta_sigma": [
+    -1.84,
+    1.68
+   ],
+   "empirical_null_HC": 51.8
+  }
+ }
+}
