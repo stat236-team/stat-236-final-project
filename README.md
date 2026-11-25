@@ -27,7 +27,7 @@ The interactive site is organized as a statistical argument rather than a galler
 
 > **Dream types are locally real, globally mixed, and method-dependent.**
 
-The map uses Ingrid's exact embedded visualization bundle: 620 sampled nodes, 2,043 sampled links, the original layout, and twelve community hulls. The site also corrects an easy interpretive trap: a rare community's chance-adjusted lift can be enormous simply because its baseline share is tiny. It therefore lets readers switch from lift to implied link retention before moving to Mixed-SCORE, cross-community bridges, the word graph, cross-method ARI, and the K = 5 versus K = 12 modeling choice. The completed COVID pilot remains below as supporting work.
+The map uses Ingrid's exact embedded visualization bundle: 620 sampled nodes, 2,043 sampled links, the original layout, and twelve community hulls. Its opening is a five-scene scroll journey—city, semantic route, separation, specialist islands, and bridges—inspired by the global/local graph interaction in [Obsidian](https://obsidian.md/help/plugins/graph). Hovering a post exposes its immediate semantic neighborhood. The site also corrects an easy interpretive trap: a rare community's chance-adjusted lift can be enormous simply because its baseline share is tiny. It therefore moves from lift to implied link retention before Mixed-SCORE, cross-method ARI, and the K = 5 versus K = 12 modeling choice. The completed COVID pilot remains below as supporting work.
 
 ---
 

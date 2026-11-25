@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&amp;display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
   <a class="skip" href="#question">Skip to the analysis</a>
@@ -35,13 +35,23 @@
 
     <section class="atlas-section" id="atlas">
       <div class="section atlas-intro">
-        <div><p class="chapter">ACT I · FROM FAR AWAY</p><h2>Twelve islands appear.</h2></div>
-        <p>Posts are linked to their 15 nearest semantic neighbors. SCORE divides out node popularity before finding communities, preventing a handful of hub posts—with as many as 695 links—from dominating the map.</p>
+        <div><p class="chapter">ACT I · ENTER THE NETWORK</p><h2>Take the train<br />from city to islands.</h2></div>
+        <p>Scroll through the network as it is constructed. The same 620 sampled posts move from an undifferentiated city into Ingrid’s fixed community layout; no synthetic points are added.</p>
       </div>
-      <div class="atlas-shell">
-        <div class="atlas-toolbar"><div class="view-tabs" id="map-tabs" role="group" aria-label="Map view"><button type="button" data-view="atlas" aria-pressed="true">All posts</button><button type="button" data-view="islands" aria-pressed="false">Specialist islands</button><button type="button" data-view="bridges" aria-pressed="false">Unexpected bridges</button></div><p id="map-caption">The exact 620-node sample layout from Ingrid’s analysis.</p></div>
-        <div class="atlas-stage"><svg id="post-network" viewBox="0 0 960 680" role="img" aria-label="Interactive semantic network of dream reports"></svg><aside id="community-detail" aria-live="polite"></aside></div>
-        <div class="community-rail" id="community-rail"></div>
+      <div class="atlas-story" id="atlas-story">
+        <div class="atlas-sticky">
+          <div class="story-status"><span id="scene-count">01 / 05</span><span id="scene-name">THE CITY</span><i><b id="story-progress"></b></i></div>
+          <svg id="post-network" viewBox="0 0 960 680" role="img" aria-label="Scroll-driven semantic network of dream reports"></svg>
+          <div class="scene-hud" id="scene-hud" aria-live="polite"><span>102,653 REPORTS</span><strong>Before classification, every post is simply a point in the city.</strong><p>Scroll to follow a route through its semantic neighbors.</p></div>
+          <div class="network-hint">Hover a point for its local graph</div>
+        </div>
+        <div class="story-steps" id="story-steps">
+          <article class="story-step active" data-scene="city"><span>01 · THE CITY</span><h3>At first, there are only reports.</h3><p>Each point is a public dream post. Color is withheld so the model cannot tell us what to see before the links exist.</p></article>
+          <article class="story-step" data-scene="route"><span>02 · THE ROUTE</span><h3>Similarity lays the tracks.</h3><p>Every report connects to its fifteen nearest semantic neighbors. The moving light follows one deterministic walk through those links—an Obsidian-style local graph, but over dream reports.</p></article>
+          <article class="story-step" data-scene="atlas"><span>03 · THE SEPARATION</span><h3>SCORE lets the islands surface.</h3><p>The same points travel to Ingrid’s original layout. SCORE corrects for hub popularity before assigning twelve hard communities.</p></article>
+          <article class="story-step" data-scene="islands"><span>04 · THE ISLANDS</span><h3>Rare motifs become visible.</h3><p>Teeth, snakes, deceased grandparents, and lucid experiences pull away from the everyday-story mainland.</p></article>
+          <article class="story-step" data-scene="bridges"><span>05 · THE BRIDGES</span><h3>No island is truly alone.</h3><p>Cross-community links reveal neighboring experiences: lucid dreaming meets recall, animals meet snakes, and family conflict meets deceased relatives.</p></article>
+        </div>
       </div>
     </section>
 
@@ -84,6 +94,6 @@
   </main>
   <footer><span>DREAMSPACE · STAT 236 · FALL 2026</span><span>Public r/Dreams archive · aggregate outputs only</span></footer>
   <div id="tooltip" class="tooltip" role="status"></div>
-  <script src="data.js"></script><script src="app.js"></script>
+  <script src="data.js?v=7"></script><script src="app.js?v=7"></script>
 </body>
 </html>
