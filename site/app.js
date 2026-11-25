@@ -15,7 +15,7 @@
   const sceneCopy = {
     city: ["01 / 05", "THE GLOBAL GRAPH", "102,653 REPORTS", "Before classification, every post is simply a point in the city.", "Color is withheld until the network structure is revealed."],
     route: ["02 / 05", "LOCAL GRAPH", "15 NEAREST NEIGHBORS", "One report lights its semantic neighborhood.", "Focus moves between high-degree posts while the global graph remains faintly visible."],
-    atlas: ["03 / 05", "THE SEPARATION", "SCORE · K = 12", "The city separates into Ingrid’s original community layout.", "Position, color, links, and hulls now encode the fitted structure."],
+    atlas: ["03 / 05", "THE SEPARATION", "SCORE · K = 12", "The global graph separates into twelve fitted SCORE communities.", "Position, color, links, and hulls now encode the fitted structure."],
     islands: ["04 / 05", "THE ISLANDS", "SPECIALIST MOTIFS", "Small, concrete motifs pull away from the mainland.", "Teeth, snakes, deceased grandparents, and lucid experiences become legible."],
     bridges: ["05 / 05", "THE BRIDGES", "7 ABOVE-CHANCE PAIRS", "The partition has borders, not walls.", "Line width shows cross-community lift above the chance baseline."]
   };

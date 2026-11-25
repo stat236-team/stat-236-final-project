@@ -16,7 +16,7 @@ This README has two parts:
 
 ## Latest integrated direction: Dream Community Atlas
 
-The interactive site in [`site/`](site/) combines Ingrid's SCORE/Mixed-SCORE community analysis with the full-corpus audit and long-run motif results. Build its aggregate data with:
+The interactive site in [`site/`](site/) combines the team's SCORE/Mixed-SCORE community analysis with the full-corpus audit and long-run motif results. Build its aggregate data with:
 
 ```bash
 python3 src/build_dream_atlas.py
@@ -27,7 +27,7 @@ The interactive site is organized as a statistical argument rather than a galler
 
 > **Dream types are locally real, globally mixed, and method-dependent.**
 
-The map uses Ingrid's exact embedded visualization bundle: 620 sampled nodes, 2,043 sampled links, the original layout, and twelve community hulls. Its opening is a five-scene scroll journey inspired by the interactive graph on [Obsidian's homepage](https://obsidian.md/): a neutral global graph, moving local focus, community separation, specialist islands, and bridges. Hovering a post exposes its immediate semantic neighborhood. Later sections continue the interaction through auditable cohesion calculations, a Mixed-SCORE purity scrubber, a linked bridge explorer, clickable word ingredients, and the K = 5 versus K = 12 modeling choice. The completed COVID pilot remains below as supporting work.
+The map uses the exact embedded visualization bundle: 620 sampled nodes, 2,043 sampled links, the fitted layout, and twelve community hulls. Its opening is a five-scene scroll journey inspired by the interactive graph on [Obsidian's homepage](https://obsidian.md/): a neutral global graph, moving local focus, community separation, specialist islands, and bridges. Hovering a post exposes its immediate semantic neighborhood. Later sections continue the interaction through auditable cohesion calculations, a Mixed-SCORE purity scrubber, a linked bridge explorer, clickable word ingredients, and the K = 5 versus K = 12 modeling choice. The completed COVID pilot remains below as supporting work.
 
 ---
 
