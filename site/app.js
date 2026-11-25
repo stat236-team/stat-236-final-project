@@ -13,8 +13,8 @@
   let cityPositions = [];
   let adjacency = [];
   const sceneCopy = {
-    city: ["01 / 05", "THE CITY", "102,653 REPORTS", "Before classification, every post is simply a point in the city.", "Color is withheld until the network structure is revealed."],
-    route: ["02 / 05", "THE ROUTE", "15 NEAREST NEIGHBORS", "Similarity lays tracks between reports.", "A finite route travels through the sampled graph, one semantic neighbor at a time."],
+    city: ["01 / 05", "THE GLOBAL GRAPH", "102,653 REPORTS", "Before classification, every post is simply a point in the city.", "Color is withheld until the network structure is revealed."],
+    route: ["02 / 05", "LOCAL GRAPH", "15 NEAREST NEIGHBORS", "One report lights its semantic neighborhood.", "Focus moves between high-degree posts while the global graph remains faintly visible."],
     atlas: ["03 / 05", "THE SEPARATION", "SCORE · K = 12", "The city separates into Ingrid’s original community layout.", "Position, color, links, and hulls now encode the fitted structure."],
     islands: ["04 / 05", "THE ISLANDS", "SPECIALIST MOTIFS", "Small, concrete motifs pull away from the mainland.", "Teeth, snakes, deceased grandparents, and lucid experiences become legible."],
     bridges: ["05 / 05", "THE BRIDGES", "7 ABOVE-CHANCE PAIRS", "The partition has borders, not walls.", "Line width shows cross-community lift above the chance baseline."]
@@ -66,7 +66,8 @@
     svg.appendChild(edges);
     const dots = el("g", { class: "post-dots" });
     nodes.forEach(([,, c], i) => {
-      const dot = el("circle", { cx: cityPositions[i].x, cy: cityPositions[i].y, r: "3.7", fill: colors[c], class: "post-dot", "data-community": c, "data-index": i });
+      const radius = 2.2 + Math.min(3.8, Math.sqrt(adjacency[i].length) * .45);
+      const dot = el("circle", { cx: cityPositions[i].x, cy: cityPositions[i].y, r: radius.toFixed(2), fill: colors[c], class: "post-dot", "data-community": c, "data-index": i });
       dot.addEventListener("click", () => selectCommunity(c));
       dot.addEventListener("pointerenter", (event) => focusLocalGraph(i, event));
       dot.addEventListener("pointermove", (event) => showTip(event, `<b>${D.communities[c].label}</b><br>${adjacency[i].length} displayed semantic neighbors`));
@@ -78,7 +79,7 @@
     [2, 9, 10, 11].forEach((c) => { const [x, y] = centroid(c); const label = el("text", { x: sx(x), y: sy(y) - 28, "text-anchor": "middle", class: "island-label" }); label.textContent = short[c]; labels.appendChild(label); });
     svg.appendChild(labels);
     const route = el("g", { class: "route-layer", display: "none" });
-    route.appendChild(el("path", { class: "route-trail", id: "route-trail" }));
+    route.appendChild(el("circle", { class: "route-ring", id: "route-ring", r: 12 }));
     route.appendChild(el("circle", { class: "route-train", id: "route-train", r: 6 }));
     svg.appendChild(route);
     renderBridgeLayer(svg, sx, sy);
@@ -130,7 +131,7 @@
     activeScene = scene;
     const svg = $("post-network");
     svg.setAttribute("class", `scene-${scene}`);
-    document.querySelectorAll(".post-dot,.post-edge,.post-hull").forEach((n) => n.classList.remove("dim", "active", "local-focus"));
+    document.querySelectorAll(".post-dot,.post-edge,.post-hull").forEach((n) => n.classList.remove("dim", "active", "local-focus", "local-neighbor"));
     const useCity = scene === "city" || scene === "route";
     const positions = useCity ? cityPositions : actualPositions;
     document.querySelectorAll(".post-dot").forEach((dot) => { const p = positions[Number(dot.dataset.index)]; dot.setAttribute("cx", p.x); dot.setAttribute("cy", p.y); });
@@ -148,46 +149,45 @@
   }
 
   function startRoute() {
-    let start = 0;
-    adjacency.forEach((neighbors, i) => { if (neighbors.length > adjacency[start].length) start = i; });
-    const route = [start];
-    const used = new Set(route);
-    for (let step = 0; step < 34; step++) {
-      const options = adjacency[route[route.length - 1]];
-      const fresh = options.filter((id) => !used.has(id));
-      const pool = fresh.length ? fresh : options;
-      const next = pool[(step * 7 + 3) % pool.length];
-      route.push(next); used.add(next);
+    const route = [];
+    for (let c = 0; c < 12; c++) {
+      const ids = N.post.nodes.map((node, i) => [node, i]).filter(([node]) => node[2] === c).map(([, i]) => i);
+      route.push(ids.sort((a, b) => adjacency[b].length - adjacency[a].length)[0]);
     }
-    const points = route.map((id) => cityPositions[id]);
-    $("route-trail").setAttribute("d", points.map((p, i) => `${i ? "L" : "M"}${p.x},${p.y}`).join(" "));
-    const lengths = points.slice(1).map((p, i) => Math.hypot(p.x - points[i].x, p.y - points[i].y));
-    const total = lengths.reduce((a, b) => a + b, 0);
+    const order = [0, 2, 7, 8, 3, 10, 9, 11, 6, 5, 1, 4];
+    const points = order.map((c) => cityPositions[route[c]]);
     const train = $("route-train");
+    const ring = $("route-ring");
     const begun = performance.now();
     let lastSegment = -1;
     const animate = (now) => {
-      const distance = Math.min(1, (now - begun) / 8500) * total;
-      let traversed = 0, segment = 0;
-      while (segment < lengths.length - 1 && traversed + lengths[segment] < distance) { traversed += lengths[segment]; segment++; }
-      const t = lengths[segment] ? (distance - traversed) / lengths[segment] : 0;
+      const progress = Math.min(.999, (now - begun) / 10000) * (points.length - 1);
+      const segment = Math.floor(progress);
+      const raw = progress - segment;
+      const t = raw * raw * (3 - 2 * raw);
       const a = points[segment], b = points[Math.min(segment + 1, points.length - 1)];
       train.setAttribute("cx", a.x + (b.x - a.x) * t); train.setAttribute("cy", a.y + (b.y - a.y) * t);
-      if (segment !== lastSegment) { focusLocalGraph(route[Math.min(segment, route.length - 1)]); lastSegment = segment; }
-      if (distance < total && activeScene === "route") routeFrame = requestAnimationFrame(animate); else clearLocalGraph();
+      ring.setAttribute("cx", a.x + (b.x - a.x) * t); ring.setAttribute("cy", a.y + (b.y - a.y) * t); ring.setAttribute("r", 10 + 8 * Math.sin(raw * Math.PI)); ring.setAttribute("stroke-opacity", .75 - raw * .35);
+      if (segment !== lastSegment) { focusLocalGraph(route[order[Math.min(segment, order.length - 1)]]); lastSegment = segment; }
+      if (progress < points.length - 1 && activeScene === "route") routeFrame = requestAnimationFrame(animate);
     };
     routeFrame = requestAnimationFrame(animate);
   }
 
   function focusLocalGraph(index, event) {
     const local = new Set([index, ...adjacency[index]]);
-    document.querySelectorAll(".post-dot").forEach((dot) => { const id = Number(dot.dataset.index); dot.classList.toggle("dim", !local.has(id)); dot.classList.toggle("local-focus", id === index); });
+    document.querySelectorAll(".post-dot").forEach((dot) => {
+      const id = Number(dot.dataset.index);
+      dot.classList.toggle("dim", !local.has(id));
+      dot.classList.toggle("local-focus", id === index);
+      dot.classList.toggle("local-neighbor", id !== index && local.has(id));
+    });
     document.querySelectorAll(".post-edge").forEach((edge) => { const touches = Number(edge.dataset.ai) === index || Number(edge.dataset.bi) === index; edge.classList.toggle("dim", !touches); edge.classList.toggle("local-focus", touches); });
     if (event) $("scene-hud").innerHTML = `<span>LOCAL GRAPH · ${adjacency[index].length} NEIGHBORS</span><strong>${D.communities[N.post.nodes[index][2]].label}</strong><p>Hovering exposes only the immediate semantic neighborhood, following Obsidian’s local-graph pattern.</p>`;
   }
 
   function clearLocalGraph() {
-    document.querySelectorAll(".post-dot,.post-edge").forEach((n) => n.classList.remove("dim", "local-focus"));
+    document.querySelectorAll(".post-dot,.post-edge").forEach((n) => n.classList.remove("dim", "local-focus", "local-neighbor"));
     if (activeScene === "islands") document.querySelectorAll('.post-dot[data-community="0"]').forEach((n) => n.classList.add("dim"));
     if (activeScene !== "route") {
       const [, , tag, title, note] = sceneCopy[activeScene];
@@ -216,6 +216,7 @@
     $("cohesion-number").textContent = cohesionMetric === "retention" ? `${fmt(c.withinRetention, 0)}%` : `${fmt(c.withinLift, 2)}×`;
     $("cohesion-title").textContent = cohesionMetric === "retention" ? `of ${c.label.toLowerCase()} links stay inside` : `the chance-adjusted lift for ${c.label.toLowerCase()}`;
     $("cohesion-note").textContent = `This community is ${fmt(c.share)}% of posts. Its two cohesion numbers answer different questions and should be reported together.`;
+    $("cohesion-formula").innerHTML = `<span>${fmt(c.share, 1)}% baseline</span><b>×</b><span>${fmt(c.withinLift, 2)} lift</span><b>=</b><span>${fmt(c.withinRetention, 1)}% retention</span>`;
   }
 
   function renderPurity() {
@@ -231,13 +232,39 @@
 
   function renderMix() {
     $("mix-tabs").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.mix === String(selectedMix)));
+    $("mix-range").value = selectedMix;
     const e = N.purityExamples[selectedMix]; const rows = e.mix.map((value, id) => ({ value, id })).filter((d) => d.value > .005).sort((a, b) => b.value - a.value);
     $("mix-example").innerHTML = `<p class="micro">LARGEST MEMBERSHIP · ${Math.round(e.purity * 100)}%</p><div class="mix-stack">${rows.map((d) => `<i style="width:${d.value * 100}%;background:${colors[d.id]}"></i>`).join("")}</div><div class="mix-rows">${rows.map((d) => `<div><i style="background:${colors[d.id]}"></i><span>${D.communities[d.id].label}</span><strong>${Math.round(d.value * 100)}%</strong></div>`).join("")}</div>`;
   }
 
   function renderBridgeList() {
     const links = N.communityLinks.filter((d) => d.lift >= .9).sort((a, b) => b.lift - a.lift);
-    $("bridge-list").innerHTML = links.map((d) => `<div class="bridge-row"><span class="from">${D.communities[d.a].label}</span><strong>${d.lift.toFixed(1)}×</strong><span class="to">${D.communities[d.b].label}</span></div>`).join("");
+    $("bridge-list").innerHTML = links.map((d, i) => `<div class="bridge-row" data-bridge="${i}"><span class="from">${D.communities[d.a].label}</span><strong>${d.lift.toFixed(1)}×</strong><span class="to">${D.communities[d.b].label}</span></div>`).join("");
+    const svg = $("bridge-explorer");
+    const points = D.communities.map((_, c) => { const [x, y] = centroid(c); return { x: 45 + x * 660, y: 28 + (1 - y) * 430, c }; });
+    links.forEach((link, i) => {
+      const a = points[link.a], b = points[link.b];
+      const line = el("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y, "stroke-width": 1 + link.lift * 1.25, class: "bridge-map-edge", "data-bridge": i, "data-a": link.a, "data-b": link.b });
+      line.addEventListener("pointerenter", () => focusBridge(i)); line.addEventListener("pointerleave", clearBridge); svg.appendChild(line);
+      const label = el("text", { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 - 7, class: "bridge-map-lift", "data-bridge": i }); label.textContent = `${link.lift.toFixed(1)}×`; svg.appendChild(label);
+    });
+    points.forEach((p) => {
+      const g = el("g", { class: "bridge-map-node", "data-community": p.c });
+      g.appendChild(el("circle", { cx: p.x, cy: p.y, r: 7 + Math.sqrt(D.communities[p.c].share) * 3, fill: colors[p.c] }));
+      const label = el("text", { x: p.x, y: p.y + 21, class: "bridge-map-label" }); label.textContent = short[p.c]; g.appendChild(label); svg.appendChild(g);
+    });
+    document.querySelectorAll(".bridge-row").forEach((row) => { const id = Number(row.dataset.bridge); row.addEventListener("pointerenter", () => focusBridge(id)); row.addEventListener("pointerleave", clearBridge); row.addEventListener("click", () => focusBridge(id)); });
+  }
+
+  function focusBridge(index) {
+    const link = N.communityLinks.filter((d) => d.lift >= .9).sort((a, b) => b.lift - a.lift)[index];
+    document.querySelectorAll(".bridge-row").forEach((row) => { row.classList.toggle("active", Number(row.dataset.bridge) === index); row.classList.toggle("dim", Number(row.dataset.bridge) !== index); });
+    document.querySelectorAll(".bridge-map-edge").forEach((edge) => { edge.classList.toggle("active", Number(edge.dataset.bridge) === index); edge.classList.toggle("dim", Number(edge.dataset.bridge) !== index); });
+    document.querySelectorAll(".bridge-map-node").forEach((node) => node.classList.toggle("dim", ![link.a, link.b].includes(Number(node.dataset.community))));
+  }
+
+  function clearBridge() {
+    document.querySelectorAll(".bridge-row,.bridge-map-edge,.bridge-map-node").forEach((node) => node.classList.remove("active", "dim"));
   }
 
   function renderWordNetwork() {
@@ -275,6 +302,7 @@
   }
 
   renderHero(); renderPostNetwork(); renderCohesion(); renderPurity(); renderBridgeList(); renderWordNetwork(); renderSpectrum();
+  $("mix-range").addEventListener("input", (event) => { selectedMix = Number(event.target.value); renderMix(); });
   $("cohesion-tabs").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { cohesionMetric = b.dataset.metric; $("cohesion-tabs").querySelectorAll("button").forEach((n) => n.setAttribute("aria-pressed", n === b)); renderCohesion(); updateCohesionCallout(D.communities[11]); }));
   $("method-tabs").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => setMethod(b.dataset.method)));
 })();

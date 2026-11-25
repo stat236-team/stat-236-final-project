@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&amp;display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=9" />
 </head>
 <body>
   <a class="skip" href="#question">Skip to the analysis</a>
@@ -35,19 +35,19 @@
 
     <section class="atlas-section" id="atlas">
       <div class="section atlas-intro">
-        <div><p class="chapter">ACT I · ENTER THE NETWORK</p><h2>Take the train<br />from city to islands.</h2></div>
-        <p>Scroll through the network as it is constructed. The same 620 sampled posts move from an undifferentiated city into Ingrid’s fixed community layout; no synthetic points are added.</p>
+        <div><p class="chapter">ACT I · ENTER THE NETWORK</p><h2>Watch the graph<br />discover its islands.</h2></div>
+        <p>Inspired by the graph on Obsidian’s homepage, the same 620 sampled posts move from a neutral global graph into Ingrid’s fixed community layout. No synthetic points are added.</p>
       </div>
       <div class="atlas-story" id="atlas-story">
         <div class="atlas-sticky">
-          <div class="story-status"><span id="scene-count">01 / 05</span><span id="scene-name">THE CITY</span><i><b id="story-progress"></b></i></div>
+          <div class="story-status"><span id="scene-count">01 / 05</span><span id="scene-name">THE GLOBAL GRAPH</span><i><b id="story-progress"></b></i></div>
           <svg id="post-network" viewBox="0 0 960 680" role="img" aria-label="Scroll-driven semantic network of dream reports"></svg>
           <div class="scene-hud" id="scene-hud" aria-live="polite"><span>102,653 REPORTS</span><strong>Before classification, every post is simply a point in the city.</strong><p>Scroll to follow a route through its semantic neighbors.</p></div>
-          <div class="network-hint">Hover a point for its local graph</div>
+          <div class="network-hint">Hover a point to open its local graph</div>
         </div>
         <div class="story-steps" id="story-steps">
-          <article class="story-step active" data-scene="city"><span>01 · THE CITY</span><h3>At first, there are only reports.</h3><p>Each point is a public dream post. Color is withheld so the model cannot tell us what to see before the links exist.</p></article>
-          <article class="story-step" data-scene="route"><span>02 · THE ROUTE</span><h3>Similarity lays the tracks.</h3><p>Every report connects to its fifteen nearest semantic neighbors. The moving light follows one deterministic walk through those links—an Obsidian-style local graph, but over dream reports.</p></article>
+          <article class="story-step active" data-scene="city"><span>01 · THE GLOBAL GRAPH</span><h3>At first, there are only reports.</h3><p>Each point is a public dream post; larger points have more displayed links. Color is withheld so the model cannot tell us what to see before the structure appears.</p></article>
+          <article class="story-step" data-scene="route"><span>02 · THE LOCAL GRAPH</span><h3>One report lights its neighborhood.</h3><p>Every report connects to its fifteen nearest semantic neighbors. Focus moves between highly connected posts, revealing one local neighborhood at a time like Obsidian’s homepage graph.</p></article>
           <article class="story-step" data-scene="atlas"><span>03 · THE SEPARATION</span><h3>SCORE lets the islands surface.</h3><p>The same points travel to Ingrid’s original layout. SCORE corrects for hub popularity before assigning twelve hard communities.</p></article>
           <article class="story-step" data-scene="islands"><span>04 · THE ISLANDS</span><h3>Rare motifs become visible.</h3><p>Teeth, snakes, deceased grandparents, and lucid experiences pull away from the everyday-story mainland.</p></article>
           <article class="story-step" data-scene="bridges"><span>05 · THE BRIDGES</span><h3>No island is truly alone.</h3><p>Cross-community links reveal neighboring experiences: lucid dreaming meets recall, animals meet snakes, and family conflict meets deceased relatives.</p></article>
@@ -58,20 +58,20 @@
     <section class="section paradox-section">
       <div class="section-heading"><div><p class="chapter">A STATISTICAL TRAP</p><h2>“145× tighter” is true.<br />It is not the whole truth.</h2></div><p>Rare groups have tiny chance baselines, so their lift can look enormous. Switch the chart from chance-adjusted lift to the implied share of links that stay inside each community. Teeth remain coherent—but the dramatic gap largely closes.</p></div>
       <div class="metric-toggle" id="cohesion-tabs"><button type="button" data-metric="retention" aria-pressed="true">Link retention · comparable</button><button type="button" data-metric="lift" aria-pressed="false">Chance-adjusted lift · size-sensitive</button></div>
-      <div class="cohesion-layout"><div class="chart-frame"><svg id="cohesion-chart" viewBox="0 0 900 580" role="img" aria-label="Community cohesion comparison"></svg></div><aside class="takeaway"><span class="takeaway-number" id="cohesion-number">81%</span><h3 id="cohesion-title">of teeth links stay with teeth</h3><p id="cohesion-note">The famous 145× lift is mostly the ratio against a 0.6% chance baseline. Retention is the fairer cross-community comparison.</p><div class="formula"><span>retention</span><b>=</b><span>community share</span><b>×</b><span>lift</span></div></aside></div>
+      <div class="cohesion-layout"><div class="chart-frame"><p class="chart-action">Click any community to audit its calculation.</p><svg id="cohesion-chart" viewBox="0 0 900 580" role="img" aria-label="Community cohesion comparison"></svg></div><aside class="takeaway"><span class="takeaway-number" id="cohesion-number">81%</span><h3 id="cohesion-title">of teeth links stay with teeth</h3><p id="cohesion-note">The famous 145× lift is mostly the ratio against a 0.6% chance baseline. Retention is the fairer cross-community comparison.</p><div class="formula" id="cohesion-formula"><span>0.6% baseline</span><b>×</b><span>144.94 lift</span><b>=</b><span>80.5% retention</span></div></aside></div>
     </section>
 
     <section class="mixture-section" id="mixtures">
       <div class="section mixture-inner">
         <div class="section-heading light"><div><p class="chapter">ACT II · UP CLOSE</p><h2>The islands dissolve.</h2></div><p>Hard SCORE must give every post one color. Mixed-SCORE asks a harder question: how much does each dream belong to each community?</p></div>
         <div class="mixture-hero"><div class="big-stat"><strong id="mixed-stat">83.3%</strong><span>of dreams have no community above 50%</span></div><div class="purity-copy"><p>Only <b>2.8%</b> are more than 80% one type. The hard label agrees with the largest mixed membership only <b>32.0%</b> of the time.</p><p class="soft">So the clean colors in the network are a useful summary—not a literal taxonomy of dreams.</p></div></div>
-        <div class="mixture-grid"><div class="dark-chart"><svg id="purity-chart" viewBox="0 0 640 360" role="img" aria-label="Distribution of largest community membership"></svg></div><div class="mix-explorer"><p class="micro">EXPLORE FOUR REAL MEMBERSHIP PROFILES</p><div class="mix-tabs" id="mix-tabs"></div><div id="mix-example" aria-live="polite"></div></div></div>
+        <div class="mixture-grid"><div class="dark-chart"><svg id="purity-chart" viewBox="0 0 640 360" role="img" aria-label="Distribution of largest community membership"></svg></div><div class="mix-explorer"><p class="micro">SCRUB THROUGH FOUR REAL MEMBERSHIP PROFILES</p><div class="mix-tabs" id="mix-tabs"></div><label class="mix-scrubber"><span>more mixed</span><input id="mix-range" type="range" min="0" max="3" step="1" value="1" aria-label="Membership profile purity" /><span>more pure</span></label><div id="mix-example" aria-live="polite"></div></div></div>
       </div>
     </section>
 
     <section class="section bridges-section">
       <div class="section-heading"><div><p class="chapter">THE BRIDGES</p><h2>Some boundaries are crossed more than chance predicts.</h2></div><p>These are the strongest cross-community link lifts in the full post network. They reveal neighboring experiences the hard partition separates.</p></div>
-      <div class="bridge-list" id="bridge-list"></div>
+      <div class="bridge-explorer"><div class="bridge-map"><svg id="bridge-explorer" viewBox="0 0 760 520" role="img" aria-label="Interactive network of above-chance community bridges"></svg><p>Hover a bridge to isolate the pair.</p></div><div class="bridge-list" id="bridge-list"></div></div>
     </section>
 
     <section class="methods-section" id="methods">
@@ -94,6 +94,6 @@
   </main>
   <footer><span>DREAMSPACE · STAT 236 · FALL 2026</span><span>Public r/Dreams archive · aggregate outputs only</span></footer>
   <div id="tooltip" class="tooltip" role="status"></div>
-  <script src="data.js?v=7"></script><script src="app.js?v=7"></script>
+  <script src="data.js?v=9"></script><script src="app.js?v=9"></script>
 </body>
 </html>
