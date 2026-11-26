@@ -1,0 +1,80 @@
+{
+ "items": [
+  "internet slang",
+  "therapy words",
+  "monsters / demons",
+  "'nightmare' named",
+  "sleep paralysis",
+  "killing someone",
+  "mother",
+  "sibling",
+  "fear words",
+  "sex",
+  "naked in public",
+  "cheating",
+  "partner",
+  "flying"
+ ],
+ "samples": {
+  "all clean posts": {
+   "posts_2018": 15348,
+   "posts_2022": 28559,
+   "change": [
+    0.407,
+    0.244,
+    0.138,
+    0.189,
+    0.044,
+    0.019,
+    0.056,
+    0.077,
+    0.038,
+    -0.18,
+    -0.249,
+    -0.174,
+    -0.102,
+    -0.087
+   ]
+  },
+  "dream phrasing": {
+   "posts_2018": 7681,
+   "posts_2022": 14026,
+   "change": [
+    0.431,
+    0.303,
+    0.153,
+    0.088,
+    0.025,
+    -0.017,
+    0.06,
+    0.111,
+    0.013,
+    -0.232,
+    -0.319,
+    -0.279,
+    -0.125,
+    -0.104
+   ]
+  },
+  "dream flair": {
+   "posts_2018": 2795,
+   "posts_2022": 10738,
+   "change": [
+    0.314,
+    0.421,
+    0.29,
+    0.658,
+    0.149,
+    -0.023,
+    0.022,
+    0.015,
+    0.068,
+    -0.286,
+    -0.04,
+    0.13,
+    -0.159,
+    -0.087
+   ]
+  }
+ }
+}

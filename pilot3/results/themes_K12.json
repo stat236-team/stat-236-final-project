@@ -1,0 +1,130 @@
+{
+ "K": 12,
+ "vocab": 4184,
+ "runtime_s": 8.6,
+ "themes": [
+  {
+   "theme": 0,
+   "top_words": "i've does having dreaming life night real wake mean different can't years",
+   "anchor_words": "i've dreaming places different life can't lot lucid wake does locations day",
+   "avg_weight": 0.1099,
+   "stability_half1": 0.796,
+   "stability_half2": 0.829,
+   "name": "Lucid dreaming",
+   "match_to_previous_version": 0.834
+  },
+  {
+   "theme": 1,
+   "top_words": "night woke mean i've weird life having does baby real started told",
+   "anchor_words": "baby babies night love birth life dead happy woke told girl ago",
+   "avg_weight": 0.1235,
+   "stability_half1": 0.92,
+   "stability_half2": 0.847,
+   "name": "Babies, death & loved ones",
+   "match_to_previous_version": 0.97
+  },
+  {
+   "theme": 2,
+   "top_words": "woke started playing weird girl night saw room looked friend looking song",
+   "anchor_words": "playing song play played music video singing hear heard background talking songs",
+   "avg_weight": 0.1098,
+   "stability_half1": 0.903,
+   "stability_half2": 0.79,
+   "name": "Music & sounds",
+   "match_to_previous_version": 0.845
+  },
+  {
+   "theme": 3,
+   "top_words": "teeth falling mouth mean does having i've pulling night fall pain blood",
+   "anchor_words": "teeth falling mouth pulling mean losing does fall loose tooth having jaw",
+   "avg_weight": 0.0167,
+   "stability_half1": 0.909,
+   "stability_half2": 0.751,
+   "name": "Teeth falling out",
+   "match_to_previous_version": 0.922
+  },
+  {
+   "theme": 4,
+   "top_words": "water black white saw looked sky red large small house giant dark",
+   "anchor_words": "water sky black large ocean red ground giant air sun white blue",
+   "avg_weight": 0.0488,
+   "stability_half1": 0.542,
+   "stability_half2": 0.725,
+   "name": "Water, sky & landscapes",
+   "match_to_previous_version": 0.525,
+   "previous_name": "Water, planes & crashing"
+  },
+  {
+   "theme": 5,
+   "top_words": "school guy people fight girl family mean old he's friend says end",
+   "anchor_words": "fight school he's says guy leave comes gets starts goes kill teacher",
+   "avg_weight": 0.049,
+   "stability_half1": 0.364,
+   "stability_half2": 0.44,
+   "name": "Fights & school drama",
+   "match_to_previous_version": 0.528,
+   "previous_name": "Fights & action"
+  },
+  {
+   "theme": 6,
+   "top_words": "i've wake night can't trying having does room woke nightmare mean help",
+   "anchor_words": "try start can't nightmare wake trying little hear head help normally face",
+   "avg_weight": 0.1623,
+   "stability_half1": 0.846,
+   "stability_half2": 0.826,
+   "name": "Struggling to wake / nightmares",
+   "match_to_previous_version": 0.729,
+   "previous_name": "School & friends"
+  },
+  {
+   "theme": 7,
+   "top_words": "room house started looked looking woke saw man food eat trying look",
+   "anchor_words": "food eat chicken store cheese pizza cream eating bowl cake looking restaurant",
+   "avg_weight": 0.0988,
+   "stability_half1": 0.915,
+   "stability_half2": 0.785,
+   "name": "Food & eating",
+   "match_to_previous_version": 0.958
+  },
+  {
+   "theme": 8,
+   "top_words": "woke sleep dreaming night started looked wake real saw lucid eyes weird",
+   "anchor_words": "sleep woke lucid eyes dreaming body couldn't bed paralysis asleep awake tried",
+   "avg_weight": 0.0814,
+   "stability_half1": 0.608,
+   "stability_half2": 0.773,
+   "name": "Sleep paralysis & waking",
+   "match_to_previous_version": 0.819
+  },
+  {
+   "theme": 9,
+   "top_words": "people control color hospital familiar english real place personal chased final dance",
+   "anchor_words": "color familiar hospital english control personal dance final media edit chased chocolate",
+   "avg_weight": 0.0219,
+   "stability_half1": 0.632,
+   "stability_half2": 0.395,
+   "name": "Mixed / unclear",
+   "match_to_previous_version": 0.806
+  },
+  {
+   "theme": 10,
+   "top_words": "people tell want weird told school family came old years future bad",
+   "anchor_words": "people tell future want talked events free apparently characters death understand making",
+   "avg_weight": 0.0551,
+   "stability_half1": 0.811,
+   "stability_half2": 0.263,
+   "name": "Telling the future & meaning",
+   "match_to_previous_version": 0.845
+  },
+  {
+   "theme": 11,
+   "top_words": "woke car people started house saw weird looked night told room came",
+   "anchor_words": "car driving house started drive woke told passenger knew saw ended couldn't",
+   "avg_weight": 0.1227,
+   "stability_half1": 0.895,
+   "stability_half2": 0.905,
+   "name": "Cars & travel",
+   "match_to_previous_version": 0.877
+  }
+ ]
+}

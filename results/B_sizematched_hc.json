@@ -1,0 +1,106 @@
+{
+ "reps": [
+  {
+   "n1": 3811,
+   "n0": 2328,
+   "HC+": 10.41,
+   "null_max": 7.13,
+   "perm_p": 0.005,
+   "bonferroni_hits": 3,
+   "top_words": [
+    "covid+",
+    "quarantine+",
+    "coronavirus+",
+    "virus+",
+    "shit-",
+    "i've-",
+    "pandemic+",
+    "there's-"
+   ]
+  },
+  {
+   "n1": 3811,
+   "n0": 2328,
+   "HC+": 16.45,
+   "null_max": 7.31,
+   "perm_p": 0.005,
+   "bonferroni_hits": 6,
+   "top_words": [
+    "covid+",
+    "quarantine+",
+    "coronavirus+",
+    "car-",
+    "quietly-",
+    "pretty-",
+    "she's-",
+    "virus+"
+   ]
+  },
+  {
+   "n1": 3811,
+   "n0": 2328,
+   "HC+": 6.79,
+   "null_max": 5.06,
+   "perm_p": 0.005,
+   "bonferroni_hits": 3,
+   "top_words": [
+    "quarantine+",
+    "covid+",
+    "coronavirus+",
+    "pandemic+",
+    "virus+",
+    "sit-",
+    "daughter-",
+    "car-"
+   ]
+  },
+  {
+   "n1": 3811,
+   "n0": 2328,
+   "HC+": 9.53,
+   "null_max": 8.17,
+   "perm_p": 0.005,
+   "bonferroni_hits": 4,
+   "top_words": [
+    "quarantine+",
+    "covid+",
+    "coronavirus+",
+    "pandemic+",
+    "red-",
+    "starts-",
+    "door-",
+    "turns-"
+   ]
+  },
+  {
+   "n1": 3811,
+   "n0": 2328,
+   "HC+": 11.51,
+   "null_max": 7.81,
+   "perm_p": 0.005,
+   "bonferroni_hits": 2,
+   "top_words": [
+    "covid+",
+    "quarantine+",
+    "pandemic+",
+    "coronavirus+",
+    "shots-",
+    "curtain-",
+    "virus+",
+    "town-"
+   ]
+  }
+ ],
+ "summary": {
+  "size_matched_HC_values": [
+   10.41,
+   16.45,
+   6.79,
+   9.53,
+   11.51
+  ],
+  "mean_HC": 10.937999999999999,
+  "flair_filtered_HC": 7.91,
+  "all_posts_full_n_HC": 31.21
+ }
+}

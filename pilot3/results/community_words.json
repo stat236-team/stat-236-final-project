@@ -1,0 +1,439 @@
+{
+ "V": 2000,
+ "k": 20,
+ "edges": 30281,
+ "modularity": 0.29613184579251406,
+ "ari_vs_topic_score": 0.03895363902105467,
+ "nmi_vs_topic_score": 0.16280718368492642,
+ "sd_pair_change_2yr": 0.10868728448948377,
+ "sd_pair_change_18_19": 0.15759319455865242,
+ "n_pairs": 290082,
+ "communities": [
+  {
+   "size": 817,
+   "hub_words": [
+    "people",
+    "room",
+    "way",
+    "wake",
+    "away",
+    "can't",
+    "right",
+    "looking",
+    "does",
+    "look",
+    "old",
+    "make"
+   ],
+   "top_theme": "Fights & school drama",
+   "top_theme_share": 0.17380660954712362,
+   "within_pmi_by_year": {
+    "2018": 0.712,
+    "2019": 0.724,
+    "2020": 0.754,
+    "2021": 0.751
+   },
+   "change_2019_2020": 0.03,
+   "change_2018_2019": 0.012
+  },
+  {
+   "size": 235,
+   "hub_words": [
+    "happened",
+    "help",
+    "actually",
+    "new",
+    "mind",
+    "world",
+    "means",
+    "i'd",
+    "i'll",
+    "sense",
+    "morning",
+    "meaning"
+   ],
+   "top_theme": "Lucid dreaming",
+   "top_theme_share": 0.3446808510638298,
+   "within_pmi_by_year": {
+    "2018": 0.722,
+    "2019": 0.707,
+    "2020": 0.723,
+    "2021": 0.73
+   },
+   "change_2019_2020": 0.016,
+   "change_2018_2019": -0.015
+  },
+  {
+   "size": 153,
+   "hub_words": [
+    "woke",
+    "started",
+    "looked",
+    "saw",
+    "told",
+    "came",
+    "thought",
+    "wasn't",
+    "couldn't",
+    "knew",
+    "tried",
+    "wanted"
+   ],
+   "top_theme": "Sleep paralysis & waking",
+   "top_theme_share": 0.19607843137254902,
+   "within_pmi_by_year": {
+    "2018": 0.787,
+    "2019": 0.817,
+    "2020": 0.872,
+    "2021": 0.857
+   },
+   "change_2019_2020": 0.055,
+   "change_2018_2019": 0.029
+  },
+  {
+   "size": 131,
+   "hub_words": [
+    "long",
+    "eyes",
+    "black",
+    "face",
+    "man",
+    "dark",
+    "white",
+    "woman",
+    "red",
+    "hair",
+    "short",
+    "blue"
+   ],
+   "top_theme": "Water, sky & landscapes",
+   "top_theme_share": 0.3053435114503817,
+   "within_pmi_by_year": {
+    "2018": 0.944,
+    "2019": 0.997,
+    "2020": 1.037,
+    "2021": 1.028
+   },
+   "change_2019_2020": 0.039,
+   "change_2018_2019": 0.053
+  },
+  {
+   "size": 120,
+   "hub_words": [
+    "water",
+    "ground",
+    "huge",
+    "hit",
+    "falling",
+    "sky",
+    "giant",
+    "air",
+    "deep",
+    "flying",
+    "jumped",
+    "jump"
+   ],
+   "top_theme": "Water, sky & landscapes",
+   "top_theme_share": 0.725,
+   "within_pmi_by_year": {
+    "2018": 1.143,
+    "2019": 1.14,
+    "2020": 1.178,
+    "2021": 1.191
+   },
+   "change_2019_2020": 0.038,
+   "change_2018_2019": -0.004
+  },
+  {
+   "size": 106,
+   "hub_words": [
+    "house",
+    "day",
+    "feeling",
+    "friends",
+    "friend",
+    "girl",
+    "school",
+    "past",
+    "high",
+    "days",
+    "recently",
+    "live"
+   ],
+   "top_theme": "Fights & school drama",
+   "top_theme_share": 0.29245283018867924,
+   "within_pmi_by_year": {
+    "2018": 0.694,
+    "2019": 0.7,
+    "2020": 0.717,
+    "2021": 0.696
+   },
+   "change_2019_2020": 0.017,
+   "change_2018_2019": 0.006
+  },
+  {
+   "size": 104,
+   "hub_words": [
+    "trying",
+    "dead",
+    "guys",
+    "kill",
+    "die",
+    "killed",
+    "blood",
+    "pain",
+    "cut",
+    "hurt",
+    "shot",
+    "fight"
+   ],
+   "top_theme": "Fights & school drama",
+   "top_theme_share": 0.3076923076923077,
+   "within_pmi_by_year": {
+    "2018": 0.971,
+    "2019": 1.009,
+    "2020": 1.005,
+    "2021": 1.042
+   },
+   "change_2019_2020": -0.005,
+   "change_2018_2019": 0.039
+  },
+  {
+   "size": 89,
+   "hub_words": [
+    "night",
+    "body",
+    "scared",
+    "bad",
+    "hear",
+    "nightmare",
+    "heard",
+    "hard",
+    "completely",
+    "scary",
+    "minutes",
+    "screaming"
+   ],
+   "top_theme": "Sleep paralysis & waking",
+   "top_theme_share": 0.38202247191011235,
+   "within_pmi_by_year": {
+    "2018": 0.838,
+    "2019": 0.849,
+    "2020": 0.874,
+    "2021": 0.905
+   },
+   "change_2019_2020": 0.025,
+   "change_2018_2019": 0.011
+  },
+  {
+   "size": 87,
+   "hub_words": [
+    "i've",
+    "real",
+    "having",
+    "sleep",
+    "dreaming",
+    "bed",
+    "times",
+    "usually",
+    "vivid",
+    "able",
+    "similar",
+    "asleep"
+   ],
+   "top_theme": "Sleep paralysis & waking",
+   "top_theme_share": 0.3218390804597701,
+   "within_pmi_by_year": {
+    "2018": 0.632,
+    "2019": 0.665,
+    "2020": 0.659,
+    "2021": 0.679
+   },
+   "change_2019_2020": -0.005,
+   "change_2018_2019": 0.032
+  },
+  {
+   "size": 72,
+   "hub_words": [
+    "life",
+    "mean",
+    "years",
+    "ago",
+    "family",
+    "mom",
+    "love",
+    "year",
+    "months",
+    "dad",
+    "died",
+    "haven't"
+   ],
+   "top_theme": "Babies, death & loved ones",
+   "top_theme_share": 0.3333333333333333,
+   "within_pmi_by_year": {
+    "2018": 0.768,
+    "2019": 0.783,
+    "2020": 0.784,
+    "2021": 0.789
+   },
+   "change_2019_2020": 0.001,
+   "change_2018_2019": 0.016
+  },
+  {
+   "size": 49,
+   "hub_words": [
+    "weird",
+    "stuff",
+    "kinda",
+    "basically",
+    "guess",
+    "crazy",
+    "sorry",
+    "shit",
+    "irl",
+    "literally",
+    "dont",
+    "idk"
+   ],
+   "top_theme": "Music & sounds",
+   "top_theme_share": 0.2857142857142857,
+   "within_pmi_by_year": {
+    "2018": 0.851,
+    "2019": 0.773,
+    "2020": 0.781,
+    "2021": 0.804
+   },
+   "change_2019_2020": 0.008,
+   "change_2018_2019": -0.078
+  },
+  {
+   "size": 37,
+   "hub_words": [
+    "home",
+    "car",
+    "driving",
+    "street",
+    "road",
+    "town",
+    "drive",
+    "trip",
+    "cars",
+    "seat",
+    "bus",
+    "country"
+   ],
+   "top_theme": "Cars & travel",
+   "top_theme_share": 0.5405405405405406,
+   "within_pmi_by_year": {
+    "2018": 1.384,
+    "2019": 1.378,
+    "2020": 1.378,
+    "2021": 1.442
+   },
+   "change_2019_2020": 0.0,
+   "change_2018_2019": -0.006
+  }
+ ],
+ "strongest_new_links_2020": [
+  {
+   "pair": "walk + sick",
+   "pmi_change_2020_21_vs_2018_19": 0.534,
+   "pmi_change_18_19": 0.142
+  },
+  {
+   "pair": "door + lower",
+   "pmi_change_2020_21_vs_2018_19": 0.518,
+   "pmi_change_18_19": -0.022
+  },
+  {
+   "pair": "try + breath",
+   "pmi_change_2020_21_vs_2018_19": 0.516,
+   "pmi_change_18_19": -0.024
+  },
+  {
+   "pair": "notice + leaves",
+   "pmi_change_2020_21_vs_2018_19": 0.504,
+   "pmi_change_18_19": -0.351
+  },
+  {
+   "pair": "soon + spot",
+   "pmi_change_2020_21_vs_2018_19": 0.502,
+   "pmi_change_18_19": -0.087
+  },
+  {
+   "pair": "guy + led",
+   "pmi_change_2020_21_vs_2018_19": 0.498,
+   "pmi_change_18_19": 0.118
+  },
+  {
+   "pair": "situation + matter",
+   "pmi_change_2020_21_vs_2018_19": 0.483,
+   "pmi_change_18_19": -0.325
+  },
+  {
+   "pair": "use + word",
+   "pmi_change_2020_21_vs_2018_19": 0.478,
+   "pmi_change_18_19": -0.353
+  },
+  {
+   "pair": "began + lying",
+   "pmi_change_2020_21_vs_2018_19": 0.477,
+   "pmi_change_18_19": -0.093
+  },
+  {
+   "pair": "year + growing",
+   "pmi_change_2020_21_vs_2018_19": 0.476,
+   "pmi_change_18_19": -0.256
+  },
+  {
+   "pair": "leave + opening",
+   "pmi_change_2020_21_vs_2018_19": 0.474,
+   "pmi_change_18_19": 0.047
+  },
+  {
+   "pair": "walking + guns",
+   "pmi_change_2020_21_vs_2018_19": 0.471,
+   "pmi_change_18_19": 0.19
+  },
+  {
+   "pair": "pulled + great",
+   "pmi_change_2020_21_vs_2018_19": 0.471,
+   "pmi_change_18_19": 0.03
+  },
+  {
+   "pair": "that's + wet",
+   "pmi_change_2020_21_vs_2018_19": 0.468,
+   "pmi_change_18_19": -0.039
+  },
+  {
+   "pair": "sleeping + corner",
+   "pmi_change_2020_21_vs_2018_19": 0.467,
+   "pmi_change_18_19": 0.124
+  },
+  {
+   "pair": "right + swim",
+   "pmi_change_2020_21_vs_2018_19": 0.465,
+   "pmi_change_18_19": -0.305
+  },
+  {
+   "pair": "sitting + final",
+   "pmi_change_2020_21_vs_2018_19": 0.462,
+   "pmi_change_18_19": -0.122
+  },
+  {
+   "pair": "taking + ahead",
+   "pmi_change_2020_21_vs_2018_19": 0.461,
+   "pmi_change_18_19": -0.295
+  },
+  {
+   "pair": "window + smile",
+   "pmi_change_2020_21_vs_2018_19": 0.457,
+   "pmi_change_18_19": -0.135
+  },
+  {
+   "pair": "making + despite",
+   "pmi_change_2020_21_vs_2018_19": 0.456,
+   "pmi_change_18_19": 0.032
+  }
+ ]
+}

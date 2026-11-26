@@ -1,0 +1,106 @@
+{
+ "reps": [
+  {
+   "n1": 2328,
+   "n0": 780,
+   "HC+": 3.86,
+   "null_max": 9.65,
+   "perm_p": 0.1791,
+   "bonferroni_hits": 0,
+   "top_words": [
+    "experiences-",
+    "quarantine+",
+    "truly-",
+    "roll-",
+    "gun-",
+    "covid+",
+    "directly-",
+    "subconscious-"
+   ]
+  },
+  {
+   "n1": 2328,
+   "n0": 780,
+   "HC+": 5.88,
+   "null_max": 9.66,
+   "perm_p": 0.0547,
+   "bonferroni_hits": 0,
+   "top_words": [
+    "coming-",
+    "significant-",
+    "entity-",
+    "upside-",
+    "quarantine+",
+    "tall-",
+    "coronavirus+",
+    "recurring-"
+   ]
+  },
+  {
+   "n1": 2328,
+   "n0": 780,
+   "HC+": 2.83,
+   "null_max": 7.94,
+   "perm_p": 0.3781,
+   "bonferroni_hits": 0,
+   "top_words": [
+    "quarantine+",
+    "roll-",
+    "stare-",
+    "crowd-",
+    "covid+",
+    "summer-",
+    "damage-",
+    "handed-"
+   ]
+  },
+  {
+   "n1": 2328,
+   "n0": 780,
+   "HC+": 6.38,
+   "null_max": 10.26,
+   "perm_p": 0.0498,
+   "bonferroni_hits": 0,
+   "top_words": [
+    "quarantine+",
+    "roll-",
+    "esque-",
+    "pull-",
+    "covid+",
+    "visible-",
+    "gas-",
+    "missing-"
+   ]
+  },
+  {
+   "n1": 2328,
+   "n0": 780,
+   "HC+": 4.0,
+   "null_max": 9.44,
+   "perm_p": 0.1343,
+   "bonferroni_hits": 0,
+   "top_words": [
+    "roll-",
+    "exhausted-",
+    "lake-",
+    "earth-",
+    "covid+",
+    "quarantine+",
+    "grow-",
+    "entire-"
+   ]
+  }
+ ],
+ "summary": {
+  "covid_flair_at_placebo_sizes_HC": [
+   3.86,
+   5.88,
+   2.83,
+   6.38,
+   4.0
+  ],
+  "share_reps_perm_p<0.05": 0.2,
+  "flair_placebo_HC": 2.62,
+  "flair_placebo_perm_p": 0.48
+ }
+}

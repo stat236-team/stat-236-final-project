@@ -1,0 +1,326 @@
+{
+ "clean_posts": 313470,
+ "comparable_window_posts": 161920,
+ "motifs_share_2016_2023": {
+  "house / rooms": 0.3157,
+  "death / dying": 0.1489,
+  "school / exams": 0.1339,
+  "cars / driving": 0.1161,
+  "falling": 0.1099,
+  "work": 0.1014,
+  "water / ocean": 0.1013,
+  "god / religion": 0.08,
+  "dogs / cats": 0.0723,
+  "monsters / demons": 0.0681,
+  "recurring dream": 0.0671,
+  "guns / shooting": 0.066,
+  "lucid dreaming": 0.0653,
+  "being chased": 0.0563,
+  "sex": 0.0562,
+  "pregnancy / baby": 0.0419,
+  "flying": 0.041,
+  "aliens / space": 0.0273,
+  "apocalypse / end of world": 0.0265,
+  "ex-partner": 0.0265,
+  "sleep paralysis": 0.0237,
+  "teeth falling out": 0.0225,
+  "lost / late": 0.0197,
+  "wedding": 0.0185,
+  "spiders / insects": 0.0174,
+  "killing someone": 0.015,
+  "naked in public": 0.0146,
+  "premonition / deja vu": 0.0145,
+  "snakes": 0.0127,
+  "cheating": 0.012,
+  "celebrity": 0.009,
+  "dream inside dream": 0.008
+ },
+ "motifs_seasonal_peak": {
+  "teeth falling out": [
+   5,
+   1.09
+  ],
+  "falling": [
+   3,
+   1.03
+  ],
+  "flying": [
+   7,
+   1.11
+  ],
+  "being chased": [
+   8,
+   1.05
+  ],
+  "death / dying": [
+   7,
+   1.04
+  ],
+  "killing someone": [
+   7,
+   1.06
+  ],
+  "guns / shooting": [
+   7,
+   1.09
+  ],
+  "ex-partner": [
+   2,
+   1.11
+  ],
+  "cheating": [
+   7,
+   1.13
+  ],
+  "pregnancy / baby": [
+   9,
+   1.13
+  ],
+  "wedding": [
+   7,
+   1.17
+  ],
+  "sex": [
+   3,
+   1.07
+  ],
+  "school / exams": [
+   6,
+   1.05
+  ],
+  "work": [
+   7,
+   1.07
+  ],
+  "house / rooms": [
+   6,
+   1.02
+  ],
+  "water / ocean": [
+   8,
+   1.03
+  ],
+  "cars / driving": [
+   9,
+   1.04
+  ],
+  "lost / late": [
+   4,
+   1.13
+  ],
+  "naked in public": [
+   4,
+   1.12
+  ],
+  "snakes": [
+   5,
+   1.14
+  ],
+  "spiders / insects": [
+   11,
+   1.1
+  ],
+  "dogs / cats": [
+   4,
+   1.07
+  ],
+  "monsters / demons": [
+   11,
+   1.04
+  ],
+  "god / religion": [
+   7,
+   1.05
+  ],
+  "apocalypse / end of world": [
+   7,
+   1.13
+  ],
+  "aliens / space": [
+   7,
+   1.08
+  ],
+  "celebrity": [
+   8,
+   1.1
+  ],
+  "sleep paralysis": [
+   3,
+   1.12
+  ],
+  "lucid dreaming": [
+   6,
+   1.08
+  ],
+  "recurring dream": [
+   5,
+   1.08
+  ],
+  "dream inside dream": [
+   7,
+   1.19
+  ],
+  "premonition / deja vu": [
+   10,
+   1.1
+  ]
+ },
+ "motif_pairs_highest_lift": {
+  "guns / shooting + killing someone": 6.44,
+  "cheating + ex-partner": 6.25,
+  "dream inside dream + sleep paralysis": 6.24,
+  "cheating + wedding": 5.3,
+  "cheating + sex": 4.49,
+  "naked in public + sex": 4.35,
+  "dream inside dream + lucid dreaming": 3.89,
+  "ex-partner + wedding": 3.69,
+  "lucid dreaming + sleep paralysis": 3.55,
+  "snakes + spiders / insects": 3.36,
+  "aliens / space + flying": 3.33,
+  "aliens / space + apocalypse / end of world": 3.29
+ },
+ "motifs_per_post": {
+  "0": 0.215,
+  "1": 0.275,
+  "2": 0.214,
+  "3": 0.138,
+  "4": 0.077,
+  "5": 0.041
+ },
+ "people_share_2016_2023": {
+  "friend": 0.1022,
+  "mother": 0.0951,
+  "partner": 0.0708,
+  "father": 0.0596,
+  "sibling": 0.0578,
+  "grandparent": 0.0296,
+  "ex": 0.0241,
+  "deceased person": 0.0225,
+  "crush": 0.019,
+  "stranger": 0.0119
+ },
+ "people_seasonal_peak": {
+  "mother": [
+   1,
+   1.07
+  ],
+  "father": [
+   7,
+   1.09
+  ],
+  "sibling": [
+   8,
+   1.05
+  ],
+  "grandparent": [
+   7,
+   1.09
+  ],
+  "partner": [
+   3,
+   1.05
+  ],
+  "ex": [
+   4,
+   1.11
+  ],
+  "friend": [
+   7,
+   1.07
+  ],
+  "crush": [
+   9,
+   1.07
+  ],
+  "stranger": [
+   7,
+   1.27
+  ],
+  "deceased person": [
+   4,
+   1.09
+  ]
+ },
+ "tone_share_2016_2023": {
+  "'weird' / 'strange'": 0.2864,
+  "fear words": 0.2286,
+  "positive words": 0.1904,
+  "sad words": 0.1234,
+  "'nightmare' named": 0.1113,
+  "woke up crying / sweating": 0.0099
+ },
+ "tone_seasonal_peak": {
+  "fear words": [
+   3,
+   1.04
+  ],
+  "positive words": [
+   1,
+   1.02
+  ],
+  "sad words": [
+   9,
+   1.05
+  ],
+  "woke up crying / sweating": [
+   11,
+   1.11
+  ],
+  "'nightmare' named": [
+   1,
+   1.05
+  ],
+  "'weird' / 'strange'": [
+   7,
+   1.04
+  ]
+ },
+ "posts_by_hour_utc": {
+  "0": 0.0373,
+  "1": 0.0376,
+  "2": 0.0387,
+  "3": 0.0391,
+  "4": 0.04,
+  "5": 0.0385,
+  "6": 0.0367,
+  "7": 0.0356,
+  "8": 0.0328,
+  "9": 0.0327,
+  "10": 0.0355,
+  "11": 0.0385,
+  "12": 0.0444,
+  "13": 0.0499,
+  "14": 0.0531,
+  "15": 0.054,
+  "16": 0.0529,
+  "17": 0.0506,
+  "18": 0.0468,
+  "19": 0.0446,
+  "20": 0.0432,
+  "21": 0.0412,
+  "22": 0.0393,
+  "23": 0.0372
+ },
+ "posts_by_weekday": {
+  "Monday": 0.1468,
+  "Thursday": 0.1452,
+  "Wednesday": 0.1446,
+  "Tuesday": 0.1445,
+  "Sunday": 0.1428,
+  "Friday": 0.1389,
+  "Saturday": 0.1372
+ },
+ "words_quantiles": {
+  "0.1": 57,
+  "0.25": 94,
+  "0.5": 168,
+  "0.75": 296,
+  "0.9": 495
+ },
+ "authors_comparable": 113086,
+ "posts_per_author": {
+  "1": 0.835,
+  "2-5": 0.15,
+  "6+": 0.015
+ }
+}
