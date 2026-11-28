@@ -391,6 +391,11 @@ def web():
                                 .median().round(2).reset_index().rename(columns={"HC": "HC_plus", "maxz": "largest_single_word_z"}).to_dict("records")},
         "power_grid": pw["grid"],
     }
+    ai_m = os.path.join(OUT, "ai_markers_monthly.csv")
+    if os.path.exists(ai_m):
+        M = pd.read_csv(ai_m, index_col=0)
+        panel["ai_markers_monthly"] = {"month": M.index.tolist(), **{k: M[k].round(4).tolist() for k in ["em_dash", "genuinely", "double_hyphen"]}}
+        panel["ai_markers_note"] = "Share of posts with an em dash / 'genuinely' / typed '--' (length-adjusted). ChatGPT released 2022-11-30."
     save("web_covid_panel.json", panel)
 
 
@@ -429,6 +434,8 @@ def control(sub="vent", n_common=2500):
         for lbl, keepw in [("all words", None), ("pandemic words removed", pan)]:
             ev = [pair_stats(c, X, bins, *COVID, n1=n_common, n0=n_common, rng=rng, keepw=keepw) for _ in range(10)]
             ref = [pair_stats(c, X, bins, x, y, n1=n_common, n0=n_common, rng=rng, keepw=keepw) for x, y in pl]
+            res[lbl + " (placebo values)"] = {"HC": [round(r[0], 2) for r in ref], "HC_en": [round(r[1], 2) for r in ref],
+                                              "maxz": [round(r[4], 2) for r in ref]}
             res[lbl] = {"covid_HC_median": round(float(np.median([e[0] for e in ev])), 2),
                         "covid_HC_en_median": round(float(np.median([e[1] for e in ev])), 2),
                         "covid_maxz_median": round(float(np.median([e[4] for e in ev])), 2),
@@ -472,7 +479,8 @@ def figure():
     rb = pd.read_csv(os.path.join(OUT, "act3_recent_placebos.csv")).groupby("start")[["HC", "maxz"]].median()
     rec = json.load(open(os.path.join(OUT, "act3_recent_placebos.json")))
     ctl = json.load(open(os.path.join(OUT, "act3_control_vent.json")))
-    fig, ax = plt.subplots(1, 3, figsize=(11.5, 3.5), gridspec_kw={"width_ratios": [1.35, 1, 1.15]})
+    fig, axs = plt.subplots(2, 2, figsize=(10.5, 6.6))
+    ax = axs.ravel()
 
     # (a) share of posts naming the pandemic
     m = pd.to_datetime(pd.Series(web["monthly"]["month"]) + "-01")
@@ -525,7 +533,28 @@ def figure():
     c.set_ylim(0, 3.6)
     c.legend(frameon=False, fontsize=7.5, loc="upper right")
     c.grid(axis="y", color=GRID, lw=0.8); c.set_axisbelow(True)
-    c.set_title("c  Waking life changed, dreams didn't", loc="left", fontsize=9, color=INK)
+    c.set_title("c  A non-dream community shifted more broadly", loc="left", fontsize=9, color=INK)
+    # (d) the largest shift in dream writing: AI-style punctuation and words
+    d = ax[3]
+    M = pd.read_csv(os.path.join(OUT, "ai_markers_monthly.csv"), index_col=0)
+    xm = pd.to_datetime(pd.Series(M.index) + "-01")
+    sm = M.rolling(3, center=True, min_periods=1).mean() * 100
+    d.axvspan(pd.Timestamp("2023-07-01"), xm.iloc[-1], color=GRID, alpha=0.6, lw=0)
+    d.axvline(pd.Timestamp("2022-11-30"), color=INK, lw=1, ls=(0, (3, 2)))
+    d.text(pd.Timestamp("2022-10-15"), 6.7, "ChatGPT\nreleased", fontsize=7, color=INK, va="top", ha="right")
+    d.plot(xm, sm.em_dash.values, color=DREAMS, lw=2)
+    d.plot(xm, sm.genuinely.values, color=INK, lw=1.6)
+    d.plot(xm, sm.double_hyphen.values, color=GREY, lw=1.5)
+    d.text(xm.iloc[-1], sm.em_dash.values[-1] + 0.4, " em dash", color=INK, fontsize=7.5, va="center")
+    d.text(xm.iloc[-1], sm.genuinely.values[-1] - 0.4, " 'genuinely'", color=INK, fontsize=7.5, va="center")
+    d.text(xm.iloc[-1], sm.double_hyphen.values[-1] + 0.25, " '--'", color=MUTED, fontsize=7.5, va="center")
+    ai = json.load(open(os.path.join(OUT, "ai_markers.json")))
+    zz = ai["z_at_covid_sample_size"]["Mar-Jun 2025 vs 2024"]["em_dash_z"]
+    d.text(pd.Timestamp("2016-03-01"), 6.5, f"em dash 2025 vs 2024: z = {zz}\n(COVID's largest word: z = {cz})", fontsize=7.5, color=INK, va="top")
+    d.set_ylabel("% of posts (length-adjusted)")
+    d.set_ylim(0, 7)
+    d.grid(axis="y", color=GRID, lw=0.8); d.set_axisbelow(True)
+    d.set_title("d  The biggest shift in dream writing: AI-style text", loc="left", fontsize=9, color=INK)
     plt.tight_layout()
     path = os.path.join(OUT, "fig_act3_main.png")
     plt.savefig(path, dpi=200, facecolor="white")
@@ -626,9 +655,194 @@ def tables():
            f"{pc['effective_n_placebos']:.0f} independent placebos. After removing K drift directions estimated from them, the held-out residual variance is "
            + ", ".join(f"{v['variance_inflation']}× (K={k.split('=')[1]})" for k, v in pc["by_K"].items())
            + " the model's estimate, which inflates HC for every held-out comparison."]
+    cx_path = os.path.join(OUT, "act3_context_vs_dream.json")
+    if os.path.exists(cx_path):
+        cx = json.load(open(cx_path))
+        md += ["", "## A3.7 Pandemic words: waking-life context or dream content?", "",
+               f"Posts from {cx['window']} that use a pandemic word: {cx['posts_with_pandemic_word']:,} ({cx['share_of_all_posts']:.1%} of clean posts).", "",
+               "| Classified as | Share |", "|---|---|",
+               f"| Waking-life context only | {cx['share_context_only']:.0%} |", f"| Inside the dream only | {cx['share_inside_dream_only']:.0%} |",
+               f"| Both | {cx['share_both']:.0%} |", f"| Neither pattern (ambiguous) | {cx['share_neither_pattern']:.0%} |", "",
+               cx["note"]]
+    ai_path = os.path.join(OUT, "ai_markers.json")
+    if os.path.exists(ai_path):
+        ai = json.load(open(ai_path))
+        per = ai["periods"]
+        keys = ["em_dash", "genuinely", "incredibly", "unsettling", "lingering", "double_hyphen", "spaced_hyphen", "curly_apostrophe", "slang_lol_idk"]
+        md += ["", "## A3.8 AI-writing markers", "",
+               "Share of posts containing each marker (one post per author per month, length-adjusted). The ratio compares 2025–26 with the "
+               "pre-ChatGPT baseline (Jul 2021 – Nov 2022, Period A).", "",
+               "| Marker | " + " | ".join(per.keys()) + " | Ratio |", "|---|" + "---|" * (len(per) + 1)]
+        for k in keys:
+            md.append(f"| {k} | " + " | ".join(f"{v[k]:.2%}" for v in per.values()) + f" | {ai['ratio_late_to_pre'][k]}× |")
+        co = ai["late_cooccurrence_with_em_dash"]
+        md += ["", f"First month the em-dash share exceeded twice its pre-ChatGPT maximum: {ai['first_month_em_dash_above_2x_pre_max']}. "
+               f"Em-dash posts in 2025–26: {ai['em_dash_posts_2025_26']:,} from {ai['em_dash_distinct_authors_2025_26']:,} authors "
+               f"(top 10 authors: {ai['em_dash_top10_author_share']:.1%}). Excess share over baseline: {ai['em_dash_excess_share_2025_26']:.1%} of posts.", "",
+               "In 2025–26, share in em-dash posts vs. other posts: " + "; ".join(f"{k} {v['in_em_dash_posts']:.1%} vs. {v['in_other_posts']:.1%} ({v['ratio']}×)" for k, v in co.items()) + ".", "",
+               "Length-standardized z at COVID's sample size (5 draws, median): " + "; ".join(f"{k}: em dash {v['em_dash_z']}, genuinely {v['genuinely_z']}" for k, v in ai["z_at_covid_sample_size"].items())
+               + f". COVID onset's largest word z at the same size: {ai['covid_onset_largest_word_z_same_size']}.", "", ai["reading"]]
     path = os.path.join(A.ROOT, "report", "A_act3_tables.md")
     open(path, "w").write("\n".join(md) + "\n")
     print("wrote", path)
+
+
+# --------------------------------------------------------------------------------------
+def context():
+    """Do pandemic words appear as waking-life CONTEXT ("since quarantine I've had weird dreams")
+    or INSIDE the dream ("I dreamt I was in quarantine")? Sentence-level pattern heuristic on posts
+    from Mar 2020 - Jun 2021 that use a pandemic word. Aggregate shares only; no text is written."""
+    import re
+    c = A.load_clean()
+    c = c[(c.date >= pd.Timestamp("2020-03-01", tz="UTC")) & (c.date < pd.Timestamp("2021-07-01", tz="UTC"))]
+    PAN = r"(?:covid\w*|coronavirus|corona|pandemic|quarantin\w*|lockdowns?|virus|social distancing|masks?|vaccin\w*)"
+    pan = re.compile(rf"\b{PAN}\b")
+    ctx = re.compile(rf"\b(?:since|during|because of|due to|thanks to|with (?:the|all the|this)|in (?:this|the)|ever since|throughout|amid)\b[^.!?]{{0,25}}\b{PAN}\b"
+                     rf"|\b{PAN}\b[^.!?]{{0,40}}\b(?:started|began|hit|has been|have been|is making|made me|i've been|i have been)\b"
+                     rf"|\b(?:lately|recently|these days|this year|nowadays)\b[^.!?]{{0,60}}\b{PAN}\b")
+    inside = re.compile(rf"\b(?:dream(?:t|ed)?|nightmare)\b[^.!?]{{0,25}}\b(?:about|that|of|where|in which)\b[^.!?]{{0,80}}\b{PAN}\b"
+                        rf"|\bin (?:my|the|this) (?:dream|nightmare)\b[^.!?]{{0,80}}\b{PAN}\b"
+                        rf"|\b{PAN}\b[^.!?]{{0,60}}\bin (?:my|the|this) (?:dream|nightmare)\b"
+                        rf"|\b(?:i was|we were|there was|everyone was|people were)\b[^.!?]{{0,40}}\b(?:wearing (?:a |face )?masks?|in (?:a )?quarantine|infected|sick with)\b")
+    sents = c.low.str.split(r"(?<=[.!?])\s+")
+    rows = []
+    for post in sents:
+        ss = [x for x in post if pan.search(x)]
+        if not ss:
+            continue
+        has_ctx = any(ctx.search(x) for x in ss)
+        has_in = any(inside.search(x) for x in ss)
+        rows.append((has_ctx, has_in, len(ss)))
+    R = pd.DataFrame(rows, columns=["context", "inside", "n_sent"])
+    out = {"window": "2020-03 .. 2021-06", "posts_with_pandemic_word": int(len(R)),
+           "share_of_all_posts": round(len(R) / len(c), 4),
+           "share_context_only": round(float((R.context & ~R.inside).mean()), 3),
+           "share_inside_dream_only": round(float((R.inside & ~R.context).mean()), 3),
+           "share_both": round(float((R.context & R.inside).mean()), 3),
+           "share_neither_pattern": round(float((~R.context & ~R.inside).mean()), 3),
+           "note": ("Heuristic sentence patterns, not validated by hand: 'context' = since/during/because of/lately + pandemic word, "
+                    "or pandemic word + started/has been; 'inside' = dreamt about/that ... pandemic word, 'in my dream' near it, or "
+                    "'I was / we were' + wearing masks / in quarantine / infected. 'Neither' is the largest group and is ambiguous.")}
+    save("act3_context_vs_dream.json", out)
+    print(json.dumps(out, indent=1))
+
+
+# --------------------------------------------------------------------------------------
+def ai_markers():
+    """Has AI writing assistance reached dream reports? Track markers of AI-polished text
+    (em dash, 'genuinely', other intensifiers) by month 2016-2026, one post per author per
+    month, length-adjusted. Checks: keyboard autocorrect (does '--' fall as the em dash rises?),
+    concentration in few authors, post length, and young-speech slang as an alternative.
+    Estimates the excess share of posts with an em dash over the pre-ChatGPT baseline.
+    Aggregates only."""
+    c = A.load_clean().copy()
+    rng = np.random.default_rng(A.SEED)
+    c["_r"] = rng.random(len(c))
+    c = c[c.author.isna() | ~c.sort_values("_r").duplicated(["author", "month"]).reindex(c.index)].copy()
+    raw = c.title + " " + c.selftext
+    marks = {"em_dash": raw.str.contains("\u2014"),
+             "double_hyphen": raw.str.contains(r"\w ?-- ?\w"),
+             "spaced_hyphen": raw.str.contains(r"\w - \w"),
+             "genuinely": c.low.str.contains(r"\bgenuinely\b"),
+             "incredibly": c.low.str.contains(r"\bincredibly\b"),
+             "completely": c.low.str.contains(r"\bcompletely\b"),
+             "unsettling": c.low.str.contains(r"\bunsettl"),
+             "lingering": c.low.str.contains(r"\blinger"),
+             "slang_lol_idk": c.low.str.contains(r"\b(?:lol|idk|lmao|ngl|tbh)\b"),
+             "curly_apostrophe": raw.str.contains("\u2019")}
+    F = pd.DataFrame(marks)
+    # length adjustment: reweight every month to the pooled distribution of post length (10 bins)
+    F["_b"] = pd.qcut(c.n_words, 10, labels=False, duplicates="drop").to_numpy()
+    F["_m"] = c.month.to_numpy()
+    w = F._b.value_counts(normalize=True).sort_index()
+    cell = F.groupby(["_m", "_b"]).mean()
+    adj = {m: cell.loc[m].reindex(w.index).fillna(0).mul(w, axis=0).sum() for m in sorted(F._m.unique())}
+    M = pd.DataFrame(adj).T[list(marks)]
+    M.round(4).to_csv(os.path.join(OUT, "ai_markers_monthly.csv"))
+    per = lambda a, b: M.loc[(M.index >= a) & (M.index <= b)].mean()
+    base = per("2021-07", "2022-11")      # pre-ChatGPT, within Period A
+    late = per("2025-01", "2026-09")
+    out = {"posts": int(len(c)), "periods": {"pre_ChatGPT_2021-07..2022-11": base.round(4).to_dict(),
+                                             "2023-01..2023-06 (Period A, after launch)": per("2023-01", "2023-06").round(4).to_dict(),
+                                             "2024-01..2024-06": per("2024-01", "2024-06").round(4).to_dict(),
+                                             "2024-07..2024-12": per("2024-07", "2024-12").round(4).to_dict(),
+                                             "2025-01..2026-09": late.round(4).to_dict()},
+           "ratio_late_to_pre": (late / base).round(2).to_dict()}
+    # first month the em dash share exceeds 2x the highest pre-ChatGPT month
+    pre_max = M.loc[M.index <= "2022-11", "em_dash"].max()
+    above = M.index[(M.index > "2022-11") & (M.em_dash > 2 * pre_max)]
+    out["em_dash_pre_ChatGPT_max_month"] = round(float(pre_max), 4)
+    out["first_month_em_dash_above_2x_pre_max"] = str(above[0]) if len(above) else None
+    # concentration: how many distinct authors use em dashes in 2025-26, and the top-10 share
+    late_mask = (c.month >= "2025-01").to_numpy() & marks["em_dash"].to_numpy()
+    au = c.loc[late_mask, "author"].value_counts()
+    out["em_dash_posts_2025_26"] = int(late_mask.sum())
+    out["em_dash_distinct_authors_2025_26"] = int(au.size)
+    out["em_dash_top10_author_share"] = round(float(au.head(10).sum() / max(au.sum(), 1)), 4)
+    # co-occurrence: are AI-style intensifiers more common in em-dash posts (late period)?
+    L = c.month >= "2025-01"
+    co = {}
+    for k in ["genuinely", "incredibly", "unsettling", "lingering", "slang_lol_idk"]:
+        a_ = marks[k][L & marks["em_dash"]].mean()
+        b_ = marks[k][L & ~marks["em_dash"]].mean()
+        co[k] = {"in_em_dash_posts": round(float(a_), 4), "in_other_posts": round(float(b_), 4), "ratio": round(float(a_ / b_), 2)}
+    out["late_cooccurrence_with_em_dash"] = co
+    ex = float(late["em_dash"] - base["em_dash"])
+    out["em_dash_excess_share_2025_26"] = round(ex, 4)
+    out["reading"] = ("Excess share = rise in the share of posts with an em dash over the pre-ChatGPT baseline, a lower bound on "
+                      "the share of posts touched by AI writing tools if every such post contains an em dash; if only a third of AI-polished "
+                      "posts do, the share is about three times larger. Not proof of AI use for any single post.")
+    # (1) put the AI shift on COVID's scale: length-standardized z for em dash and 'genuinely',
+    #     year-pairs within Period B at exactly COVID's sample sizes (5 draws), vs. COVID's largest word z
+    rec = json.load(open(os.path.join(OUT, "act3_recent_placebos.json")))
+    n1, n0 = rec["covid_natural_size"]["sizes"]
+    Xm = sp.csr_matrix(np.column_stack([marks["em_dash"].to_numpy(), marks["genuinely"].to_numpy()]).astype(np.float32))
+    bins = F["_b"].to_numpy()
+    cc = c.reset_index(drop=True)
+    zs = {}
+    for s0, b0 in [("2025-03", "2024-03"), ("2026-03", "2025-03"), ("2026-03", "2024-03")]:
+        vals = []
+        for _ in range(5):
+            i1 = np.flatnonzero(cc.month.isin(A.window(s0)).to_numpy())
+            i0 = np.flatnonzero(cc.month.isin(A.window(b0)).to_numpy())
+            i1 = rng.choice(i1, min(n1, len(i1)), replace=False)
+            i0 = rng.choice(i0, min(n0, len(i0)), replace=False)
+            idx = np.r_[i1, i0]
+            months, mi, C, N = A.cell_counts(cc.iloc[idx].reset_index(drop=True), Xm[idx], bins[idx])
+            vals.append(A.zscores(C, N, mi, A.window(s0), A.window(b0))[0])
+        v = np.median(np.array(vals), 0)
+        zs[f"Mar-Jun {s0[:4]} vs {b0[:4]}"] = {"em_dash_z": round(float(v[0]), 1), "genuinely_z": round(float(v[1]), 1)}
+    out["z_at_covid_sample_size"] = zs
+    out["covid_onset_largest_word_z_same_size"] = rec["b_recent_placebos_at_covid_size"]["largest_single_word_z"]["covid"]
+    save("ai_markers.json", out)
+    print(json.dumps({k: out[k] for k in ["z_at_covid_sample_size", "covid_onset_largest_word_z_same_size"]}, indent=1))
+    # figure
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    INK, MUTED, GRID = "#1b1d1c", "#686b66", "#e4e2dc"
+    fig, ax = plt.subplots(figsize=(6.8, 3.2))
+    x = pd.to_datetime(pd.Series(M.index) + "-01")
+    sm = M.rolling(3, center=True, min_periods=1).mean() * 100
+    ax.axvspan(pd.Timestamp("2023-07-01"), x.iloc[-1], color=GRID, alpha=0.5, lw=0)
+    ax.axvline(pd.Timestamp("2022-11-30"), color=INK, lw=1, ls=(0, (3, 2)))
+    ax.text(pd.Timestamp("2022-10-15"), 6.7, "ChatGPT\nreleased", fontsize=7.5, color=INK, va="top", ha="right")
+    ax.plot(x, sm.em_dash.values, color="#7b61e8", lw=2)
+    ax.plot(x, sm.genuinely.values, color="#e0573f", lw=2)
+    ax.plot(x, sm.double_hyphen.values, color="#a3a39e", lw=1.5)
+    ax.text(x.iloc[-1], sm.em_dash.values[-1] + 0.35, "  em dash \u2014", color=INK, fontsize=7.5, va="center")
+    ax.text(x.iloc[-1], sm.genuinely.values[-1] - 0.35, "  'genuinely'", color=INK, fontsize=7.5, va="center")
+    ax.text(pd.Timestamp("2023-08-01"), 6.7, "archive change\n(Period B)", fontsize=7, color=MUTED, va="top")
+    ax.text(x.iloc[-1], sm.double_hyphen.values[-1], "  '--'", color=MUTED, fontsize=7.5, va="center")
+    ax.set_ylabel("% of posts (length-adjusted)")
+    ax.set_ylim(0, 7)
+    ax.grid(axis="y", color=GRID, lw=0.8); ax.set_axisbelow(True)
+    for side in ["top", "right"]:
+        ax.spines[side].set_visible(False)
+    ax.set_title("AI-writing markers in r/Dreams posts", loc="left", fontsize=9, color=INK)
+    plt.tight_layout()
+    plt.savefig(os.path.join(OUT, "fig_ai_markers.png"), dpi=200, facecolor="white")
+    plt.close()
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "pcdiag"

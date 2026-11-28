@@ -1,0 +1,10 @@
+{
+ "window": "2020-03 .. 2021-06",
+ "posts_with_pandemic_word": 2035,
+ "share_of_all_posts": 0.0466,
+ "share_context_only": 0.304,
+ "share_inside_dream_only": 0.091,
+ "share_both": 0.036,
+ "share_neither_pattern": 0.568,
+ "note": "Heuristic sentence patterns, not validated by hand: 'context' = since/during/because of/lately + pandemic word, or pandemic word + started/has been; 'inside' = dreamt about/that ... pandemic word, 'in my dream' near it, or 'I was / we were' + wearing masks / in quarantine / infected. 'Neither' is the largest group and is ambiguous."
+}

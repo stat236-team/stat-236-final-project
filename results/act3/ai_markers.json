@@ -1,0 +1,126 @@
+{
+ "posts": 279374,
+ "periods": {
+  "pre_ChatGPT_2021-07..2022-11": {
+   "em_dash": 0.0079,
+   "double_hyphen": 0.0038,
+   "spaced_hyphen": 0.0422,
+   "genuinely": 0.0122,
+   "incredibly": 0.0174,
+   "completely": 0.0663,
+   "unsettling": 0.01,
+   "lingering": 0.0043,
+   "slang_lol_idk": 0.1018,
+   "curly_apostrophe": 0.3807
+  },
+  "2023-01..2023-06 (Period A, after launch)": {
+   "em_dash": 0.01,
+   "double_hyphen": 0.0043,
+   "spaced_hyphen": 0.0452,
+   "genuinely": 0.0107,
+   "incredibly": 0.0181,
+   "completely": 0.0618,
+   "unsettling": 0.0112,
+   "lingering": 0.0044,
+   "slang_lol_idk": 0.0992,
+   "curly_apostrophe": 0.3882
+  },
+  "2024-01..2024-06": {
+   "em_dash": 0.0123,
+   "double_hyphen": 0.003,
+   "spaced_hyphen": 0.0414,
+   "genuinely": 0.0176,
+   "incredibly": 0.0164,
+   "completely": 0.0651,
+   "unsettling": 0.0125,
+   "lingering": 0.005,
+   "slang_lol_idk": 0.119,
+   "curly_apostrophe": 0.4353
+  },
+  "2024-07..2024-12": {
+   "em_dash": 0.0243,
+   "double_hyphen": 0.0039,
+   "spaced_hyphen": 0.0427,
+   "genuinely": 0.0182,
+   "incredibly": 0.017,
+   "completely": 0.0649,
+   "unsettling": 0.0141,
+   "lingering": 0.0075,
+   "slang_lol_idk": 0.1199,
+   "curly_apostrophe": 0.4257
+  },
+  "2025-01..2026-09": {
+   "em_dash": 0.0505,
+   "double_hyphen": 0.0033,
+   "spaced_hyphen": 0.0444,
+   "genuinely": 0.0301,
+   "incredibly": 0.0222,
+   "completely": 0.0816,
+   "unsettling": 0.017,
+   "lingering": 0.0072,
+   "slang_lol_idk": 0.1145,
+   "curly_apostrophe": 0.4287
+  }
+ },
+ "ratio_late_to_pre": {
+  "em_dash": 6.39,
+  "double_hyphen": 0.88,
+  "spaced_hyphen": 1.05,
+  "genuinely": 2.46,
+  "incredibly": 1.27,
+  "completely": 1.23,
+  "unsettling": 1.7,
+  "lingering": 1.69,
+  "slang_lol_idk": 1.12,
+  "curly_apostrophe": 1.13
+ },
+ "em_dash_pre_ChatGPT_max_month": 0.0125,
+ "first_month_em_dash_above_2x_pre_max": "2024-11",
+ "em_dash_posts_2025_26": 3798,
+ "em_dash_distinct_authors_2025_26": 3631,
+ "em_dash_top10_author_share": 0.0111,
+ "late_cooccurrence_with_em_dash": {
+  "genuinely": {
+   "in_em_dash_posts": 0.0729,
+   "in_other_posts": 0.0278,
+   "ratio": 2.63
+  },
+  "incredibly": {
+   "in_em_dash_posts": 0.0664,
+   "in_other_posts": 0.02,
+   "ratio": 3.33
+  },
+  "unsettling": {
+   "in_em_dash_posts": 0.0656,
+   "in_other_posts": 0.0147,
+   "ratio": 4.47
+  },
+  "lingering": {
+   "in_em_dash_posts": 0.0279,
+   "in_other_posts": 0.0062,
+   "ratio": 4.48
+  },
+  "slang_lol_idk": {
+   "in_em_dash_posts": 0.0677,
+   "in_other_posts": 0.118,
+   "ratio": 0.57
+  }
+ },
+ "em_dash_excess_share_2025_26": 0.0426,
+ "reading": "Excess share = rise in the share of posts with an em dash over the pre-ChatGPT baseline, a lower bound on the share of posts touched by AI writing tools if every such post contains an em dash; if only a third of AI-polished posts do, the share is about three times larger. Not proof of AI use for any single post.",
+ "z_at_covid_sample_size": {
+  "Mar-Jun 2025 vs 2024": {
+   "em_dash_z": 16.2,
+   "genuinely_z": 2.4
+  },
+  "Mar-Jun 2026 vs 2025": {
+   "em_dash_z": -1.6,
+   "genuinely_z": 5.4
+  },
+  "Mar-Jun 2026 vs 2024": {
+   "em_dash_z": 14.4,
+   "genuinely_z": 7.4
+  }
+ },
+ "covid_onset_largest_word_z_same_size": 10.5
+}

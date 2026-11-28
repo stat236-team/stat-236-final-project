@@ -118,3 +118,40 @@ Correlation of the two subreddits' word z-scores (pandemic words removed): 0.093
 ## A3.6 Why the PC-adjusted HC was not used
 
 The 35 pre-COVID placebo windows overlap (neighbor correlation 0.752), so they act like about 10 independent placebos. After removing K drift directions estimated from them, the held-out residual variance is 1.33× (K=1), 1.47× (K=3), 1.94× (K=5) the model's estimate, which inflates HC for every held-out comparison.
+
+## A3.7 Pandemic words: waking-life context or dream content?
+
+Posts from 2020-03 .. 2021-06 that use a pandemic word: 2,035 (4.7% of clean posts).
+
+| Classified as | Share |
+|---|---|
+| Waking-life context only | 30% |
+| Inside the dream only | 9% |
+| Both | 4% |
+| Neither pattern (ambiguous) | 57% |
+
+Heuristic sentence patterns, not validated by hand: 'context' = since/during/because of/lately + pandemic word, or pandemic word + started/has been; 'inside' = dreamt about/that ... pandemic word, 'in my dream' near it, or 'I was / we were' + wearing masks / in quarantine / infected. 'Neither' is the largest group and is ambiguous.
+
+## A3.8 AI-writing markers
+
+Share of posts containing each marker (one post per author per month, length-adjusted). The ratio compares 2025–26 with the pre-ChatGPT baseline (Jul 2021 – Nov 2022, Period A).
+
+| Marker | pre_ChatGPT_2021-07..2022-11 | 2023-01..2023-06 (Period A, after launch) | 2024-01..2024-06 | 2024-07..2024-12 | 2025-01..2026-09 | Ratio |
+|---|---|---|---|---|---|---|
+| em_dash | 0.79% | 1.00% | 1.23% | 2.43% | 5.05% | 6.39× |
+| genuinely | 1.22% | 1.07% | 1.76% | 1.82% | 3.01% | 2.46× |
+| incredibly | 1.74% | 1.81% | 1.64% | 1.70% | 2.22% | 1.27× |
+| unsettling | 1.00% | 1.12% | 1.25% | 1.41% | 1.70% | 1.7× |
+| lingering | 0.43% | 0.44% | 0.50% | 0.75% | 0.72% | 1.69× |
+| double_hyphen | 0.38% | 0.43% | 0.30% | 0.39% | 0.33% | 0.88× |
+| spaced_hyphen | 4.22% | 4.52% | 4.14% | 4.27% | 4.44% | 1.05× |
+| curly_apostrophe | 38.07% | 38.82% | 43.53% | 42.57% | 42.87% | 1.13× |
+| slang_lol_idk | 10.18% | 9.92% | 11.90% | 11.99% | 11.45% | 1.12× |
+
+First month the em-dash share exceeded twice its pre-ChatGPT maximum: 2024-11. Em-dash posts in 2025–26: 3,798 from 3,631 authors (top 10 authors: 1.1%). Excess share over baseline: 4.3% of posts.
+
+In 2025–26, share in em-dash posts vs. other posts: genuinely 7.3% vs. 2.8% (2.63×); incredibly 6.6% vs. 2.0% (3.33×); unsettling 6.6% vs. 1.5% (4.47×); lingering 2.8% vs. 0.6% (4.48×); slang_lol_idk 6.8% vs. 11.8% (0.57×).
+
+Length-standardized z at COVID's sample size (5 draws, median): Mar-Jun 2025 vs 2024: em dash 16.2, genuinely 2.4; Mar-Jun 2026 vs 2025: em dash -1.6, genuinely 5.4; Mar-Jun 2026 vs 2024: em dash 14.4, genuinely 7.4. COVID onset's largest word z at the same size: 10.5.
+
+Excess share = rise in the share of posts with an em dash over the pre-ChatGPT baseline, a lower bound on the share of posts touched by AI writing tools if every such post contains an em dash; if only a third of AI-polished posts do, the share is about three times larger. Not proof of AI use for any single post.

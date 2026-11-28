@@ -1,12 +1,16 @@
 # What's in a dream? Structure and change in 100,000 r/Dreams reports, and what a published claim misses (STAT 236 final project)
 
-We study about 100,000 public dream reports from Reddit's r/Dreams (2016–2026) with STAT 236 methods. The project is one story in **three acts**:
+We study about 300,000 public dream reports from Reddit's r/Dreams (2016–2026) with STAT 236 methods.
+
+> **Key message: dream reports are strikingly stable; the way people write them is not.** The pandemic entered dream posts by name, the language of dreams barely moved beyond that, and the decade's biggest shift in dream writing came from AI writing tools. Key findings are in [`DIRECTION.md`](DIRECTION.md#0-key-message-and-key-findings).
+
+The project is one story in **three acts**:
 
 | Act | Question | Short answer so far | Course methods |
 |---|---|---|---|
 | **1. Data and traps** | Can r/Dreams be trusted as data at all? | Yes, with care: flair labels aren't comparable across years, the archive stopped recording deletions in July 2023, posts got shorter, and the posting population changed | Data audit |
 | **2. Structure** | Do dreams have types? | **Locally real, globally mixed, and method-dependent.** SCORE finds one large everyday-story community plus eleven specialist ones, but 83% of posts are mixtures (Mixed-SCORE), and different methods barely agree (ARI ≈ 0.04) | SCORE, Mixed-SCORE, Topic-SCORE, PPMI word network (Ch. 3–4) |
-| **3. Change** | Did COVID change what people dream, beyond normal drift? | **A unique literal shift, no robust content shift.** A handful of pandemic words moved more than any word in an ordinary year. Beyond them, the shift is explained by sample size and faster drift after 2020, and a power analysis shows a meaningful broad change would have been detected. A non-dream control subreddit (r/Vent) does change broadly: waking life changed, dreams didn't. Nightmares were relabeled, not increased | Higher Criticism with placebo calibration and an empirical null; topic models (Ch. 2, 4, 7) |
+| **3. Change** | Did COVID change what people dream, beyond normal drift? | **A unique literal shift; no broad change in word use beyond it.** A handful of pandemic words moved more than any word in an ordinary year, more often as waking-life context than as dream content. Beyond them, the shift is explained by sample size and faster drift after 2020, and a power analysis bounds any broad word-level change. A non-dream control subreddit (r/Vent) does change broadly. **The biggest shift in dream writing came from AI writing tools** (em dashes ×6.4 since late 2024, a larger shift than COVID's). Nightmares were relabeled, not increased | Higher Criticism with placebo calibration and an empirical null; topic models (Ch. 2, 4, 7) |
 
 A methods thread runs through all three acts: **what course tools need in order to work on real data** (calibrating HC under drift, pruning vocabularies for Topic-SCORE, choosing K when the scree plot has no elbow, SCORE vs. Mixed-SCORE).
 
