@@ -1,33 +1,47 @@
-# Do dreams have types? (STAT 236 final project)
+# What's in a dream? Structure and change in 100,000 r/Dreams reports, and what a published claim misses (STAT 236 final project)
 
-Our final project asks whether dream reports form stable, discrete types or overlapping ingredients. We compare four views of 102,653 public r/Dreams posts: a semantic post network with SCORE, Mixed-SCORE memberships, Topic-SCORE themes, and a positive-PMI word network. The main result is that sharp motifs are locally real, most individual reports are mixtures, and the apparent structure depends strongly on how similarity is defined.
+We study about 100,000 public dream reports from Reddit's r/Dreams (2016–2026) with STAT 236 methods. The project is one story in **three acts**:
 
-The repository also contains an earlier event-study pilot motivated by [Das et al. 2025, *EPJ Data Science*](https://arxiv.org/abs/2307.04167). That work tests COVID-related changes with Higher Criticism, Topic-SCORE, LDA, empirical placebo years, and text models over time. It remains useful supporting analysis, but it is no longer the webpage's organizing question.
+| Act | Question | Short answer so far | Course methods |
+|---|---|---|---|
+| **1. Data and traps** | Can r/Dreams be trusted as data at all? | Yes, with care: flair labels aren't comparable across years, the archive stopped recording deletions in July 2023, posts got shorter, and the posting population changed | Data audit |
+| **2. Structure** | Do dreams have types? | **Locally real, globally mixed, and method-dependent.** SCORE finds one large everyday-story community plus eleven specialist ones, but 83% of posts are mixtures (Mixed-SCORE), and different methods barely agree (ARI ≈ 0.04) | SCORE, Mixed-SCORE, Topic-SCORE, PPMI word network (Ch. 3–4) |
+| **3. Change** | Did COVID change what people dream, beyond normal drift? | **A unique literal shift, no robust content shift.** A handful of pandemic words moved more than any word in an ordinary year. Beyond them, the shift is explained by sample size and faster drift after 2020, and a power analysis shows a meaningful broad change would have been detected. A non-dream control subreddit (r/Vent) does change broadly: waking life changed, dreams didn't. Nightmares were relabeled, not increased | Higher Criticism with placebo calibration and an empirical null; topic models (Ch. 2, 4, 7) |
 
-This README has two parts:
+A methods thread runs through all three acts: **what course tools need in order to work on real data** (calibrating HC under drift, pruning vocabularies for Topic-SCORE, choosing K when the scree plot has no elbow, SCORE vs. Mixed-SCORE).
 
-| | What it covers | Status |
-|---|---|---|
-| **[Part 1: Pilot study](#part-1-pilot-study-completed)** | Feasibility and first results on r/Dreams 2018–2021, done by Sumin on Nov 12–13, 2026 | ✅ Done. Code, results and figures are in this repo |
-| **[Part 2: Final project plan](#part-2-final-project-plan)** | What we will do for the report and webpage, due **Sun Dec 6, 2026** | 📋 To do |
-| **[Part 3: Starting your own pilot](#part-3-starting-your-own-pilot)** | Datasets you can choose from, what's already established, and pitfalls to avoid | 📚 Reference |
+Starting point: [Das et al. 2025, *EPJ Data Science*](https://arxiv.org/abs/2307.04167) claim that r/Dreams content shifted after COVID, based on smoothed topic trends with no statistical test. Act 3 tests that claim.
 
-**The final-project answer in one paragraph.** SCORE finds a large everyday-story community and eleven recognizable specialist communities, but Mixed-SCORE finds that 83.3% of posts have no community membership above 50%. Post communities and Topic-SCORE themes barely agree (ARI 0.036), as do word communities and themes (ARI 0.039). Even K is a modeling decision: the largest eigengap suggests five communities, while twelve were used for a controlled comparison with twelve text themes. The project therefore treats method disagreement and mixed membership as results, not defects.
+**→ The full plan, report section assignments and timeline are in [`DIRECTION.md`](DIRECTION.md).** Deadline: **Sun Dec 6, 2026.**
 
-## Latest integrated direction: Dream Community Atlas
+## Data
+- **Corpus:** r/Dreams submissions 2016–2026 from the Arctic Shift archive, already downloaded. **Don't re-download it:** get the monthly files from the team data folder on [Google Drive](https://drive.google.com/drive/folders/1aUGU5QwdWOwcRnI5l6hLxeiR-L3VNv8w?usp=sharing) and put them in `data/dreams/raw/` (one `YYYY-MM.jsonl.gz` per month, plus `YYYY-MM.flair.json` where present).
+- **Main analysis window: Jan 2016 to Jun 2023.** After July 2023 the archive keeps posts that authors later deleted, so later months are analyzed separately and only *directions* of change are compared across the gap.
+- **Control subreddit (Act 3):** r/Vent, Jan 2017 to Jun 2021, is not in the Drive folder. Fetch it with `python src/fetch_archive.py --subreddit Vent --start 2017-01 --end 2021-06` (about 75 minutes; writes to `data/vent/raw/`).
+- **Privacy:** authors are salted hashes, raw posts stay in the gitignored `data/` folder, and everything committed is aggregates or word lists.
 
-The interactive site in [`site/`](site/) combines the team's SCORE/Mixed-SCORE community analysis with the full-corpus audit and long-run motif results. Build its aggregate data with:
+## Website: Dream Community Atlas
+The interactive site in [`site/`](site/) presents Act 2 as a scroll-driven network story, with a COVID panel for Act 3 planned. Build its aggregate data and serve it with:
 
 ```bash
 python3 src/build_dream_atlas.py
 python3 -m http.server 8765 --directory site
 ```
 
-The interactive site is organized as a statistical argument rather than a gallery of charts:
+The map uses 620 sampled posts, 2,043 links, the fitted layout and twelve community hulls. It opens with a five-scene scroll journey (global graph → local focus → community separation → specialist islands → bridges), then continues with cohesion calculations, a Mixed-SCORE purity scrubber, a bridge explorer, clickable word ingredients, and the K = 5 vs. K = 12 modeling choice.
 
-> **Dream types are locally real, globally mixed, and method-dependent.**
+## How this repo is organized
 
-The map uses the exact embedded visualization bundle: 620 sampled nodes, 2,043 sampled links, the fitted layout, and twelve community hulls. Its opening is a five-scene scroll journey inspired by the interactive graph on [Obsidian's homepage](https://obsidian.md/): a neutral global graph, moving local focus, community separation, specialist islands, and bridges. Hovering a post exposes its immediate semantic neighborhood. Later sections continue the interaction through auditable cohesion calculations, a Mixed-SCORE purity scrubber, a linked bridge explorer, clickable word ingredients, and the K = 5 versus K = 12 modeling choice. The completed COVID pilot remains below as supporting work.
+| Part | What it covers |
+|---|---|
+| **[`DIRECTION.md`](DIRECTION.md)** | Agreed direction, hypotheses, report sections and owners, timeline |
+| **[Part 1: Pilot study](#part-1-pilot-study-completed)** | The first event-study pilot (r/Dreams 2018–2021, Nov 12–13): the groundwork for Act 3 |
+| **[Part 2: Final project plan](#part-2-final-project-plan)** | Short summary of what remains; details in `DIRECTION.md` |
+| **[Part 3: Starting your own analysis](#part-3-starting-your-own-analysis)** | Datasets, established facts, pitfalls |
+| **`pilot3/`** | Three-level event analysis (words, themes, meaning), SESTM nightmare index, topic emergence, community detection: see [`pilot3/RESULTS.md`](pilot3/RESULTS.md) |
+| **`results/report/`** | Data audit and long-run change findings (`dreams_findings.html`) |
+| **`report/`** | Report drafts, one file per section, with owners and due dates |
+| **`results/act3/`** | Act 3 results: HC over all year-pairs with placebo and empirical-null calibration (`src/act3_change.py`) |
 
 ---
 
@@ -119,94 +133,19 @@ Das et al. analyzed only dream-flaired posts, so we reran the COVID test on post
 
 # Part 2: Final project plan
 
-**Deliverables:** an 8-page report (90% of the grade) and a webpage (10%, plus a class vote for bonus points). **Due: Sun Dec 6, 2026.**
+The agreed plan lives in **[`DIRECTION.md`](DIRECTION.md)**: headline, hypotheses, report sections with owners, website plan and timeline. In short:
 
-## Research question
-> **Did the world change what we dream? Testing a published claim with Higher Criticism and topic models.**
-
-1. **Detection:** do major world events produce a detectable shift in dream-report language, *beyond* normal year-to-year drift?
-2. **Nature of the shift:** is it rare/strong (a few event words) or dense/weak (broad content change)? Does it survive removing the explicit event vocabulary?
-3. **Methods:** why do topic models (LDA, Topic-SCORE) miss shifts that HC detects, and how stable are their topics?
-4. **Replication:** how do our calibrated results compare with Das et al.'s uncalibrated trend claims?
-
-## Data
-- **Source:** r/Dreams via the Arctic Shift archive, using the same fetcher as the pilot.
-- **Coverage:** the subreddit starts in Sep 2008 but is very sparse until about 2013. The archive has posts right up to Nov 2026 (checked).
-- **Plan:** **Jan 2016 to Sep 2026.** This covers Das et al.'s period, the Ukraine invasion, many placebo years, and recent months for the website. Oct–Nov 2026 are excluded because recent posts haven't finished going through moderation.
-- **Still to fetch:** 2016–2017 and Jan 2022 to Sep 2026, about 81 months. Through the API this takes roughly 2–5 minutes per month, so it runs in the background over a day. The Academic Torrents dump (through Dec 2024) is a faster alternative.
-- **Freeze:** once fetched, the corpus is frozen and the snapshot date recorded.
-- **Audit:** monthly post counts and removal rates, with special attention to gaps around Reddit's mid-2023 API change.
-- **Three filters,** reported side by side:
-  1. All clean posts.
-  2. Dream-flair posts.
-  3. Posts with dream-narrative phrases. This filter doesn't depend on flair practice, which changed over time.
-
-## Analysis plan
-
-| # | Analysis | Course link | Builds on pilot | Output |
-|---|---|---|---|---|
-| A1 | **HC with a placebo distribution.** Calendar-matched, year-lagged comparisons for every window, giving about 100 placebo pairs across 2016–2026. Report each event's rank and empirical p-value within that distribution | Ch. 2 | Findings 1–2 | Main result table and figure |
-| A2 | **Event vocabulary removed.** Rerun A1 without the explicit event words. Classify each signal as rare/strong or dense/weak (i\*/N) | Ch. 2 | Finding 3 | "Literal vs. content" result |
-| A3 | **Second event: Ukraine invasion (Feb 2022)**, with 1-, 2- and 4-month windows. Any further events must be chosen and written down **before** looking at the data | Ch. 2 | New | Second case study |
-| A4 | **Robustness:** the three filters, window length (1/2/4/8 months), HC vs. HC+, α₀ | Ch. 2 | Finding 4 | Appendix table |
-| A5 | **Topic models:** LDA vs. Topic-SCORE (pruned vocabulary). K from 10 to 40, stability under resampling (matched cosine), agreement between the two methods, and whether either captures event themes | Ch. 4, 7 | Finding 5 | Methods comparison |
-| A6 | **Replication:** compare our monthly theme trends with Das et al.'s published `theme temporal evolution.csv`, and show the centered-smoothing pre-trend issue | Ch. 7 | Finding 6 | Replication figure |
-| A7 *(stretch)* | AI-text drift check after late 2022, by tracking typical ChatGPT-style phrasing over time | – | New | Caveat or appendix |
-
-**Rules we commit to up front** (so results aren't cherry-picked):
-- Events and windows are fixed before analysis.
-- Placebo comparisons always use the same calendar months.
-- Every reported p-value is relative to the placebo distribution, not only the permutation null.
-- Null results get reported.
-
-## Webpage plan
-The webpage shows **aggregates only**: word frequencies, themes and charts, never actual Reddit posts.
-- **Dream timeline (2016–2026):** themes and event-word shares over time, with event markers and a toggle between LDA and Topic-SCORE.
-- **"Your birthday, every year":** enter a month and day to see which dream words or themes were unusually common around that date in each year, compared with the same week in other years.
-- **"Pick any date" / life milestones:** the week you turned 18, started college, or went into lockdown in March 2020.
-- **"Spot the real event":** a mini-game where visitors guess which HC signal is the real COVID shift and which are placebo years. It teaches calibration in about 30 seconds.
-- **"What are people dreaming about now?":** the most recent complete months, so the page feels current on presentation day.
-
-## Report outline (about 8 pages; rubric weights in brackets)
-1. **Introduction** [problem formulation, 10%]: the published claim, why it matters, and why it needs a test.
-2. **Data** [10%]: r/Dreams, filters, data-quality audit, and representativeness caveats.
-3. **Methods** [methodology, 25%]: per-word tests, HC/HC+, author-level permutations, the placebo distribution, Topic-SCORE and LDA, plus tuning choices.
-4. **Results** [25%]: A1–A6.
-5. **Discussion** [insight, 15%]: literal vs. content change, why topic models miss rare/strong signals, limitations (Reddit ≠ all dreamers, removals, flair practice, AI text).
-6. **Appendix and code** [reproducibility, 5%]: robustness tables and this repo.
-
-## Timeline (today: Fri Nov 13)
-
-| When | Tasks |
-|---|---|
-| **Nov 13–19** | Fetch 2016–17 and 2022–Sep 2026; freeze the corpus and run the audit; fix the filters; write down events and windows; start the webpage skeleton |
-| **Nov 20–26** | A1–A4 (HC, placebo distribution, Ukraine, robustness); A5 topic models; download Das et al.'s figshare tables for A6 |
-| **Nov 27–Dec 2** | A6 replication; final figures; first full report draft; webpage features wired to the aggregate data |
-| **Dec 3–6** | Revise the report, polish the webpage, check reproducibility, **submit Dec 6** |
-
-## Open decisions
-- [ ] Data route: the API (known to work, slow) or the torrent dump (faster, needs `aria2c`, ends Dec 2024)?
-- [ ] Should any events besides COVID and Ukraine be included? They must be chosen before looking at the data.
-- [ ] Main filter for the headline result: all posts, dream-flair, or dream-narrative?
-- [ ] Webpage stack: a static site with precomputed aggregate JSON is the simplest option.
-- [ ] Who owns which analyses and which webpage features.
-
-## Known risks and mitigations
-
-| Risk | Mitigation |
-|---|---|
-| Drift makes everything "significant" | Use the placebo distribution as the reference (A1) |
-| Signal is only literal event words | Report it honestly as a finding (A2); the methods story still holds |
-| Flair practice changes over time | Use three filters, including the flair-free narrative filter |
-| Archive gaps or slow API | Monthly audit; torrent fallback; fetch in the background early |
-| AI-written posts after 2022 | Drift check (A7); results that rely on post-2022 data are flagged |
-| Reddit ≠ all dreamers | Scope claims to "dream reports posted on r/Dreams" |
+- **Act 1 (data and traps):** freeze the 2016–2026 corpus; final audit tables (removals, flair, the July 2023 archive change, post length, composition).
+- **Act 2 (structure):** final SCORE / Mixed-SCORE / Topic-SCORE / word-network comparison, with K chosen and justified.
+- **Act 3 (change):** rerun the pilot's HC test on 2016–Jun 2023 with the full placebo distribution **and** an empirical null; literal vs. content; composition checks; theme- and meaning-level results; nightmare index.
+- **Report:** about 8 pages, drafted section by section; **full draft Dec 2, submit Dec 6**.
+- **Website:** the Dream Community Atlas (Act 2) plus a COVID panel (Act 3).
 
 ---
 
-# Part 3: Starting your own pilot
+# Part 3: Starting your own analysis
 
-Use this section if you want to run your own pilot, by hand or with an AI agent. Start from what is already established below rather than re-deriving it, and pick a dataset or angle that adds something new.
+Use this section if you want to run a new analysis, by hand or with an AI agent. Start from what is already established below rather than re-deriving it, and pick a dataset or angle that adds something new.
 
 ## Datasets you can choose from
 
@@ -214,16 +153,16 @@ Use this section if you want to run your own pilot, by hand or with an AI agent.
 
 | Dataset | What it is | Time range | Access | Status | Good for |
 |---|---|---|---|---|---|
-| **r/Dreams submissions (Arctic Shift API)** | Reddit dream posts: title, body, timestamp, author, flair | Sep 2008 to Nov 2026. Sparse before about 2013; solid from 2016 | Free, no key. Use `src/fetch_dreams.py`. Query day by day; month-wide queries time out. About 2–5 min per month | ✅ 2018–2021 fully downloaded (148k raw posts); later years spot-checked | The main corpus |
+| **r/Dreams submissions (Arctic Shift API)** | Reddit dream posts: title, body, timestamp, author, flair | Sep 2008 to Nov 2026. Sparse before about 2013; solid from 2016 | Free, no key. Use `src/fetch_dreams.py`. Query day by day; month-wide queries time out. About 2–5 min per month | ✅ **2016–2026 already downloaded**: use the team Drive folder (see [Data](#data)) instead of re-fetching | The main corpus |
 | **r/Dreams via Academic Torrents** (Watchful1's per-subreddit dumps) | The same posts as monthly-archive files (`Dreams_submissions.zst`) | 2008 to Dec 2024 | Free torrent; needs `aria2c` (`brew install aria2`) | ⚠️ Not tried | Faster bulk download than the API |
 | **r/Dreams comments** | Replies to dream posts (interpretations, "same here") | Same as above | Same API (`/api/comments/search`) or torrent | ⚠️ Not tried | How the community responds; reply networks (Ch. 3/6) |
 | **Related subreddits** (r/LucidDreaming, r/Nightmares, r/DreamInterpretation) | Other dream communities | Varies | Same fetcher with `subreddit=` changed | ⚠️ Not checked | Checking whether the COVID shift replicates in other communities |
-| **Das et al. figshare release** ([doi 10.6084/m9.figshare.23618064](https://doi.org/10.6084/m9.figshare.23618064)) | The paper's topic and theme lists, odds ratios, monthly theme time series | 2019 to Aug 2022 (time series) | Free, CC BY 4.0. **Aggregates only, no posts** | ✅ File list checked; not downloaded | Replication target (analysis A6) |
+| **Das et al. figshare release** ([doi 10.6084/m9.figshare.23618064](https://doi.org/10.6084/m9.figshare.23618064)) | The paper's topic and theme lists, odds ratios, monthly theme time series | 2019 to Aug 2022 (time series) | Free, CC BY 4.0. **Aggregates only, no posts** | ✅ Key tables already in `data/raw/` | Replication target |
 | **DreamBank** (dreambank.net) | Curated dream reports, including the Hall–Van de Castle normative sample from the 1940s–50s and long personal dream journals | 1940s to present (not a continuous stream) | Website; terms of use need checking | ⚠️ Not checked | A "then vs. now" comparison; validated coding categories |
 | **Sleep and Dream Database (SDDb)** | Dream reports with survey data, collected by Kelly Bulkeley | Varies | Website; access terms need checking | ⚠️ Not checked | Non-Reddit comparison sample |
 | **Event-attention data** (e.g., Google Trends, Wikipedia pageviews) | How much the public was paying attention to each event over time | 2004+ / 2015+ | Free | ⚠️ Not checked | Testing whether dream-word shifts follow public attention |
 
-## What's already established (from Part 1)
+## What's already established
 - **Data access works.** r/Dreams is freely available through Arctic Shift with no API key, covering Sep 2008 to Nov 2026. Day-by-day queries are reliable; month-wide queries time out.
 - **The data are usable.**
   - About 103k clean posts for 2018–2021, from 72k authors.
@@ -234,6 +173,10 @@ Use this section if you want to run your own pilot, by hand or with an AI agent.
 - **The signal is rare and strong, and mostly literal.** About 35 words drive it. Without the pandemic words, what's left is mostly posting style and baseline events.
 - **Topic models (LDA, Topic-SCORE) do not pick it up.**
 - **Das et al. ran no statistical test.** That's the gap this project fills.
+- **Act 1 (data):** 2016–2026 is fully downloaded. Flair is unusable for cross-year filtering (95% unlabelled in 2016); the archive changed in July 2023; posts got 20% shorter; slang and therapy words rose, suggesting a younger, more online posting population (`results/report/dreams_findings.html`).
+- **Act 2 (structure):** one large everyday-narrative community (59%) plus 11 small, coherent ones; 83% of posts are mixtures; post communities, themes and word communities barely agree (ARI ≈ 0.04); the eigengap suggests K = 5 (`pilot3/RESULTS.md`).
+- **Act 3 (change), beyond the pilot:** the broad COVID shift survives removing pandemic words at the theme and meaning levels; question-style posts doubled (7% → 15%); no nightmare increase (SESTM index); no new dream type emerged (`pilot3/RESULTS.md`).
+- **Calibration:** plain HC flags even neighboring years; an empirical null (Efron) or placebo distribution is required (`src/hc_adjusted.py`).
 
 ## Pitfalls we already hit (don't repeat them)
 1. **The permutation null is too lenient on its own.** Every year-over-year placebo "rejects" because of community drift. Always compare with placebo years.
@@ -243,6 +186,9 @@ Use this section if you want to run your own pilot, by hand or with an AI agent.
 5. **Topic-SCORE needs a pruned vocabulary** (words in at least 200 documents). On the raw vocabulary its topics are rare-word junk.
 6. **Removals rise from 19% to 25%**, and the newest months aren't finished going through moderation. Stop about 2 months before the present.
 7. **Privacy.** Don't commit raw posts, usernames or post IDs. Hash authors when the data are collected, and keep raw data in the gitignored `data/` folder.
+8. **The archive changed in July 2023:** from then on it keeps posts that authors later deleted. Don't compare levels across mid-2023; analyze 2016–Jun 2023 as the main window.
+9. **Posts got about 20% shorter from 2016 to 2022.** Adjust word shares for post length before comparing years.
+10. **Curly apostrophes** (’, common on phones) split words like "haven’t" into a fake word. Normalize ’ to ' before tokenizing.
 
 ## Pilot ideas nobody has tried yet
 - **Ukraine (Feb 2022)** with 1–4 month windows and placebo years (analysis A3).
@@ -268,6 +214,16 @@ Use this section if you want to run your own pilot, by hand or with an AI agent.
 | `src/pilot_b_flair_power.py` | Power check for the flair-filtered placebo |
 | `src/pilot_b_ts_vocab.py` | Topic-SCORE sensitivity to vocabulary size |
 | `src/quality_dreams.py` | Aggregate data-quality checks |
+| `src/act3_change.py` | **Act 3 main analysis:** HC over all calendar-matched year-pairs in 2016–Jun 2023, with placebo distribution, empirical null, event-vocabulary removal and composition checks |
+| `src/fetch_archive.py` | Fetcher for any subreddit and month range (2016-01 to 2026-09 by default; also control subreddits) |
+| `src/check_data.py` | Monthly data audit: removals, flair mix, narrative vs. question markers, length, event and AI-style vocabulary |
+| `src/explore.py`, `src/report_data.py`, `src/robustness_samples.py` | Act 1 descriptives and long-run (2016 → 2022) change, length-adjusted, across three post samples |
+| `src/hc_adjusted.py`, `src/test_hc_adjusted.py` | HC with an empirical null (Efron) for drift; simulation check |
+| `src/topic_methods.py`, `src/test_topic_methods.py`, `src/course_methods_check.py` | Topic-SCORE with the Lecture 13 length normalization, NMF anchor words, LDA; K by split-half stability |
+| `src/build_dream_atlas.py`, `site/` | Website data build and the Dream Community Atlas |
+| `pilot3/` | Three-level event analysis (words, themes, meaning), SESTM nightmare index, topic emergence, community detection (SCORE, Mixed-SCORE, PPMI word network) |
+| `analysis/` | Single-week analysis of the Ukraine invasion (Feb 2022) |
+| `results/report/`, `results/explore/`, `results/course_methods/` | Act 1 findings page and aggregates |
 | `results/B_*.json, B_*.csv` | Every number quoted in Part 1 (aggregates and word lists only) |
 | `figures/B_*.png` | Figures |
 | `Project-Instruction-2026.pdf` | **Current** STAT 236 project guidelines (Fall 2026): requirements, rubric, timelines |

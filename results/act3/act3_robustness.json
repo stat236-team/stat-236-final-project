@@ -1,0 +1,134 @@
+{
+ "covid_onset_robustness": [
+  {
+   "variant": "main (4-month windows, df>=100, alpha0=0.5)",
+   "vocab": 7909,
+   "placebos": 35,
+   "HC": 10.56,
+   "placebo_max": 6.93,
+   "beats_all": true,
+   "HC_en": 7.69,
+   "placebo_max_en": 4.04,
+   "beats_all_en": true,
+   "rm_beats_all": true,
+   "rm_beats_all_en": false
+  },
+  {
+   "variant": "2-month windows",
+   "vocab": 7909,
+   "placebos": 35,
+   "HC": 7.1,
+   "placebo_max": 9.2,
+   "beats_all": false,
+   "HC_en": 5.2,
+   "placebo_max_en": 2.78,
+   "beats_all_en": true,
+   "rm_beats_all": false,
+   "rm_beats_all_en": false
+  },
+  {
+   "variant": "3-month windows",
+   "vocab": 7909,
+   "placebos": 35,
+   "HC": 8.1,
+   "placebo_max": 8.08,
+   "beats_all": true,
+   "HC_en": 7.03,
+   "placebo_max_en": 2.66,
+   "beats_all_en": true,
+   "rm_beats_all": false,
+   "rm_beats_all_en": false
+  },
+  {
+   "variant": "6-month windows",
+   "vocab": 7909,
+   "placebos": 35,
+   "HC": 14.06,
+   "placebo_max": 8.29,
+   "beats_all": true,
+   "HC_en": 9.55,
+   "placebo_max_en": 4.05,
+   "beats_all_en": true,
+   "rm_beats_all": true,
+   "rm_beats_all_en": true
+  },
+  {
+   "variant": "vocabulary df>=50",
+   "vocab": 11681,
+   "placebos": 35,
+   "HC": 9.87,
+   "placebo_max": 10.32,
+   "beats_all": false,
+   "HC_en": 7.05,
+   "placebo_max_en": 1.83,
+   "beats_all_en": true,
+   "rm_beats_all": false,
+   "rm_beats_all_en": false
+  },
+  {
+   "variant": "vocabulary df>=200",
+   "vocab": 5168,
+   "placebos": 35,
+   "HC": 8.78,
+   "placebo_max": 5.6,
+   "beats_all": true,
+   "HC_en": 5.16,
+   "placebo_max_en": 8.11,
+   "beats_all_en": false,
+   "rm_beats_all": true,
+   "rm_beats_all_en": false
+  },
+  {
+   "variant": "alpha0=0.25",
+   "vocab": 7909,
+   "placebos": 35,
+   "HC": 10.56,
+   "placebo_max": 5.46,
+   "beats_all": true,
+   "HC_en": 7.69,
+   "placebo_max_en": 4.04,
+   "beats_all_en": true,
+   "rm_beats_all": true,
+   "rm_beats_all_en": false
+  },
+  {
+   "variant": "alpha0=0.75",
+   "vocab": 7909,
+   "placebos": 35,
+   "HC": 10.56,
+   "placebo_max": 7.1,
+   "beats_all": true,
+   "HC_en": 7.69,
+   "placebo_max_en": 4.4,
+   "beats_all_en": true,
+   "rm_beats_all": false,
+   "rm_beats_all_en": false
+  }
+ ],
+ "nightmare_recurring_by_flair": {
+  "nightmare": {
+   "2019-01..2020-09": {
+    "share_all_posts": 0.1051,
+    "share_flair_tagged_posts": 0.0001,
+    "share_among_posts_without_that_flair": 0.1051
+   },
+   "2020-10..2023-06": {
+    "share_all_posts": 0.1181,
+    "share_flair_tagged_posts": 0.0925,
+    "share_among_posts_without_that_flair": 0.0855
+   }
+  },
+  "recurring": {
+   "2019-01..2020-09": {
+    "share_all_posts": 0.0406,
+    "share_flair_tagged_posts": 0.0053,
+    "share_among_posts_without_that_flair": 0.0392
+   },
+   "2020-10..2023-06": {
+    "share_all_posts": 0.0486,
+    "share_flair_tagged_posts": 0.0872,
+    "share_among_posts_without_that_flair": 0.027
+   }
+  }
+ }
+}

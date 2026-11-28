@@ -1,0 +1,146 @@
+{
+ "control": "r/vent",
+ "posts_control_clean_dedup": 81134,
+ "common_window_size": 2500,
+ "placebos": [
+  "2019-06 vs 2018-06",
+  "2019-07 vs 2018-07",
+  "2019-08 vs 2018-08",
+  "2019-09 vs 2018-09",
+  "2019-10 vs 2018-10",
+  "2019-11 vs 2018-11"
+ ],
+ "n_placebos": 6,
+ "Dreams": {
+  "all words": {
+   "covid_HC_median": 6.03,
+   "covid_HC_en_median": 4.13,
+   "covid_maxz_median": 6.11,
+   "placebo_HC_max": 6.73,
+   "placebo_HC_en_max": 5.16,
+   "placebo_maxz_max": 4.14,
+   "share_reps_beating_all_HC": 0.4,
+   "share_reps_beating_all_HC_en": 0.1,
+   "share_reps_beating_all_maxz": 1.0
+  },
+  "pandemic words removed": {
+   "covid_HC_median": 6.2,
+   "covid_HC_en_median": 1.25,
+   "covid_maxz_median": 3.72,
+   "placebo_HC_max": 6.03,
+   "placebo_HC_en_max": 8.79,
+   "placebo_maxz_max": 4.2,
+   "share_reps_beating_all_HC": 0.6,
+   "share_reps_beating_all_HC_en": 0.0,
+   "share_reps_beating_all_maxz": 0.1
+  },
+  "leading_words_without_pandemic_words_natural_size": {
+   "up": [
+    "does",
+    "mean",
+    "help",
+    "minecraft",
+    "yknow",
+    "soothing",
+    "lol",
+    "poll",
+    "chips",
+    "box"
+   ],
+   "down": [
+    "thanos",
+    "rings",
+    "board",
+    "hours",
+    "thrones",
+    "starts",
+    "idea",
+    "saturday",
+    "intensely",
+    "flung"
+   ]
+  }
+ },
+ "vent": {
+  "all words": {
+   "covid_HC_median": 15.43,
+   "covid_HC_en_median": 24.04,
+   "covid_maxz_median": 13.53,
+   "placebo_HC_max": 9.91,
+   "placebo_HC_en_max": 22.76,
+   "placebo_maxz_max": 4.19,
+   "share_reps_beating_all_HC": 1.0,
+   "share_reps_beating_all_HC_en": 0.5,
+   "share_reps_beating_all_maxz": 1.0
+  },
+  "pandemic words removed": {
+   "covid_HC_median": 12.02,
+   "covid_HC_en_median": 19.44,
+   "covid_maxz_median": 4.9,
+   "placebo_HC_max": 10.74,
+   "placebo_HC_en_max": 24.18,
+   "placebo_maxz_max": 4.13,
+   "share_reps_beating_all_HC": 0.7,
+   "share_reps_beating_all_HC_en": 0.1,
+   "share_reps_beating_all_maxz": 1.0
+  },
+  "leading_words_without_pandemic_words_natural_size": {
+   "up": [
+    "risk",
+    "safe",
+    "online",
+    "world",
+    "government",
+    "grocery",
+    "cases",
+    "cancelled",
+    "stay",
+    "health"
+   ],
+   "down": [
+    "school",
+    "class",
+    "girl",
+    "interview",
+    "friend",
+    "college",
+    "avengers",
+    "awkward",
+    "pissed",
+    "summer"
+   ]
+  }
+ },
+ "shared_shift": {
+  "corr_covid_onset_pandemic_words_removed": 0.093,
+  "corr_placebos_median_max": [
+   0.022,
+   0.031
+  ],
+  "covid_corr_beats_all_placebos": true,
+  "words_rising_in_both": [
+   "arguments",
+   "scared",
+   "lung",
+   "government",
+   "online",
+   "able",
+   "everyday",
+   "tiktok",
+   "concentrate",
+   "hiding"
+  ],
+  "words_falling_in_both": [
+   "thrones",
+   "saturday",
+   "car",
+   "hours",
+   "awkward",
+   "marvel",
+   "sort",
+   "bros",
+   "idea",
+   "guess"
+  ]
+ }
+}

@@ -1,0 +1,268 @@
+{
+ "base_pair": "2019-03 vs 2018-03 (placebo)",
+ "sizes": [
+  7574,
+  4038
+ ],
+ "thresholds_max_of_placebos": {
+  "HC": 6.93,
+  "HC_en": 4.04,
+  "maxz": 5.22
+ },
+ "eligible_words(share of posts 1%-20%)": 1245,
+ "reps_per_cell": 10,
+ "grid": [
+  {
+   "k_words": 3,
+   "rel_increase": 0.1,
+   "power_HC": 0.0,
+   "power_HC_en": 0.0,
+   "power_maxz": 0.0
+  },
+  {
+   "k_words": 3,
+   "rel_increase": 0.2,
+   "power_HC": 0.0,
+   "power_HC_en": 0.0,
+   "power_maxz": 0.1
+  },
+  {
+   "k_words": 3,
+   "rel_increase": 0.35,
+   "power_HC": 0.0,
+   "power_HC_en": 0.0,
+   "power_maxz": 0.2
+  },
+  {
+   "k_words": 3,
+   "rel_increase": 0.5,
+   "power_HC": 0.0,
+   "power_HC_en": 0.0,
+   "power_maxz": 0.6
+  },
+  {
+   "k_words": 3,
+   "rel_increase": 1.0,
+   "power_HC": 0.0,
+   "power_HC_en": 0.0,
+   "power_maxz": 1.0
+  },
+  {
+   "k_words": 3,
+   "rel_increase": 2.0,
+   "power_HC": 0.0,
+   "power_HC_en": 0.0,
+   "power_maxz": 1.0
+  },
+  {
+   "k_words": 10,
+   "rel_increase": 0.1,
+   "power_HC": 0.0,
+   "power_HC_en": 0.0,
+   "power_maxz": 0.0
+  },
+  {
+   "k_words": 10,
+   "rel_increase": 0.2,
+   "power_HC": 0.0,
+   "power_HC_en": 0.0,
+   "power_maxz": 0.1
+  },
+  {
+   "k_words": 10,
+   "rel_increase": 0.35,
+   "power_HC": 0.0,
+   "power_HC_en": 0.1,
+   "power_maxz": 0.7
+  },
+  {
+   "k_words": 10,
+   "rel_increase": 0.5,
+   "power_HC": 0.0,
+   "power_HC_en": 0.0,
+   "power_maxz": 0.9
+  },
+  {
+   "k_words": 10,
+   "rel_increase": 1.0,
+   "power_HC": 0.6,
+   "power_HC_en": 1.0,
+   "power_maxz": 1.0
+  },
+  {
+   "k_words": 10,
+   "rel_increase": 2.0,
+   "power_HC": 1.0,
+   "power_HC_en": 1.0,
+   "power_maxz": 1.0
+  },
+  {
+   "k_words": 30,
+   "rel_increase": 0.1,
+   "power_HC": 0.0,
+   "power_HC_en": 0.0,
+   "power_maxz": 0.0
+  },
+  {
+   "k_words": 30,
+   "rel_increase": 0.2,
+   "power_HC": 0.0,
+   "power_HC_en": 0.0,
+   "power_maxz": 0.3
+  },
+  {
+   "k_words": 30,
+   "rel_increase": 0.35,
+   "power_HC": 0.4,
+   "power_HC_en": 0.7,
+   "power_maxz": 1.0
+  },
+  {
+   "k_words": 30,
+   "rel_increase": 0.5,
+   "power_HC": 1.0,
+   "power_HC_en": 1.0,
+   "power_maxz": 1.0
+  },
+  {
+   "k_words": 30,
+   "rel_increase": 1.0,
+   "power_HC": 1.0,
+   "power_HC_en": 1.0,
+   "power_maxz": 1.0
+  },
+  {
+   "k_words": 30,
+   "rel_increase": 2.0,
+   "power_HC": 1.0,
+   "power_HC_en": 1.0,
+   "power_maxz": 1.0
+  },
+  {
+   "k_words": 100,
+   "rel_increase": 0.1,
+   "power_HC": 0.0,
+   "power_HC_en": 0.0,
+   "power_maxz": 0.0
+  },
+  {
+   "k_words": 100,
+   "rel_increase": 0.2,
+   "power_HC": 0.2,
+   "power_HC_en": 0.7,
+   "power_maxz": 0.2
+  },
+  {
+   "k_words": 100,
+   "rel_increase": 0.35,
+   "power_HC": 1.0,
+   "power_HC_en": 1.0,
+   "power_maxz": 1.0
+  },
+  {
+   "k_words": 100,
+   "rel_increase": 0.5,
+   "power_HC": 1.0,
+   "power_HC_en": 1.0,
+   "power_maxz": 1.0
+  },
+  {
+   "k_words": 100,
+   "rel_increase": 1.0,
+   "power_HC": 1.0,
+   "power_HC_en": 1.0,
+   "power_maxz": 1.0
+  },
+  {
+   "k_words": 100,
+   "rel_increase": 2.0,
+   "power_HC": 1.0,
+   "power_HC_en": 1.0,
+   "power_maxz": 1.0
+  },
+  {
+   "k_words": 300,
+   "rel_increase": 0.1,
+   "power_HC": 0.0,
+   "power_HC_en": 0.0,
+   "power_maxz": 0.0
+  },
+  {
+   "k_words": 300,
+   "rel_increase": 0.2,
+   "power_HC": 1.0,
+   "power_HC_en": 1.0,
+   "power_maxz": 1.0
+  },
+  {
+   "k_words": 300,
+   "rel_increase": 0.35,
+   "power_HC": 1.0,
+   "power_HC_en": 1.0,
+   "power_maxz": 1.0
+  },
+  {
+   "k_words": 300,
+   "rel_increase": 0.5,
+   "power_HC": 1.0,
+   "power_HC_en": 1.0,
+   "power_maxz": 1.0
+  },
+  {
+   "k_words": 300,
+   "rel_increase": 1.0,
+   "power_HC": 1.0,
+   "power_HC_en": 1.0,
+   "power_maxz": 1.0
+  },
+  {
+   "k_words": 300,
+   "rel_increase": 2.0,
+   "power_HC": 1.0,
+   "power_HC_en": 1.0,
+   "power_maxz": 1.0
+  },
+  {
+   "k_words": 1000,
+   "rel_increase": 0.1,
+   "power_HC": 1.0,
+   "power_HC_en": 1.0,
+   "power_maxz": 0.0
+  },
+  {
+   "k_words": 1000,
+   "rel_increase": 0.2,
+   "power_HC": 1.0,
+   "power_HC_en": 1.0,
+   "power_maxz": 1.0
+  },
+  {
+   "k_words": 1000,
+   "rel_increase": 0.35,
+   "power_HC": 1.0,
+   "power_HC_en": 1.0,
+   "power_maxz": 1.0
+  },
+  {
+   "k_words": 1000,
+   "rel_increase": 0.5,
+   "power_HC": 1.0,
+   "power_HC_en": 1.0,
+   "power_maxz": 1.0
+  },
+  {
+   "k_words": 1000,
+   "rel_increase": 1.0,
+   "power_HC": 1.0,
+   "power_HC_en": 1.0,
+   "power_maxz": 1.0
+  },
+  {
+   "k_words": 1000,
+   "rel_increase": 2.0,
+   "power_HC": 1.0,
+   "power_HC_en": 1.0,
+   "power_maxz": 1.0
+  }
+ ]
+}

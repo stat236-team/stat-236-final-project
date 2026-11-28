@@ -1,0 +1,86 @@
+{
+ "n_placebos": 35,
+ "mean_pairwise_corr": 0.02,
+ "corr_lag1_window_starts": 0.752,
+ "effective_n_placebos": 9.8,
+ "by_K": {
+  "K=1": {
+   "median_out_of_sample_resid2_over_var0": 0.61,
+   "expected_if_calibrated(chi2_1 median)": 0.455,
+   "variance_inflation": 1.33,
+   "share_words_var0_floored": 0.0
+  },
+  "K=3": {
+   "median_out_of_sample_resid2_over_var0": 0.67,
+   "expected_if_calibrated(chi2_1 median)": 0.455,
+   "variance_inflation": 1.47,
+   "share_words_var0_floored": 0.0
+  },
+  "K=5": {
+   "median_out_of_sample_resid2_over_var0": 0.88,
+   "expected_if_calibrated(chi2_1 median)": 0.455,
+   "variance_inflation": 1.94,
+   "share_words_var0_floored": 0.0
+  }
+ },
+ "tails": {
+  "K=1": {
+   "median_q999_abs_z": 3.2,
+   "median_share_abs_z_gt5": 0.0,
+   "expected_share_abs_z_gt5_if_N01": 5.7e-07,
+   "most_frequent_extreme_words": [
+    "scientific",
+    "exact",
+    "parking",
+    "emergency",
+    "heights",
+    "surprised",
+    "makeshift",
+    "answered",
+    "sacrificed",
+    "platform"
+   ]
+  },
+  "K=3": {
+   "median_q999_abs_z": 3.6,
+   "median_share_abs_z_gt5": 0.0,
+   "expected_share_abs_z_gt5_if_N01": 5.7e-07,
+   "most_frequent_extreme_words": [
+    "sins",
+    "exact",
+    "parking",
+    "rotting",
+    "belonging",
+    "emergency",
+    "refuse",
+    "provide",
+    "makeshift",
+    "rained"
+   ]
+  },
+  "K=5": {
+   "median_q999_abs_z": 4.0,
+   "median_share_abs_z_gt5": 0.0,
+   "expected_share_abs_z_gt5_if_N01": 5.7e-07,
+   "most_frequent_extreme_words": [
+    "sins",
+    "parking",
+    "sketch",
+    "counted",
+    "skulls",
+    "abuse",
+    "refuse",
+    "harm",
+    "age",
+    "rich"
+   ]
+  }
+ },
+ "placebo_second_moment_diag_quantiles": {
+  "0.01": 0.332,
+  "0.1": 0.542,
+  "0.5": 0.953,
+  "0.9": 1.649
+ },
+ "reading": "Neighbouring placebo windows overlap (r about 0.75), so 35 placebos act like about 10. After removing K drift directions estimated from them, the held-out residual variance is larger than the model's estimate (variance_inflation > 1, growing with K) because the directions over-fit the few independent placebos. Spread over about 8,000 words, z-scores that are 15-40% too wide give huge HC values for every held-out comparison, placebo or event. Not a coding error: it needs many more independent placebo comparisons (e.g. non-overlapping windows over many more years) or a shrunken variance estimate."
+}

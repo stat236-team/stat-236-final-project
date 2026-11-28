@@ -1,0 +1,197 @@
+{
+ "pre_covid_placebos": {
+  "n": 35,
+  "median_sizes": [
+   4672,
+   3144
+  ],
+  "size_range_event_window": [
+   2758,
+   8664
+  ],
+  "HC_max": 6.93,
+  "HC_en_max": 4.04,
+  "HC_rm_max": 7.0,
+  "HC_en_rm_max": 4.25
+ },
+ "covid_natural_size": {
+  "sizes": [
+   11245,
+   7574
+  ],
+  "HC": 10.56,
+  "HC_en": 7.69,
+  "HC_rm": 7.11,
+  "HC_en_rm": 2.37
+ },
+ "a_covid_shrunk_to_median_placebo_size": {
+  "reps": 20,
+  "HC_range": [
+   4.96,
+   8.46
+  ],
+  "HC_en_range": [
+   0.66,
+   5.19
+  ],
+  "share_reps_beating_all_placebos_HC": 0.35,
+  "share_reps_beating_all_placebos_HC_en": 0.3,
+  "pandemic_words_removed_share_beating_all_HC_en": 0.0,
+  "largest_single_word_z_range": [
+   6.0,
+   7.7
+  ],
+  "share_reps_max_z_beating_all_placebos": 1.0,
+  "placebo_max_single_word_z": 5.2
+ },
+ "b_recent_placebos_at_covid_size": {
+  "period": "2024-07 .. 2026-06 vs a year earlier (Period B, Jul 2023 - Sep 2026)",
+  "n_pairs": 24,
+  "reps_per_pair": 3,
+  "sizes": [
+   11245,
+   7574
+  ],
+  "all_pairs_full_size": true,
+  "HC_median_max": [
+   9.44,
+   14.64
+  ],
+  "HC_en_median_max": [
+   3.16,
+   10.94
+  ],
+  "covid_HC_rank_among_recent": 10,
+  "covid_HC_en_rank_among_recent": 6,
+  "pandemic_words_removed": {
+   "HC_max": 16.28,
+   "HC_en_max": 10.81,
+   "covid_HC_rm": 7.11,
+   "covid_HC_en_rm": 2.37,
+   "covid_rm_rank_HC": 18,
+   "covid_rm_rank_HC_en": 15
+  },
+  "largest_single_word_z": {
+   "covid": 10.5,
+   "covid_words_z_gt5": 8,
+   "recent_median_max": [
+    4.8,
+    7.9
+   ],
+   "recent_words_z_gt5_median_max": [
+    0.0,
+    5.0
+   ],
+   "pre_covid_placebo_max": 5.2
+  },
+  "strongest_recent_pairs": [
+   {
+    "start": "2026-03",
+    "HC": 13.06,
+    "HC_en": 10.94,
+    "HC_rm": 16.28,
+    "HC_en_rm": 9.75,
+    "maxz": 6.37,
+    "n_z_gt5": 4.0
+   },
+   {
+    "start": "2026-02",
+    "HC": 12.18,
+    "HC_en": 9.35,
+    "HC_rm": 14.78,
+    "HC_en_rm": 10.81,
+    "maxz": 6.72,
+    "n_z_gt5": 4.0
+   },
+   {
+    "start": "2026-06",
+    "HC": 14.56,
+    "HC_en": 8.47,
+    "HC_rm": 11.86,
+    "HC_en_rm": 6.59,
+    "maxz": 7.9,
+    "n_z_gt5": 5.0
+   }
+  ],
+  "leading_words_strongest_recent": {
+   "2026-03 vs 2025-03": {
+    "up": [
+     "completely",
+     "massive",
+     "los",
+     "genuinely",
+     "era",
+     "sin",
+     "solo",
+     "las",
+     "built",
+     "physical"
+    ],
+    "down": [
+     "mean",
+     "past",
+     "means",
+     "ledge",
+     "ideas",
+     "having",
+     "does",
+     "meaning",
+     "surprise",
+     "sad"
+    ]
+   },
+   "2026-02 vs 2025-02": {
+    "up": [
+     "los",
+     "genuinely",
+     "completely",
+     "world",
+     "las",
+     "solo",
+     "simple",
+     "massive",
+     "sin",
+     "normal"
+    ],
+    "down": [
+     "mean",
+     "does",
+     "elon",
+     "musk",
+     "past",
+     "heres",
+     "meaning",
+     "tapped",
+     "means",
+     "ideas"
+    ]
+   },
+   "2026-06 vs 2025-06": {
+    "up": [
+     "completely",
+     "genuinely",
+     "simply",
+     "incredibly",
+     "era",
+     "backrooms",
+     "los",
+     "strangest",
+     "taking",
+     "inside"
+    ],
+    "down": [
+     "thanks",
+     "subconscious",
+     "help",
+     "responded",
+     "heres",
+     "resist",
+     "mean",
+     "husband",
+     "mrs",
+     "sweat"
+    ]
+   }
+  }
+ }
+}

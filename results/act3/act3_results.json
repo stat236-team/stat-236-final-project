@@ -1,0 +1,1545 @@
+{
+ "design": {
+  "period": "2016-01 to 2023-06",
+  "window_months": 4,
+  "length_bins": 10,
+  "vocab_rule": "presence; df >= 100, <= 50% of posts",
+  "vocab_size": 7909,
+  "posts_after_one_per_author_month": 144096,
+  "events": [
+   [
+    "COVID onset: Mar-Jun 2020 vs 2019",
+    "2020-03",
+    "2019-03"
+   ],
+   [
+    "COVID, two years on: Mar-Jun 2021 vs 2019",
+    "2021-03",
+    "2019-03"
+   ],
+   [
+    "Ukraine invasion: Mar-Jun 2022 vs 2021",
+    "2022-03",
+    "2021-03"
+   ],
+   [
+    "Ukraine invasion: Mar-Jun 2022 vs 2019 (skips COVID years)",
+    "2022-03",
+    "2019-03"
+   ]
+  ],
+  "seed": 236
+ },
+ "events": {
+  "all clean posts": {
+   "COVID onset: Mar-Jun 2020 vs 2019": {
+    "n_event": 11245,
+    "n_base": 7574,
+    "n_placebos": 35,
+    "HC_plus": 10.56,
+    "i_star": 12,
+    "i_star_share": 0.0015,
+    "placebo_HC_plus_median_max": [
+     4.57,
+     6.93
+    ],
+    "placebo_p_HC_plus": 0.0278,
+    "ratio_to_max_placebo": 1.52,
+    "HC_empirical_null": 7.69,
+    "empirical_null_delta_sigma": [
+     -0.138,
+     1.072
+    ],
+    "placebo_HC_empirical_null_max": 4.04,
+    "placebo_p_empirical_null": 0.0278,
+    "PC_adjusted_HC": {
+     "K=1": {
+      "HC": 51.31,
+      "placebo_max": 17.61,
+      "placebo_p": 0.0278
+     },
+     "K=3": {
+      "HC": 130.86,
+      "placebo_max": 46.53,
+      "placebo_p": 0.0278
+     },
+     "K=5": {
+      "HC": 296.95,
+      "placebo_max": 108.67,
+      "placebo_p": 0.0278
+     }
+    },
+    "top_up": [
+     "quarantine",
+     "covid",
+     "coronavirus",
+     "pandemic",
+     "virus",
+     "lockdown",
+     "corona",
+     "does",
+     "mean",
+     "minecraft",
+     "lol",
+     "social"
+    ],
+    "top_down": [
+     "thanos",
+     "hours",
+     "board",
+     "rings",
+     "stones",
+     "idea",
+     "thrones",
+     "starts",
+     "bothered",
+     "intensely",
+     "respond",
+     "flung"
+    ],
+    "event_words_removed": {
+     "words_removed": 24,
+     "HC_plus": 7.11,
+     "i_star": 469,
+     "placebo_p_HC_plus": 0.0278,
+     "ratio_to_max_placebo": 1.02,
+     "HC_empirical_null": 2.37,
+     "placebo_p_empirical_null": 0.1111,
+     "top_up": [
+      "does",
+      "mean",
+      "minecraft",
+      "lol",
+      "yknow",
+      "having",
+      "poll",
+      "bedrooms",
+      "soulmate",
+      "help",
+      "soothing",
+      "chips"
+     ],
+     "top_down": [
+      "thanos",
+      "hours",
+      "board",
+      "rings",
+      "stones",
+      "idea",
+      "thrones",
+      "starts",
+      "bothered",
+      "intensely",
+      "respond",
+      "flung"
+     ]
+    }
+   },
+   "COVID, two years on: Mar-Jun 2021 vs 2019": {
+    "n_event": 9095,
+    "n_base": 7574,
+    "n_placebos": 23,
+    "HC_plus": 16.77,
+    "i_star": 21,
+    "i_star_share": 0.0027,
+    "placebo_HC_plus_median_max": [
+     6.17,
+     12.3
+    ],
+    "placebo_p_HC_plus": 0.0417,
+    "ratio_to_max_placebo": 1.36,
+    "HC_empirical_null": 11.51,
+    "empirical_null_delta_sigma": [
+     -0.142,
+     1.084
+    ],
+    "placebo_HC_empirical_null_max": 4.74,
+    "placebo_p_empirical_null": 0.0417,
+    "PC_adjusted_HC": {
+     "K=1": {
+      "HC": 77.24,
+      "placebo_max": 23.38,
+      "placebo_p": 0.0417
+     },
+     "K=3": {
+      "HC": 264.93,
+      "placebo_max": 85.39,
+      "placebo_p": 0.0417
+     },
+     "K=5": {
+      "HC": 661.6,
+      "placebo_max": 281.0,
+      "placebo_p": 0.0417
+     }
+    },
+    "top_up": [
+     "covid",
+     "pandemic",
+     "lol",
+     "nightmare",
+     "recurring",
+     "character",
+     "vaccine",
+     "online",
+     "nightmares",
+     "partner",
+     "tiktok",
+     "hello"
+    ],
+    "top_down": [
+     "thanos",
+     "mobile",
+     "post",
+     "shit",
+     "rings",
+     "tiny",
+     "tells",
+     "concert",
+     "returned",
+     "walks",
+     "turn",
+     "starts"
+    ],
+    "event_words_removed": {
+     "words_removed": 24,
+     "HC_plus": 14.52,
+     "i_star": 21,
+     "placebo_p_HC_plus": 0.0417,
+     "ratio_to_max_placebo": 1.18,
+     "HC_empirical_null": 8.81,
+     "placebo_p_empirical_null": 0.0417,
+     "top_up": [
+      "lol",
+      "nightmare",
+      "recurring",
+      "character",
+      "online",
+      "nightmares",
+      "partner",
+      "tiktok",
+      "hello",
+      "person",
+      "abt",
+      "help"
+     ],
+     "top_down": [
+      "thanos",
+      "mobile",
+      "post",
+      "shit",
+      "rings",
+      "tiny",
+      "tells",
+      "concert",
+      "returned",
+      "walks",
+      "turn",
+      "starts"
+     ]
+    }
+   },
+   "Ukraine invasion: Mar-Jun 2022 vs 2021": {
+    "n_event": 8751,
+    "n_base": 9095,
+    "n_placebos": 35,
+    "HC_plus": 7.14,
+    "i_star": 22,
+    "i_star_share": 0.0028,
+    "placebo_HC_plus_median_max": [
+     4.57,
+     6.93
+    ],
+    "placebo_p_HC_plus": 0.0278,
+    "ratio_to_max_placebo": 1.03,
+    "HC_empirical_null": 6.49,
+    "empirical_null_delta_sigma": [
+     0.007,
+     1.007
+    ],
+    "placebo_HC_empirical_null_max": 4.04,
+    "placebo_p_empirical_null": 0.0278,
+    "PC_adjusted_HC": {
+     "K=1": {
+      "HC": 39.55,
+      "placebo_max": 17.61,
+      "placebo_p": 0.0278
+     },
+     "K=3": {
+      "HC": 141.4,
+      "placebo_max": 46.53,
+      "placebo_p": 0.0278
+     },
+     "K=5": {
+      "HC": 338.25,
+      "placebo_max": 108.67,
+      "placebo_p": 0.0278
+     }
+    },
+    "top_up": [
+     "ukraine",
+     "fridge",
+     "presumably",
+     "russia",
+     "putin",
+     "russian",
+     "war",
+     "home",
+     "multiverse",
+     "sized",
+     "freddy",
+     "movies"
+    ],
+    "top_down": [
+     "pandemic",
+     "recall",
+     "faced",
+     "symbolism",
+     "lucid",
+     "introducing",
+     "described",
+     "corridor",
+     "flair",
+     "covid",
+     "instruments",
+     "quarantine"
+    ],
+    "event_words_removed": {
+     "words_removed": 23,
+     "HC_plus": 5.01,
+     "i_star": 17,
+     "placebo_p_HC_plus": 0.3333,
+     "ratio_to_max_placebo": 0.72,
+     "HC_empirical_null": 4.6,
+     "placebo_p_empirical_null": 0.0278,
+     "top_up": [
+      "fridge",
+      "presumably",
+      "home",
+      "multiverse",
+      "sized",
+      "freddy",
+      "movies",
+      "squares",
+      "heat",
+      "thrift",
+      "rings",
+      "liminal"
+     ],
+     "top_down": [
+      "pandemic",
+      "recall",
+      "faced",
+      "symbolism",
+      "lucid",
+      "introducing",
+      "described",
+      "corridor",
+      "flair",
+      "covid",
+      "instruments",
+      "quarantine"
+     ]
+    }
+   },
+   "Ukraine invasion: Mar-Jun 2022 vs 2019 (skips COVID years)": {
+    "n_event": 8751,
+    "n_base": 7574,
+    "n_placebos": 11,
+    "HC_plus": 18.76,
+    "i_star": 24,
+    "i_star_share": 0.003,
+    "placebo_HC_plus_median_max": [
+     8.7,
+     11.92
+    ],
+    "placebo_p_HC_plus": 0.0833,
+    "ratio_to_max_placebo": 1.57,
+    "HC_empirical_null": 9.59,
+    "empirical_null_delta_sigma": [
+     -0.133,
+     1.095
+    ],
+    "placebo_HC_empirical_null_max": 7.66,
+    "placebo_p_empirical_null": 0.0833,
+    "PC_adjusted_HC": {
+     "K=1": {
+      "HC": 259.04,
+      "placebo_max": 106.2,
+      "placebo_p": 0.0833
+     },
+     "K=3": {
+      "HC": 1226.74,
+      "placebo_max": 666.8,
+      "placebo_p": 0.0833
+     },
+     "K=5": {
+      "HC": 2675.48,
+      "placebo_max": 1504.59,
+      "placebo_p": 0.0833
+     }
+    },
+    "top_up": [
+     "covid",
+     "ukraine",
+     "lol",
+     "context",
+     "liminal",
+     "tiktok",
+     "idk",
+     "trauma",
+     "backrooms",
+     "rooms",
+     "abt",
+     "putin"
+    ],
+    "top_down": [
+     "mobile",
+     "thanos",
+     "formatting",
+     "sub",
+     "post",
+     "guys",
+     "begins",
+     "tells",
+     "street",
+     "car",
+     "stones",
+     "edit"
+    ],
+    "event_words_removed": {
+     "words_removed": 24,
+     "HC_plus": 17.96,
+     "i_star": 23,
+     "placebo_p_HC_plus": 0.0833,
+     "ratio_to_max_placebo": 1.5,
+     "HC_empirical_null": 9.22,
+     "placebo_p_empirical_null": 0.0833,
+     "top_up": [
+      "ukraine",
+      "lol",
+      "context",
+      "liminal",
+      "tiktok",
+      "idk",
+      "trauma",
+      "backrooms",
+      "rooms",
+      "abt",
+      "putin",
+      "literally"
+     ],
+     "top_down": [
+      "mobile",
+      "thanos",
+      "formatting",
+      "sub",
+      "post",
+      "guys",
+      "begins",
+      "tells",
+      "street",
+      "car",
+      "stones",
+      "edit"
+     ]
+    }
+   }
+  },
+  "dream-narrative posts only": {
+   "COVID onset: Mar-Jun 2020 vs 2019": {
+    "n_event": 5667,
+    "n_base": 3878,
+    "n_placebos": 35,
+    "HC_plus": 7.37,
+    "i_star": 11,
+    "i_star_share": 0.0014,
+    "placebo_HC_plus_median_max": [
+     6.38,
+     9.64
+    ],
+    "placebo_p_HC_plus": 0.3333,
+    "ratio_to_max_placebo": 0.76,
+    "HC_empirical_null": 3.09,
+    "empirical_null_delta_sigma": [
+     -0.113,
+     1.044
+    ],
+    "placebo_HC_empirical_null_max": 2.63,
+    "placebo_p_empirical_null": 0.0278,
+    "PC_adjusted_HC": {
+     "K=1": {
+      "HC": 36.17,
+      "placebo_max": 20.78,
+      "placebo_p": 0.0278
+     },
+     "K=3": {
+      "HC": 106.74,
+      "placebo_max": 48.95,
+      "placebo_p": 0.0278
+     },
+     "K=5": {
+      "HC": 265.04,
+      "placebo_max": 111.51,
+      "placebo_p": 0.0278
+     }
+    },
+    "top_up": [
+     "quarantine",
+     "covid",
+     "coronavirus",
+     "pandemic",
+     "virus",
+     "lockdown",
+     "mean",
+     "corona",
+     "com",
+     "social",
+     "soulmate",
+     "does"
+    ],
+    "top_down": [
+     "thanos",
+     "teenagers",
+     "evening",
+     "stones",
+     "huge",
+     "automatic",
+     "hours",
+     "similarly",
+     "ledge",
+     "consuming",
+     "idea",
+     "contains"
+    ],
+    "event_words_removed": {
+     "words_removed": 24,
+     "HC_plus": 4.92,
+     "i_star": 2167,
+     "placebo_p_HC_plus": 0.8611,
+     "ratio_to_max_placebo": 0.51,
+     "HC_empirical_null": 0.62,
+     "placebo_p_empirical_null": 0.1111,
+     "top_up": [
+      "mean",
+      "com",
+      "soulmate",
+      "does",
+      "box",
+      "race",
+      "yknow",
+      "scared",
+      "subway",
+      "filling",
+      "flies",
+      "bedrooms"
+     ],
+     "top_down": [
+      "thanos",
+      "teenagers",
+      "evening",
+      "stones",
+      "huge",
+      "automatic",
+      "hours",
+      "similarly",
+      "ledge",
+      "consuming",
+      "idea",
+      "contains"
+     ]
+    }
+   },
+   "COVID, two years on: Mar-Jun 2021 vs 2019": {
+    "n_event": 4486,
+    "n_base": 3878,
+    "n_placebos": 23,
+    "HC_plus": 5.57,
+    "i_star": 186,
+    "i_star_share": 0.0235,
+    "placebo_HC_plus_median_max": [
+     6.43,
+     7.79
+    ],
+    "placebo_p_HC_plus": 0.75,
+    "ratio_to_max_placebo": 0.72,
+    "HC_empirical_null": 4.57,
+    "empirical_null_delta_sigma": [
+     -0.095,
+     1.03
+    ],
+    "placebo_HC_empirical_null_max": 3.17,
+    "placebo_p_empirical_null": 0.0417,
+    "PC_adjusted_HC": {
+     "K=1": {
+      "HC": 57.59,
+      "placebo_max": 26.06,
+      "placebo_p": 0.0417
+     },
+     "K=3": {
+      "HC": 198.8,
+      "placebo_max": 83.39,
+      "placebo_p": 0.0417
+     },
+     "K=5": {
+      "HC": 565.69,
+      "placebo_max": 303.71,
+      "placebo_p": 0.0417
+     }
+    },
+    "top_up": [
+     "covid",
+     "pandemic",
+     "lol",
+     "character",
+     "online",
+     "literal",
+     "adult",
+     "seen",
+     "carrying",
+     "scared",
+     "mean",
+     "flair"
+    ],
+    "top_down": [
+     "thanos",
+     "concert",
+     "reasons",
+     "post",
+     "tiny",
+     "starts",
+     "fuck",
+     "gets",
+     "decide",
+     "kill",
+     "grabs",
+     "stage"
+    ],
+    "event_words_removed": {
+     "words_removed": 24,
+     "HC_plus": 5.27,
+     "i_star": 958,
+     "placebo_p_HC_plus": 0.7917,
+     "ratio_to_max_placebo": 0.67,
+     "HC_empirical_null": 2.89,
+     "placebo_p_empirical_null": 0.0833,
+     "top_up": [
+      "lol",
+      "character",
+      "online",
+      "literal",
+      "adult",
+      "seen",
+      "carrying",
+      "scared",
+      "mean",
+      "flair",
+      "lately",
+      "unsure"
+     ],
+     "top_down": [
+      "thanos",
+      "concert",
+      "reasons",
+      "post",
+      "tiny",
+      "starts",
+      "fuck",
+      "gets",
+      "decide",
+      "kill",
+      "grabs",
+      "stage"
+     ]
+    }
+   },
+   "Ukraine invasion: Mar-Jun 2022 vs 2021": {
+    "n_event": 4389,
+    "n_base": 4486,
+    "n_placebos": 35,
+    "HC_plus": 3.35,
+    "i_star": 1707,
+    "i_star_share": 0.2158,
+    "placebo_HC_plus_median_max": [
+     6.38,
+     9.64
+    ],
+    "placebo_p_HC_plus": 1.0,
+    "ratio_to_max_placebo": 0.35,
+    "HC_empirical_null": 4.6,
+    "empirical_null_delta_sigma": [
+     -0.011,
+     0.987
+    ],
+    "placebo_HC_empirical_null_max": 2.63,
+    "placebo_p_empirical_null": 0.0278,
+    "PC_adjusted_HC": {
+     "K=1": {
+      "HC": 32.87,
+      "placebo_max": 20.78,
+      "placebo_p": 0.0278
+     },
+     "K=3": {
+      "HC": 103.8,
+      "placebo_max": 48.95,
+      "placebo_p": 0.0278
+     },
+     "K=5": {
+      "HC": 301.84,
+      "placebo_max": 111.51,
+      "placebo_p": 0.0278
+     }
+    },
+    "top_up": [
+     "ukraine",
+     "presumably",
+     "rent",
+     "russia",
+     "fridge",
+     "decide",
+     "rooms",
+     "asteroid",
+     "news",
+     "comfort",
+     "plates",
+     "possessed"
+    ],
+    "top_down": [
+     "symbolism",
+     "pointing",
+     "unsure",
+     "lucid",
+     "covid",
+     "clocks",
+     "reassure",
+     "locks",
+     "napping",
+     "mobile",
+     "parties",
+     "kindness"
+    ],
+    "event_words_removed": {
+     "words_removed": 23,
+     "HC_plus": 3.23,
+     "i_star": 1698,
+     "placebo_p_HC_plus": 1.0,
+     "ratio_to_max_placebo": 0.34,
+     "HC_empirical_null": 4.47,
+     "placebo_p_empirical_null": 0.0278,
+     "top_up": [
+      "presumably",
+      "rent",
+      "fridge",
+      "decide",
+      "rooms",
+      "asteroid",
+      "news",
+      "comfort",
+      "plates",
+      "possessed",
+      "randomly",
+      "experiment"
+     ],
+     "top_down": [
+      "symbolism",
+      "pointing",
+      "unsure",
+      "lucid",
+      "covid",
+      "clocks",
+      "reassure",
+      "locks",
+      "napping",
+      "mobile",
+      "parties",
+      "kindness"
+     ]
+    }
+   },
+   "Ukraine invasion: Mar-Jun 2022 vs 2019 (skips COVID years)": {
+    "n_event": 4389,
+    "n_base": 3878,
+    "n_placebos": 11,
+    "HC_plus": 7.18,
+    "i_star": 21,
+    "i_star_share": 0.0027,
+    "placebo_HC_plus_median_max": [
+     6.83,
+     11.74
+    ],
+    "placebo_p_HC_plus": 0.5,
+    "ratio_to_max_placebo": 0.61,
+    "HC_empirical_null": 7.97,
+    "empirical_null_delta_sigma": [
+     -0.097,
+     1.041
+    ],
+    "placebo_HC_empirical_null_max": 4.59,
+    "placebo_p_empirical_null": 0.0833,
+    "PC_adjusted_HC": {
+     "K=1": {
+      "HC": 249.29,
+      "placebo_max": 107.26,
+      "placebo_p": 0.0833
+     },
+     "K=3": {
+      "HC": 1093.19,
+      "placebo_max": 622.59,
+      "placebo_p": 0.0833
+     },
+     "K=5": {
+      "HC": 2586.7,
+      "placebo_max": 1436.09,
+      "placebo_p": 0.0833
+     }
+    },
+    "top_up": [
+     "covid",
+     "ukraine",
+     "lol",
+     "adult",
+     "scared",
+     "mean",
+     "tiktok",
+     "literal",
+     "context",
+     "twin",
+     "wouldve",
+     "liminal"
+    ],
+    "top_down": [
+     "mobile",
+     "formatting",
+     "concert",
+     "guys",
+     "thanos",
+     "reddit",
+     "tiny",
+     "bars",
+     "idea",
+     "crack",
+     "bothered",
+     "midnight"
+    ],
+    "event_words_removed": {
+     "words_removed": 24,
+     "HC_plus": 6.74,
+     "i_star": 20,
+     "placebo_p_HC_plus": 0.5833,
+     "ratio_to_max_placebo": 0.57,
+     "HC_empirical_null": 6.98,
+     "placebo_p_empirical_null": 0.0833,
+     "top_up": [
+      "ukraine",
+      "lol",
+      "adult",
+      "scared",
+      "mean",
+      "tiktok",
+      "literal",
+      "context",
+      "twin",
+      "wouldve",
+      "liminal",
+      "tho"
+     ],
+     "top_down": [
+      "mobile",
+      "formatting",
+      "concert",
+      "guys",
+      "thanos",
+      "reddit",
+      "tiny",
+      "bars",
+      "idea",
+      "crack",
+      "bothered",
+      "midnight"
+     ]
+    }
+   }
+  },
+  "question-style posts excluded": {
+   "COVID onset: Mar-Jun 2020 vs 2019": {
+    "n_event": 8786,
+    "n_base": 6158,
+    "n_placebos": 35,
+    "HC_plus": 8.96,
+    "i_star": 10,
+    "i_star_share": 0.0013,
+    "placebo_HC_plus_median_max": [
+     4.89,
+     7.56
+    ],
+    "placebo_p_HC_plus": 0.0278,
+    "ratio_to_max_placebo": 1.18,
+    "HC_empirical_null": 5.39,
+    "empirical_null_delta_sigma": [
+     -0.127,
+     1.061
+    ],
+    "placebo_HC_empirical_null_max": 5.82,
+    "placebo_p_empirical_null": 0.0556,
+    "PC_adjusted_HC": {
+     "K=1": {
+      "HC": 33.57,
+      "placebo_max": 18.94,
+      "placebo_p": 0.0278
+     },
+     "K=3": {
+      "HC": 103.4,
+      "placebo_max": 50.21,
+      "placebo_p": 0.0278
+     },
+     "K=5": {
+      "HC": 274.57,
+      "placebo_max": 110.05,
+      "placebo_p": 0.0278
+     }
+    },
+    "top_up": [
+     "quarantine",
+     "covid",
+     "coronavirus",
+     "pandemic",
+     "virus",
+     "corona",
+     "lockdown",
+     "minecraft",
+     "help",
+     "yknow",
+     "scared",
+     "arguments"
+    ],
+    "top_down": [
+     "thanos",
+     "bare",
+     "nerdy",
+     "stones",
+     "bear",
+     "idea",
+     "thanksgiving",
+     "invented",
+     "continuing",
+     "rings",
+     "intensely",
+     "alarm"
+    ],
+    "event_words_removed": {
+     "words_removed": 24,
+     "HC_plus": 6.62,
+     "i_star": 1640,
+     "placebo_p_HC_plus": 0.0833,
+     "ratio_to_max_placebo": 0.88,
+     "HC_empirical_null": 0.6,
+     "placebo_p_empirical_null": 0.4722,
+     "top_up": [
+      "minecraft",
+      "help",
+      "yknow",
+      "scared",
+      "arguments",
+      "healing",
+      "poll",
+      "lol",
+      "character",
+      "rules",
+      "box",
+      "rug"
+     ],
+     "top_down": [
+      "thanos",
+      "bare",
+      "nerdy",
+      "stones",
+      "bear",
+      "idea",
+      "thanksgiving",
+      "invented",
+      "continuing",
+      "rings",
+      "intensely",
+      "alarm"
+     ]
+    }
+   },
+   "COVID, two years on: Mar-Jun 2021 vs 2019": {
+    "n_event": 7210,
+    "n_base": 6158,
+    "n_placebos": 23,
+    "HC_plus": 13.72,
+    "i_star": 16,
+    "i_star_share": 0.002,
+    "placebo_HC_plus_median_max": [
+     6.44,
+     8.85
+    ],
+    "placebo_p_HC_plus": 0.0417,
+    "ratio_to_max_placebo": 1.55,
+    "HC_empirical_null": 5.91,
+    "empirical_null_delta_sigma": [
+     -0.101,
+     1.098
+    ],
+    "placebo_HC_empirical_null_max": 3.92,
+    "placebo_p_empirical_null": 0.0417,
+    "PC_adjusted_HC": {
+     "K=1": {
+      "HC": 80.98,
+      "placebo_max": 25.24,
+      "placebo_p": 0.0417
+     },
+     "K=3": {
+      "HC": 230.18,
+      "placebo_max": 96.81,
+      "placebo_p": 0.0417
+     },
+     "K=5": {
+      "HC": 619.93,
+      "placebo_max": 277.29,
+      "placebo_p": 0.0417
+     }
+    },
+    "top_up": [
+     "covid",
+     "pandemic",
+     "lol",
+     "nightmare",
+     "recurring",
+     "character",
+     "nightmares",
+     "help",
+     "vaccine",
+     "hello",
+     "meaning",
+     "partner"
+    ],
+    "top_down": [
+     "thanos",
+     "post",
+     "tiny",
+     "rings",
+     "returned",
+     "walks",
+     "john",
+     "dog",
+     "tells",
+     "shit",
+     "turn",
+     "mobile"
+    ],
+    "event_words_removed": {
+     "words_removed": 24,
+     "HC_plus": 10.96,
+     "i_star": 13,
+     "placebo_p_HC_plus": 0.0417,
+     "ratio_to_max_placebo": 1.23,
+     "HC_empirical_null": 4.8,
+     "placebo_p_empirical_null": 0.0417,
+     "top_up": [
+      "lol",
+      "nightmare",
+      "recurring",
+      "character",
+      "nightmares",
+      "help",
+      "hello",
+      "meaning",
+      "partner",
+      "certain",
+      "somewhat",
+      "unsure"
+     ],
+     "top_down": [
+      "thanos",
+      "post",
+      "tiny",
+      "rings",
+      "returned",
+      "walks",
+      "john",
+      "dog",
+      "tells",
+      "shit",
+      "turn",
+      "mobile"
+     ]
+    }
+   },
+   "Ukraine invasion: Mar-Jun 2022 vs 2021": {
+    "n_event": 6973,
+    "n_base": 7210,
+    "n_placebos": 35,
+    "HC_plus": 5.68,
+    "i_star": 11,
+    "i_star_share": 0.0014,
+    "placebo_HC_plus_median_max": [
+     4.89,
+     7.56
+    ],
+    "placebo_p_HC_plus": 0.2778,
+    "ratio_to_max_placebo": 0.75,
+    "HC_empirical_null": 5.97,
+    "empirical_null_delta_sigma": [
+     -0.013,
+     0.999
+    ],
+    "placebo_HC_empirical_null_max": 5.82,
+    "placebo_p_empirical_null": 0.0278,
+    "PC_adjusted_HC": {
+     "K=1": {
+      "HC": 36.78,
+      "placebo_max": 18.94,
+      "placebo_p": 0.0278
+     },
+     "K=3": {
+      "HC": 145.61,
+      "placebo_max": 50.21,
+      "placebo_p": 0.0278
+     },
+     "K=5": {
+      "HC": 346.23,
+      "placebo_max": 110.05,
+      "placebo_p": 0.0278
+     }
+    },
+    "top_up": [
+     "ukraine",
+     "fridge",
+     "presumably",
+     "russia",
+     "googled",
+     "putin",
+     "multiverse",
+     "war",
+     "poke",
+     "context",
+     "movies",
+     "oil"
+    ],
+    "top_down": [
+     "lucid",
+     "pandemic",
+     "covid",
+     "vaccine",
+     "recall",
+     "introducing",
+     "described",
+     "oxygen",
+     "nightmare",
+     "faced",
+     "instruments",
+     "shouts"
+    ],
+    "event_words_removed": {
+     "words_removed": 23,
+     "HC_plus": 4.22,
+     "i_star": 599,
+     "placebo_p_HC_plus": 0.8333,
+     "ratio_to_max_placebo": 0.56,
+     "HC_empirical_null": 4.51,
+     "placebo_p_empirical_null": 0.0556,
+     "top_up": [
+      "fridge",
+      "presumably",
+      "googled",
+      "multiverse",
+      "poke",
+      "context",
+      "movies",
+      "oil",
+      "massive",
+      "countries",
+      "thrift",
+      "possessed"
+     ],
+     "top_down": [
+      "lucid",
+      "pandemic",
+      "covid",
+      "vaccine",
+      "recall",
+      "introducing",
+      "described",
+      "oxygen",
+      "nightmare",
+      "faced",
+      "instruments",
+      "shouts"
+     ]
+    }
+   },
+   "Ukraine invasion: Mar-Jun 2022 vs 2019 (skips COVID years)": {
+    "n_event": 6973,
+    "n_base": 6158,
+    "n_placebos": 11,
+    "HC_plus": 14.2,
+    "i_star": 16,
+    "i_star_share": 0.002,
+    "placebo_HC_plus_median_max": [
+     7.18,
+     10.75
+    ],
+    "placebo_p_HC_plus": 0.0833,
+    "ratio_to_max_placebo": 1.32,
+    "HC_empirical_null": 8.35,
+    "empirical_null_delta_sigma": [
+     -0.101,
+     1.063
+    ],
+    "placebo_HC_empirical_null_max": 4.47,
+    "placebo_p_empirical_null": 0.0833,
+    "PC_adjusted_HC": {
+     "K=1": {
+      "HC": 271.75,
+      "placebo_max": 105.57,
+      "placebo_p": 0.0833
+     },
+     "K=3": {
+      "HC": 1195.12,
+      "placebo_max": 668.54,
+      "placebo_p": 0.0833
+     },
+     "K=5": {
+      "HC": 2593.78,
+      "placebo_max": 1463.9,
+      "placebo_p": 0.0833
+     }
+    },
+    "top_up": [
+     "ukraine",
+     "covid",
+     "lol",
+     "liminal",
+     "context",
+     "tiktok",
+     "east",
+     "idk",
+     "character",
+     "cops",
+     "minecraft",
+     "wanna"
+    ],
+    "top_down": [
+     "mobile",
+     "thanos",
+     "stones",
+     "begins",
+     "formatting",
+     "post",
+     "set",
+     "cheek",
+     "thanks",
+     "guys",
+     "tells",
+     "cafe"
+    ],
+    "event_words_removed": {
+     "words_removed": 24,
+     "HC_plus": 13.27,
+     "i_star": 15,
+     "placebo_p_HC_plus": 0.0833,
+     "ratio_to_max_placebo": 1.23,
+     "HC_empirical_null": 8.92,
+     "placebo_p_empirical_null": 0.0833,
+     "top_up": [
+      "ukraine",
+      "lol",
+      "liminal",
+      "context",
+      "tiktok",
+      "east",
+      "idk",
+      "character",
+      "cops",
+      "minecraft",
+      "wanna",
+      "ofc"
+     ],
+     "top_down": [
+      "mobile",
+      "thanos",
+      "stones",
+      "begins",
+      "formatting",
+      "post",
+      "set",
+      "cheek",
+      "thanks",
+      "guys",
+      "tells",
+      "cafe"
+     ]
+    }
+   }
+  }
+ },
+ "power_check_random_subsample_at_narrative_share": {
+  "share": 0.503,
+  "reps": [
+   {
+    "HC_plus": 7.2,
+    "placebo_p": 0.3056,
+    "HC_empirical_null": 5.93,
+    "placebo_p_empirical_null": 0.0278,
+    "removed_placebo_p_empirical_null": 0.0556
+   },
+   {
+    "HC_plus": 5.86,
+    "placebo_p": 0.8333,
+    "HC_empirical_null": 5.12,
+    "placebo_p_empirical_null": 0.0278,
+    "removed_placebo_p_empirical_null": 0.2222
+   },
+   {
+    "HC_plus": 5.52,
+    "placebo_p": 0.8333,
+    "HC_empirical_null": 4.93,
+    "placebo_p_empirical_null": 0.0278,
+    "removed_placebo_p_empirical_null": 0.0556
+   },
+   {
+    "HC_plus": 8.31,
+    "placebo_p": 0.0556,
+    "HC_empirical_null": 4.82,
+    "placebo_p_empirical_null": 0.0278,
+    "removed_placebo_p_empirical_null": 0.0278
+   },
+   {
+    "HC_plus": 5.27,
+    "placebo_p": 0.8333,
+    "HC_empirical_null": 6.07,
+    "placebo_p_empirical_null": 0.0278,
+    "removed_placebo_p_empirical_null": 0.2778
+   },
+   {
+    "HC_plus": 7.44,
+    "placebo_p": 0.2222,
+    "HC_empirical_null": 4.55,
+    "placebo_p_empirical_null": 0.0556,
+    "removed_placebo_p_empirical_null": 0.1389
+   },
+   {
+    "HC_plus": 6.39,
+    "placebo_p": 0.4722,
+    "HC_empirical_null": 3.76,
+    "placebo_p_empirical_null": 0.0278,
+    "removed_placebo_p_empirical_null": 0.4722
+   },
+   {
+    "HC_plus": 6.35,
+    "placebo_p": 0.5556,
+    "HC_empirical_null": 6.07,
+    "placebo_p_empirical_null": 0.0278,
+    "removed_placebo_p_empirical_null": 0.1667
+   },
+   {
+    "HC_plus": 7.31,
+    "placebo_p": 0.3056,
+    "HC_empirical_null": 4.28,
+    "placebo_p_empirical_null": 0.0278,
+    "removed_placebo_p_empirical_null": 0.5278
+   },
+   {
+    "HC_plus": 5.18,
+    "placebo_p": 0.7778,
+    "HC_empirical_null": 3.99,
+    "placebo_p_empirical_null": 0.0278,
+    "removed_placebo_p_empirical_null": 0.3333
+   }
+  ],
+  "share_reps_beyond_all_placebos_plain": 0.0,
+  "share_reps_beyond_all_placebos_empirical_null": 0.9
+ },
+ "one_year_comparisons_ranked": {
+  "n": 75,
+  "top5_HC_plus": [
+   {
+    "start": "2020-04",
+    "baseline": "2019-04",
+    "HC_plus": 14.619
+   },
+   {
+    "start": "2021-02",
+    "baseline": "2020-02",
+    "HC_plus": 11.709
+   },
+   {
+    "start": "2020-02",
+    "baseline": "2019-02",
+    "HC_plus": 10.965
+   },
+   {
+    "start": "2020-06",
+    "baseline": "2019-06",
+    "HC_plus": 10.854
+   },
+   {
+    "start": "2020-03",
+    "baseline": "2019-03",
+    "HC_plus": 10.559
+   }
+  ],
+  "top5_empirical_null": [
+   {
+    "start": "2020-04",
+    "baseline": "2019-04",
+    "HC_empirical_null": 10.547
+   },
+   {
+    "start": "2020-05",
+    "baseline": "2019-05",
+    "HC_empirical_null": 9.505
+   },
+   {
+    "start": "2022-07",
+    "baseline": "2021-07",
+    "HC_empirical_null": 9.355
+   },
+   {
+    "start": "2022-08",
+    "baseline": "2021-08",
+    "HC_empirical_null": 8.976
+   },
+   {
+    "start": "2020-06",
+    "baseline": "2019-06",
+    "HC_empirical_null": 8.597
+   }
+  ],
+  "covid_onset_rank": {
+   "HC_plus": 5,
+   "HC_empirical_null": 6
+  },
+  "ukraine_rank": {
+   "HC_plus": 9,
+   "HC_empirical_null": 10
+  },
+  "windows_above_all_placebos_by_start_year": {
+   "HC_plus": {
+    "2019": {
+     "sum": 0,
+     "size": 1
+    },
+    "2020": {
+     "sum": 7,
+     "size": 12
+    },
+    "2021": {
+     "sum": 2,
+     "size": 12
+    },
+    "2022": {
+     "sum": 1,
+     "size": 12
+    },
+    "2023": {
+     "sum": 0,
+     "size": 3
+    }
+   },
+   "HC_empirical_null": {
+    "2019": {
+     "sum": 0,
+     "size": 1
+    },
+    "2020": {
+     "sum": 10,
+     "size": 12
+    },
+    "2021": {
+     "sum": 4,
+     "size": 12
+    },
+    "2022": {
+     "sum": 9,
+     "size": 12
+    },
+    "2023": {
+     "sum": 1,
+     "size": 3
+    }
+   }
+  },
+  "leading_words_other_strong_windows": {
+   "2022-07 vs 2021-07": {
+    "up": [
+     "does",
+     "insane",
+     "putin",
+     "friends",
+     "backrooms",
+     "refusing",
+     "repetitive",
+     "wrote",
+     "violated",
+     "nowadays"
+    ],
+    "down": [
+     "covid",
+     "counter",
+     "balance",
+     "hardest",
+     "troubles",
+     "south",
+     "guns",
+     "breasts",
+     "obese",
+     "arrived"
+    ]
+   },
+   "2022-08 vs 2021-08": {
+    "up": [
+     "insane",
+     "putin",
+     "repetitive",
+     "choose",
+     "context",
+     "does",
+     "afterlife",
+     "ukraine",
+     "matters",
+     "relationship"
+    ],
+    "down": [
+     "covid",
+     "laughing",
+     "pale",
+     "cos",
+     "dose",
+     "sphere",
+     "south",
+     "mouths",
+     "bumping",
+     "sand"
+    ]
+   },
+   "2021-02 vs 2020-02": {
+    "up": [
+     "nightmare",
+     "recurring",
+     "hello",
+     "introducing",
+     "passed",
+     "lowkey",
+     "titan",
+     "liminal",
+     "google",
+     "cooler"
+    ],
+    "down": [
+     "quarantine",
+     "coronavirus",
+     "reoccurring",
+     "virus",
+     "corona",
+     "tiny",
+     "fucking",
+     "little",
+     "burst",
+     "walks"
+    ]
+   }
+  }
+ }
+}
