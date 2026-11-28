@@ -5,10 +5,11 @@ One file per section. Each file lists its owner, page budget, reviewer, due date
 | File | Section | Owner | Pages | Status |
 |---|---|---|---|---|
 | [`00_abstract.md`](00_abstract.md) | Abstract | Keyu | 0.2 | ⬜ Write last |
-| [`01_introduction.md`](01_introduction.md) | 1. Introduction | Sumin | 0.8 | 🟡 First draft |
+| [`01_introduction.md`](01_introduction.md) | 1. Introduction | Sumin | 0.8 | 🟢 Draft at length (364 words) |
 | [`02_act1_data.md`](02_act1_data.md) | 2. Act 1: Data and traps | Mert | 1.2 | ⬜ To write |
 | [`03_act2_structure.md`](03_act2_structure.md) | 3. Act 2: Structure | Ingrid | 2.0 | ⬜ To write |
-| [`04_act3_change.md`](04_act3_change.md) | 4. Act 3: Change | Sumin (4.1–4.4), Ingrid (4.5) | 2.5 | 🟢 §4.1–4.4 full draft (incl. control subreddit, power, robustness); §4.5 to write |
+| [`04_act3_change.md`](04_act3_change.md) | 4. Act 3: Change | Sumin (4.1–4.4), Ingrid (4.5) | 2.5 | 🟢 §4.1–4.4 at length (771 words + Fig. 4.1); §4.5 to write |
+| [`A_act3_tables.md`](A_act3_tables.md) | Appendix A3: Act 3 tables (generated) | Sumin | — | 🟢 Generated from `results/act3/` |
 | [`05_methods_lessons.md`](05_methods_lessons.md) | 5. Methods lessons | Mert | 0.5 | ⬜ To write |
 | [`06_discussion.md`](06_discussion.md) | 6. Discussion and limitations | Keyu | 0.8 | ⬜ To write |
 | [`A_appendix.md`](A_appendix.md) | Appendix | Mert | — | ⬜ To write |

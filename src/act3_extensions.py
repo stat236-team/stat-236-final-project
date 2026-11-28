@@ -457,6 +457,179 @@ def control(sub="vent", n_common=2500):
     print(json.dumps(out, indent=1))
 
 
+
+# --------------------------------------------------------------------------------------
+def figure():
+    """Main Act 3 figure for the report (results/act3/fig_act3_main.png), from saved results only."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    INK, MUTED, GRID, GREY = "#1b1d1c", "#686b66", "#e4e2dc", "#a3a39e"
+    DREAMS, VENT = "#7b61e8", "#e0573f"          # validated pair (light surface)
+    plt.rcParams.update({"font.size": 8.5, "axes.edgecolor": MUTED, "axes.labelcolor": INK, "xtick.color": MUTED,
+                         "ytick.color": MUTED, "axes.spines.top": False, "axes.spines.right": False})
+    web = json.load(open(os.path.join(OUT, "web_covid_panel.json")))
+    rb = pd.read_csv(os.path.join(OUT, "act3_recent_placebos.csv")).groupby("start")[["HC", "maxz"]].median()
+    rec = json.load(open(os.path.join(OUT, "act3_recent_placebos.json")))
+    ctl = json.load(open(os.path.join(OUT, "act3_control_vent.json")))
+    fig, ax = plt.subplots(1, 3, figsize=(11.5, 3.5), gridspec_kw={"width_ratios": [1.35, 1, 1.15]})
+
+    # (a) share of posts naming the pandemic
+    m = pd.to_datetime(pd.Series(web["monthly"]["month"]) + "-01")
+    y = np.array(web["monthly"]["pandemic_share"]) * 100
+    a = ax[0]
+    a.axvspan(pd.Timestamp("2023-07-01"), m.iloc[-1] + pd.Timedelta(days=31), color=GRID, alpha=0.6, lw=0)
+    a.text(pd.Timestamp("2023-09-01"), 5.6, "after archive\nchange (Period B)", color=MUTED, fontsize=7, va="top")
+    a.plot(m, y, color=DREAMS, lw=2)
+    i = int(np.argmax(y))
+    a.plot(m.iloc[i], y[i], "o", ms=6, color=DREAMS, mec="white", mew=1.5)
+    a.annotate(f"{y[i]:.1f}% in {m.iloc[i]:%b %Y}", (m.iloc[i], y[i]), xytext=(8, -2), textcoords="offset points", fontsize=7.5, color=INK)
+    a.annotate("0.1-0.5% every month\n2016-2019", (pd.Timestamp("2017-06-01"), 0.4), xytext=(0, 22), textcoords="offset points",
+               fontsize=7.5, color=MUTED, ha="center")
+    a.set_ylabel("% of posts naming the pandemic")
+    a.set_ylim(0, 6.6)
+    a.grid(axis="y", color=GRID, lw=0.8); a.set_axisbelow(True)
+    a.set_title("a  The pandemic entered dream posts as words", loc="left", fontsize=9, color=INK)
+
+    # (b) COVID vs ordinary year-pairs at COVID's exact sample size
+    b = ax[1]
+    b.scatter(rb.HC, rb.maxz, s=40, color=GREY, edgecolor="white", lw=1, zorder=2)
+    cz = rec["b_recent_placebos_at_covid_size"]["largest_single_word_z"]["covid"]
+    ch = rec["covid_natural_size"]["HC"]
+    b.scatter([ch], [cz], s=70, color=DREAMS, edgecolor="white", lw=1.5, zorder=3)
+    b.annotate("COVID onset\n(Mar-Jun 2020 vs 2019)", (ch, cz), xytext=(-6, -4), textcoords="offset points",
+               ha="right", va="top", fontsize=7.5, color=INK)
+    b.text(16.6, 1.0, "grey: 24 ordinary year-pairs,\n2024-26, at COVID's sample size", ha="right", va="bottom",
+           fontsize=7.5, color=MUTED)
+    b.set_xlabel("broad shift across words (HC+)")
+    b.set_ylabel("largest single-word change (|z|)")
+    b.set_ylim(0, 12); b.set_xlim(0, 17)
+    b.grid(color=GRID, lw=0.8); b.set_axisbelow(True)
+    b.set_title("b  Unique in its top words, ordinary overall", loc="left", fontsize=9, color=INK)
+
+    # (c) control subreddit: statistic / largest placebo (1 = beats every placebo)
+    c = ax[2]
+    groups = [("largest word change,\nall words", "all words", "covid_maxz_median", "placebo_maxz_max"),
+              ("broad shift (HC+),\nall words", "all words", "covid_HC_median", "placebo_HC_max"),
+              ("largest word change,\npandemic words removed", "pandemic words removed", "covid_maxz_median", "placebo_maxz_max")]
+    w = 0.36
+    for k, (sub, col, lab) in enumerate([("Dreams", DREAMS, "r/Dreams"), ("vent", VENT, "r/Vent (control)")]):
+        vals = [ctl[sub][g][num] / ctl[sub][g][den] for _, g, num, den in groups]
+        xs = np.arange(len(groups)) + (k - 0.5) * (w + 0.02)
+        c.bar(xs, vals, width=w, color=col, label=lab, zorder=2)
+        for x_, v in zip(xs, vals):
+            c.text(x_, max(v, 1.0) + 0.06, f"{v:.1f}", ha="center", fontsize=7, color=INK)
+    c.axhline(1, color=INK, lw=1, ls=(0, (3, 2)), zorder=3, label="largest placebo (= 1)")
+    c.set_xticks(range(len(groups))); c.set_xticklabels([g[0] for g in groups], fontsize=7)
+    c.set_ylabel("COVID onset / largest placebo")
+    c.set_ylim(0, 3.6)
+    c.legend(frameon=False, fontsize=7.5, loc="upper right")
+    c.grid(axis="y", color=GRID, lw=0.8); c.set_axisbelow(True)
+    c.set_title("c  Waking life changed, dreams didn't", loc="left", fontsize=9, color=INK)
+    plt.tight_layout()
+    path = os.path.join(OUT, "fig_act3_main.png")
+    plt.savefig(path, dpi=200, facecolor="white")
+    plt.close()
+    print("wrote", path)
+
+
+# --------------------------------------------------------------------------------------
+def tables():
+    """Appendix tables for Act 3, generated from the saved results (report/A_act3_tables.md)."""
+    L = lambda f: json.load(open(os.path.join(OUT, f)))
+    res, rec, pw, rob, ctl, pc = (L("act3_results.json"), L("act3_recent_placebos.json"), L("act3_power.json"),
+                                  L("act3_robustness.json"), L("act3_control_vent.json"), L("act3_pc_diagnostic.json"))
+    md = ["# Appendix A3: Act 3 tables", "",
+          "*Generated by `python src/act3_extensions.py tables` from `results/act3/`. Don't edit by hand; rerun instead.*", "",
+          "Empirical p-values are (1 + number of placebos at least as large) / (1 + number of placebos); the smallest possible "
+          "value is 1/36 = 0.028 with 35 placebos, 1/24 = 0.042 with 23, and 1/12 = 0.083 with 11.", "",
+          "## A3.0 Design details", "",
+          "- **Posts:** Period A clean posts (not removed, at least 30 words), one randomly chosen post per author per month (seed 236).",
+          "- **Vocabulary:** words of at least 3 letters (apostrophes removed), excluding English stopwords and generic dream-report words; "
+          "kept if in at least 100 posts and at most 50% of posts; presence/absence per post.",
+          "- **Per-word z-score:** for window W1 vs. the same calendar months a year earlier (W0), posts are split into 10 length bins (deciles of "
+          "word count). The standardized share is the sum over bins of w_b times the within-bin share, with w_b the pooled bin share of the two windows. "
+          "The variance uses the pooled within-bin rate. On random half-splits of the same months, the z-scores have mean 0.00 and SD 0.99–1.01 "
+          "(`python src/act3_change.py --selftest`).",
+          "- **HC+:** over the two-sided p-values, alpha0 = 0.5, restricted to p at least 1/N. **Empirical null:** Efron's central matching "
+          "(`src/hc_adjusted.py`).",
+          "- **Event words removed:** 24 pandemic words (covid, coronavirus, corona, virus, pandemic, quarantine, lockdown, distancing, mask, vaccine, "
+          "sick, hospital, …) or 23 war words (war, russia, ukraine, putin, …), listed in `src/act3_change.py`.",
+          "- **Extra figures:** `results/act3/act3_hc_over_time.png` (HC+ for every year-over-year window, 2017–2023) and "
+          "`results/act3/act3_power.png` (power grid).", ""]
+    md += ["## A3.1 Events against pre-COVID placebos (natural sample sizes)", "",
+           "| Post sample | Event | Posts (event / base) | HC+ | Placebo max | p | Empirical-null HC+ | Placebo max | p | Without event words: empirical-null HC+ (p) |",
+           "|---|---|---|---|---|---|---|---|---|---|"]
+    for f, evs in res["events"].items():
+        for lab, e in evs.items():
+            r = e["event_words_removed"]
+            md.append(f"| {f} | {lab} | {e['n_event']:,} / {e['n_base']:,} | {e['HC_plus']} | {e['placebo_HC_plus_median_max'][1]} | "
+                      f"{e['placebo_p_HC_plus']:.3f} | {e['HC_empirical_null']} | {e['placebo_HC_empirical_null_max']} | "
+                      f"{e['placebo_p_empirical_null']:.3f} | {r['HC_empirical_null']} ({r['placebo_p_empirical_null']:.3f}) |")
+    a, b = rec["a_covid_shrunk_to_median_placebo_size"], rec["b_recent_placebos_at_covid_size"]
+    md += ["", "## A3.2 Equal sample sizes", "",
+           f"Pre-COVID placebo windows have a median of {rec['pre_covid_placebos']['median_sizes'][0]:,} vs. "
+           f"{rec['pre_covid_placebos']['median_sizes'][1]:,} posts; COVID onset has {rec['covid_natural_size']['sizes'][0]:,} vs. "
+           f"{rec['covid_natural_size']['sizes'][1]:,}.", "",
+           "| Comparison | HC+ | Empirical-null HC+ | Largest single-word z |", "|---|---|---|---|",
+           f"| (a) COVID shrunk to placebo size, 20 draws: share beating every pre-COVID placebo | {a['share_reps_beating_all_placebos_HC']:.0%} | "
+           f"{a['share_reps_beating_all_placebos_HC_en']:.0%} | {a['share_reps_max_z_beating_all_placebos']:.0%} |",
+           f"| (a) same, pandemic words removed | — | {a['pandemic_words_removed_share_beating_all_HC_en']:.0%} | — |",
+           f"| (b) COVID onset at natural size | {rec['covid_natural_size']['HC']} | {rec['covid_natural_size']['HC_en']} | "
+           f"{b['largest_single_word_z']['covid']} |",
+           f"| (b) {b['n_pairs']} ordinary year-pairs 2024–26 at COVID's size: median / max | {b['HC_median_max'][0]} / {b['HC_median_max'][1]} | "
+           f"{b['HC_en_median_max'][0]} / {b['HC_en_median_max'][1]} | {b['largest_single_word_z']['recent_median_max'][0]} / "
+           f"{b['largest_single_word_z']['recent_median_max'][1]} |",
+           f"| (b) COVID's rank among {b['n_pairs'] + 1} | {b['covid_HC_rank_among_recent']} | {b['covid_HC_en_rank_among_recent']} | 1 |",
+           f"| (b) COVID's rank, pandemic words removed | {b['pandemic_words_removed']['covid_rm_rank_HC']} | "
+           f"{b['pandemic_words_removed']['covid_rm_rank_HC_en']} | — |"]
+    md += ["", "## A3.3 Robustness of the COVID-onset result", "",
+           "| Variant | Vocabulary | HC+ (placebo max) | Beats all | Empirical-null HC+ (placebo max) | Beats all | Without pandemic words: beats all (plain / empirical null) |",
+           "|---|---|---|---|---|---|---|"]
+    yn = lambda v: "yes" if v else "no"
+    for r in rob["covid_onset_robustness"]:
+        md.append(f"| {r['variant']} | {r['vocab']:,} | {r['HC']} ({r['placebo_max']}) | {yn(r['beats_all'])} | {r['HC_en']} ({r['placebo_max_en']}) | "
+                  f"{yn(r['beats_all_en'])} | {yn(r['rm_beats_all'])} / {yn(r['rm_beats_all_en'])} |")
+    nr = rob["nightmare_recurring_by_flair"]
+    md += ["", "**Nightmare and recurring, before vs. after the new flairs (Oct 2020):**", "",
+           "| Word | Period | Share of all posts | Share of posts with that flair | Share among posts without that flair |", "|---|---|---|---|---|"]
+    for w, d in nr.items():
+        for per, v in d.items():
+            md.append(f"| {w} | {per} | {v['share_all_posts']:.1%} | {v['share_flair_tagged_posts']:.1%} | {v['share_among_posts_without_that_flair']:.1%} |")
+    P = pd.DataFrame(pw["grid"])
+    md += ["", "## A3.4 Detection power", "",
+           f"Shifts planted into {pw['base_pair']} ({pw['sizes'][0]:,} vs. {pw['sizes'][1]:,} posts) among the "
+           f"{pw['eligible_words(share of posts 1%-20%)']:,} words used in 1–20% of posts; {pw['reps_per_cell']} draws per cell. "
+           "Detection = beats every pre-COVID placebo. Rows: number of words shifted; columns: relative rise in the share of posts using each word.", ""]
+    for m_, t in [("power_HC", "HC+"), ("power_HC_en", "HC+ after empirical null"), ("power_maxz", "Largest single-word |z|")]:
+        T = P.pivot(index="k_words", columns="rel_increase", values=m_)
+        md += [f"**{t}**", "", "| words \\ rise | " + " | ".join(f"+{int(c * 100)}%" for c in T.columns) + " |",
+               "|---|" + "---|" * len(T.columns)]
+        md += [f"| {k} | " + " | ".join(f"{v:.1f}" for v in row) + " |" for k, row in zip(T.index, T.values)]
+        md.append("")
+    md += ["## A3.5 Control subreddit (r/Vent)", "",
+           f"Both subreddits at {ctl['common_window_size']:,} posts per window; {ctl['n_placebos']} pre-COVID placebos with enough posts in both "
+           f"({', '.join(ctl['placebos'])}); 10 draws for the event. Values are the median event statistic, the largest placebo, and the share of draws beating every placebo.", "",
+           "| Subreddit | Words | Largest single-word z | HC+ | Empirical-null HC+ |", "|---|---|---|---|---|"]
+    for sub, name in [("Dreams", "r/Dreams"), ("vent", "r/Vent")]:
+        for g in ["all words", "pandemic words removed"]:
+            d = ctl[sub][g]
+            md.append(f"| {name} | {g} | {d['covid_maxz_median']} vs. {d['placebo_maxz_max']} ({d['share_reps_beating_all_maxz']:.0%}) | "
+                      f"{d['covid_HC_median']} vs. {d['placebo_HC_max']} ({d['share_reps_beating_all_HC']:.0%}) | "
+                      f"{d['covid_HC_en_median']} vs. {d['placebo_HC_en_max']} ({d['share_reps_beating_all_HC_en']:.0%}) |")
+    sh = ctl["shared_shift"]
+    md += ["", f"Correlation of the two subreddits' word z-scores (pandemic words removed): {sh['corr_covid_onset_pandemic_words_removed']} at COVID onset vs. "
+           f"{sh['corr_placebos_median_max'][0]} (median) and {sh['corr_placebos_median_max'][1]} (max) in placebo years. Rising in both: "
+           f"{', '.join(sh['words_rising_in_both'][:6])}.", "",
+           "## A3.6 Why the PC-adjusted HC was not used", "",
+           f"The {pc['n_placebos']} pre-COVID placebo windows overlap (neighbor correlation {pc['corr_lag1_window_starts']}), so they act like about "
+           f"{pc['effective_n_placebos']:.0f} independent placebos. After removing K drift directions estimated from them, the held-out residual variance is "
+           + ", ".join(f"{v['variance_inflation']}× (K={k.split('=')[1]})" for k, v in pc["by_K"].items())
+           + " the model's estimate, which inflates HC for every held-out comparison."]
+    path = os.path.join(A.ROOT, "report", "A_act3_tables.md")
+    open(path, "w").write("\n".join(md) + "\n")
+    print("wrote", path)
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "pcdiag"
     t0 = time.time()

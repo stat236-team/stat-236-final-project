@@ -215,6 +215,7 @@ Use this section if you want to run a new analysis, by hand or with an AI agent.
 | `src/pilot_b_ts_vocab.py` | Topic-SCORE sensitivity to vocabulary size |
 | `src/quality_dreams.py` | Aggregate data-quality checks |
 | `src/act3_change.py` | **Act 3 main analysis:** HC over all calendar-matched year-pairs in 2016–Jun 2023, with placebo distribution, empirical null, event-vocabulary removal and composition checks |
+| `src/act3_extensions.py` | **Act 3 extensions:** equal-size and post-2023 placebos, largest single-word z, power simulation, robustness, nightmare/flair check, PC-adjusted diagnostic, r/Vent control, website data, main figure, appendix tables |
 | `src/fetch_archive.py` | Fetcher for any subreddit and month range (2016-01 to 2026-09 by default; also control subreddits) |
 | `src/check_data.py` | Monthly data audit: removals, flair mix, narrative vs. question markers, length, event and AI-style vocabulary |
 | `src/explore.py`, `src/report_data.py`, `src/robustness_samples.py` | Act 1 descriptives and long-run (2016 → 2022) change, length-adjusted, across three post samples |
@@ -256,6 +257,25 @@ FLAIR_FILTER=dream ../.venv/bin/python pilot_b.py hc   # HC on dream-flair posts
 - **LDA:** sklearn online, 10 passes, otherwise defaults, random_state = 0.
 - **Topic-SCORE:** k-means with 10K centers before successive projection.
 - **No tuning was done.**
+
+## Reproduce Act 3
+
+Needs the team data in `data/dreams/raw/` (see [Data](#data)) and, for the control, r/Vent in `data/vent/raw/`. Each step takes under 3 minutes on a laptop, except the r/Vent fetch.
+
+```bash
+cd src
+python act3_change.py --selftest          # z-scores ~ N(0,1) on random splits (calibration check)
+python act3_change.py                     # main test: all year-pairs, placebos, empirical null, event words removed, composition
+python act3_extensions.py recent          # equal-size and post-2023 placebos; largest single-word z
+python act3_extensions.py power           # detection-power simulation
+python act3_extensions.py robust          # window / vocabulary / alpha0 variants; nightmare-flair check
+python act3_extensions.py pcdiag          # why the PC-adjusted HC is not used
+python fetch_archive.py --subreddit Vent --start 2017-01 --end 2021-06   # control data (~75 min)
+python act3_extensions.py control         # r/Vent control comparison
+python act3_extensions.py web             # website data: results/act3/web_covid_panel.json
+python act3_extensions.py figure          # report figure: results/act3/fig_act3_main.png
+python act3_extensions.py tables          # appendix tables: report/A_act3_tables.md
+```
 
 ## Data and privacy
 - Raw posts live in `data/`, which is **gitignored and never committed**. Authors are stored only as salted hashes.

@@ -1,116 +1,56 @@
 # 4. Act 3: Did COVID change what people dream?
 
-**Owner:** Sumin (§4.1–4.4), Ingrid (§4.5) · **Pages:** about 2.5 · **Reviewer:** Mert · **Draft due:** Tue Dec 1
-**Code:** `src/act3_change.py` (main test; `--selftest` checks calibration), `src/act3_extensions.py` (equal-size placebos, power, robustness, PC diagnostic, control subreddit, website data)
-**Numbers:** `results/act3/act3_results.json`, `act3_recent_placebos.json`, `act3_power.json`, `act3_robustness.json`, `act3_pc_diagnostic.json`, `act3_control_vent.json`
-**Figures:** `results/act3/act3_hc_over_time.png` (Fig. 4.1), `results/act3/act3_power.png` (Fig. 4.2)
+**Owner:** Sumin (§4.1–4.4), Ingrid (§4.5) · **Pages:** about 2.5 (§4.1–4.4 ≈ 1.6 incl. figure; §4.5 ≈ 0.8) · **Reviewer:** Mert · **Draft due:** Tue Dec 1
+**Main figure:** `results/act3/fig_act3_main.png` (Fig. 4.1) · **Appendix:** `report/A_act3_tables.md` (Tables A3.1–A3.6; extra figures `act3_hc_over_time.png`, `act3_power.png`)
+**Code:** `src/act3_change.py`, `src/act3_extensions.py` · **Numbers:** `results/act3/*.json`
 
 ---
 
 ## 4.1 Test design
 
-**Question.** Das et al. (2025) report that r/Dreams content shifted after COVID-19, based on smoothed topic trends with no test and no comparison with ordinary years. We ask whether dream reports changed beyond the community's normal year-to-year change, and if so, how.
+Das et al. (2025) report that r/Dreams content shifted after COVID-19, but they compare nothing with ordinary years. We use Period A (§2), keeping one post per author per month (144,096 posts) and a fixed 7,909-word vocabulary. For each word we compare the share of posts containing it in a 4-month window vs. the same months a year earlier, standardized for post length (details and a calibration check are in Appendix A3). Two statistics cover two kinds of change: **HC+** (Donoho and Jin 2004) for change spread over many words, and the **largest single-word $|z|$** for change concentrated in a few.
 
-**Data.**
-- Period A only (January 2016 to June 2023; §2), clean posts.
-- One randomly chosen post per author per month, so heavy posters can't dominate a window. That leaves 144,096 posts.
-- A fixed vocabulary for every comparison: the 7,909 words in at least 100 posts and at most 50% of posts, after removing English stopwords and generic dream-report words. We record only which words each post contains.
+A permutation null rejects for every ordinary year-pair, because the community drifts. We therefore compare each event with **placebos**, the same statistic on ordinary year-pairs:
+- the 35 pre-COVID pairs (2017–2019), raw and after an empirical null (Efron 2004);
+- **at equal sample sizes**, because statistics grow with sample size and the subreddit grew (pre-COVID windows have a median of 4,672 vs. 3,144 posts, against 11,245 vs. 7,574 at COVID onset). We subsample COVID down to the placebo size, and also compare it with 24 ordinary year-pairs from 2024–2026 subsampled to exactly COVID's sizes.
 
-**Per-word test.** We compare a 4-month window with the same calendar months a year earlier. Comparing with the months just before an event would mix it with seasonality. For each word we compare the share of posts containing it.
-- **Length standardization.** Posts got about 20% shorter over the period (§2), and shorter posts mention fewer words. We therefore split posts into 10 length bins, average the within-bin shares using the two windows' pooled bin sizes as weights, and take the null variance from the pooled within-bin rates.
-- **Calibration check.** On random half-splits of the same months, the z-scores have mean 0.00 and standard deviation 0.99–1.01.
+The events were fixed in advance: COVID onset (Mar–Jun 2020 vs. 2019) and the Ukraine invasion (Mar–Jun 2022 vs. 2021).
 
-**Two statistics, for two kinds of change.**
-- **HC+** over the 7,909 p-values (Donoho and Jin 2004; $\alpha_0 = 0.5$) detects change spread over **many** words, each moving modestly (rare/weak to dense/weak). Its peak index $i^*$ says how many words carry the signal.
-- **The largest single-word $|z|$** (a max- or Bonferroni-type test) detects change concentrated in a **very few** words, each moving a lot.
+## 4.2 A unique literal shift
 
-The power simulation in §4.3 confirms that the two tests cover different regimes.
+Posts naming the pandemic rose from 0.1–0.5% in every month of 2016–2019 to 6.0% in April 2020 (Fig. 4.1a). At COVID onset the largest single-word $|z|$ is 10.5 (*quarantine, covid, coronavirus, pandemic, virus, lockdown*). No ordinary year comes close: at most 7.9 among recent pairs at the same size, and 5.2 among the pre-COVID placebos (Fig. 4.1b). Even subsampled to the pre-COVID size, COVID beats every placebo in 20 of 20 draws.
 
-**Calibration.** A permutation null is far too lenient here: every ordinary year-pair "rejects", because the community drifts. We therefore compare each event with **placebos** (the same statistic on ordinary year-pairs), in three ways:
-1. **Pre-COVID placebos:** the 35 year-pairs with window starts from Jan 2017 to Nov 2019. Neighboring windows overlap (correlation 0.75), so these act like about 10 independent placebos, and an empirical p-value can't go below 1/36.
-2. **Empirical null** (Efron 2004): standardize each comparison's z-scores by their central peak before HC+. This absorbs overdispersion that affects every word alike.
-3. **Equal sample sizes.** The subreddit grew, and test statistics grow with sample size. The pre-COVID placebo windows have a median of 4,672 vs. 3,144 posts, against 11,245 vs. 7,574 for COVID onset. So we also (a) subsample COVID down to the placebo size, and (b) build **recent placebos**: 24 ordinary year-pairs from 2024–2026 (within Period B), each subsampled to exactly COVID's sizes (3 draws each).
+## 4.3 No robust shift beyond those words
 
-**Events, fixed in advance:**
-- COVID onset: Mar–Jun 2020 vs. 2019.
-- COVID two years on: Mar–Jun 2021 vs. 2019.
-- The Ukraine invasion: Mar–Jun 2022 vs. 2021, and vs. 2019.
+At natural size, COVID onset also beats every pre-COVID placebo on HC+ (10.6 vs. 6.9). Much of that lead is sample size, though: at the placebo size it does so in only 35% of draws, and against recent years at its own size it ranks 10th of 25 (Fig. 4.1b). Without 24 pandemic words, the empirical-null HC+ falls inside the placebo range (p = 0.11) and beats every placebo in only one of eight robustness variants (Table A3.3). What remains is posting style (*does, mean, lol*) and 2019 events fading from the baseline (*thanos, thrones*).
 
-## 4.2 COVID onset: a unique literal shift
+Could we have missed a real content change? In a power simulation with shifts planted into a real placebo pair (Table A3.4), HC+ always detects a 20% rise in the share of posts using each of 300 common words, or a 35% rise on 100 words. The max-type test instead catches 3–10 words rising by 50–100%, which HC+ misses: the two cover complementary regimes, as rare/weak detection theory predicts. **Any broad change in dream content at COVID onset was smaller than these detectable sizes.**
 
-**Few words, moving enormously.**
-- The share of posts using a pandemic word goes from 0.1–0.5% in every month of 2016–2019 to 6.0% in April 2020.
-- At COVID onset, the largest single-word $|z|$ is **10.5**, and 8 words exceed 5: *quarantine, covid, coronavirus, pandemic, virus, lockdown, corona*.
-- **No ordinary year comes close.** At exactly COVID's sample sizes, the 24 recent year-pairs have a median largest $|z|$ of 4.8 (maximum 7.9), and the 35 pre-COVID placebos have a maximum of 5.2. Even when COVID is subsampled down to the pre-COVID placebo size, its largest $|z|$ (6.0–7.7) beats every placebo in 20 of 20 draws.
-- **HC+ agrees on the shape of the signal:** at natural size it peaks at $i^* = 12$ words (0.15% of the vocabulary).
+## 4.4 A control community, nightmares, and later drift
 
-> **Figure 4.1.** HC+ for every 4-month window vs. the same months a year earlier, Jan 2017 to Mar 2023. Grey band: range of the 35 pre-COVID placebos. Left: plain HC+. Right: after the empirical null. (`results/act3/act3_hc_over_time.png`)
+**Waking life changed, dreams didn't** (Fig. 4.1c). We ran the identical test on r/Vent, a non-dream subreddit of first-person emotional posts, at 2,500 posts per window in both subreddits. Both show the literal shift. Only r/Vent shifts broadly (HC+ 1.6× its largest placebo vs. 0.9× for r/Dreams), and only r/Vent keeps changing without the pandemic words: *risk, safe, grocery, cancelled* up; *school, interview, college* down. A small Reddit-wide component is shared (word-change correlation 0.09 vs. at most 0.03 in placebo years). Caveat: only six placebo years have enough posts in both subreddits.
 
-## 4.3 Beyond the literal words: no robust shift
+**Composition and nightmares.** Dream-narrative posts alone give a weaker result, but random halves of all posts weaken it equally, so the cause is sample size (Table A3.1). The word *nightmare* rose slightly overall after a "Nightmare" flair appeared in October 2020, but fell among posts without that flair (10.5% → 8.6%). Nightmares were relabeled, not increased.
 
-**Against the pre-COVID placebos, COVID onset looks exceptional, but much of that is sample size.**
-- **At natural size:** HC+ is 10.6 vs. a placebo maximum of 6.9, and 7.7 vs. 4.0 after the empirical null. Among all 75 one-year comparisons in Period A, windows starting Feb–Jun 2020 take 4 of the 5 largest HC+ values (Fig. 4.1).
-- **Subsampled to the placebo size,** COVID beats every placebo in only 35% of draws (30% with the empirical null).
-- **Against the recent placebos at exactly COVID's sizes,** COVID ranks 10th of 25 on HC+ (6th after the empirical null). Ordinary years in 2024–2026 change the word distribution about as much as, or more than, the pandemic did.
+**Ukraine and later drift.** The invasion appears only as words (*ukraine, russia, putin, war*); without them it falls inside the placebo range. After 2020, change is faster in general: 9 of 12 windows starting in 2022 exceed every pre-COVID placebo after the empirical null. Recent changes are led by intensifiers (*genuinely, completely*) and Spanish words, consistent with AI-polished and non-English posting. Pre-COVID placebos therefore understate later drift.
 
-**Remove the pandemic words and nothing robust remains.** Without 24 pandemic words (*covid, virus, quarantine, lockdown, mask, vaccine, sick, hospital, …*):
-- The empirical-null HC+ falls inside the pre-COVID placebo range (2.4; p = 0.11).
-- It ranks 15th of 25 against the recent placebos.
-- It beats every pre-COVID placebo in only 1 of 8 robustness variants: window length 2, 3, 4 or 6 months; vocabulary threshold 50, 100 or 200 posts; $\alpha_0$ = 0.25, 0.5 or 0.75 (Appendix).
-- The leading remaining words aren't dream content: "what does it mean" phrasing (*does, mean*), internet slang (*lol*), and 2019 baseline events that faded (*thanos, rings, thrones*).
-
-**Would we have seen a broad content shift if there was one?** We planted shifts of known size into a real placebo pair (Mar–Jun 2019 vs. 2018) and counted how often each statistic beat every placebo (Fig. 4.2; 10 draws per cell):
-- **A rise of +20% in the share of posts using each of 300 moderately common words** is detected by HC+ every time.
-- **So is +35% on 100 words,** or +50% on 30 words.
-- **The single-word test misses broad but small shifts** (+10% on 1,000 words, which HC+ always catches). It does catch 3–10 words rising by +50–100%, where HC+ mostly fails.
-
-The tests complement each other exactly as the rare/weak detection theory predicts. Because nothing beyond the pandemic words survives, **any broad change in dream content at COVID onset was smaller than these detectable sizes.**
-
-> **Figure 4.2.** Detection power for planted shifts: rows are the number of words shifted, columns the relative rise in the share of posts using them. Left: HC+; middle: HC+ after the empirical null; right: largest single-word $|z|$. (`results/act3/act3_power.png`)
-
-## 4.4 Who posts, nightmares, Ukraine and drift
-
-**Composition.**
-- **Dream-narrative posts only** (about half of clean posts: "I had a dream", "last night"): the COVID signal is weaker. But 10 random subsamples of *all* posts at the same 50% rate behave the same way: plain HC+ never beats every placebo, while the empirical null does in 9 of 10. The difference is sample size, not an absence of the signal in actual dream reports.
-- **Question-style posts excluded:** COVID onset still beats every pre-COVID placebo on plain HC+ (8.96 vs. 7.56), is borderline after the empirical null (p = 0.056), and nothing remains without the pandemic words.
-
-**Nightmares.**
-- After the "Nightmare" flair appeared in October 2020, posts using the word *nightmare* rose slightly overall (10.5% → 11.8%) but **fell** among posts without that flair (10.5% → 8.6%). *Recurring* behaves the same way.
-- People are **labeling** dreams differently, not reporting more nightmares. This agrees with the nightmare index in §4.5.
-
-**Ukraine.**
-- Mar–Jun 2022 vs. 2021 is at the edge of the pre-COVID placebo range (HC+ 7.1, 1.03× the maximum), driven by *ukraine, russia, putin, war*, with *covid* and *pandemic* falling from the 2021 baseline.
-- Without 23 war words it falls inside the range (p = 0.33).
-- The war entered dream posts as words, as COVID did, but far more weakly.
-
-**Drift speeds up after 2020.**
-- After the empirical null, 9 of 12 windows starting in 2022 exceed every pre-COVID placebo.
-- The largest recent changes (2026 vs. 2025) are led by intensifiers (*genuinely, completely, massive, incredibly, simply*), Spanish words (*los, las, sin, solo*), and fewer "what does it mean" questions. That is consistent with more AI-polished and non-English posts. We can't confirm the cause from aggregates.
-- **Any claim about a post-2020 event has to be measured against this faster drift**, which pre-COVID placebos understate.
-
-**A control subreddit: waking life changed, dreams didn't.** If the non-literal change in r/Dreams were Reddit-wide drift, a non-dream community should show it too. We ran the identical test on r/Vent: first-person emotional posts, about 81,000 clean posts in 2017–2021, using the r/Dreams vocabulary. Both subreddits were tested at a common 2,500 posts per window against the 6 pre-COVID placebo year-pairs with enough posts in both (10 draws for the event).
-- **Both show the literal shift.** The largest single-word $|z|$ beats every placebo in 10 of 10 draws (r/Dreams 6.1, r/Vent 13.5, vs. placebo maxima of about 4.2).
-- **Only r/Vent shows a broad shift.** Its HC+ beats every placebo in 10 of 10 draws (15.4 vs. 9.9); r/Dreams in only 4 of 10 (6.0 vs. 6.7).
-- **Without the pandemic words, r/Vent still changes.** Its largest single-word $|z|$ beats every placebo in 10 of 10 draws. The words are about life being disrupted: *risk, safe, grocery, cancelled, government, cases, health* up; *school, class, interview, college, summer* down. r/Dreams beats every placebo in 1 of 10, and its remaining words are posting style (*does, mean, lol*) and fading 2019 events (*thanos, thrones*).
-- **A small shared component exists.** The two subreddits' word changes (pandemic words removed) correlate at r = 0.09 at COVID onset, against at most 0.03 in placebo years. The words rising in both (*online, tiktok, scared, government*) are a Reddit-wide signal, but a weak one.
-
-**So the same test, on the same site and period, finds that waking-life posts changed broadly while dream reports changed mainly by naming the pandemic.** Caveats: only 6 placebos are available at this size, and r/Vent is about daily life by design, so it is more sensitive to life changes than any dream community. (`results/act3/act3_control_vent.json`)
+> **Figure 4.1.** (a) Share of r/Dreams posts naming the pandemic, by month; shading marks the archive change (§2). (b) COVID onset vs. 24 ordinary year-pairs (2024–2026) at the same sample size: unique in its largest single-word change, ordinary in its broad (HC+) shift. (c) COVID onset relative to the largest pre-COVID placebo (dashed line = 1) in r/Dreams and the r/Vent control.
 
 ## 4.5 Themes, meaning and nightmares *(Ingrid)*
 
 *To write, from `pilot3/RESULTS.md` (Direction 1, later phases, Direction 2, SESTM, emergence):*
-- COVID onset at the theme and meaning levels, against the same placebos, with and without COVID words. **Please also check those results at equal sample sizes and against recent placebos (§4.1, item 3).** The word-level lesson is that pre-COVID placebos are smaller and quieter than later years.
-- Which themes moved: babies, death and loved ones up; cars and travel down. Note the later-phase fragility.
+- COVID onset at the theme and meaning levels, against the same placebos, with and without COVID words. **Please also check them at equal sample sizes and against recent placebos (§4.1, item 3).** At the word level, the smaller and quieter pre-COVID placebos overstated COVID.
+- Which themes moved (babies, death and loved ones up; cars and travel down); later-phase fragility.
 - Dreams more alike in spring 2020; possible pre-trend.
-- No nightmare increase (SESTM index, AUC 0.78), which agrees with the flair finding in §4.4.
+- No nightmare increase (SESTM, AUC 0.78), which agrees with §4.4.
 - No new dream type emerged.
 
 ---
 
 ### One-paragraph summary (for the abstract and discussion)
-The pandemic entered r/Dreams as a handful of words that moved more than any word does in an ordinary year, a sparse and strong signal that a max-type test picks out at any sample size. Beyond those words, we find no robust change, while the same test on a non-dream control subreddit (r/Vent) shows waking-life posts changing broadly. The apparent broad shift is explained by sample size and by the community's faster drift after 2020, it disappears without the pandemic vocabulary, and our power analysis shows that a broad content change of the size needed to matter would have been detected. Nightmares were relabeled, not increased.
+The pandemic entered r/Dreams as a handful of words that moved more than any word does in an ordinary year, a very sparse, strong signal that a max-type test picks out at any sample size. Beyond those words we find no robust change. The apparent broad shift is explained by sample size and by faster drift after 2020, it disappears without the pandemic vocabulary, and a power analysis shows that a meaningful broad change would have been detected. The same test on a non-dream control community finds waking-life posts changing broadly. Nightmares were relabeled, not increased.
 
 ### Notes for the reviewer and editor
-- **The pilot's HC+ = 31.2 (2018–2021) used a different design:** no length standardization, all posts per author, a vocabulary per pair. Magnitudes aren't comparable across designs.
-- **Empirical p-value floors:** 1/36 = 0.028 with 35 placebos. Write "beats every placebo" rather than quoting small p-values.
-- **Methods lessons (§5, Mert):** the PC-adjusted HC is unreliable here because 35 overlapping placebos act like about 10. Its drift directions over-fit, so the held-out residual variance is 1.3–1.9× the estimate (`act3_pc_diagnostic.json`). Also include the HC-vs-max-test power complementarity (Fig. 4.2).
+- **The pilot's HC+ = 31.2 (2018–2021) used a different design** (no length standardization, all posts per author, a vocabulary per pair), so magnitudes aren't comparable.
+- **Write "beats every placebo"** rather than quoting small p-values; the floor is 1/36.
+- **For §5 (Mert):** the PC-adjusted HC is unreliable with overlapping placebos (Table A3.6), and HC and max-type tests are complementary (Table A3.4).
