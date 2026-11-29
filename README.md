@@ -10,7 +10,7 @@ The project is one story in **three acts**:
 |---|---|---|---|
 | **1. Data and traps** | Can r/Dreams be trusted as data at all? | Yes, with care: flair labels aren't comparable across years, the archive stopped recording deletions in July 2023, posts got shorter, and the posting population changed | Data audit |
 | **2. Structure** | Do dreams have types? | **Locally real, globally mixed, and method-dependent.** SCORE finds one large everyday-story community plus eleven specialist ones, but 83% of posts are mixtures (Mixed-SCORE), and different methods barely agree (ARI ≈ 0.04) | SCORE, Mixed-SCORE, Topic-SCORE, PPMI word network (Ch. 3–4) |
-| **3. Change** | Did COVID change what people dream, beyond normal drift? | **A unique literal shift; no broad change in word use beyond it.** A handful of pandemic words moved more than any word in an ordinary year, more often as waking-life context than as dream content. Beyond them, the shift is explained by sample size and faster drift after 2020, and a power analysis bounds any broad word-level change. A non-dream control subreddit (r/Vent) does change broadly. **The biggest shift in dream writing came from AI writing tools** (em dashes ×6.4 since late 2024, a larger shift than COVID's). Nightmares were relabeled, not increased | Higher Criticism with placebo calibration and an empirical null; topic models (Ch. 2, 4, 7) |
+| **3. Change** | Did COVID change what people dream, beyond normal drift? | **A unique literal shift; no broad change in word use beyond it.** A handful of pandemic words moved more than any word in an ordinary year, more often as waking-life context than as dream content. Beyond them, the shift is explained by sample size and faster drift after 2020, and a power analysis bounds any broad word-level change. A non-dream control subreddit (r/Vent) does change broadly. **The biggest shift in dream writing came from AI writing tools** (em dashes ×6.4 since late 2024, a larger shift than COVID's; the same jump hits r/Vent, and it would make a naive analysis read dreams as getting eerier). Nightmares were relabeled, not increased | Higher Criticism with placebo calibration and an empirical null; topic models (Ch. 2, 4, 7) |
 
 A methods thread runs through all three acts: **what course tools need in order to work on real data** (calibrating HC under drift, pruning vocabularies for Topic-SCORE, choosing K when the scree plot has no elbow, SCORE vs. Mixed-SCORE).
 
@@ -21,7 +21,7 @@ Starting point: [Das et al. 2025, *EPJ Data Science*](https://arxiv.org/abs/2307
 ## Data
 - **Corpus:** r/Dreams submissions 2016–2026 from the Arctic Shift archive, already downloaded. **Don't re-download it:** get the monthly files from the team data folder on [Google Drive](https://drive.google.com/drive/folders/1aUGU5QwdWOwcRnI5l6hLxeiR-L3VNv8w?usp=sharing) and put them in `data/dreams/raw/` (one `YYYY-MM.jsonl.gz` per month, plus `YYYY-MM.flair.json` where present).
 - **Main analysis window: Jan 2016 to Jun 2023.** After July 2023 the archive keeps posts that authors later deleted, so later months are analyzed separately and only *directions* of change are compared across the gap.
-- **Control subreddit (Act 3):** r/Vent, Jan 2017 to Jun 2021, is not in the Drive folder. Fetch it with `python src/fetch_archive.py --subreddit Vent --start 2017-01 --end 2021-06` (about 75 minutes; writes to `data/vent/raw/`).
+- **Control subreddit (Act 3):** r/Vent, Jan 2017 to Jun 2021 plus Mar–Jun of 2022 and 2024–2026, is not in the Drive folder. Fetch it with `python src/fetch_archive.py --subreddit Vent --start 2017-01 --end 2021-06` (about 75 minutes) and the loop in [Reproduce Act 3](#reproduce-act-3) (about 50 minutes); both write to `data/vent/raw/`.
 - **Privacy:** authors are salted hashes, raw posts stay in the gitignored `data/` folder, and everything committed is aggregates or word lists.
 
 ## Website: Dream Community Atlas
@@ -276,6 +276,11 @@ python act3_extensions.py robust          # window / vocabulary / alpha0 variant
 python act3_extensions.py pcdiag          # why the PC-adjusted HC is not used
 python fetch_archive.py --subreddit Vent --start 2017-01 --end 2021-06   # control data (~75 min)
 python act3_extensions.py control         # r/Vent control comparison
+python act3_extensions.py context         # pandemic words: waking-life context or dream content?
+python act3_extensions.py ai_markers      # AI-writing markers 2016-2026 and alternative explanations
+python act3_extensions.py eerie           # would a naive 2025-26 analysis say dreams got eerier?
+for y in 2022 2024 2025 2026; do python fetch_archive.py --subreddit Vent --start $y-03 --end $y-06 --first $y-03,$y-03; done   # ~50 min
+python act3_extensions.py vent_ai         # AI-writing markers in r/Dreams vs r/Vent
 python act3_extensions.py web             # website data: results/act3/web_covid_panel.json
 python act3_extensions.py figure          # report figure: results/act3/fig_act3_main.png
 python act3_extensions.py tables          # appendix tables: report/A_act3_tables.md

@@ -1,0 +1,350 @@
+<title>What's in a Dream</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column (~68ch) with figures allowed wider; sections follow the report's three acts. */
+:root{
+  --bg:#fafaf8; --surface:#ffffff; --ink:#1b1d1c; --muted:#686b66; --grid:#e4e2dc; --rule:#d6d4cd;
+  --dream:#7b61e8; --dream-soft:#eeeafd; --vent:#e0573f; --grey:#a3a39e;
+  --ok:#2f8a57; --warn:#b7791f;
+  --display:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;
+  --body:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#131514; --surface:#1b1e1d; --ink:#ecebe6; --muted:#a1a39e; --grid:#2b2e2c; --rule:#383b39;
+  --dream:#9d8af2; --dream-soft:#262240; --vent:#f07a63; --grey:#74766f; --ok:#5cbf86; --warn:#e0a84a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#131514; --surface:#1b1e1d; --ink:#ecebe6; --muted:#a1a39e; --grid:#2b2e2c; --rule:#383b39;
+  --dream:#9d8af2; --dream-soft:#262240; --vent:#f07a63; --grey:#74766f; --ok:#5cbf86; --warn:#e0a84a; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body);}
+.wrap{max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 80px;display:flex;flex-direction:column;gap:56px}
+.col{max-width:68ch}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.08;font-weight:700}
+h2{font-size:1.6rem;line-height:1.2;font-weight:600}
+h3{font-size:1.1rem;font-weight:600}
+p{margin:0}
+.eyebrow{font:500 .75rem/1 var(--mono);text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
+.stack{display:flex;flex-direction:column;gap:14px}
+.lede{font-size:1.12rem;color:var(--muted)}
+.lede strong{color:var(--ink)}
+.dream{color:var(--dream)}
+section{display:flex;flex-direction:column;gap:20px}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+/* key numbers */
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tile{background:var(--surface);border:1px solid var(--grid);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.tile b{font:600 1.7rem/1.1 var(--display);font-variant-numeric:tabular-nums}
+.tile span{font-size:.85rem;color:var(--muted);line-height:1.35}
+/* findings */
+.findings{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--rule)}
+.finding{display:grid;grid-template-columns:2.2rem minmax(0,1fr) 7.5rem;gap:16px;padding:20px 0;border-bottom:1px solid var(--rule);align-items:start}
+.finding .n{font:600 1.1rem/1.4 var(--display);color:var(--dream)}
+.finding h3{margin-bottom:6px}
+.finding p{color:var(--muted);font-size:.95rem}
+.finding p strong{color:var(--ink);font-weight:600}
+.tag{justify-self:end;font:500 .72rem/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;padding:6px 8px;border-radius:999px;border:1px solid var(--rule);color:var(--muted);white-space:nowrap}
+.tag.new{border-color:var(--dream);color:var(--dream);background:var(--dream-soft)}
+/* compare table */
+.tablebox{overflow-x:auto;border:1px solid var(--grid);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;min-width:620px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--grid)}
+tr:last-child td{border-bottom:0}
+th{font:500 .72rem/1.2 var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--muted);background:var(--bg)}
+td.k{font-weight:600;width:20%}
+td .num{white-space:nowrap}
+/* figures */
+figure{margin:0;background:var(--surface);border:1px solid var(--grid);border-radius:10px;padding:18px 18px 14px;display:flex;flex-direction:column;gap:10px;position:relative}
+figure .head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;align-items:baseline}
+figcaption{font-size:.86rem;color:var(--muted);max-width:72ch}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.82rem;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.legend i.dot{width:9px;height:9px;border-radius:50%}
+svg.chart{width:100%;height:auto;display:block;overflow:visible}
+svg text{font-family:var(--body);font-size:11px;fill:var(--muted)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font:500 .78rem/1.45 var(--body);padding:8px 10px;border-radius:6px;white-space:nowrap;z-index:5;transform:translate(-50%,-110%)}
+.tip .num{font-weight:500}
+.figgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}
+/* two-up cards */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--grid);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+ul{margin:0;padding-left:1.15rem;display:flex;flex-direction:column;gap:6px}
+li{padding-left:2px}
+.muted{color:var(--muted)}
+.small{font-size:.88rem}
+code{font-family:var(--mono);font-size:.85em;background:var(--bg);border:1px solid var(--grid);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.callout{border-left:3px solid var(--dream);padding:4px 0 4px 16px}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:500}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.status.done{color:var(--ok)} .status.todo{color:var(--muted)} .status.run{color:var(--warn)}
+.timeline td:first-child{white-space:nowrap;font-family:var(--mono);font-size:.82rem}
+a{color:var(--dream)}
+:focus-visible{outline:2px solid var(--dream);outline-offset:2px}
+@media (max-width:760px){
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .figgrid,.two{grid-template-columns:minmax(0,1fr)}
+  .finding{grid-template-columns:1.6rem minmax(0,1fr)}
+  .finding .tag{grid-column:2;justify-self:start}
+}
+</style>
+
+<div class="wrap">
+
+<header class="stack">
+  <p class="eyebrow">STAT 236 final project · r/Dreams, Jan 2016 – Sep 2026 · team briefing, Nov 28</p>
+  <h1>Dream reports are strikingly stable. <span class="dream">The way people write them is not.</span></h1>
+  <p class="lede col">Everything we know so far, from the pilot to today: <strong>399,952 posts</strong>, three acts (data and traps, structure, change), every claim checked against ordinary years at the same sample size. Report and website due <strong>Sun Dec 6</strong>.</p>
+</header>
+
+<div class="tiles">
+  <div class="tile"><b>10.5</b><span>largest word change at COVID onset (z). No ordinary year tops 7.9 at the same size</span></div>
+  <div class="tile"><b>10 / 25</b><span>COVID's rank on the broad (HC+) scale against recent ordinary years at its own size</span></div>
+  <div class="tile"><b class="dream">16.2</b><span>em dash change, Mar–Jun 2025 vs. 2024 (z), at exactly COVID's sample size</span></div>
+  <div class="tile"><b>83%</b><span>of dream reports mix types rather than belonging to one</span></div>
+</div>
+
+<section>
+  <div class="stack col">
+    <p class="eyebrow">The answer</p>
+    <h2>Five findings</h2>
+  </div>
+  <div class="findings">
+    <div class="finding"><span class="n">1</span><div><h3>Dream types are locally real, globally mixed, and method-dependent</h3><p>Recognizable motifs exist (teeth falling out, snakes, deceased relatives, lucid dreaming), but <strong>83% of reports blend types</strong>, and four ways of defining a "type" barely agree (<strong>ARI ≈ 0.04</strong>). Act 2, Ingrid.</p></div><span class="tag">Act 2</span></div>
+    <div class="finding"><span class="n">2</span><div><h3>The pandemic entered dream posts by name</h3><p>Posts naming it went from <strong>0.1–0.5%</strong> every month of 2016–2019 to <strong>6.0% in April 2020</strong>. Six words (<em>quarantine, covid, coronavirus, pandemic, virus, lockdown</em>) moved more than any word in any ordinary year (<strong>z = 10.5 vs. ≤ 7.9</strong>). By sentence pattern, about <strong>30% read as waking-life context</strong> ("since quarantine…") and <strong>9% as inside the dream</strong>.</p></div><span class="tag">Act 3</span></div>
+    <div class="finding"><span class="n">3</span><div><h3>Beyond those words, the language of dream reports barely moved</h3><p>COVID's broad shift looked large only next to smaller, quieter pre-COVID windows. At equal size it ranks <strong>10th of 25</strong> recent ordinary years; without 24 pandemic words it sits inside the placebo range (<strong>p = 0.11</strong>). The power analysis says we would have caught a <strong>+20% rise on 300 words</strong> or <strong>+35% on 100</strong>. Under the same test, <strong>r/Vent shifted broadly</strong> (risk, grocery, cancelled up; school, interview down).</p></div><span class="tag">Act 3</span></div>
+    <div class="finding"><span class="n">4</span><div><h3>The biggest shift in dream writing this decade was AI, not the pandemic</h3><p>The em dash went from <strong>0.8% to 5.1% of posts (6.4×)</strong>, first doubling past its old peak in <strong>Nov 2024</strong>, two years after ChatGPT. At COVID's sample size the change is <strong>z = 16.2</strong>. Typed "--" stayed flat (0.88×), the posts come from <strong>3,631 different authors</strong>, and slang is <strong>43% rarer</strong> in them. <em>Genuinely, incredibly, unsettling, lingering</em> appear <strong>2.6–4.5×</strong> more often alongside it. <strong>At least ~4% of recent reports</strong> carry the fingerprint. <strong>r/Vent jumps in the same year</strong>, so it's a Reddit-wide writing change, larger in dream reports. A naive analysis would read it as <strong>dreams getting eerier</strong>.</p></div><span class="tag new">New</span></div>
+    <div class="finding"><span class="n">5</span><div><h3>Platforms manufacture trends</h3><p>A new "Nightmare" flair in Oct 2020 <strong>relabeled nightmares rather than revealing more</strong>: the word fell among unflaired posts (<strong>10.5% → 8.6%</strong>). Flair is 95% missing in 2016, posts got ~20% shorter, question posts doubled, and the archive keeps later-deleted posts only from July 2023. Act 1, Mert.</p></div><span class="tag">Act 1</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="stack col">
+    <p class="eyebrow">Finding 4, the headline addition</p>
+    <h2>AI-style writing arrived in r/Dreams in late 2024</h2>
+    <p class="muted">A "naive" 2025–26 trend analysis would read <em>unsettling</em> and <em>lingering</em> as dreams getting eerier. Part of that is how the reports are written.</p>
+  </div>
+  <figure id="fig-ai">
+    <div class="head"><h3>Share of posts using each marker, %</h3>
+      <div class="legend"><span><i style="background:var(--dream)"></i>Em dash —</span><span><i style="background:var(--ink)"></i>"genuinely"</span><span><i style="background:var(--grey)"></i>Typed "--"</span></div></div>
+    <svg class="chart" id="ai" viewBox="0 0 900 320" role="img" aria-label="Monthly share of r/Dreams posts with an em dash, the word genuinely, and a typed double hyphen, 2016 to 2026"></svg>
+    <figcaption>Length-adjusted, one post per author per month, 3-month average. Dotted line: ChatGPT release (Nov 30, 2022). Shaded: after the July 2023 archive change, where later-deleted posts are kept. Source: <code>results/act3/ai_markers_monthly.csv</code>.</figcaption>
+  </figure>
+  <div class="tablebox">
+    <table>
+      <thead><tr><th>Alternative explanation</th><th>Check</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td class="k">A keyboard or app change</td><td>Typed "--", spaced hyphen, curly apostrophe</td><td><span class="num">0.88×, 1.05×, 1.13×</span>: flat</td></tr>
+        <tr><td class="k">A few prolific authors</td><td>Authors behind the 3,798 em-dash posts (2025–26)</td><td><span class="num">3,631</span> authors; top 10 write <span class="num">1.1%</span></td></tr>
+        <tr><td class="k">A younger, chattier crowd</td><td>Slang (lol, idk) overall and in em-dash posts</td><td><span class="num">1.12×</span> overall; <span class="num">0.57×</span> in em-dash posts</td></tr>
+        <tr><td class="k">Something specific to r/Dreams</td><td>Same markers in r/Vent, Mar–Jun each year, common sample size</td><td>Same jump in the same year: <span class="num">1.2% → 4.2%</span>, z = <span class="num">12.4</span> (r/Dreams <span class="num">1.2% → 5.8%</span>, z = <span class="num">16.7</span>); both flat 2021–22. Platform-wide, and larger in dream reports</td></tr>
+        <tr><td class="k">A one-off spike</td><td>Same months, year over year, at COVID's size</td><td>2025 vs 2024 <span class="num">z = 16.2</span>; 2026 vs 2025 <span class="num">−1.6</span> (plateau)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted col">We never label a single post as AI-written. The ~4% is a lower bound: the rise in the em-dash share over its pre-ChatGPT baseline, assuming every polished post uses one.</p>
+  <div class="stack col">
+    <h3>New today: would a naive analysis say dreams got eerier?</h3>
+    <p class="muted">Comparing 2025–26 with Jul 2023 – Jun 2024, the top rising words read like dreams turning stranger and more introspective: <em>genuinely, strange, completely, experienced, honestly, symbolic, deeply, shifted, psychological</em>. A lexicon of eerie words rises from <span class="num">10.9%</span> to <span class="num">12.2%</span> of posts (z = <span class="num">6.6</span>). Dropping only the 5% of posts with an em dash lowers the top 30 rising words' z by <strong>22%</strong> on average; dropping the same number of random posts changes nothing.</p>
+  </div>
+  <div class="tablebox">
+    <table>
+      <thead><tr><th>Word, 2025–26 vs. 2023–24</th><th>z, all posts</th><th>z, em-dash posts dropped</th><th>z, random posts dropped</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Eerie lexicon</td><td class="num">6.6</td><td class="num">5.2</td><td class="num">6.7</td></tr>
+        <tr><td class="k">unsettling</td><td class="num">5.6</td><td class="num">3.6</td><td class="num">5.9</td></tr>
+        <tr><td class="k">incredibly</td><td class="num">5.5</td><td class="num">3.5</td><td class="num">5.7</td></tr>
+        <tr><td class="k">surreal</td><td class="num">3.0</td><td class="num">1.2</td><td class="num">3.1</td></tr>
+        <tr><td class="k">genuinely</td><td class="num">13.8</td><td class="num">12.4</td><td class="num">13.6</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted col">The em dash flags only part of AI-polished text, so 22% is a lower bound on how much of the "eerier dreams" trend is a writing trend. Source: <code>results/act3/ai_eerie_check.json</code>, Table A3.9.</p>
+</section>
+
+<section>
+  <div class="stack col">
+    <p class="eyebrow">Findings 2 and 3</p>
+    <h2>COVID: unique in a few words, ordinary in breadth</h2>
+  </div>
+  <div class="figgrid">
+    <figure>
+      <div class="head"><h3>Posts naming the pandemic, %</h3></div>
+      <svg class="chart" id="pan" viewBox="0 0 520 300" role="img" aria-label="Monthly share of r/Dreams posts naming the pandemic, 2016 to 2026"></svg>
+      <figcaption>Peaks at 6.0% in April 2020. Source: <code>web_covid_panel.json</code>.</figcaption>
+    </figure>
+    <figure>
+      <div class="head"><h3>COVID vs. 24 ordinary year-pairs</h3>
+        <div class="legend"><span><i class="dot" style="background:var(--dream)"></i>COVID onset</span><span><i class="dot" style="background:var(--grey)"></i>2024–26 pair</span></div></div>
+      <svg class="chart" id="strip" viewBox="0 0 420 300" role="img" aria-label="Largest single-word z and HC+ for COVID onset compared with 24 recent ordinary year-pairs at the same sample size"></svg>
+      <figcaption>Every pair subsampled to COVID's exact sizes (11,245 vs. 7,574 posts). Source: <code>act3_recent_placebos.csv</code>.</figcaption>
+    </figure>
+  </div>
+  <div class="tablebox">
+    <table>
+      <thead><tr><th>COVID onset relative to the largest placebo (1.0 = tie)</th><th>r/Dreams</th><th>r/Vent (control)</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Largest single-word change</td><td class="num">1.5×</td><td class="num">3.2×</td></tr>
+        <tr><td class="k">Broad shift (HC+)</td><td class="num">0.9×</td><td class="num">1.6×</td></tr>
+        <tr><td class="k">Largest word, pandemic words removed</td><td class="num">0.9×</td><td class="num">1.2×</td></tr>
+        <tr><td class="k">Ordinary-year drift (median HC+)</td><td class="num">5.8</td><td class="num">8.1</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted col">2,500 posts per window in both subreddits; only six placebo years have enough posts in both, and r/Vent is about daily life by design. Source: <code>act3_control_vent.json</code>.</p>
+</section>
+
+<section>
+  <div class="stack col">
+    <p class="eyebrow">Previous vs. new</p>
+    <h2>How our answer changed since the pilot</h2>
+    <p class="muted">The pilot (Nov 12–13, 2018–2021 only) found a strong COVID signal. Calibrating it properly changed what that signal means.</p>
+  </div>
+  <div class="tablebox">
+    <table>
+      <thead><tr><th>Question</th><th>Pilot said</th><th>Now we know</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Did COVID shift dream language?</td><td>Yes, strongly: HC+ = <span class="num">31.2</span></td><td>Yes in a few literal words; broad shift is ordinary at equal size (rank <span class="num">10/25</span>). The pilot's design (no length adjustment, every post per author) isn't comparable</td></tr>
+        <tr><td class="k">Can we use a permutation null?</td><td>All 11 placebo years reject it (HC+ <span class="num">5.4–13.6</span>)</td><td>No. Calibrate with placebo year-pairs, an empirical null, and equal sample sizes</td></tr>
+        <tr><td class="k">What drives the signal?</td><td>About 35 words, mostly literal</td><td>Confirmed; the mentions are more often waking-life context (<span class="num">30%</span>) than dream content (<span class="num">9%</span>)</td></tr>
+        <tr><td class="k">Is it a Reddit-wide shift?</td><td>Not tested</td><td>No: r/Vent shifts broadly, r/Dreams doesn't; small shared part (r = <span class="num">0.09</span> vs. ≤ <span class="num">0.03</span>)</td></tr>
+        <tr><td class="k">More nightmares?</td><td>Nightmare index flat</td><td>No, and the apparent trend is a flair relabeling</td></tr>
+        <tr><td class="k">Could we have missed a change?</td><td>Not tested</td><td>Only below +20% on 300 words or +35% on 100 words (power simulation)</td></tr>
+        <tr><td class="k">What changed dream writing most?</td><td>Assumed COVID</td><td><strong>AI writing tools</strong>, from late 2024, across Reddit (r/Vent too)</td></tr>
+        <tr><td class="k">Do recent trends mean dreams changed?</td><td>Not tested</td><td>Not on their own: the "eerier dreams" trend shrinks by at least 22% once the 5% of em-dash posts are dropped</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="stack col">
+    <p class="eyebrow">Why it matters</p>
+    <h2>Implications</h2>
+  </div>
+  <div class="two">
+    <div class="card"><h3>For dream science</h3><p class="muted small">Partial support for the continuity hypothesis: world events enter dreams explicitly, but the overall vocabulary of dream reports stays put.</p></div>
+    <div class="card"><h3>For studying online text</h3><p class="muted small">Platform design and AI writing assistants now create trends that aren't real. Placebo calibration at equal sample size is what separates them from real change.</p></div>
+    <div class="card"><h3>For the published claim</h3><p class="muted small">Das et al. (2025) report post-COVID dream trends with no test and no ordinary-year comparison. Those trends need this calibration before they can be read as changes in dreams.</p></div>
+    <div class="card"><h3>What we don't claim</h3><p class="muted small">Posting isn't dreaming. We measure word use in posted reports, not dreams themselves, and nothing here is causal. No single post is called AI-written.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="stack col">
+    <p class="eyebrow">Where we are</p>
+    <h2>Who's doing what</h2>
+  </div>
+  <div class="tablebox">
+    <table>
+      <thead><tr><th>Section</th><th>Owner</th><th>Pages</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td class="k">1. Introduction</td><td>Sumin</td><td class="num">0.9</td><td><span class="status done">Drafted</span></td></tr>
+        <tr><td class="k">2. Act 1: Data and traps</td><td>Mert</td><td class="num">1.2</td><td><span class="status todo">To write</span></td></tr>
+        <tr><td class="k">3. Act 2: Structure</td><td>Ingrid</td><td class="num">1.7</td><td><span class="status todo">To write</span></td></tr>
+        <tr><td class="k">4.1–4.5 Act 3: Change, incl. AI</td><td>Sumin</td><td class="num">2.2</td><td><span class="status done">Drafted</span></td></tr>
+        <tr><td class="k">4.6 Themes, meaning, nightmares</td><td>Ingrid</td><td class="num">0.8</td><td><span class="status todo">To write; recheck at equal size</span></td></tr>
+        <tr><td class="k">5. Methods lessons, appendix</td><td>Mert</td><td class="num">0.4</td><td><span class="status todo">To write</span></td></tr>
+        <tr><td class="k">6. Discussion, abstract, website</td><td>Keyu</td><td class="num">0.8</td><td><span class="status todo">To write; AI series in the website data</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="two">
+    <div class="card"><h3>Timeline</h3>
+      <div class="tablebox" style="border:0"><table class="timeline" style="min-width:0">
+        <tbody>
+          <tr><td>Nov 30 – Dec 1</td><td>Section drafts and figures</td></tr>
+          <tr><td>Wed Dec 2</td><td>Full draft assembled (<code>report/build_draft.py</code>)</td></tr>
+          <tr><td>Thu Dec 3</td><td>Cross-review with <code>REVIEW_CHECKLIST.md</code></td></tr>
+          <tr><td>Fri Dec 4 – Sat Dec 5</td><td>Revisions, website, fresh-clone check</td></tr>
+          <tr><td>Sun Dec 6</td><td>Submit</td></tr>
+        </tbody></table></div>
+    </div>
+    <div class="card"><h3>Needs a team decision</h3>
+      <ul class="small">
+        <li><strong>Title:</strong> "Stable dreams, shifting descriptions: what 300,000 Reddit dream reports reveal about structure, the pandemic and AI"</li>
+        <li><strong>Pages:</strong> Act 3 from 2.5 to 3.0, with small trims to Act 2, methods and discussion</li>
+        <li><strong>Report format</strong> (shared doc vs. LaTeX)</li>
+      </ul>
+      <p class="small muted">All in <code>DIRECTION.md</code> §7.</p>
+    </div>
+  </div>
+  <p class="small muted col">Privacy: aggregates only. No post text, usernames or post IDs anywhere in the report, website or this page.</p>
+</section>
+
+</div>
+
+<script>
+const D = {"ai":{"month":["2016-01","2016-02","2016-03","2016-04","2016-05","2016-06","2016-07","2016-08","2016-09","2016-10","2016-11","2016-12","2017-01","2017-02","2017-03","2017-04","2017-05","2017-06","2017-07","2017-08","2017-09","2017-10","2017-11","2017-12","2018-01","2018-02","2018-03","2018-04","2018-05","2018-06","2018-07","2018-08","2018-09","2018-10","2018-11","2018-12","2019-01","2019-02","2019-03","2019-04","2019-05","2019-06","2019-07","2019-08","2019-09","2019-10","2019-11","2019-12","2020-01","2020-02","2020-03","2020-04","2020-05","2020-06","2020-07","2020-08","2020-09","2020-10","2020-11","2020-12","2021-01","2021-02","2021-03","2021-04","2021-05","2021-06","2021-07","2021-08","2021-09","2021-10","2021-11","2021-12","2022-01","2022-02","2022-03","2022-04","2022-05","2022-06","2022-07","2022-08","2022-09","2022-10","2022-11","2022-12","2023-01","2023-02","2023-03","2023-04","2023-05","2023-06","2023-07","2023-08","2023-09","2023-10","2023-11","2023-12","2024-01","2024-02","2024-03","2024-04","2024-05","2024-06","2024-07","2024-08","2024-09","2024-10","2024-11","2024-12","2025-01","2025-02","2025-03","2025-04","2025-05","2025-06","2025-07","2025-08","2025-09","2025-10","2025-11","2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09"],"em_dash":[0.11,0.18,0.263,0.327,0.33,0.187,0.157,0.18,0.29,0.307,0.237,0.343,0.293,0.37,0.297,0.413,0.46,0.393,0.24,0.107,0.1,0.1,0.353,0.433,0.637,0.437,0.43,0.443,0.64,0.693,0.743,0.71,0.887,0.807,0.76,0.65,0.687,0.737,0.703,0.633,0.683,0.62,0.68,0.613,0.76,0.79,0.84,0.8,0.717,0.713,0.65,0.707,0.65,0.63,0.79,0.983,1.027,0.83,0.653,0.653,0.717,0.66,0.73,0.763,0.863,0.803,0.763,0.82,0.783,0.803,0.73,0.72,0.793,0.787,0.83,0.83,0.787,0.857,0.813,0.843,0.773,0.78,0.747,0.77,0.777,0.91,1.023,1.133,1.08,0.973,0.79,0.823,0.827,0.947,1.027,1.217,1.41,1.347,1.293,1.04,1.1,1.157,1.293,1.62,1.97,2.24,2.71,2.89,3.393,3.46,4.077,4.717,5.577,6.163,6.203,5.693,5.13,5.163,5.313,5.123,4.77,4.587,5.02,5.29,5.277,4.953,4.91,4.873,4.867],"genuinely":[0.15,0.59,0.5,0.63,0.4,0.577,0.663,0.827,0.673,0.677,0.703,0.853,0.853,0.597,0.523,0.37,0.363,0.407,0.45,0.57,0.417,0.51,0.453,0.58,0.557,0.75,0.69,0.61,0.59,0.527,0.573,0.587,0.667,0.733,0.773,0.823,0.817,0.793,0.87,0.817,0.81,0.827,0.89,0.81,0.767,0.723,0.987,1.013,1.09,0.873,0.84,0.807,0.88,0.88,0.803,0.847,0.967,1.103,1.117,0.983,0.947,0.817,0.9,0.973,1.057,1.097,1.09,1.1,1.137,1.147,1.19,1.23,1.273,1.353,1.277,1.153,1.19,1.103,1.227,1.103,1.333,1.377,1.377,1.197,1.077,0.93,1.02,1.133,1.22,1.113,1.077,1.217,1.467,1.56,1.433,1.42,1.383,1.663,1.707,1.867,1.803,1.817,1.6,1.63,1.587,1.873,1.957,2.06,1.943,1.92,1.883,1.987,2.187,2.48,2.713,2.657,2.513,2.563,2.543,2.597,2.737,2.993,3.187,3.157,3.577,3.913,4.323,4.223,4.467],"double_hyphen":[1.79,1.345,1.203,1.037,1.26,1.267,1.377,1.317,1.477,1.573,1.677,1.54,1.31,1.257,1.083,0.96,0.82,1.01,0.98,1.167,1.16,1.48,1.19,0.967,0.727,0.723,0.77,0.65,0.63,0.623,0.62,0.57,0.55,0.69,0.787,0.863,0.833,0.793,0.773,0.713,0.563,0.49,0.433,0.523,0.507,0.417,0.417,0.47,0.557,0.553,0.537,0.553,0.467,0.47,0.417,0.49,0.46,0.43,0.4,0.423,0.443,0.433,0.457,0.43,0.477,0.49,0.503,0.457,0.403,0.437,0.437,0.533,0.51,0.453,0.293,0.263,0.36,0.39,0.343,0.26,0.3,0.293,0.353,0.407,0.543,0.543,0.543,0.407,0.377,0.313,0.29,0.27,0.35,0.44,0.487,0.42,0.393,0.347,0.323,0.297,0.27,0.267,0.337,0.353,0.41,0.377,0.387,0.373,0.403,0.343,0.267,0.297,0.383,0.43,0.393,0.367,0.323,0.303,0.317,0.36,0.367,0.357,0.333,0.297,0.29,0.257,0.32,0.297,0.357]},"pan":{"month":["2016-01","2016-02","2016-03","2016-04","2016-05","2016-06","2016-07","2016-08","2016-09","2016-10","2016-11","2016-12","2017-01","2017-02","2017-03","2017-04","2017-05","2017-06","2017-07","2017-08","2017-09","2017-10","2017-11","2017-12","2018-01","2018-02","2018-03","2018-04","2018-05","2018-06","2018-07","2018-08","2018-09","2018-10","2018-11","2018-12","2019-01","2019-02","2019-03","2019-04","2019-05","2019-06","2019-07","2019-08","2019-09","2019-10","2019-11","2019-12","2020-01","2020-02","2020-03","2020-04","2020-05","2020-06","2020-07","2020-08","2020-09","2020-10","2020-11","2020-12","2021-01","2021-02","2021-03","2021-04","2021-05","2021-06","2021-07","2021-08","2021-09","2021-10","2021-11","2021-12","2022-01","2022-02","2022-03","2022-04","2022-05","2022-06","2022-07","2022-08","2022-09","2022-10","2022-11","2022-12","2023-01","2023-02","2023-03","2023-04","2023-05","2023-06","2023-07","2023-08","2023-09","2023-10","2023-11","2023-12","2024-01","2024-02","2024-03","2024-04","2024-05","2024-06","2024-07","2024-08","2024-09","2024-10","2024-11","2024-12","2025-01","2025-02","2025-03","2025-04","2025-05","2025-06","2025-07","2025-08","2025-09","2025-10","2025-11","2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09"],"share":[0.6,0.17,0.49,0.35,0.16,0.3,0.0,0.0,0.14,0.45,0.0,0.25,0.82,0.26,0.26,0.27,0.4,0.12,0.1,0.21,0.49,0.24,0.11,0.46,0.5,0.19,0.33,0.18,0.34,0.17,0.22,0.07,0.08,0.3,0.21,0.48,0.37,0.21,0.33,0.34,0.13,0.39,0.52,0.37,0.45,0.31,0.16,0.32,0.52,0.73,4.63,6.05,4.74,3.28,3.29,2.23,2.52,2.93,2.2,2.96,2.96,3.06,2.65,2.18,1.83,1.96,2.16,1.62,1.4,1.16,1.24,1.5,1.69,1.91,1.19,1.3,1.11,1.12,0.99,1.03,0.99,0.61,0.65,1.25,0.82,0.89,0.64,1.11,0.69,0.68,0.48,0.84,0.97,0.82,0.53,0.91,0.71,0.65,0.75,0.67,0.47,0.69,0.56,0.59,0.57,0.75,0.61,0.4,0.65,0.62,0.56,0.44,0.66,0.76,0.63,0.7,0.6,0.62,0.48,0.83,0.65,0.79,0.5,0.61,0.92,1.01,0.64,0.6,0.64]},"strip":[{"start":"2024-07","HC":4.13,"maxz":4.0},{"start":"2024-08","HC":4.12,"maxz":3.87},{"start":"2024-09","HC":4.48,"maxz":3.99},{"start":"2024-10","HC":4.7,"maxz":4.06},{"start":"2024-11","HC":6.48,"maxz":4.12},{"start":"2024-12","HC":5.09,"maxz":3.92},{"start":"2025-01","HC":5.66,"maxz":4.42},{"start":"2025-02","HC":8.05,"maxz":4.29},{"start":"2025-03","HC":9.73,"maxz":4.92},{"start":"2025-04","HC":12.03,"maxz":4.98},{"start":"2025-05","HC":11.93,"maxz":5.16},{"start":"2025-06","HC":11.76,"maxz":4.53},{"start":"2025-07","HC":8.81,"maxz":4.67},{"start":"2025-08","HC":9.58,"maxz":4.63},{"start":"2025-09","HC":8.88,"maxz":4.83},{"start":"2025-10","HC":9.29,"maxz":4.67},{"start":"2025-11","HC":8.48,"maxz":5.36},{"start":"2025-12","HC":10.22,"maxz":6.05},{"start":"2026-01","HC":11.28,"maxz":5.66},{"start":"2026-02","HC":12.18,"maxz":6.72},{"start":"2026-03","HC":13.06,"maxz":6.37},{"start":"2026-04","HC":14.64,"maxz":6.21},{"start":"2026-05","HC":11.78,"maxz":6.93},{"start":"2026-06","HC":14.56,"maxz":7.9}],"covid":{"HC":10.56,"maxz":10.5}};
+function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
+const NS="http://www.w3.org/2000/svg";
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function mIdx(m){const [y,mm]=m.split('-').map(Number);return y*12+mm-1}
+function fmtM(m){const n=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];const [y,mm]=m.split('-');return n[+mm-1]+" "+y}
+function tipFor(fig){let t=fig.querySelector('.tip');if(!t){t=document.createElement('div');t.className='tip';t.hidden=true;fig.appendChild(t)}return t}
+
+function lineChart(svgId, months, series, opts){
+  const svg=document.getElementById(svgId); svg.innerHTML="";
+  const [W,H]=svg.getAttribute('viewBox').split(' ').slice(2).map(Number);
+  const m={l:40,r:14,t:12,b:28}; const iw=W-m.l-m.r, ih=H-m.t-m.b;
+  const x0=mIdx(months[0]), x1=mIdx(months[months.length-1]);
+  const X=i=>m.l+(mIdx(months[i])-x0)/(x1-x0)*iw;
+  const ymax=opts.ymax, Y=v=>m.t+ih-(v/ymax)*ih;
+  const g=el('g',{},svg);
+  if(opts.shadeFrom){const xs=m.l+(mIdx(opts.shadeFrom)-x0)/(x1-x0)*iw;el('rect',{x:xs,y:m.t,width:m.l+iw-xs,height:ih,fill:css('--grid'),opacity:.45},g)}
+  for(let v=0;v<=ymax+1e-9;v+=opts.ystep){el('line',{x1:m.l,x2:m.l+iw,y1:Y(v),y2:Y(v),stroke:css('--grid'),'stroke-width':1},g);const t=el('text',{x:m.l-8,y:Y(v)+4,'text-anchor':'end'},g);t.textContent=v+(v===0?"":"")}
+  for(let y=+months[0].slice(0,4);y<=+months[months.length-1].slice(0,4);y+=opts.yearStep||2){const xi=m.l+(y*12-x0)/(x1-x0)*iw;if(xi<m.l-1||xi>m.l+iw+1)continue;el('line',{x1:xi,x2:xi,y1:m.t+ih,y2:m.t+ih+4,stroke:css('--rule')},g);const t=el('text',{x:xi,y:H-8,'text-anchor':'middle'},g);t.textContent=y}
+  if(opts.marker){const xm=m.l+(mIdx(opts.marker.m)-x0)/(x1-x0)*iw;el('line',{x1:xm,x2:xm,y1:m.t,y2:m.t+ih,stroke:css('--muted'),'stroke-dasharray':'2 4','stroke-width':1.2},g);const t=el('text',{x:xm-6,y:m.t+12,'text-anchor':'end'},g);t.textContent=opts.marker.label}
+  series.forEach(s=>{const d=s.v.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join(' ');el('path',{d,fill:'none',stroke:css(s.color),'stroke-width':s.w||2,'stroke-linejoin':'round','stroke-linecap':'round','stroke-dasharray':s.dash||''},g)});
+  series.filter(s=>s.label).forEach(s=>{const i=s.v.length-1;el('circle',{cx:X(i),cy:Y(s.v[i]),r:3.5,fill:css(s.color),stroke:css('--surface'),'stroke-width':2},g)});
+  // hover
+  const fig=svg.closest('figure'), tip=tipFor(fig);
+  const cross=el('line',{y1:m.t,y2:m.t+ih,stroke:css('--muted'),'stroke-width':1,opacity:0},g);
+  const dots=series.map(s=>el('circle',{r:4,fill:css(s.color),stroke:css('--surface'),'stroke-width':2,opacity:0},g));
+  const hit=el('rect',{x:m.l,y:m.t,width:iw,height:ih,fill:'transparent'},g);
+  function move(ev){const r=svg.getBoundingClientRect();const px=(ev.clientX-r.left)/r.width*W;let best=0,bd=1e9;months.forEach((_,i)=>{const d=Math.abs(X(i)-px);if(d<bd){bd=d;best=i}});
+    cross.setAttribute('x1',X(best));cross.setAttribute('x2',X(best));cross.setAttribute('opacity',.6);
+    dots.forEach((d,j)=>{d.setAttribute('cx',X(best));d.setAttribute('cy',Y(series[j].v[best]));d.setAttribute('opacity',1)});
+    tip.innerHTML='<b>'+fmtM(months[best])+'</b><br>'+series.map(s=>s.name+': <span class="num">'+s.v[best].toFixed(2)+'%</span>').join('<br>');
+    const fr=fig.getBoundingClientRect();tip.style.left=(r.left-fr.left+X(best)/W*r.width)+'px';tip.style.top=(r.top-fr.top+Y(Math.max(...series.map(s=>s.v[best])))/H*r.height-6)+'px';tip.hidden=false}
+  function leave(){tip.hidden=true;cross.setAttribute('opacity',0);dots.forEach(d=>d.setAttribute('opacity',0))}
+  hit.addEventListener('pointermove',move);hit.addEventListener('pointerleave',leave);
+}
+
+function strip(){
+  const svg=document.getElementById('strip'); svg.innerHTML="";
+  const W=420,H=300,m={l:12,r:12,t:18,b:30};
+  const cols=[{k:'maxz',name:'Largest single-word z',max:12},{k:'HC',name:'Broad shift, HC+',max:16}];
+  const cw=(W-m.l-m.r)/2, ih=H-m.t-m.b; const g=el('g',{},svg);
+  const fig=svg.closest('figure'), tip=tipFor(fig);
+  cols.forEach((c,ci)=>{
+    const cx=m.l+cw*ci+cw/2, x0=m.l+cw*ci+34, Y=v=>m.t+ih-(v/c.max)*ih;
+    for(let v=0;v<=c.max;v+=4){el('line',{x1:x0,x2:m.l+cw*(ci+1)-10,y1:Y(v),y2:Y(v),stroke:css('--grid')},g);const t=el('text',{x:x0-6,y:Y(v)+4,'text-anchor':'end'},g);t.textContent=v}
+    const t=el('text',{x:cx+12,y:H-8,'text-anchor':'middle'},g);t.textContent=c.name;
+    const sorted=[...D.strip].sort((a,b)=>a[c.k]-b[c.k]);
+    sorted.forEach((p,i)=>{const jitter=((i%5)-2)*9;const cy=Y(p[c.k]);
+      const dot=el('circle',{cx:cx+12+jitter,cy,r:5,fill:css('--grey'),stroke:css('--surface'),'stroke-width':2},g);
+      const hit=el('circle',{cx:cx+12+jitter,cy,r:10,fill:'transparent'},g);
+      hit.addEventListener('pointerenter',()=>{const r=svg.getBoundingClientRect(),fr=fig.getBoundingClientRect();tip.innerHTML='<b>4 months from '+fmtM(p.start)+'</b> vs. a year earlier<br>'+c.name+': <span class="num">'+p[c.k].toFixed(1)+'</span>';tip.style.left=(r.left-fr.left+(cx+12+jitter)/W*r.width)+'px';tip.style.top=(r.top-fr.top+cy/H*r.height-8)+'px';tip.hidden=false;dot.setAttribute('r',6.5)});
+      hit.addEventListener('pointerleave',()=>{tip.hidden=true;dot.setAttribute('r',5)});
+    });
+    const cv=D.covid[c.k], cy=Y(cv);
+    el('circle',{cx:cx+12,cy,r:7,fill:css('--dream'),stroke:css('--surface'),'stroke-width':2},g);
+    const lab=el('text',{x:cx+26,y:cy+4,'font-weight':600},g);lab.textContent='COVID '+cv.toFixed(1);lab.style.fill=css('--ink');
+  });
+}
+
+function draw(){
+  lineChart('ai',D.ai.month,[
+    {name:'Em dash',v:D.ai.em_dash,color:'--dream',w:2.4,label:1},
+    {name:'"genuinely"',v:D.ai.genuinely,color:'--ink',w:1.8,label:1},
+    {name:'Typed "--"',v:D.ai.double_hyphen,color:'--grey',w:1.8}],
+    {ymax:7,ystep:1,shadeFrom:'2023-07',marker:{m:'2022-11',label:'ChatGPT'},yearStep:1});
+  lineChart('pan',D.pan.month,[{name:'Pandemic named',v:D.pan.share,color:'--dream',w:2}],{ymax:7,ystep:1,shadeFrom:'2023-07',yearStep:2});
+  strip();
+}
+draw();
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
+new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(draw,150)});
+</script>

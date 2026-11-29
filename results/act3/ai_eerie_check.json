@@ -1,0 +1,246 @@
+{
+ "design": "Jul 2023-Jun 2024 vs Jan 2025-Sep 2026 (both Period B), one post per author per month, length-standardized z",
+ "posts_early": 38028,
+ "posts_late": 74471,
+ "late_em_dash_posts_removed": 3792,
+ "early_em_dash_posts_removed": 419,
+ "eerie_lexicon": "\\b(?:unsettl\\w*|eerie\\w*|ominous\\w*|haunting\\w*|uneas\\w*|dread\\w*|surreal\\w*|linger\\w*|uncann\\w*|disturbing\\w*|creep\\w*|liminal)\\b",
+ "eerie_lexicon_share": {
+  "all_posts": {
+   "early": 0.1091,
+   "late": 0.1222
+  },
+  "without_em_dash_posts": {
+   "early": 0.1083,
+   "late": 0.1186
+  },
+  "rise_all": 1.12,
+  "rise_without_em_dash": 1.095
+ },
+ "focus_words": {
+  "unsettling": {
+   "z_all": 5.6,
+   "z_without_em_dash_posts": 3.6,
+   "z_random_posts_removed": 5.9
+  },
+  "lingering": {
+   "z_all": 1.0,
+   "z_without_em_dash_posts": 0.5,
+   "z_random_posts_removed": 0.9
+  },
+  "genuinely": {
+   "z_all": 13.8,
+   "z_without_em_dash_posts": 12.4,
+   "z_random_posts_removed": 13.6
+  },
+  "incredibly": {
+   "z_all": 5.5,
+   "z_without_em_dash_posts": 3.5,
+   "z_random_posts_removed": 5.7
+  },
+  "eerie": {
+   "z_all": 1.3,
+   "z_without_em_dash_posts": 0.2,
+   "z_random_posts_removed": 1.2
+  },
+  "surreal": {
+   "z_all": 3.0,
+   "z_without_em_dash_posts": 1.2,
+   "z_random_posts_removed": 3.1
+  },
+  "vivid": {
+   "z_all": 2.9,
+   "z_without_em_dash_posts": 1.9,
+   "z_random_posts_removed": 3.2
+  },
+  "EERIE_LEXICON": {
+   "z_all": 6.6,
+   "z_without_em_dash_posts": 5.2,
+   "z_random_posts_removed": 6.7
+  }
+ },
+ "top30_rising_words_naive": [
+  {
+   "word": "genuinely",
+   "z_all": 13.8,
+   "z_without_em_dash_posts": 12.4,
+   "z_random_posts_removed": 13.6
+  },
+  {
+   "word": "strange",
+   "z_all": 10.5,
+   "z_without_em_dash_posts": 6.7,
+   "z_random_posts_removed": 10.5
+  },
+  {
+   "word": "completely",
+   "z_all": 9.9,
+   "z_without_em_dash_posts": 6.4,
+   "z_random_posts_removed": 10.0
+  },
+  {
+   "word": "experienced",
+   "z_all": 9.7,
+   "z_without_em_dash_posts": 6.8,
+   "z_random_posts_removed": 9.8
+  },
+  {
+   "word": "suddenly",
+   "z_all": 8.8,
+   "z_without_em_dash_posts": 5.4,
+   "z_random_posts_removed": 8.8
+  },
+  {
+   "word": "feels",
+   "z_all": 8.7,
+   "z_without_em_dash_posts": 7.0,
+   "z_random_posts_removed": 8.8
+  },
+  {
+   "word": "honestly",
+   "z_all": 8.6,
+   "z_without_em_dash_posts": 7.3,
+   "z_random_posts_removed": 8.5
+  },
+  {
+   "word": "era",
+   "z_all": 8.5,
+   "z_without_em_dash_posts": 8.3,
+   "z_random_posts_removed": 8.4
+  },
+  {
+   "word": "symbolic",
+   "z_all": 7.9,
+   "z_without_em_dash_posts": 6.0,
+   "z_random_posts_removed": 7.9
+  },
+  {
+   "word": "solo",
+   "z_all": 7.9,
+   "z_without_em_dash_posts": 7.8,
+   "z_random_posts_removed": 7.8
+  },
+  {
+   "word": "com",
+   "z_all": 7.8,
+   "z_without_em_dash_posts": 7.3,
+   "z_random_posts_removed": 7.8
+  },
+  {
+   "word": "fully",
+   "z_all": 7.8,
+   "z_without_em_dash_posts": 6.1,
+   "z_random_posts_removed": 7.6
+  },
+  {
+   "word": "moment",
+   "z_all": 7.7,
+   "z_without_em_dash_posts": 4.4,
+   "z_random_posts_removed": 7.9
+  },
+  {
+   "word": "brain",
+   "z_all": 7.3,
+   "z_without_em_dash_posts": 6.3,
+   "z_random_posts_removed": 7.4
+  },
+  {
+   "word": "shifted",
+   "z_all": 7.2,
+   "z_without_em_dash_posts": 4.9,
+   "z_random_posts_removed": 7.2
+  },
+  {
+   "word": "los",
+   "z_all": 7.2,
+   "z_without_em_dash_posts": 7.3,
+   "z_random_posts_removed": 7.0
+  },
+  {
+   "word": "image",
+   "z_all": 7.1,
+   "z_without_em_dash_posts": 6.2,
+   "z_random_posts_removed": 7.0
+  },
+  {
+   "word": "deeply",
+   "z_all": 7.1,
+   "z_without_em_dash_posts": 4.6,
+   "z_random_posts_removed": 7.1
+  },
+  {
+   "word": "afterward",
+   "z_all": 7.0,
+   "z_without_em_dash_posts": 4.9,
+   "z_random_posts_removed": 7.1
+  },
+  {
+   "word": "clearly",
+   "z_all": 6.9,
+   "z_without_em_dash_posts": 5.1,
+   "z_random_posts_removed": 6.7
+  },
+  {
+   "word": "exact",
+   "z_all": 6.9,
+   "z_without_em_dash_posts": 5.7,
+   "z_random_posts_removed": 6.9
+  },
+  {
+   "word": "especially",
+   "z_all": 6.7,
+   "z_without_em_dash_posts": 5.3,
+   "z_random_posts_removed": 6.7
+  },
+  {
+   "word": "app",
+   "z_all": 6.7,
+   "z_without_em_dash_posts": 5.3,
+   "z_random_posts_removed": 6.8
+  },
+  {
+   "word": "intense",
+   "z_all": 6.7,
+   "z_without_em_dash_posts": 4.2,
+   "z_random_posts_removed": 6.9
+  },
+  {
+   "word": "EERIE_LEXICON",
+   "z_all": 6.6,
+   "z_without_em_dash_posts": 5.2,
+   "z_random_posts_removed": 6.7
+  },
+  {
+   "word": "las",
+   "z_all": 6.5,
+   "z_without_em_dash_posts": 6.5,
+   "z_random_posts_removed": 6.4
+  },
+  {
+   "word": "exactly",
+   "z_all": 6.5,
+   "z_without_em_dash_posts": 5.0,
+   "z_random_posts_removed": 6.4
+  },
+  {
+   "word": "appeared",
+   "z_all": 6.3,
+   "z_without_em_dash_posts": 4.3,
+   "z_random_posts_removed": 6.4
+  },
+  {
+   "word": "psychological",
+   "z_all": 6.3,
+   "z_without_em_dash_posts": 4.4,
+   "z_random_posts_removed": 6.4
+  },
+  {
+   "word": "heavy",
+   "z_all": 6.0,
+   "z_without_em_dash_posts": 4.0,
+   "z_random_posts_removed": 6.1
+  }
+ ],
+ "share_of_top30_losing_half_their_z": 0.0,
+ "reading": "Removing the ~5% of late posts with an em dash removes only part of AI-polished writing, so z without them is an upper bound on the part not explained by that marker. The random-removal column shows how much z would fall from the smaller sample alone."
+}

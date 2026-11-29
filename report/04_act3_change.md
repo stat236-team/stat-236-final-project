@@ -1,7 +1,7 @@
 # 4. Act 3: Did COVID change what people dream?
 
 **Owner:** Sumin (§4.1–4.5), Ingrid (§4.6) · **Pages:** proposed 3.0 (§4.1–4.5 ≈ 2.2 incl. figure; §4.6 ≈ 0.8) · **Reviewer:** Mert · **Draft due:** Tue Dec 1
-**Main figure:** `results/act3/fig_act3_main.png` (Fig. 4.1) · **Appendix:** `report/A_act3_tables.md` (Tables A3.1–A3.6; extra figures `act3_hc_over_time.png`, `act3_power.png`)
+**Main figure:** `results/act3/fig_act3_main.png` (Fig. 4.1) · **Appendix:** `report/A_act3_tables.md` (Tables A3.1–A3.10; extra figures `act3_hc_over_time.png`, `act3_power.png`)
 **Code:** `src/act3_change.py`, `src/act3_extensions.py` · **Numbers:** `results/act3/*.json`
 
 ---
@@ -33,21 +33,18 @@ Caveats: only six placebo years have enough posts in both, and r/Vent is about d
 
 Platform changes, not dreams, explain the other apparent trends:
 - **Nightmares were relabeled, not increased.** After a "Nightmare" flair appeared in October 2020, the word *nightmare* fell among posts without that flair (10.5% → 8.6%).
-- **Dream-narrative-only results are weaker because the sample is smaller** (random halves of all posts behave the same way).
 - **Ukraine appears only as words** (*ukraine, russia, putin, war*); without them it falls inside the placebo range (Table A3.1).
 
 ## 4.5 The biggest shift in dream writing wasn't the pandemic
 
-The same machinery finds a larger change two years after ChatGPT's release (Fig. 4.1d).
-- **The em dash, a well-known marker of AI-polished text, appeared in 0.8% of posts** from July 2021 to November 2022. That rose to **5.1% in 2025–26** (length-adjusted, one post per author per month), and first doubled past its previous peak in November 2024.
-- **At exactly COVID's sample size,** the shift from Mar–Jun 2024 to Mar–Jun 2025 has **z = 16.2, larger than COVID's largest word change (10.5).**
-- **Ordinary explanations don't fit:**
-  - Typed "--" and spaced hyphens are flat, as are curly apostrophes, which would reveal a keyboard change.
-  - The 3,798 em-dash posts come from 3,631 different authors.
-  - Internet slang barely moved and is 43% *rarer* in em-dash posts.
-- **AI-style words travel with the em dash:** posts with one use *genuinely* (2.6×), *incredibly* (3.3×), *unsettling* (4.5×) and *lingering* (4.5×) more often, and *genuinely* has kept rising into 2026.
+The same machinery finds a larger change two years after ChatGPT's release (Fig. 4.1d). The em dash, a well-known marker of AI-polished text, appeared in 0.8% of posts from July 2021 to November 2022 and in **5.1% in 2025–26** (length-adjusted), first doubling past its old peak in November 2024. At COVID's sample size, Mar–Jun 2025 vs. 2024 gives **z = 16.2, above COVID's largest word change (10.5)**.
+- **Ordinary explanations don't fit.** Typed "--", spaced hyphens and curly apostrophes (signs of a keyboard change) are flat; the 3,798 em-dash posts come from 3,631 authors; slang is 43% *rarer* in em-dash posts.
+- **AI-style words travel with it:** *genuinely* (2.6×), *incredibly* (3.3×), *unsettling* and *lingering* (4.5×).
+- **r/Vent jumps in the same year** (1.2% → 4.2%, z = 12.4 at a common size; both flat from 2021 to 2022). This is a platform-wide writing change, not something specific to r/Dreams, and it is larger in dream reports (6.9× vs. 4.2× their 2022 level; Table A3.10).
 
-At least about 4% of recent dream reports therefore carry a writing-assistant fingerprint. That's a lower bound, since not every polished post uses an em dash. **A naive trend analysis of 2025–26 would read these words as dreams becoming eerier.** No single post can be identified as AI-written (`ai_markers.json`).
+At least about 4% of recent dream reports carry this fingerprint (a lower bound); no single post can be identified as AI-written.
+
+**This would fool a naive trend analysis.** From Jul 2023 – Jun 2024 to 2025–26, the top rising words suggest dreams growing stranger and more introspective (*genuinely, strange, symbolic, deeply, psychological*), and an eerie-word lexicon rises from 10.9% to 12.2% of posts (z = 6.6). Dropping only the 5% of posts with an em dash cuts the top 30 words' z by 22% on average (*unsettling* 5.6 → 3.6, *surreal* 3.0 → 1.2); dropping as many random posts changes nothing (Table A3.9). Since the em dash flags only part of AI-polished text, 22% is a lower bound.
 
 > **Figure 4.1.** (a) Share of r/Dreams posts naming the pandemic; shading marks the archive change (§2). (b) COVID onset vs. 24 ordinary year-pairs (2024–2026) at the same sample size: unique in its largest single-word change, ordinary in its broad (HC+) shift. (c) COVID onset relative to the largest pre-COVID placebo (dashed line = 1) in r/Dreams and the r/Vent control. (d) Em dash, "genuinely" and typed "--" in r/Dreams posts (length-adjusted, 3-month average).
 
@@ -63,9 +60,10 @@ At least about 4% of recent dream reports therefore carry a writing-assistant fi
 ---
 
 ### One-paragraph summary (for the abstract and discussion)
-Dream reports are strikingly stable; the way people write them is not. The pandemic entered r/Dreams by name: a handful of words moved more than any word does in an ordinary year, more often as waking-life context than inside the dream. Beyond those words, we find no broad change in how dreams are described once sample size and faster post-2020 drift are accounted for, and a power analysis bounds what we could have missed. Meanwhile a waking-life community, under the same test, shifted broadly. The largest change in dream writing of the decade came instead from AI writing tools: from late 2024 the em dash and AI-style intensifiers spread across thousands of authors, a shift larger than COVID's. Nightmares were relabeled by a new flair, not increased. Calibrated against ordinary years, the data separate what happened to dreams from what happened to the descriptions.
+Dream reports are strikingly stable; the way people write them is not. The pandemic entered r/Dreams by name: a handful of words moved more than any word does in an ordinary year, more often as waking-life context than inside the dream. Beyond those words, we find no broad change in how dreams are described once sample size and faster post-2020 drift are accounted for, and a power analysis bounds what we could have missed. Meanwhile a waking-life community, under the same test, shifted broadly. The largest change in dream writing of the decade came instead from AI writing tools: from late 2024 the em dash and AI-style intensifiers spread across thousands of authors, a shift larger than COVID's that appears in r/Vent in the same year and that would make a naive analysis read dreams as growing eerier. Nightmares were relabeled by a new flair, not increased. Calibrated against ordinary years, the data separate what happened to dreams from what happened to the descriptions.
 
 ### Notes for the reviewer and editor
 - **The pilot's HC+ = 31.2 (2018–2021) used a different design** (no length standardization, all posts per author, a vocabulary per pair), so magnitudes aren't comparable.
 - **Write "beats every placebo"** rather than quoting small p-values; the floor is 1/36.
+- **Dream-narrative-only rows in Table A3.1 are weaker because the sample is smaller** (random halves of all posts behave the same way); cut from §4.4 for space.
 - **For §5 (Mert):** the PC-adjusted HC is unreliable with overlapping placebos (Table A3.6), and HC and max-type tests are complementary (Table A3.4).

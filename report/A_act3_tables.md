@@ -155,3 +155,42 @@ In 2025–26, share in em-dash posts vs. other posts: genuinely 7.3% vs. 2.8% (2
 Length-standardized z at COVID's sample size (5 draws, median): Mar-Jun 2025 vs 2024: em dash 16.2, genuinely 2.4; Mar-Jun 2026 vs 2025: em dash -1.6, genuinely 5.4; Mar-Jun 2026 vs 2024: em dash 14.4, genuinely 7.4. COVID onset's largest word z at the same size: 10.5.
 
 Excess share = rise in the share of posts with an em dash over the pre-ChatGPT baseline, a lower bound on the share of posts touched by AI writing tools if every such post contains an em dash; if only a third of AI-polished posts do, the share is about three times larger. Not proof of AI use for any single post.
+
+## A3.9 Would a naive analysis say dreams got eerier?
+
+Jul 2023-Jun 2024 vs Jan 2025-Sep 2026 (both Period B), one post per author per month, length-standardized z: 38,028 vs. 74,471 posts. The test is repeated without the 3,792 late (and 419 early) posts with an em dash, and, as a control for the smaller sample, after removing the same number of random late posts.
+
+Eerie/uneasy lexicon (`\b(?:unsettl\w*|eerie\w*|ominous\w*|haunting\w*|uneas\w*|dread\w*|surreal\w*|linger\w*|uncann\w*|disturbing\w*|creep\w*|liminal)\b`): 10.9% → 12.2% of posts (1.12×); without em-dash posts 10.8% → 11.9% (1.095×).
+
+| Word | z, all posts | z, em-dash posts removed | z, random posts removed |
+|---|---|---|---|
+| unsettling | 5.6 | 3.6 | 5.9 |
+| lingering | 1.0 | 0.5 | 0.9 |
+| genuinely | 13.8 | 12.4 | 13.6 |
+| incredibly | 5.5 | 3.5 | 5.7 |
+| eerie | 1.3 | 0.2 | 1.2 |
+| surreal | 3.0 | 1.2 | 3.1 |
+| vivid | 2.9 | 1.9 | 3.2 |
+| *eerie lexicon* | 6.6 | 5.2 | 6.7 |
+
+Top 30 rising words in the naive comparison: genuinely, strange, completely, experienced, suddenly, feels, honestly, era, symbolic, solo, com, fully, moment, brain, shifted, los, image, deeply, afterward, clearly, exact, especially, app, intense, *(eerie lexicon)*, las, exactly, appeared, psychological, heavy. Removing em-dash posts lowers their z by 22% on average; removing random posts, by 0%.
+
+Removing the ~5% of late posts with an em dash removes only part of AI-polished writing, so z without them is an upper bound on the part not explained by that marker. The random-removal column shows how much z would fall from the smaller sample alone.
+
+## A3.10 Is the AI-writing shift specific to dream reports?
+
+Mar-Jun of each year; one post per author per month; shares length-adjusted within each subreddit; z at a common size of 8751 posts per window (median of 5 draws). Em-dash share of posts in Mar–Jun of each year:
+
+| Subreddit | 2019 | 2021 | 2022 | 2024 | 2025 | 2026 |
+|---|---|---|---|---|---|---|
+| r/Dreams | 0.63% | 0.84% | 0.79% | 1.17% | 5.79% | 5.05% |
+| r/vent | 0.69% | 0.84% | 0.81% | 1.19% | 4.20% | 2.58% |
+
+| Comparison | r/Dreams em dash z | r/vent em dash z | r/Dreams genuinely z | r/vent genuinely z |
+|---|---|---|---|---|
+| 2022 vs 2021 | -0.3 | -0.7 | 0.5 | 2.4 |
+| 2025 vs 2022 | 18.4 | 14.0 | 6.5 | 7.5 |
+| 2025 vs 2024 | 16.7 | 12.4 | 2.3 | 3.1 |
+| 2026 vs 2025 | -2.0 | -6.0 | 5.1 | 6.1 |
+
+After July 2023 the archive keeps later-deleted posts (Period B) in both subreddits; 2025 vs 2024 and 2026 vs 2025 are within Period B.

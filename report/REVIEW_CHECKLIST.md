@@ -31,6 +31,8 @@ Each section gets one reviewer who didn't write it (see `DIRECTION.md` §4). Lea
 
 ## Act 3 §4.1–4.5 and the Introduction, reviewer: Mert
 - [ ] AI finding (§4.5): are the alternative explanations (keyboards, few authors, slang, length) convincingly ruled out, and is it clear that no single post is labeled AI-written?
+- [ ] "Eerier dreams" check (§4.5, Table A3.9): is the random-removal control a fair comparison, and is it clear that the 22% is a lower bound on the writing-trend share, not an estimate of it?
+- [ ] r/Vent AI comparison (Table A3.10): §4.5 says it is Reddit-wide but larger in dream reports. Is "larger" fair given that r/Vent's baseline for *genuinely* is higher and r/Vent fell back in 2026 (z = −6.0)?
 - [ ] Is the equal-sample-size argument convincing? Is the 2024–26 placebo set a fair comparison, given that Period B is a different sample (it includes later-deleted posts)?
 - [ ] Is the r/Vent control framed with its caveats (6 placebos; a daily-life focus)?
 - [ ] Does the wording stay at "word use in posted reports"?

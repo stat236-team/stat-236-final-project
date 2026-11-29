@@ -6,6 +6,12 @@
     python act3_extensions.py robust    # robustness: window length, vocabulary threshold, alpha0; nightmare/flair check
     python act3_extensions.py web       # aggregate JSON for the website's COVID panel
     python act3_extensions.py control   # same COVID test on a control subreddit (r/Vent)
+    python act3_extensions.py figure    # main report figure (Fig. 4.1)
+    python act3_extensions.py tables    # appendix tables: report/A_act3_tables.md
+    python act3_extensions.py context   # pandemic words: waking-life context or dream content?
+    python act3_extensions.py ai_markers  # AI-writing markers 2016-2026, with alternative explanations
+    python act3_extensions.py eerie     # would a naive 2025-26 analysis say dreams got eerier?
+    python act3_extensions.py vent_ai   # AI-writing markers in r/Dreams vs r/Vent (Mar-Jun each year)
 
 Uses the design of act3_change.py (one post per author per month, fixed vocabulary, presence,
 length-standardized per-word z-scores, HC+). Writes to results/act3/.
@@ -682,6 +688,43 @@ def tables():
                "In 2025–26, share in em-dash posts vs. other posts: " + "; ".join(f"{k} {v['in_em_dash_posts']:.1%} vs. {v['in_other_posts']:.1%} ({v['ratio']}×)" for k, v in co.items()) + ".", "",
                "Length-standardized z at COVID's sample size (5 draws, median): " + "; ".join(f"{k}: em dash {v['em_dash_z']}, genuinely {v['genuinely_z']}" for k, v in ai["z_at_covid_sample_size"].items())
                + f". COVID onset's largest word z at the same size: {ai['covid_onset_largest_word_z_same_size']}.", "", ai["reading"]]
+    ep = os.path.join(OUT, "ai_eerie_check.json")
+    if os.path.exists(ep):
+        e = json.load(open(ep))
+        ls = e["eerie_lexicon_share"]
+        rows = e["top30_rising_words_naive"]
+        drop = lambda k: np.mean([1 - r[k] / r["z_all"] for r in rows])
+        md += ["", "## A3.9 Would a naive analysis say dreams got eerier?", "",
+               f"{e['design']}: {e['posts_early']:,} vs. {e['posts_late']:,} posts. The test is repeated without the "
+               f"{e['late_em_dash_posts_removed']:,} late (and {e['early_em_dash_posts_removed']:,} early) posts with an em dash, and, as a "
+               "control for the smaller sample, after removing the same number of random late posts.", "",
+               f"Eerie/uneasy lexicon (`{e['eerie_lexicon']}`): {ls['all_posts']['early']:.1%} → {ls['all_posts']['late']:.1%} of posts "
+               f"({ls['rise_all']}×); without em-dash posts {ls['without_em_dash_posts']['early']:.1%} → {ls['without_em_dash_posts']['late']:.1%} "
+               f"({ls['rise_without_em_dash']}×).", "",
+               "| Word | z, all posts | z, em-dash posts removed | z, random posts removed |", "|---|---|---|---|"]
+        for k, v in e["focus_words"].items():
+            md.append(f"| {k.replace('EERIE_LEXICON', '*eerie lexicon*')} | {v['z_all']} | {v['z_without_em_dash_posts']} | {v['z_random_posts_removed']} |")
+        md += ["", f"Top 30 rising words in the naive comparison: " + ", ".join(r["word"].replace("EERIE_LEXICON", "*(eerie lexicon)*") for r in rows) + ". "
+               f"Removing em-dash posts lowers their z by {round(100 * drop('z_without_em_dash_posts')) + 0:d}% on average; removing random posts, by "
+               f"{round(100 * drop('z_random_posts_removed')) + 0:d}%.", "", e["reading"]]
+    vp = os.path.join(OUT, "ai_markers_vent.json")
+    if os.path.exists(vp):
+        va = json.load(open(vp))
+        subs = [k for k in va if isinstance(va[k], dict) and "mar_jun_shares" in va[k]]
+        yrs = sorted({y for k in subs for y in va[k]["mar_jun_shares"]})
+        md += ["", "## A3.10 Is the AI-writing shift specific to dream reports?", "",
+               f"{va['design']}. Em-dash share of posts in Mar–Jun of each year:", "",
+               "| Subreddit | " + " | ".join(yrs) + " |", "|---|" + "---|" * len(yrs)]
+        for k in subs:
+            t = va[k]["mar_jun_shares"]
+            md.append(f"| r/{k} | " + " | ".join(f"{t[y]['em_dash']:.2%}" if y in t else "–" for y in yrs) + " |")
+        md += ["", "| Comparison | " + " | ".join(f"r/{k} em dash z" for k in subs) + " | " + " | ".join(f"r/{k} genuinely z" for k in subs) + " |",
+               "|---|" + "---|" * (2 * len(subs))]
+        cmp_ = sorted({p for k in subs for p in va[k]["z_common_size"]})
+        for p_ in cmp_:
+            g = lambda k, m: str(va[k]["z_common_size"].get(p_, {}).get(m, "–"))
+            md.append(f"| {p_} | " + " | ".join(g(k, "em_dash") for k in subs) + " | " + " | ".join(g(k, "genuinely") for k in subs) + " |")
+        md += ["", va["note"]]
     path = os.path.join(A.ROOT, "report", "A_act3_tables.md")
     open(path, "w").write("\n".join(md) + "\n")
     print("wrote", path)
@@ -843,6 +886,147 @@ def ai_markers():
     plt.tight_layout()
     plt.savefig(os.path.join(OUT, "fig_ai_markers.png"), dpi=200, facecolor="white")
     plt.close()
+
+
+def vent_ai(sub="vent"):
+    """Is the AI-writing shift specific to dream reports? The same markers in r/Dreams and a control
+    subreddit (r/Vent) for Mar-Jun of each year, one post per author per month, length-adjusted within
+    each subreddit. Then the year-over-year em-dash z in both at one common sample size (5 draws).
+    Needs r/Vent Mar-Jun 2022, 2024, 2025, 2026 in data/vent/raw (fetch_archive.py). Aggregates only."""
+    import check_data
+    old_raw = check_data.RAW
+    check_data.RAW = os.path.join(A.ROOT, "data", sub, "raw")
+    try:
+        v = check_data.load()
+    finally:
+        check_data.RAW = old_raw
+    v = v[~v.removed & (v.n_words >= 30)].copy()
+    v["low"] = v.text.str.lower().str.replace("’", "'", regex=False)
+    years = [2019, 2021, 2022, 2024, 2025, 2026]
+    win = {y: A.window(f"{y}-03") for y in years}
+    allm = sorted(set(sum(win.values(), [])))
+    rng = np.random.default_rng(A.SEED)
+    res, frames = {}, {}
+    for name, df in [("Dreams", A.load_clean()), (sub, v)]:
+        df = df[df.month.isin(allm)].copy()
+        df["_r"] = rng.random(len(df))
+        df = df[df.author.isna() | ~df.sort_values("_r").duplicated(["author", "month"]).reindex(df.index)].reset_index(drop=True)
+        raw = df.title.fillna("") + " " + df.selftext.fillna("")
+        F = pd.DataFrame({"em_dash": raw.str.contains("—"), "double_hyphen": raw.str.contains(r"\w ?-- ?\w"),
+                          "genuinely": df.low.str.contains(r"\bgenuinely\b"), "curly_apostrophe": raw.str.contains("’")})
+        bins = pd.qcut(df.n_words, A.N_BINS, labels=False, duplicates="drop").to_numpy()
+        wts = pd.Series(bins).value_counts(normalize=True).sort_index()
+        tab = {}
+        for y in years:
+            m = df.month.isin(win[y]).to_numpy()
+            if m.sum() < 500 or df.month[m].nunique() < len(win[y]):
+                continue  # skip windows not fully fetched
+            g = F[m].groupby(bins[m]).mean()
+            tab[str(y)] = {"posts": int(m.sum()), **{k: round(float(g[k].reindex(wts.index).fillna(0).mul(wts).sum()), 4) for k in F}}
+        res[name] = {"mar_jun_shares": tab}
+        frames[name] = (df, sp.csr_matrix(F.to_numpy().astype(np.float32)), bins, list(F))
+    # z at one common size for every subreddit and comparison
+    pairs = [("2025", "2024"), ("2026", "2025"), ("2025", "2022"), ("2022", "2021")]  # 2022 vs 2021: an ordinary pre-ChatGPT pair
+    n = min(res[k]["mar_jun_shares"][y]["posts"] for k in res for p in pairs for y in p if y in res[k]["mar_jun_shares"])
+    for name, (df, X, bins, cols) in frames.items():
+        zz = {}
+        for a, b in pairs:
+            if a not in res[name]["mar_jun_shares"] or b not in res[name]["mar_jun_shares"]:
+                continue
+            i1 = np.flatnonzero(df.month.isin(win[int(a)]).to_numpy())
+            i0 = np.flatnonzero(df.month.isin(win[int(b)]).to_numpy())
+            draws = []
+            for _ in range(5):
+                idx = np.r_[rng.choice(i1, n, replace=False), rng.choice(i0, n, replace=False)]
+                ms, mi, C, N = A.cell_counts(df.iloc[idx].reset_index(drop=True), X[idx], bins[idx])
+                draws.append(A.zscores(C, N, mi, [m for m in win[int(a)] if m in mi], [m for m in win[int(b)] if m in mi])[0])
+            med = np.median(np.vstack(draws), axis=0)
+            zz[f"{a} vs {b}"] = {k: round(float(med[j]), 1) for j, k in enumerate(cols)}
+        res[name]["z_common_size"] = zz
+    sh = lambda k, y: res[k]["mar_jun_shares"].get(y, {}).get("em_dash")
+    out = {"design": "Mar-Jun of each year; one post per author per month; shares length-adjusted within each subreddit; "
+                     "z at a common size of %d posts per window (median of 5 draws)" % n,
+           "common_size": n, **res,
+           "em_dash_ratio_2025_26_vs_2022": {k: round(float(np.mean([sh(k, "2025"), sh(k, "2026")]) / sh(k, "2022")), 2)
+                                             for k in res if None not in (sh(k, "2022"), sh(k, "2025"), sh(k, "2026"))},
+           "note": "After July 2023 the archive keeps later-deleted posts (Period B) in both subreddits; 2025 vs 2024 and "
+                   "2026 vs 2025 are within Period B."}
+    save("ai_markers_vent.json", out)
+    print(json.dumps(out, indent=1))
+
+
+EERIE = r"\b(?:unsettl\w*|eerie\w*|ominous\w*|haunting\w*|uneas\w*|dread\w*|surreal\w*|linger\w*|uncann\w*|disturbing\w*|creep\w*|liminal)\b"
+
+
+def eerie():
+    """Would a naive trend analysis say dreams got eerier in 2025-26? Compares Jul 2023-Jun 2024
+    (Period B, before the em-dash rise) with Jan 2025-Sep 2026, one post per author per month,
+    length-standardized z per word. Then repeats it on posts without an em dash, and, as a control
+    for the smaller sample, after dropping the same number of random late posts. Also a fixed
+    lexicon of eerie/uneasy words. Aggregates and word lists only."""
+    vocab = load_period(None, A.PERIOD_A_END)[2]
+    c, X, vocab, bins, _ = load_period("2023-07-01", None, vocab=vocab)
+    raw = c.title + " " + c.selftext
+    em = raw.str.contains("—").to_numpy()
+    lex = c.low.str.contains(EERIE).to_numpy()
+    late = (c.month >= "2025-01").to_numpy()
+    early = (c.month <= "2024-06").to_numpy()
+    w0 = [m for m in sorted(c.month.unique()) if "2023-07" <= m <= "2024-06"]
+    w1 = [m for m in sorted(c.month.unique()) if "2025-01" <= m <= "2026-09"]
+    Xl = sp.hstack([X, sp.csr_matrix(lex[:, None].astype(np.float32))]).tocsr()
+    names = np.r_[vocab, ["EERIE_LEXICON"]]
+
+    def z_for(mask):
+        ms, mi, C, N = A.cell_counts(c, Xl, bins, mask)
+        return A.zscores(C, N, mi, w1, w0)[0]
+
+    wts = pd.Series(bins).value_counts(normalize=True).sort_index()
+
+    def share(mask):  # length-adjusted share of posts using the lexicon, early vs late
+        out = {}
+        for name, per in [("early", early), ("late", late)]:
+            m = mask & per
+            g = pd.Series(lex[m]).groupby(bins[m]).mean()
+            out[name] = round(float(g.reindex(wts.index).fillna(0).mul(wts).sum()), 4)
+        return out
+
+    rng = np.random.default_rng(A.SEED)
+    allm = np.ones(len(c), bool)
+    noem = ~em
+    rand = allm.copy()
+    drop = rng.choice(np.flatnonzero(late & ~em), int((late & em).sum()), replace=False)
+    rand[drop] = False  # same late sample size as noem, but removing random posts
+    z_all, z_no, z_rd = z_for(allm), z_for(noem), z_for(rand)
+    top = np.argsort(-z_all)[:30]
+    rows = [{"word": str(names[j]), "z_all": round(float(z_all[j]), 1), "z_without_em_dash_posts": round(float(z_no[j]), 1),
+             "z_random_posts_removed": round(float(z_rd[j]), 1)} for j in top]
+    focus = {}
+    for wd in ["unsettling", "lingering", "genuinely", "incredibly", "eerie", "surreal", "vivid", "EERIE_LEXICON"]:
+        j = np.flatnonzero(names == wd)
+        if len(j):
+            j = j[0]
+            focus[wd] = {"z_all": round(float(z_all[j]), 1), "z_without_em_dash_posts": round(float(z_no[j]), 1),
+                         "z_random_posts_removed": round(float(z_rd[j]), 1)}
+    sh_all, sh_no = share(allm), share(noem)
+    out = {"design": "Jul 2023-Jun 2024 vs Jan 2025-Sep 2026 (both Period B), one post per author per month, length-standardized z",
+           "posts_early": int(early.sum()), "posts_late": int(late.sum()),
+           "late_em_dash_posts_removed": int((late & em).sum()), "early_em_dash_posts_removed": int((early & em).sum()),
+           "eerie_lexicon": EERIE,
+           "eerie_lexicon_share": {"all_posts": sh_all, "without_em_dash_posts": sh_no,
+                                   "rise_all": round(sh_all["late"] / sh_all["early"], 3),
+                                   "rise_without_em_dash": round(sh_no["late"] / sh_no["early"], 3)},
+           "focus_words": focus,
+           "top30_rising_words_naive": rows,
+           "share_of_top30_losing_half_their_z": round(float(np.mean([r["z_without_em_dash_posts"] < 0.5 * r["z_all"] for r in rows])), 2),
+           "reading": ("Removing the ~5% of late posts with an em dash removes only part of AI-polished writing, so z without "
+                       "them is an upper bound on the part not explained by that marker. The random-removal column shows "
+                       "how much z would fall from the smaller sample alone.")}
+    save("ai_eerie_check.json", out)
+    print(json.dumps({k: out[k] for k in ["posts_early", "posts_late", "late_em_dash_posts_removed", "eerie_lexicon_share",
+                                          "focus_words", "share_of_top30_losing_half_their_z"]}, indent=1))
+    for r in rows:
+        print(r)
+
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "pcdiag"
