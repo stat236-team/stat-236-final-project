@@ -21,7 +21,7 @@ Starting point: [Das et al. 2025, *EPJ Data Science*](https://arxiv.org/abs/2307
 ## Data
 - **Corpus:** r/Dreams submissions 2016–2026 from the Arctic Shift archive, already downloaded. **Don't re-download it:** get the monthly files from the team data folder on [Google Drive](https://drive.google.com/drive/folders/1aUGU5QwdWOwcRnI5l6hLxeiR-L3VNv8w?usp=sharing) and put them in `data/dreams/raw/` (one `YYYY-MM.jsonl.gz` per month, plus `YYYY-MM.flair.json` where present).
 - **Main analysis window: Jan 2016 to Jun 2023.** After July 2023 the archive keeps posts that authors later deleted, so later months are analyzed separately and only *directions* of change are compared across the gap.
-- **Control subreddit (Act 3):** r/Vent, Jan 2017 to Jun 2021 plus Mar–Jun of 2022 and 2024–2026, is not in the Drive folder. Fetch it with `python src/fetch_archive.py --subreddit Vent --start 2017-01 --end 2021-06` (about 75 minutes) and the loop in [Reproduce Act 3](#reproduce-act-3) (about 50 minutes); both write to `data/vent/raw/`.
+- **Control subreddit (Act 3):** r/Vent, Jan 2017 to Jun 2021 plus Mar–Jun of 2022 and 2024–2026, is in the same Drive folder under `data/vent/raw/` (70 monthly files and a `manifest.json` with post counts); put them in `data/vent/raw/`. There is no 2023 and nothing from Jul 2021 to Feb 2022, so recent comparisons use the Mar–Jun windows. To re-fetch instead, run `python src/fetch_archive.py --subreddit Vent --start 2017-01 --end 2021-06` (about 75 minutes) and the loop in [Reproduce Act 3](#reproduce-act-3) (about 50 minutes).
 - **Privacy:** authors are salted hashes, raw posts stay in the gitignored `data/` folder, and everything committed is aggregates or word lists.
 
 ## Website: Dream Community Atlas
