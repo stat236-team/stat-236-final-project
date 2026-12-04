@@ -1,0 +1,142 @@
+\section{Do dreams form distinct types?}
+\label{sec:structure}
+\owner{Ingrid}{1.7}{Do dreams form distinct types?}
+\sectiontodo{Example rewrite on the main window (Jan 2016--Jun 2023, ModernBERT). Numbers from
+\texttt{results/act2/stage1b--stage6*.json}. Still open: (1) Stage 7 agreement numbers
+(post types vs.\ themes); (2) Stage 8 robustness (one post per author, eras); (3) export figures.}
+
+% HYPOTHESES: H2a reports form discrete types -> yes at coarse resolution, no at fine resolution
+%             H2b different similarity notions recover the same structure -> partly (same themes, different borders)
+% HEADLINE:   a few dream types are real at coarse resolution; below that, dreams are blends,
+%             and where the borders fall depends on the method.
+
+If dreams come in recognizable types, a network of dream reports should split into
+well-separated communities, and different definitions of ``similar dreams'' should recover
+the same split. We test both claims on all 161{,}920 clean posts from January 2016 to June 2023,
+using three views of structure and the course's community-detection toolkit: SCORE,
+Mixed-SCORE and Topic-SCORE. Every tuning choice follows one rule fixed in advance: among the
+candidate values, pick the smallest whose split-sample reproducibility is within two standard
+errors of the best (Table~\ref{tab:choices}). No setting was chosen by looking at the headline results.
+
+\subsection{Semantic representation}
+We embed each post with \texttt{modernbert-embed-base} \todo{cite nomic-ai/modernbert-embed-base}, a 768-dimensional
+sentence encoder with an 8{,}192-token window, so that the whole report is read. The median post is
+209 tokens, and only 3 posts exceed the window. A common short-window encoder
+(\texttt{all-MiniLM-L6-v2}, 256 tokens) would have cut 39\% of posts. The choice matters:
+on average only 19\% of a post's 15 nearest neighbours are the same under the two encoders.
+\src{stage1b\_full\_embeddings.json}
+
+\subsection{Nearest-neighbor network}
+Each post is linked to its $k$ most similar posts by cosine similarity, and a link is kept if
+either post selects the other. We compared $k \in \{5,10,15,20,30,50\}$ by split-sample
+reproducibility of the resulting communities (ARI between SCORE labels on two random 80\%
+subsamples, averaged over $K=8,12,16$). Values $k=20$ and $50$ were within two standard errors
+of the best, so we use $k=20$, which also exceeds the connectivity threshold
+$\log n \approx 12$. The graph has 2.75M edges, a single connected component, and very uneven
+degrees (median 26, 99th percentile 132, maximum 1{,}134). \src{stage2\_k.json}
+
+\subsection{SCORE and selection of $K$}
+Because the degrees are this uneven, we use SCORE \citep{jin2015score}, which divides the
+leading eigenvectors entrywise by the first to cancel each node's degree heterogeneity
+(ratios truncated at $\pm\log n$). Two independent checks select $K$
+(\todo{elbow + reproducibility figure, here or appendix}). The spectrum has one clear gap: after the fourth eigenvalue
+(67.3, 54.8, 54.4, \textbf{53.2}, 49.3, \dots) the drop is 3.9, against at most 1.2 elsewhere among the
+top 20. Split-sample reproducibility is also highest at $K=4$ (ARI $0.86 \pm 0.02$, next best
+$0.75$ at $K=18$), and no other $K$ is within two standard errors. We therefore use $K=4$.
+\src{stage3\_score.json}
+
+\subsection{Mixed-SCORE}
+Hard communities force each post into one type. Mixed-SCORE \citep{jin2024mixedscore}
+instead estimates each post's membership weights over $K$ pure types (vertex hunting on the
+SCORE ratios with 2\% trimming, $10K$ k-means centres and successive projection). We call a
+post \emph{nearly pure} if its largest weight exceeds 0.8 and \emph{mixed} if no weight
+exceeds 0.5. We fit every $K$ from 4 to 20 under six vertex-hunting settings
+(trimming 0--5\%, 5K--20K centres) to check that conclusions do not depend on these choices.
+\src{stage4\_mixed.json; stage4b\_mixed\_sensitivity.json}
+
+\subsection{Topic-SCORE and word-network comparisons}
+We define structure two more ways that do not use embeddings. (i) \emph{Themes}:
+Topic-SCORE \citep{ke2024svd} on word counts for the 4{,}067 words used in at least 0.2\% of posts.
+Reproducibility is flat in $K$ (every $K$ from 6 to 14 is within two standard errors), so we
+report $K=6$ and $K=12$. (ii) \emph{Ingredients}: SCORE communities on a positive-PMI
+co-occurrence network of the 1{,}000 most frequent words. Each word keeps its 10 strongest
+partners, and pairs seen together in fewer than 60 posts are dropped (so each log ratio is
+precise to about $\pm0.13$). This setting was the only one within two standard errors of the best.
+\src{stage5b\_topics\_cut0.2.json; stage6\_words.json}
+
+\subsection{Community results}
+\textbf{Coarse structure: four types.} At $K=4$, SCORE finds one large \emph{everyday-scenes}
+community (74.8\% of posts; top words \emph{house, outside, door, inside, running}) and three
+small, sharply defined ones: \emph{sleep, lucid dreaming and sleep paralysis} (14.1\%),
+\emph{romance} (10.0\%; \emph{relationship, crush, girl, love}) and \emph{teeth} (1.1\%;
+\emph{teeth, tooth, mouth, jaw, spit}). In the network map (Fig.~\ref{fig:structure}a) teeth forms a
+separate island, while the other three overlap at their edges. Normalized spectral
+clustering cuts the same network more evenly (modularity 0.48 vs.\ 0.32) and agrees only
+weakly with SCORE (ARI 0.29). The three small themes are robust, but their exact borders are not.
+\src{stage3\_score.json}
+
+\begin{figure}[t]
+\centering
+\figplaceholder{4.5cm}{Fig.~3.1: (a) post-network map, 1{,}600 sampled posts coloured by SCORE type;
+(b) Mixed-SCORE blend maps at $K=4$ (square) and $K=12$ (wheel), same 3{,}000 posts.}
+\caption{\textbf{Distinct at the top, blended underneath.} (a) Posts linked to their most similar
+posts; small types oversampled for visibility. (b) Each post placed at the membership-weighted
+average of the pure-type corners. At $K=4$ posts crowd the corners; at $K=12$ they collapse to
+the centre.}
+\label{fig:structure}
+\end{figure}
+
+\subsection{Mixed membership and method agreement}
+\textbf{Mixedness depends on resolution.} At $K=4$ dreams are fairly distinct: 36\% of posts
+are nearly pure and only 13\% are mixed (31--44\% and 9--16\% across the six settings;
+memberships correlate at least 0.93 across settings). The nearly pure posts form four
+corners: sleep experiences (22{,}502 posts), romance (17{,}175), long action narratives
+(17{,}107; median 335 words, against 169 overall) and teeth (1{,}844). From $K=8$ upward the
+picture reverses: 68--94\% of posts are mixed and at most 4\% are nearly pure, in 85 of
+the 102 runs that were checked (Fig.~\ref{fig:structure}b). Our pre-specified claim, that most dreams are mixed
+at \emph{every} $K$, is therefore false. Dreams form a few distinct types at coarse
+resolution and are blends of finer themes below it.
+\src{stage4\_mixed.json; stage4b\_mixed\_sensitivity.json}
+
+\textbf{Agreement across views.} The same broad themes recur in every view. Romance and
+sleep/lucid/paralysis appear as post types, themes and word communities. Teeth is a post
+type and a theme but not a word community. But the partitions themselves differ: word
+communities match themes only weakly (ARI 0.04--0.08), and half of the word communities
+describe \emph{writing style} (slang, Reddit posting, narration) rather than dream content.
+\todo{Stage 7: post types vs.\ themes ARI/NMI with a shuffle baseline; shared-themes table.}
+H2a holds at coarse resolution only. H2b holds for the broad themes but not for the
+borders between them.
+\src{stage6\_words.json}
+
+\subsection{Structural-method limitations}
+\begin{itemize}
+  \item $K=4$ is well supported by both the spectrum and reproducibility, but finer
+        typologies ($K \ge 8$) are not identified; any 12-way split is a modelling choice.
+  \item The network depends on the embedding model: changing the encoder changes most
+        nearest neighbours (19\% overlap).
+  \item Community borders depend on the algorithm (SCORE vs.\ spectral, ARI 0.29).
+  \item Word co-occurrence mixes dream content with writing style, so word-network
+        communities are not dream types.
+  \item The vocabulary cutoff for Topic-SCORE (0.2\%) is a team default rather than the
+        reproducibility rule, because a smaller vocabulary always looks more stable.
+  \item \todo{Stage 8: one post per author; early vs.\ late years.}
+\end{itemize}
+
+\begin{table}[t]
+\centering\small
+\caption{Every tuning choice in this section and why it was made.}
+\label{tab:choices}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Setting & Choice & Reason \\
+\midrule
+Encoder & ModernBERT & reads whole posts (8{,}192 tokens) \\
+Links per post $k$ & 20 & smallest within 2 SE; connected \\
+Types $K$ & 4 & eigengap and reproducibility agree \\
+Mixed-SCORE & trim 2\%, $10K$ & 6 settings checked, $r \ge 0.93$ \\
+Topic vocabulary & $\ge 0.2\%$ of posts & team default (4{,}067 words) \\
+Topics $K$ & 6, 12 & flat: $K=6$--14 within 2 SE \\
+Word network & 1{,}000 words, 10 links & only setting within 2 SE \\
+\bottomrule
+\end{tabular}
+\end{table}
