@@ -1,0 +1,821 @@
+{
+ "design": {
+  "threshold": 0.2,
+  "bins": [
+   -8.0,
+   8.0,
+   120
+  ],
+  "spline": "cubic B-spline, 6 knots",
+  "null": "Efron central matching (half-width 1.5, 60 bins)",
+  "pi0": "central matching, capped at 1",
+  "vocab_size": 7909,
+  "posts": 144096
+ },
+ "selftest": {
+  "planted_share_found": 0.5,
+  "oracle_planted_share_found": 0.46,
+  "null_share_flagged": 0.0012,
+  "fitted_null": [
+   0.114,
+   1.046
+  ],
+  "pi0": 0.98,
+  "pass": true
+ },
+ "events": {
+  "COVID onset: Mar-Jun 2020 vs 2019": {
+   "lag_years": 1,
+   "n_placebos": 35,
+   "all_words": {
+    "n": 9,
+    "n_up": 8,
+    "n_down": 1,
+    "words": [
+     {
+      "word": "quarantine",
+      "z": 10.48,
+      "lfdr": 0.0
+     },
+     {
+      "word": "covid",
+      "z": 9.71,
+      "lfdr": 0.0
+     },
+     {
+      "word": "coronavirus",
+      "z": 8.3,
+      "lfdr": 0.0
+     },
+     {
+      "word": "pandemic",
+      "z": 7.5,
+      "lfdr": 0.0
+     },
+     {
+      "word": "virus",
+      "z": 6.58,
+      "lfdr": 0.0
+     },
+     {
+      "word": "lockdown",
+      "z": 5.86,
+      "lfdr": 0.001
+     },
+     {
+      "word": "thanos",
+      "z": -5.81,
+      "lfdr": 0.042
+     },
+     {
+      "word": "corona",
+      "z": 5.5,
+      "lfdr": 0.003
+     },
+     {
+      "word": "does",
+      "z": 4.6,
+      "lfdr": 0.116
+     }
+    ],
+    "null_delta_sigma": [
+     -0.138,
+     1.072
+    ],
+    "pi0": 1.0,
+    "event_words_among_listed": 7,
+    "placebo_n_median_max": [
+     0.0,
+     1
+    ],
+    "placebo_p": 0.0278
+   },
+   "event_words_removed": {
+    "n": 1,
+    "n_up": 0,
+    "n_down": 1,
+    "words": [
+     {
+      "word": "thanos",
+      "z": -5.81,
+      "lfdr": 0.047
+     }
+    ],
+    "null_delta_sigma": [
+     -0.136,
+     1.073
+    ],
+    "pi0": 1.0,
+    "words_removed": 24,
+    "placebo_n_median_max": [
+     0.0,
+     1
+    ],
+    "placebo_p": 0.0833
+   }
+  },
+  "COVID, two years on: Mar-Jun 2021 vs 2019": {
+   "lag_years": 2,
+   "n_placebos": 23,
+   "all_words": {
+    "n": 8,
+    "n_up": 5,
+    "n_down": 3,
+    "words": [
+     {
+      "word": "covid",
+      "z": 9.47,
+      "lfdr": 0.0
+     },
+     {
+      "word": "pandemic",
+      "z": 6.62,
+      "lfdr": 0.0
+     },
+     {
+      "word": "lol",
+      "z": 5.59,
+      "lfdr": 0.003
+     },
+     {
+      "word": "thanos",
+      "z": -5.32,
+      "lfdr": 0.035
+     },
+     {
+      "word": "nightmare",
+      "z": 4.69,
+      "lfdr": 0.063
+     },
+     {
+      "word": "recurring",
+      "z": 4.69,
+      "lfdr": 0.063
+     },
+     {
+      "word": "mobile",
+      "z": -4.69,
+      "lfdr": 0.161
+     },
+     {
+      "word": "post",
+      "z": -4.59,
+      "lfdr": 0.195
+     }
+    ],
+    "null_delta_sigma": [
+     -0.142,
+     1.084
+    ],
+    "pi0": 0.999,
+    "event_words_among_listed": 2,
+    "placebo_n_median_max": [
+     0.0,
+     2
+    ],
+    "placebo_p": 0.0417
+   },
+   "event_words_removed": {
+    "n": 6,
+    "n_up": 3,
+    "n_down": 3,
+    "words": [
+     {
+      "word": "lol",
+      "z": 5.59,
+      "lfdr": 0.004
+     },
+     {
+      "word": "thanos",
+      "z": -5.32,
+      "lfdr": 0.033
+     },
+     {
+      "word": "nightmare",
+      "z": 4.69,
+      "lfdr": 0.082
+     },
+     {
+      "word": "recurring",
+      "z": 4.69,
+      "lfdr": 0.083
+     },
+     {
+      "word": "mobile",
+      "z": -4.69,
+      "lfdr": 0.154
+     },
+     {
+      "word": "post",
+      "z": -4.59,
+      "lfdr": 0.187
+     }
+    ],
+    "null_delta_sigma": [
+     -0.143,
+     1.082
+    ],
+    "pi0": 0.999,
+    "words_removed": 24,
+    "placebo_n_median_max": [
+     0.0,
+     2
+    ],
+    "placebo_p": 0.0417
+   }
+  },
+  "Ukraine invasion: Mar-Jun 2022 vs 2021": {
+   "lag_years": 1,
+   "n_placebos": 35,
+   "all_words": {
+    "n": 5,
+    "n_up": 4,
+    "n_down": 1,
+    "words": [
+     {
+      "word": "ukraine",
+      "z": 7.66,
+      "lfdr": 0.0
+     },
+     {
+      "word": "fridge",
+      "z": 4.74,
+      "lfdr": 0.032
+     },
+     {
+      "word": "pandemic",
+      "z": -4.57,
+      "lfdr": 0.125
+     },
+     {
+      "word": "presumably",
+      "z": 4.44,
+      "lfdr": 0.074
+     },
+     {
+      "word": "russia",
+      "z": 4.39,
+      "lfdr": 0.083
+     }
+    ],
+    "null_delta_sigma": [
+     0.007,
+     1.007
+    ],
+    "pi0": 0.98,
+    "event_words_among_listed": 2,
+    "placebo_n_median_max": [
+     0.0,
+     1
+    ],
+    "placebo_p": 0.0278
+   },
+   "event_words_removed": {
+    "n": 3,
+    "n_up": 2,
+    "n_down": 1,
+    "words": [
+     {
+      "word": "fridge",
+      "z": 4.74,
+      "lfdr": 0.062
+     },
+     {
+      "word": "pandemic",
+      "z": -4.57,
+      "lfdr": 0.122
+     },
+     {
+      "word": "presumably",
+      "z": 4.44,
+      "lfdr": 0.119
+     }
+    ],
+    "null_delta_sigma": [
+     0.01,
+     1.004
+    ],
+    "pi0": 0.981,
+    "words_removed": 23,
+    "placebo_n_median_max": [
+     0.0,
+     1
+    ],
+    "placebo_p": 0.0278
+   }
+  },
+  "Ukraine invasion: Mar-Jun 2022 vs 2019 (skips COVID years)": {
+   "lag_years": 3,
+   "n_placebos": 11,
+   "all_words": {
+    "n": 9,
+    "n_up": 6,
+    "n_down": 3,
+    "words": [
+     {
+      "word": "covid",
+      "z": 7.17,
+      "lfdr": 0.0
+     },
+     {
+      "word": "ukraine",
+      "z": 7.11,
+      "lfdr": 0.0
+     },
+     {
+      "word": "mobile",
+      "z": -6.85,
+      "lfdr": 0.0
+     },
+     {
+      "word": "lol",
+      "z": 5.89,
+      "lfdr": 0.001
+     },
+     {
+      "word": "context",
+      "z": 5.62,
+      "lfdr": 0.002
+     },
+     {
+      "word": "liminal",
+      "z": 5.43,
+      "lfdr": 0.004
+     },
+     {
+      "word": "tiktok",
+      "z": 5.27,
+      "lfdr": 0.008
+     },
+     {
+      "word": "thanos",
+      "z": -4.98,
+      "lfdr": 0.078
+     },
+     {
+      "word": "formatting",
+      "z": -4.67,
+      "lfdr": 0.158
+     }
+    ],
+    "null_delta_sigma": [
+     -0.133,
+     1.095
+    ],
+    "pi0": 1.0,
+    "event_words_among_listed": 1,
+    "placebo_n_median_max": [
+     2.0,
+     10
+    ],
+    "placebo_p": 0.1667
+   },
+   "event_words_removed": {
+    "n": 8,
+    "n_up": 5,
+    "n_down": 3,
+    "words": [
+     {
+      "word": "ukraine",
+      "z": 7.11,
+      "lfdr": 0.0
+     },
+     {
+      "word": "mobile",
+      "z": -6.85,
+      "lfdr": 0.0
+     },
+     {
+      "word": "lol",
+      "z": 5.89,
+      "lfdr": 0.001
+     },
+     {
+      "word": "context",
+      "z": 5.62,
+      "lfdr": 0.002
+     },
+     {
+      "word": "liminal",
+      "z": 5.43,
+      "lfdr": 0.005
+     },
+     {
+      "word": "tiktok",
+      "z": 5.27,
+      "lfdr": 0.009
+     },
+     {
+      "word": "thanos",
+      "z": -4.98,
+      "lfdr": 0.076
+     },
+     {
+      "word": "formatting",
+      "z": -4.67,
+      "lfdr": 0.155
+     }
+    ],
+    "null_delta_sigma": [
+     -0.135,
+     1.094
+    ],
+    "pi0": 1.0,
+    "words_removed": 24,
+    "placebo_n_median_max": [
+     2.0,
+     10
+    ],
+    "placebo_p": 0.1667
+   }
+  }
+ },
+ "placebos_lag1": [
+  {
+   "start": "2017-01",
+   "n_disc": 0,
+   "n_disc_pandemic_removed": 0,
+   "HC_plus": 3.712,
+   "max_abs_z": 4.446
+  },
+  {
+   "start": "2017-02",
+   "n_disc": 0,
+   "n_disc_pandemic_removed": 0,
+   "HC_plus": 4.119,
+   "max_abs_z": 3.583
+  },
+  {
+   "start": "2017-03",
+   "n_disc": 0,
+   "n_disc_pandemic_removed": 0,
+   "HC_plus": 4.004,
+   "max_abs_z": 4.033
+  },
+  {
+   "start": "2017-04",
+   "n_disc": 0,
+   "n_disc_pandemic_removed": 0,
+   "HC_plus": 3.248,
+   "max_abs_z": 4.62
+  },
+  {
+   "start": "2017-05",
+   "n_disc": 0,
+   "n_disc_pandemic_removed": 0,
+   "HC_plus": 3.859,
+   "max_abs_z": 3.485
+  },
+  {
+   "start": "2017-06",
+   "n_disc": 0,
+   "n_disc_pandemic_removed": 0,
+   "HC_plus": 4.47,
+   "max_abs_z": 4.028
+  },
+  {
+   "start": "2017-07",
+   "n_disc": 0,
+   "n_disc_pandemic_removed": 0,
+   "HC_plus": 4.56,
+   "max_abs_z": 3.523
+  },
+  {
+   "start": "2017-08",
+   "n_disc": 0,
+   "n_disc_pandemic_removed": 0,
+   "HC_plus": 3.61,
+   "max_abs_z": 4.079
+  },
+  {
+   "start": "2017-09",
+   "n_disc": 0,
+   "n_disc_pandemic_removed": 0,
+   "HC_plus": 4.264,
+   "max_abs_z": 4.274
+  },
+  {
+   "start": "2017-10",
+   "n_disc": 0,
+   "n_disc_pandemic_removed": 0,
+   "HC_plus": 4.669,
+   "max_abs_z": 4.002
+  },
+  {
+   "start": "2017-11",
+   "n_disc": 0,
+   "n_disc_pandemic_removed": 0,
+   "HC_plus": 5.905,
+   "max_abs_z": 3.733
+  },
+  {
+   "start": "2017-12",
+   "n_disc": 0,
+   "n_disc_pandemic_removed": 0,
+   "HC_plus": 5.674,
+   "max_abs_z": 3.839
+  },
+  {
+   "start": "2018-01",
+   "n_disc": 0,
+   "n_disc_pandemic_removed": 0,
+   "HC_plus": 6.931,
+   "max_abs_z": 4.423
+  },
+  {
+   "start": "2018-02",
+   "n_disc": 0,
+   "n_disc_pandemic_removed": 0,
+   "HC_plus": 4.813,
+   "max_abs_z": 3.935
+  },
+  {
+   "start": "2018-03",
+   "n_disc": 0,
+   "n_disc_pandemic_removed": 0,
+   "HC_plus": 4.505,
+   "max_abs_z": 3.852
+  },
+  {
+   "start": "2018-04",
+   "n_disc": 0,
+   "n_disc_pandemic_removed": 0,
+   "HC_plus": 3.364,
+   "max_abs_z": 4.293
+  },
+  {
+   "start": "2018-05",
+   "n_disc": 0,
+   "n_disc_pandemic_removed": 0,
+   "HC_plus": 2.637,
+   "max_abs_z": 3.929
+  },
+  {
+   "start": "2018-06",
+   "n_disc": 0,
+   "n_disc_pandemic_removed": 0,
+   "HC_plus": 5.205,
+   "max_abs_z": 3.745
+  },
+  {
+   "start": "2018-07",
+   "n_disc": 0,
+   "n_disc_pandemic_removed": 0,
+   "HC_plus": 4.427,
+   "max_abs_z": 3.828
+  },
+  {
+   "start": "2018-08",
+   "n_disc": 0,
+   "n_disc_pandemic_removed": 0,
+   "HC_plus": 4.061,
+   "max_abs_z": 4.377
+  },
+  {
+   "start": "2018-09",
+   "n_disc": 0,
+   "n_disc_pandemic_removed": 0,
+   "HC_plus": 5.457,
+   "max_abs_z": 3.953
+  },
+  {
+   "start": "2018-10",
+   "n_disc": 0,
+   "n_disc_pandemic_removed": 0,
+   "HC_plus": 4.573,
+   "max_abs_z": 3.763
+  },
+  {
+   "start": "2018-11",
+   "n_disc": 0,
+   "n_disc_pandemic_removed": 0,
+   "HC_plus": 5.296,
+   "max_abs_z": 3.576
+  },
+  {
+   "start": "2018-12",
+   "n_disc": 0,
+   "n_disc_pandemic_removed": 0,
+   "HC_plus": 4.846,
+   "max_abs_z": 3.78
+  },
+  {
+   "start": "2019-01",
+   "n_disc": 0,
+   "n_disc_pandemic_removed": 0,
+   "HC_plus": 5.555,
+   "max_abs_z": 4.228
+  },
+  {
+   "start": "2019-02",
+   "n_disc": 0,
+   "n_disc_pandemic_removed": 0,
+   "HC_plus": 2.666,
+   "max_abs_z": 4.223
+  },
+  {
+   "start": "2019-03",
+   "n_disc": 0,
+   "n_disc_pandemic_removed": 0,
+   "HC_plus": 3.785,
+   "max_abs_z": 4.267
+  },
+  {
+   "start": "2019-04",
+   "n_disc": 0,
+   "n_disc_pandemic_removed": 0,
+   "HC_plus": 5.63,
+   "max_abs_z": 4.241
+  },
+  {
+   "start": "2019-05",
+   "n_disc": 1,
+   "n_disc_pandemic_removed": 1,
+   "HC_plus": 5.26,
+   "max_abs_z": 5.22
+  },
+  {
+   "start": "2019-06",
+   "n_disc": 1,
+   "n_disc_pandemic_removed": 1,
+   "HC_plus": 4.542,
+   "max_abs_z": 5.024
+  },
+  {
+   "start": "2019-07",
+   "n_disc": 0,
+   "n_disc_pandemic_removed": 0,
+   "HC_plus": 4.833,
+   "max_abs_z": 4.235
+  },
+  {
+   "start": "2019-08",
+   "n_disc": 0,
+   "n_disc_pandemic_removed": 0,
+   "HC_plus": 4.586,
+   "max_abs_z": 3.909
+  },
+  {
+   "start": "2019-09",
+   "n_disc": 0,
+   "n_disc_pandemic_removed": 0,
+   "HC_plus": 5.178,
+   "max_abs_z": 3.85
+  },
+  {
+   "start": "2019-10",
+   "n_disc": 0,
+   "n_disc_pandemic_removed": 0,
+   "HC_plus": 5.145,
+   "max_abs_z": 3.785
+  },
+  {
+   "start": "2019-11",
+   "n_disc": 0,
+   "n_disc_pandemic_removed": 0,
+   "HC_plus": 4.671,
+   "max_abs_z": 3.98
+  }
+ ],
+ "covid_onset_at_placebo_size": {
+  "sizes": [
+   4672,
+   3144
+  ],
+  "draws": 20,
+  "per_draw": [
+   {
+    "n_disc": 5,
+    "n_disc_pandemic_removed": 0,
+    "HC_plus": 6.956,
+    "max_abs_z": 6.556
+   },
+   {
+    "n_disc": 4,
+    "n_disc_pandemic_removed": 0,
+    "HC_plus": 10.616,
+    "max_abs_z": 6.603
+   },
+   {
+    "n_disc": 5,
+    "n_disc_pandemic_removed": 0,
+    "HC_plus": 6.367,
+    "max_abs_z": 6.698
+   },
+   {
+    "n_disc": 3,
+    "n_disc_pandemic_removed": 0,
+    "HC_plus": 7.61,
+    "max_abs_z": 7.073
+   },
+   {
+    "n_disc": 5,
+    "n_disc_pandemic_removed": 0,
+    "HC_plus": 6.391,
+    "max_abs_z": 6.678
+   },
+   {
+    "n_disc": 4,
+    "n_disc_pandemic_removed": 0,
+    "HC_plus": 6.503,
+    "max_abs_z": 7.334
+   },
+   {
+    "n_disc": 6,
+    "n_disc_pandemic_removed": 0,
+    "HC_plus": 8.056,
+    "max_abs_z": 6.73
+   },
+   {
+    "n_disc": 4,
+    "n_disc_pandemic_removed": 0,
+    "HC_plus": 5.198,
+    "max_abs_z": 6.569
+   },
+   {
+    "n_disc": 4,
+    "n_disc_pandemic_removed": 1,
+    "HC_plus": 7.866,
+    "max_abs_z": 6.344
+   },
+   {
+    "n_disc": 4,
+    "n_disc_pandemic_removed": 0,
+    "HC_plus": 6.619,
+    "max_abs_z": 6.877
+   },
+   {
+    "n_disc": 5,
+    "n_disc_pandemic_removed": 0,
+    "HC_plus": 7.983,
+    "max_abs_z": 6.67
+   },
+   {
+    "n_disc": 5,
+    "n_disc_pandemic_removed": 0,
+    "HC_plus": 7.946,
+    "max_abs_z": 6.928
+   },
+   {
+    "n_disc": 4,
+    "n_disc_pandemic_removed": 0,
+    "HC_plus": 9.884,
+    "max_abs_z": 6.641
+   },
+   {
+    "n_disc": 4,
+    "n_disc_pandemic_removed": 0,
+    "HC_plus": 4.822,
+    "max_abs_z": 6.432
+   },
+   {
+    "n_disc": 4,
+    "n_disc_pandemic_removed": 0,
+    "HC_plus": 6.127,
+    "max_abs_z": 7.059
+   },
+   {
+    "n_disc": 4,
+    "n_disc_pandemic_removed": 0,
+    "HC_plus": 7.543,
+    "max_abs_z": 6.955
+   },
+   {
+    "n_disc": 4,
+    "n_disc_pandemic_removed": 0,
+    "HC_plus": 6.429,
+    "max_abs_z": 6.621
+   },
+   {
+    "n_disc": 3,
+    "n_disc_pandemic_removed": 0,
+    "HC_plus": 6.578,
+    "max_abs_z": 7.408
+   },
+   {
+    "n_disc": 3,
+    "n_disc_pandemic_removed": 0,
+    "HC_plus": 4.836,
+    "max_abs_z": 6.831
+   },
+   {
+    "n_disc": 5,
+    "n_disc_pandemic_removed": 0,
+    "HC_plus": 6.47,
+    "max_abs_z": 7.143
+   }
+  ],
+  "n_disc_median_range": [
+   4.0,
+   3,
+   6
+  ],
+  "share_draws_more_disc_than_every_placebo": 1.0,
+  "removed_n_disc_median_range": [
+   0.0,
+   0,
+   1
+  ],
+  "removed_share_draws_more_than_every_placebo": 0.0
+ }
+}
