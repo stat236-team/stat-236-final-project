@@ -1,0 +1,58 @@
+\section{Did COVID change dream reports?}
+\label{sec:covid}
+\owner{Sumin}{2.2}{Did COVID change dream reports?}
+
+With no clean fine-grained dream types (Section~3), we test change at the level of words. Pandemic-era surveys reported more anxious, pandemic-themed dreams; we ask whether, beyond the drift an online community shows every year, the words in r/Dreams posts changed at COVID onset and at three other events fixed in advance. We use Period~A only (\S\ref{sec:data}).
+
+\subsection{Calendar-matched comparison design}
+We keep one random post per author per month (144{,}096 posts) and compare each 4-month window with the same months $k$ years earlier, which removes seasonality. Four events were fixed in the code before any result was seen, and all four are reported: COVID onset (Mar--Jun 2020 vs.\ 2019), COVID two years on (2021 vs.\ 2019), the Ukraine invasion (2022 vs.\ 2021) and Ukraine skipping the COVID years (2022 vs.\ 2019).
+\src{act3\_results.json}
+
+\subsection{Higher Criticism and maximum-$|z|$}
+Each post is coded by which of 7{,}909 words it contains (words in at least 100 posts and at most half). For each word $j$, $z_j$ is a two-proportion $z$-statistic for the change in the share of posts containing it, standardized over ten post-length deciles because posts became shorter (\S\ref{sec:data}). Higher Criticism \citep{donoho2004hc} detects \emph{rare and weak} change spread over many words: with $p_{(1)}\le\dots\le p_{(p)}$ the sorted two-sided $p$-values, restricted to $p_{(i)}\ge 1/p$,
+\[
+\mathrm{HC}^+=\max_{i\le\alpha_0 p}\ \frac{\sqrt{p}\,(i/p-p_{(i)})}{\sqrt{p_{(i)}(1-p_{(i)})}},\qquad \alpha_0=0.5 .
+\]
+The largest $|z_j|$ detects \emph{rare and strong} change in a few words. To name the words that changed, we use the local false discovery rate $\mathrm{lfdr}(z)=\pi_0 f_0(z)/f(z)$ with an empirical null $f_0$ \citep{efron2004null}, $f$ fitted by Lindsey's method, and a threshold of 0.2; on synthetic data it recovers planted signals as well as the oracle lfdr. Each event is re-tested with a fixed list of 24 pandemic or 23 war words removed (Appendix~\ref{app:tables}).
+\src{act3\_lfdr.json}
+
+\subsection{Placebo and empirical-null calibration}
+New posters, memes and posting style make a permutation null reject for almost every ordinary year-pair. We therefore compare each event with \emph{placebos}: the same statistic on ordinary year-pairs with the same lag, both windows before March 2020 (35 pairs at lag~1, 23 at lag~2, 11 at lag~3). With 35 placebos the smallest possible $p$-value is $1/36=0.028$, so we report whether an event ``beats every placebo''. As a second calibration, HC is recomputed after standardizing each comparison by its empirical null \citep{efron2004null}.
+\src{act3\_results.json}
+
+\subsection{Equal-sample-size and power experiments}
+Test statistics grow with sample size, and the COVID windows (11{,}245 and 7{,}574 posts) are more than twice the median placebo (4{,}672 and 3{,}144), so we also subsample COVID to placebo size (20 draws). For power, we plant rises of 10--200\% in $k=3$ to 1{,}000 words into a placebo pair. Robustness variants change the window length, vocabulary threshold and $\alpha_0$.
+\src{act3\_recent\_placebos.json (part a); act3\_power.json; act3\_robustness.json}
+
+\subsection{Literal COVID-word results}
+The pandemic entered dream posts by name: posts naming it rose from 0.1--0.5\% of every month in 2016--2019 to 6.0\% in April 2020 (Fig.~\ref{fig:covid}a). At COVID onset HC$^+$ is 10.56 against a placebo maximum of 6.93, and the largest change, \emph{quarantine} ($z=10.5$), is twice the largest in any placebo (5.2). Local fdr flags nine words, seven of them pandemic words (\emph{quarantine, covid, coronavirus, pandemic, virus, lockdown, corona}); no placebo has more than one (Fig.~\ref{fig:covid}c). This survives the sample-size check: at placebo size, COVID's largest $|z|$ (6.0--7.7) and its lfdr count (3--6 words) beat every placebo in all 20 draws (Fig.~\ref{fig:covid}b).
+\src{web\_covid\_panel.json; act3\_results.json; act3\_lfdr.json}
+
+\subsection{Results after removing event words}
+Beyond those words we find no broad change. At placebo size, HC$^+$ beats every placebo in only 35\% of draws; without the pandemic words it falls into the placebo range (empirical-null $p=0.11$; 0 of 20 equal-size draws beat every placebo), and lfdr keeps only the fading \emph{thanos} (a 2019 film). Without them, only one of eight robustness variants still beats every placebo after the empirical null. The power simulation bounds what this can hide: HC$^+$ always detects a 20\% rise in 300 words or 35\% in 100, and the max-$|z|$ test detects three words that double, a regime HC misses. Any broad change in how dreams were described was smaller than these. Two years on (2021 vs.\ 2019) the remaining words are \emph{lol}, \emph{nightmare} and \emph{recurring} rising and \emph{mobile} and \emph{post} falling: slang, labels and posting format, not dream content (the October 2020 flairs are discussed in \S\ref{sec:ai}).
+\src{act3\_recent\_placebos.json; act3\_robustness.json; act3\_power.json; act3\_lfdr.json}
+
+\subsection{Context vs.\ dream-content analysis}
+Even the literal words mostly describe waking life. Among the 2{,}035 posts from March 2020 to June 2021 that name the pandemic, sentence patterns place it only in waking-life context (``since quarantine\ldots'') in 30\% and only inside the dream in 9\%; the rest are mixed or ambiguous. The patterns are a heuristic, not checked by hand.
+\src{act3\_context\_vs\_dream.json}
+
+\subsection{r/Vent control experiment}
+We ran the same test on r/Vent, a subreddit of first-person posts about waking life, at 2{,}500 posts per window in both subreddits (Fig.~\ref{fig:covid}d). Both show the literal shift, but only r/Vent also shifts broadly: its HC$^+$ is 1.6$\times$ its largest placebo, against 0.9$\times$ for r/Dreams, and without pandemic words it still changes (\emph{risk, safe, grocery} up; \emph{school, interview} down). Caveats: only six placebo pairs have enough posts in both, and r/Vent is about daily life by design.
+\src{act3\_control\_vent.json}
+
+\subsection{Ukraine and robustness results}
+The Ukraine invasion also appears as words: in 2022 vs.\ 2021, HC$^+$ (7.14) just beats every placebo, carried by \emph{ukraine} and \emph{russia}, and without the war words it does not ($p=0.33$). What remains (\emph{fridge}, \emph{presumably}, a falling \emph{pandemic}) reflects faster drift after 2020, not the war. Against 2019 the 2022 window does not stand out ($p=0.083$, 11 placebos). Restricting to posts that narrate a dream weakens the COVID result, but so do random subsamples of the same size. Full tables are in Appendix~\ref{app:tables}.
+\src{act3\_results.json; act3\_lfdr.json}
+
+\paragraph{Takeaway.} Calibrated against ordinary years at equal sample sizes, COVID entered r/Dreams as a handful of named words, mostly as waking-life context, with no detectable broad change in how dreams were described, while a waking-life community changed broadly. If the dreams did not change detectably, what did? Section~\ref{sec:ai} shows that the way people \emph{write} them did.
+
+\begin{figure*}[t]
+\centering
+\IfFileExists{fig_act3_main.png}{\includegraphics[width=\textwidth]{fig_act3_main.png}}{\figplaceholder{5cm}{Upload \texttt{results/act3/fig\_act3\_main.png} to the project root.}}
+\caption{COVID in r/Dreams, Period A. (a) Share of posts naming the pandemic. (b) COVID onset vs.\ the 35 pre-COVID placebo year-pairs: its largest single-word change beats every placebo even at placebo sample size (open circles), while its broad shift (HC$^+$) overlaps them. (c) Words flagged by local fdr for each event, with all words and with event words removed; black bars mark the largest placebo. (d) COVID onset relative to the largest placebo (dashed line) in r/Dreams and the r/Vent control.}
+\label{fig:covid}
+\end{figure*}
+
+% PARKED (Ingrid's former 4.6, not in the new plan, decide or cut): theme- and
+% meaning-level COVID tests, homogenization in spring 2020, SESTM nightmare index
+% (flat, AUC 0.78), no new dream type (pilot3/results/d1_*, d2_*, sestm_*, emergence_*).

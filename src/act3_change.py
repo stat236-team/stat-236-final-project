@@ -252,7 +252,7 @@ def main():
             ent["PC_adjusted_HC"] = pc
             ent["top_up"], ent["top_down"] = top_words(z, vocab)
             # event vocabulary removed
-            ev_kind = "pandemic" if "COVID" in label else "war"
+            ev_kind = "pandemic" if label.startswith("COVID") else "war"
             keepw = ~np.isin(vocab, list(EVENT_WORDS[ev_kind]))
             refZk = refZ[:, keepw] if len(refZ) else refZ
             Hr, ir = hc_plus(z[keepw])

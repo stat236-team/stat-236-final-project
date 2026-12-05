@@ -376,8 +376,8 @@
     "n_down": 3,
     "words": [
      {
-      "word": "ukraine",
-      "z": 7.11,
+      "word": "covid",
+      "z": 7.17,
       "lfdr": 0.0
      },
      {
@@ -408,20 +408,20 @@
      {
       "word": "thanos",
       "z": -4.98,
-      "lfdr": 0.076
+      "lfdr": 0.075
      },
      {
       "word": "formatting",
       "z": -4.67,
-      "lfdr": 0.155
+      "lfdr": 0.154
      }
     ],
     "null_delta_sigma": [
-     -0.135,
-     1.094
+     -0.133,
+     1.093
     ],
     "pi0": 1.0,
-    "words_removed": 24,
+    "words_removed": 23,
     "placebo_n_median_max": [
      2.0,
      10

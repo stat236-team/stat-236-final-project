@@ -109,7 +109,7 @@ def main():
     placebo_rows = []
     for label, s, b in A.EVENTS:
         lag = A.months_between(b, s) // 12
-        kind = "pandemic" if "COVID" in label else "war"
+        kind = "pandemic" if label.startswith("COVID") else "war"
         keep = ~np.isin(vocab, list(A.EVENT_WORDS[kind]))
         starts = [p for p in E.placebo_starts(months, lag)]
         pl_all, pl_rm = [], []
