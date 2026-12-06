@@ -1,0 +1,122 @@
+{
+ "design": "all clean posts, 2018 vs 2022, length-adjusted relative change; posts resampled within year",
+ "replicates": 1000,
+ "seed": 236,
+ "posts_2018": 15348,
+ "posts_2022": 28559,
+ "features": {
+  "internet slang": {
+   "change": 0.407,
+   "ci95": [
+    0.35,
+    0.468
+   ],
+   "excludes_zero": true
+  },
+  "therapy words": {
+   "change": 0.244,
+   "ci95": [
+    0.135,
+    0.376
+   ],
+   "excludes_zero": true
+  },
+  "monsters / demons": {
+   "change": 0.138,
+   "ci95": [
+    0.062,
+    0.224
+   ],
+   "excludes_zero": true
+  },
+  "'nightmare' named": {
+   "change": 0.189,
+   "ci95": [
+    0.125,
+    0.262
+   ],
+   "excludes_zero": true
+  },
+  "sleep paralysis": {
+   "change": 0.044,
+   "ci95": [
+    -0.08,
+    0.201
+   ],
+   "excludes_zero": false
+  },
+  "killing someone": {
+   "change": 0.019,
+   "ci95": [
+    -0.134,
+    0.193
+   ],
+   "excludes_zero": false
+  },
+  "mother": {
+   "change": 0.056,
+   "ci95": [
+    -0.005,
+    0.124
+   ],
+   "excludes_zero": false
+  },
+  "sibling": {
+   "change": 0.077,
+   "ci95": [
+    -0.006,
+    0.161
+   ],
+   "excludes_zero": false
+  },
+  "fear words": {
+   "change": 0.038,
+   "ci95": [
+    0.005,
+    0.074
+   ],
+   "excludes_zero": true
+  },
+  "sex": {
+   "change": -0.18,
+   "ci95": [
+    -0.239,
+    -0.116
+   ],
+   "excludes_zero": true
+  },
+  "naked in public": {
+   "change": -0.249,
+   "ci95": [
+    -0.359,
+    -0.135
+   ],
+   "excludes_zero": true
+  },
+  "cheating": {
+   "change": -0.174,
+   "ci95": [
+    -0.306,
+    -0.022
+   ],
+   "excludes_zero": true
+  },
+  "partner": {
+   "change": -0.102,
+   "ci95": [
+    -0.159,
+    -0.034
+   ],
+   "excludes_zero": true
+  },
+  "flying": {
+   "change": -0.087,
+   "ci95": [
+    -0.167,
+    0.003
+   ],
+   "excludes_zero": false
+  }
+ },
+ "n_excluding_zero": 9
+}

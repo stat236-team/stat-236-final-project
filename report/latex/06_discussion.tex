@@ -5,42 +5,39 @@
 \paragraph{What the evidence shows.} Every apparent change in dream content that we tested shrank,
 once compared with ordinary periods of the same sample size, to words naming an event
 (\emph{quarantine}, \emph{ukraine}), platform features (flairs, deletions, the 2023 archive change,
-moderation) or writing style (the em-dash posts after 2024). What people report dreaming about was
-stable within the limits of our power analysis.
+moderation) or writing style (the em-dash posts after 2024). Beyond these, we find little evidence of vocabulary
+change exceeding ordinary periods, conditional on the alternatives our power analysis simulated.
 
 \paragraph{Why surveys and posts can disagree.} Pandemic surveys found more anxious, pandemic-themed
 dreams; we find that COVID entered posts by name while the rest of their vocabulary moved no more than
 between two ordinary years. The two findings need not conflict. Surveys ask people during the event to
 recall dreams, and both recruitment and recall favour vivid, topical ones; posts are unprompted, and
-their writers choose what is worth telling. Posts that name the pandemic place it more often in waking
-life than inside the dream (30\% against 9\%, \S\ref{sec:covid}), so part of the apparent pandemic
-content is context rather than dream. Word presence also misses a change of tone carried by the same
-words, and a null result bounds only what the tests could detect. For the continuity hypothesis, the
-evidence here suggests that a waking event reaches dream reports mainly through content that names it,
-not through a broad shift in what people dream about, at least at the scale of a community's
-vocabulary.
+their writers choose what is worth telling. An unvalidated heuristic finds more posts placing the
+pandemic only in waking life than only in the dream (30\% against 9\%; 57\% fit neither,
+\S\ref{sec:covid}), so some pandemic words may describe context. For the continuity hypothesis, this suggests
+that a waking event reaches dream reports mainly through words that name it, at least at the level
+of vocabulary.
 
 \paragraph{What the methods teach.} Three choices decided these answers, and each carries over to
 other text archives. First, HC under
-the theoretical and the empirical null disagree exactly when change is dense. After 2024, HC$^+$ and
-$\hat\sigma$ beat every placebo while the empirical-null HC did not (\S\ref{sec:ai}),
+the theoretical and the empirical null disagree when change is spread over many words. After 2024, HC$^+$ and
+$\hat\sigma$ beat every placebo while the empirical-null HC did not (Table~\ref{tab:ai-main}),
 because the empirical null absorbs a shift shared by many words into its estimate of noise; at COVID
-onset $\hat\sigma$ was 1.07, inside the placebo range, so that change was sparse. Reading both nulls,
-and $\hat\sigma$ itself, tells the two kinds of change apart. Second, unsupervised types are fragile
+onset $\hat\sigma$ was 1.07, inside the placebo range, consistent with change concentrated in a few words.
+Reading both nulls, and $\hat\sigma$ itself, helps tell the two kinds apart. Second, unsupervised types are fragile
 where word-level tests are not: SCORE and Topic-SCORE recover similar themes yet divide posts almost
 independently (ARI 0.06), and the number of types the data favour (four) is not the number easiest to
 interpret (five), so trends in type shares would depend on the method (\S\ref{sec:structure}).
-Third, placebos must match the event in sample size and in time span, since $z$ grows with the square
-root of the sample size and ordinary drift grows with the gap between windows. COVID-era windows held
-more than twice the posts of the median placebo, so an unmatched comparison would have credited sample
-size to the pandemic.
+Third, placebos must match the event in sample size and time span, since $z$ grows with the square
+root of the sample size and drift with the gap between windows; COVID-era windows held more than
+twice the posts of the median placebo.
 
 \paragraph{Limitations.} \emph{Sample.} Reddit posters are not a sample of dreamers, and a post is a
 chosen, written account rather than the dream itself. Before July 2023, 14--25\% of posts per year
 lost their text, possibly selectively, and the Period-A placebos behind \S\ref{sec:ai} come from a
-differently filtered sample than Period~B. \emph{Inference.} Neighbouring placebos share posts, so
-an event's rank among them is a calibration, not an exact $p$-value, and a null result rules out only
-changes the tests could see (a 20\% rise in 300 words, for example). \emph{Measurement.} Recording
+differently filtered sample than Period~B. \emph{Inference.} Placebos overlap, earlier periods need
+not be exchangeable with later ones, and authors recur across months, so an event's rank is a
+calibration, not an exact $p$-value; a null result rules out only the simulated changes. \emph{Measurement.} Recording
 whether a word appears ignores meaning, negation and whether it describes the dream or waking life,
 and our vocabulary is English while non-English posts rise after 2024. \emph{Attribution.} The
 post-2024 shift is consistent with AI-assisted editing but not proof: the break was dated from the

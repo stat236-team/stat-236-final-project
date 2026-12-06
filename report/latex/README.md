@@ -14,6 +14,11 @@ of truth for the full paper.
 - `01b_related.tex`: the related-work section (§2, no takeaway box); its BibTeX entries are in
   the Overleaf `references.bib`.
 
+Layout (Dec 6): one column, 12pt, letter paper with 0.75in margins (`main.tex`, `macros.tex`), per
+the course guidance of about 8 pages for the main body. In final mode the main body ends about
+8.7 pages in; details cut from §3–§5 to reach that length are in Appendix C
+(`\label{app:details}`, appended to the Overleaf `B_tables.tex`).
+
 Takeaway boxes use this preamble (in Overleaf `macros.tex`):
 
 ```latex
