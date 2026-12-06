@@ -6,7 +6,7 @@
     python act3_extensions.py robust    # robustness: window length, vocabulary threshold, alpha0; nightmare/flair check
     python act3_extensions.py web       # aggregate JSON for the website's COVID panel
     python act3_extensions.py control   # same COVID test on a control subreddit (r/Vent)
-    python act3_extensions.py figure    # main report figure (Fig. 4.1)
+    python act3_extensions.py figure    # main report figure (Fig. 4.1, Period A only; run act3_lfdr.py first)
     python act3_extensions.py tables    # appendix tables: report/A_act3_tables.md
     python act3_extensions.py context   # pandemic words: waking-life context or dream content?
     python act3_extensions.py ai_markers  # AI-writing markers 2016-2026, with alternative explanations
@@ -473,97 +473,102 @@ def control(sub="vent", n_common=2500):
 
 # --------------------------------------------------------------------------------------
 def figure():
-    """Main Act 3 figure for the report (results/act3/fig_act3_main.png), from saved results only."""
+    """Main Section 4 figure (results/act3/fig_act3_main.png), Period A only, from saved results only.
+    Needs act3_results.json, act3_lfdr.json, act3_control_vent.json and web_covid_panel.json."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     INK, MUTED, GRID, GREY = "#1b1d1c", "#686b66", "#e4e2dc", "#a3a39e"
     DREAMS, VENT = "#7b61e8", "#e0573f"          # validated pair (light surface)
-    plt.rcParams.update({"font.size": 8.5, "axes.edgecolor": MUTED, "axes.labelcolor": INK, "xtick.color": MUTED,
+    plt.rcParams.update({"font.size": 7.5, "axes.edgecolor": MUTED, "axes.labelcolor": INK, "xtick.color": MUTED,
                          "ytick.color": MUTED, "axes.spines.top": False, "axes.spines.right": False})
     web = json.load(open(os.path.join(OUT, "web_covid_panel.json")))
-    rb = pd.read_csv(os.path.join(OUT, "act3_recent_placebos.csv")).groupby("start")[["HC", "maxz"]].median()
-    rec = json.load(open(os.path.join(OUT, "act3_recent_placebos.json")))
+    lf = json.load(open(os.path.join(OUT, "act3_lfdr.json")))
+    res = json.load(open(os.path.join(OUT, "act3_results.json")))["events"]["all clean posts"]
     ctl = json.load(open(os.path.join(OUT, "act3_control_vent.json")))
-    fig, axs = plt.subplots(2, 2, figsize=(10.5, 6.6))
+    fig, axs = plt.subplots(2, 2, figsize=(7.2, 4.9))
     ax = axs.ravel()
 
-    # (a) share of posts naming the pandemic
-    m = pd.to_datetime(pd.Series(web["monthly"]["month"]) + "-01")
-    y = np.array(web["monthly"]["pandemic_share"]) * 100
+    # (a) share of posts naming the pandemic, Period A only
+    mon = pd.Series(web["monthly"]["month"])
+    keep = (mon < "2023-07").to_numpy()
+    m = pd.to_datetime(mon[keep] + "-01").reset_index(drop=True)
+    y = np.array(web["monthly"]["pandemic_share"])[keep] * 100
     a = ax[0]
-    a.axvspan(pd.Timestamp("2023-07-01"), m.iloc[-1] + pd.Timedelta(days=31), color=GRID, alpha=0.6, lw=0)
-    a.text(pd.Timestamp("2023-09-01"), 5.6, "after archive\nchange (Period B)", color=MUTED, fontsize=7, va="top")
-    a.plot(m, y, color=DREAMS, lw=2)
+    a.plot(m, y, color=DREAMS, lw=1.8)
     i = int(np.argmax(y))
-    a.plot(m.iloc[i], y[i], "o", ms=6, color=DREAMS, mec="white", mew=1.5)
-    a.annotate(f"{y[i]:.1f}% in {m.iloc[i]:%b %Y}", (m.iloc[i], y[i]), xytext=(8, -2), textcoords="offset points", fontsize=7.5, color=INK)
-    a.annotate("0.1-0.5% every month\n2016-2019", (pd.Timestamp("2017-06-01"), 0.4), xytext=(0, 22), textcoords="offset points",
-               fontsize=7.5, color=MUTED, ha="center")
+    a.plot(m.iloc[i], y[i], "o", ms=5, color=DREAMS, mec="white", mew=1.2)
+    a.annotate(f"{y[i]:.1f}% in {m.iloc[i]:%b %Y}", (m.iloc[i], y[i]), xytext=(7, -2), textcoords="offset points",
+               fontsize=7, color=INK)
+    a.annotate("0.1-0.5% every month,\n2016-2019", (pd.Timestamp("2017-07-01"), 0.4), xytext=(0, 20),
+               textcoords="offset points", fontsize=7, color=MUTED, ha="center")
     a.set_ylabel("% of posts naming the pandemic")
-    a.set_ylim(0, 6.6)
-    a.grid(axis="y", color=GRID, lw=0.8); a.set_axisbelow(True)
-    a.set_title("a  The pandemic entered dream posts as words", loc="left", fontsize=9, color=INK)
+    a.set_ylim(0, 6.8)
+    a.grid(axis="y", color=GRID, lw=0.7); a.set_axisbelow(True)
+    a.set_title("a  The pandemic entered dream posts as words", loc="left", fontsize=8, color=INK)
 
-    # (b) COVID vs ordinary year-pairs at COVID's exact sample size
+    # (b) COVID onset vs the 35 pre-COVID placebo pairs: largest single word vs broad shift
     b = ax[1]
-    b.scatter(rb.HC, rb.maxz, s=40, color=GREY, edgecolor="white", lw=1, zorder=2)
-    cz = rec["b_recent_placebos_at_covid_size"]["largest_single_word_z"]["covid"]
-    ch = rec["covid_natural_size"]["HC"]
-    b.scatter([ch], [cz], s=70, color=DREAMS, edgecolor="white", lw=1.5, zorder=3)
-    b.annotate("COVID onset\n(Mar-Jun 2020 vs 2019)", (ch, cz), xytext=(-6, -4), textcoords="offset points",
-               ha="right", va="top", fontsize=7.5, color=INK)
-    b.text(16.6, 1.0, "grey: 24 ordinary year-pairs,\n2024-26, at COVID's sample size", ha="right", va="bottom",
-           fontsize=7.5, color=MUTED)
+    pl = pd.DataFrame(lf["placebos_lag1"])
+    dr = pd.DataFrame(lf["covid_onset_at_placebo_size"]["per_draw"])
+    b.scatter(pl.HC_plus, pl.max_abs_z, s=22, color=GREY, edgecolor="white", lw=0.8, zorder=2, label="35 placebo year-pairs")
+    b.scatter(dr.HC_plus, dr.max_abs_z, s=18, facecolor="white", edgecolor=DREAMS, lw=1, zorder=3,
+              label="COVID onset at placebo size (20 draws)")
+    ev = res["COVID onset: Mar-Jun 2020 vs 2019"]
+    cz = max(abs(w["z"]) for w in lf["events"]["COVID onset: Mar-Jun 2020 vs 2019"]["all_words"]["words"])
+    b.scatter([ev["HC_plus"]], [cz], s=55, color=DREAMS, edgecolor="white", lw=1.2, zorder=4, label="COVID onset, full size")
     b.set_xlabel("broad shift across words (HC+)")
     b.set_ylabel("largest single-word change (|z|)")
-    b.set_ylim(0, 12); b.set_xlim(0, 17)
-    b.grid(color=GRID, lw=0.8); b.set_axisbelow(True)
-    b.set_title("b  Unique in its top words, ordinary overall", loc="left", fontsize=9, color=INK)
+    b.set_xlim(0, 12); b.set_ylim(0, 12)
+    b.legend(frameon=False, fontsize=6.5, loc="upper left")
+    b.grid(color=GRID, lw=0.7); b.set_axisbelow(True)
+    b.set_title("b  Unique in its top words, not in its breadth", loc="left", fontsize=8, color=INK)
 
-    # (c) control subreddit: statistic / largest placebo (1 = beats every placebo)
+    # (c) words flagged by local FDR, each event vs its placebos, with and without the event vocabulary
     c = ax[2]
-    groups = [("largest word change,\nall words", "all words", "covid_maxz_median", "placebo_maxz_max"),
-              ("broad shift (HC+),\nall words", "all words", "covid_HC_median", "placebo_HC_max"),
-              ("largest word change,\npandemic words removed", "pandemic words removed", "covid_maxz_median", "placebo_maxz_max")]
+    labels = [("COVID onset\n2020 vs 2019", "COVID onset: Mar-Jun 2020 vs 2019"),
+              ("COVID 2 yrs on\n2021 vs 2019", "COVID, two years on: Mar-Jun 2021 vs 2019"),
+              ("Ukraine\n2022 vs 2021", "Ukraine invasion: Mar-Jun 2022 vs 2021"),
+              ("Ukraine\n2022 vs 2019", "Ukraine invasion: Mar-Jun 2022 vs 2019 (skips COVID years)")]
     w = 0.36
+    for k, (part, col, lab) in enumerate([("all_words", DREAMS, "all words"),
+                                          ("event_words_removed", GREY, "event words removed")]):
+        xs = np.arange(len(labels)) + (k - 0.5) * (w + 0.03)
+        vals = [lf["events"][key][part]["n"] for _, key in labels]
+        c.bar(xs, vals, width=w, color=col, label=lab, zorder=2)
+        for x_, key in zip(xs, [key for _, key in labels]):
+            pm = lf["events"][key][part]["placebo_n_median_max"][1]
+            c.plot([x_ - w / 2, x_ + w / 2], [pm, pm], color=INK, lw=1.3, zorder=3)
+    c.plot([], [], color=INK, lw=1.3, label="largest placebo")
+    c.set_xticks(range(len(labels))); c.set_xticklabels([l for l, _ in labels], fontsize=6.5)
+    c.set_ylabel("words with local fdr < 0.2")
+    c.set_ylim(0, 14)
+    c.legend(frameon=False, fontsize=6.5, loc="upper center", ncol=3, handlelength=1.2, columnspacing=1)
+    c.grid(axis="y", color=GRID, lw=0.7); c.set_axisbelow(True)
+    c.set_title("c  Which words changed (Efron local fdr)", loc="left", fontsize=8, color=INK)
+
+    # (d) control subreddit: statistic / largest placebo (1 = beats every placebo)
+    d = ax[3]
+    groups = [("largest word\n(all)", "all words", "covid_maxz_median", "placebo_maxz_max"),
+              ("HC+\n(all)", "all words", "covid_HC_median", "placebo_HC_max"),
+              ("largest word\n(no pandemic)", "pandemic words removed", "covid_maxz_median", "placebo_maxz_max"),
+              ("HC+\n(no pandemic)", "pandemic words removed", "covid_HC_median", "placebo_HC_max")]
     for k, (sub, col, lab) in enumerate([("Dreams", DREAMS, "r/Dreams"), ("vent", VENT, "r/Vent (control)")]):
         vals = [ctl[sub][g][num] / ctl[sub][g][den] for _, g, num, den in groups]
-        xs = np.arange(len(groups)) + (k - 0.5) * (w + 0.02)
-        c.bar(xs, vals, width=w, color=col, label=lab, zorder=2)
+        xs = np.arange(len(groups)) + (k - 0.5) * (w + 0.03)
+        d.bar(xs, vals, width=w, color=col, label=lab, zorder=2)
         for x_, v in zip(xs, vals):
-            c.text(x_, max(v, 1.0) + 0.06, f"{v:.1f}", ha="center", fontsize=7, color=INK)
-    c.axhline(1, color=INK, lw=1, ls=(0, (3, 2)), zorder=3, label="largest placebo (= 1)")
-    c.set_xticks(range(len(groups))); c.set_xticklabels([g[0] for g in groups], fontsize=7)
-    c.set_ylabel("COVID onset / largest placebo")
-    c.set_ylim(0, 3.6)
-    c.legend(frameon=False, fontsize=7.5, loc="upper right")
-    c.grid(axis="y", color=GRID, lw=0.8); c.set_axisbelow(True)
-    c.set_title("c  A non-dream community shifted more broadly", loc="left", fontsize=9, color=INK)
-    # (d) the largest shift in dream writing: AI-style punctuation and words
-    d = ax[3]
-    M = pd.read_csv(os.path.join(OUT, "ai_markers_monthly.csv"), index_col=0)
-    xm = pd.to_datetime(pd.Series(M.index) + "-01")
-    sm = M.rolling(3, center=True, min_periods=1).mean() * 100
-    d.axvspan(pd.Timestamp("2023-07-01"), xm.iloc[-1], color=GRID, alpha=0.6, lw=0)
-    d.axvline(pd.Timestamp("2022-11-30"), color=INK, lw=1, ls=(0, (3, 2)))
-    d.text(pd.Timestamp("2022-10-15"), 6.7, "ChatGPT\nreleased", fontsize=7, color=INK, va="top", ha="right")
-    d.plot(xm, sm.em_dash.values, color=DREAMS, lw=2)
-    d.plot(xm, sm.genuinely.values, color=INK, lw=1.6)
-    d.plot(xm, sm.double_hyphen.values, color=GREY, lw=1.5)
-    d.text(xm.iloc[-1], sm.em_dash.values[-1] + 0.4, " em dash", color=INK, fontsize=7.5, va="center")
-    d.text(xm.iloc[-1], sm.genuinely.values[-1] - 0.4, " 'genuinely'", color=INK, fontsize=7.5, va="center")
-    d.text(xm.iloc[-1], sm.double_hyphen.values[-1] + 0.25, " '--'", color=MUTED, fontsize=7.5, va="center")
-    ai = json.load(open(os.path.join(OUT, "ai_markers.json")))
-    zz = ai["z_at_covid_sample_size"]["Mar-Jun 2025 vs 2024"]["em_dash_z"]
-    d.text(pd.Timestamp("2016-03-01"), 6.5, f"em dash 2025 vs 2024: z = {zz}\n(COVID's largest word: z = {cz})", fontsize=7.5, color=INK, va="top")
-    d.set_ylabel("% of posts (length-adjusted)")
-    d.set_ylim(0, 7)
-    d.grid(axis="y", color=GRID, lw=0.8); d.set_axisbelow(True)
-    d.set_title("d  The biggest shift in dream writing: AI-style text", loc="left", fontsize=9, color=INK)
+            d.text(x_, max(v, 1.0) + 0.06, f"{v:.1f}", ha="center", fontsize=6, color=INK)
+    d.axhline(1, color=INK, lw=1, ls=(0, (3, 2)), zorder=3, label="largest placebo (= 1)")
+    d.set_xticks(range(len(groups))); d.set_xticklabels([g[0] for g in groups], fontsize=6.3)
+    d.set_ylabel("COVID onset / largest placebo")
+    d.set_ylim(0, 3.8)
+    d.legend(frameon=False, fontsize=6.5, loc="upper right")
+    d.grid(axis="y", color=GRID, lw=0.7); d.set_axisbelow(True)
+    d.set_title("d  A non-dream community shifted more broadly", loc="left", fontsize=8, color=INK)
     plt.tight_layout()
     path = os.path.join(OUT, "fig_act3_main.png")
-    plt.savefig(path, dpi=200, facecolor="white")
+    plt.savefig(path, dpi=250, facecolor="white")
     plt.close()
     print("wrote", path)
 
@@ -574,10 +579,12 @@ def tables():
     L = lambda f: json.load(open(os.path.join(OUT, f)))
     res, rec, pw, rob, ctl, pc = (L("act3_results.json"), L("act3_recent_placebos.json"), L("act3_power.json"),
                                   L("act3_robustness.json"), L("act3_control_vent.json"), L("act3_pc_diagnostic.json"))
-    md = ["# Appendix A3: Act 3 tables", "",
+    md = ["# Appendix A3: Section 4 tables (and Period B tables for Section 5)", "",
           "*Generated by `python src/act3_extensions.py tables` from `results/act3/`. Don't edit by hand; rerun instead.*", "",
           "Empirical p-values are (1 + number of placebos at least as large) / (1 + number of placebos); the smallest possible "
           "value is 1/36 = 0.028 with 35 placebos, 1/24 = 0.042 with 23, and 1/12 = 0.083 with 11.", "",
+          "**Which section uses which table:** A3.0–A3.7 and A3.11 are Section 4 (COVID and other events; Period A only). "
+          "A3.2b and A3.8–A3.10 use Period B (July 2023 onward) and belong to Section 5 only.", "",
           "## A3.0 Design details", "",
           "- **Posts:** Period A clean posts (not removed, at least 30 words), one randomly chosen post per author per month (seed 236).",
           "- **Vocabulary:** words of at least 3 letters (apostrophes removed), excluding English stopwords and generic dream-report words; "
@@ -609,7 +616,9 @@ def tables():
            "| Comparison | HC+ | Empirical-null HC+ | Largest single-word z |", "|---|---|---|---|",
            f"| (a) COVID shrunk to placebo size, 20 draws: share beating every pre-COVID placebo | {a['share_reps_beating_all_placebos_HC']:.0%} | "
            f"{a['share_reps_beating_all_placebos_HC_en']:.0%} | {a['share_reps_max_z_beating_all_placebos']:.0%} |",
-           f"| (a) same, pandemic words removed | — | {a['pandemic_words_removed_share_beating_all_HC_en']:.0%} | — |",
+           f"| (a) same, pandemic words removed | — | {a['pandemic_words_removed_share_beating_all_HC_en']:.0%} | — |"]
+    md += ["", "## A3.2b Period B is noisier (Section 5 only; Period B is never used as evidence about dream content)", "",
+           "| Comparison | HC+ | Empirical-null HC+ | Largest single-word z |", "|---|---|---|---|",
            f"| (b) COVID onset at natural size | {rec['covid_natural_size']['HC']} | {rec['covid_natural_size']['HC_en']} | "
            f"{b['largest_single_word_z']['covid']} |",
            f"| (b) {b['n_pairs']} ordinary year-pairs 2024–26 at COVID's size: median / max | {b['HC_median_max'][0]} / {b['HC_median_max'][1]} | "
@@ -725,6 +734,29 @@ def tables():
             g = lambda k, m: str(va[k]["z_common_size"].get(p_, {}).get(m, "–"))
             md.append(f"| {p_} | " + " | ".join(g(k, "em_dash") for k in subs) + " | " + " | ".join(g(k, "genuinely") for k in subs) + " |")
         md += ["", va["note"]]
+    lp = os.path.join(OUT, "act3_lfdr.json")
+    if os.path.exists(lp):
+        lf = json.load(open(lp))
+        st, cs = lf["selftest"], lf["covid_onset_at_placebo_size"]
+        md += ["", "## A3.11 Which words changed: local false discovery rate (Section 4)", "",
+               "Efron's local fdr, lfdr(z) = pi0 f0(z) / f(z), with f0 = N(delta, sigma^2) from central matching, f from Lindsey's method "
+               "(120 bins on [-8, 8], Poisson regression on a cubic B-spline basis with 6 knots) and pi0 by central matching (capped at 1). "
+               "A word is flagged when lfdr < 0.2. Placebos: the same count on every pre-COVID pair with the same year lag. "
+               f"Self-test (5,000 N(0.1, 1.1^2) nulls, 50 planted N(4, 1)): {st['planted_share_found']:.0%} of planted words flagged "
+               f"(oracle lfdr: {st['oracle_planted_share_found']:.0%}), {st['null_share_flagged']:.2%} of nulls. "
+               "Generated by `python src/act3_lfdr.py`.", "",
+               "| Event | Words flagged (placebo max), p | Flagged words | Event words removed: flagged (placebo max), p | Remaining flagged words |",
+               "|---|---|---|---|---|"]
+        for lab, e in lf["events"].items():
+            al, rm = e["all_words"], e["event_words_removed"]
+            fmt = lambda d: ", ".join(f"{w['word']} ({w['z']:+.1f})" for w in d["words"]) or "–"
+            md.append(f"| {lab} | {al['n']} ({al['placebo_n_median_max'][1]}), {al['placebo_p']:.3f} | {fmt(al)} | "
+                      f"{rm['n']} ({rm['placebo_n_median_max'][1]}), {rm['placebo_p']:.3f} | {fmt(rm)} |")
+        md += ["", f"COVID onset subsampled to the median placebo size ({cs['sizes'][0]:,} vs. {cs['sizes'][1]:,} posts, {cs['draws']} draws): "
+               f"{cs['n_disc_median_range'][1]}–{cs['n_disc_median_range'][2]} words flagged; more than every placebo in "
+               f"{cs['share_draws_more_disc_than_every_placebo']:.0%} of draws. Without pandemic words: {cs['removed_n_disc_median_range'][1]}–"
+               f"{cs['removed_n_disc_median_range'][2]} words; more than every placebo in {cs['removed_share_draws_more_than_every_placebo']:.0%} of draws. "
+               "Figure: `results/act3/fig_lfdr.png`."]
     path = os.path.join(A.ROOT, "report", "A_act3_tables.md")
     open(path, "w").write("\n".join(md) + "\n")
     print("wrote", path)
