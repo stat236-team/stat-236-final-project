@@ -1,64 +1,46 @@
 \section{Introduction}
 \label{sec:intro}
-\owner{Keyu (draft, Dec 6); Mert to approve}{1.0}{Why does the question need calibration, and what do we add?}
+\owner{Keyu (draft, Dec 6); Mert to approve}{0.8}{Why does the question need calibration, and what do we add?}
 
 Do world events change what we dream? The \emph{continuity hypothesis} holds that dreams reflect
 waking concerns \citep{schredl2003continuity}, and surveys during the first COVID-19 lockdowns
 found more anxious, pandemic-themed dreams than pre-pandemic norms
-\citep{schredl2020covid,barrett2020covid,pesonen2020pandemic}. Such studies collect a few hundred
-to a few thousand reports by hand \citep{hall1966content,domhoff2003scientific}. Online forums
-offer far more. On r/Dreams, a public Reddit community where people post their dreams, hundreds
-of thousands of time-stamped, first-person reports span a decade that includes a pandemic, a war
-and the arrival of AI chat assistants. \citet{das2025dreams} topic-modelled 44{,}213 of them and
-reported a gradual post-COVID shift in dream content, based on smoothed topic trends with no test
-and no comparison with ordinary years.
+\citep{schredl2020covid,barrett2020covid,pesonen2020pandemic}. Such studies collect a few hundred to
+a few thousand reports by hand \citep{hall1966content,domhoff2003scientific}. On r/Dreams, a public
+Reddit community where people post their dreams, hundreds of thousands of time-stamped reports span
+a decade with a pandemic, a war and the arrival of AI chat assistants. \citet{das2025dreams}
+topic-modelled 44{,}213 of them and reported a post-COVID shift in dream content, read from smoothed
+trends with no test and no comparison with ordinary years.
 
-\paragraph{The problem.} An online archive is not a fixed instrument
-\citep{ruths2014social,lazer2014parable,proferes2021reddit}. Who posts, how long they write,
-which labels the platform offers, which posts survive deletion and which tools help people write
-all change over time, and any of these can produce a trend that happens to follow an event.
-Sample size changes too: COVID-era months hold about 2.4 times as many posts as the years before,
-and at this scale a test of ``no change'' rejects even between two ordinary years. We therefore
-ask not whether dream posts changed after an event, but whether they changed \emph{more than
-between two ordinary periods of the same sample size and time span}.
+But an online archive is not a fixed instrument \citep{ruths2014social,lazer2014parable,proferes2021reddit}.
+Who posts, how long they write, which posts survive deletion and which tools help them write all
+change, and any of these can produce a trend that follows an event. Sample size adds a second
+problem. COVID-era months hold about 2.4 times as many posts as the years before, and with tens of
+thousands of posts even a tiny difference gives a tiny $p$-value; since a community's members and
+slang drift every year, a test of ``no change'' rejects even between two ordinary years. We
+therefore ask whether dream posts changed \emph{more than between two ordinary periods of the same
+sample size and length}. Such an event-free comparison is a \emph{placebo}, as in a drug trial: it
+shows how large a statistic gets without an event \citep{bertrand2004did,abadie2015synth}, and an
+event counts only if it beats every placebo.
 
-\paragraph{Approach.} We use every r/Dreams post from January 2016 to September 2026 (313{,}470
-after cleaning) and measure change word by word, with a length-adjusted $z$-statistic for each of
-7{,}909 common words. A change can be \emph{sparse}, a few words changing a lot (\emph{quarantine}
-in 2020), or \emph{dense}, many words each changing a little (a new writing register). The largest
-$|z|$ detects the first; Higher Criticism (HC; \citealp{donoho2004hc,donoho2015hc}) also detects
-the second. We calibrate both against \emph{placebos}: the same statistic for pairs of periods in
-which no event happened, matched to the event in sample size and time span
-\citep{bertrand2004did,abadie2015synth}. Before testing change, network and topic models
-\citep{jin2015score,jin2024mixedscore,ke2024svd} tell us whether dream types or single words are
-the better unit of change.
+We measure change word by word. For each of 7{,}909 common words, a $z$-statistic divides the
+change in the share of posts containing the word by its standard error; without real change,
+$|z|>2$ happens only about 5\% of the time. Change can be \emph{sparse}, a few words changing a lot
+(\emph{quarantine} in 2020), which the largest $|z|$ detects, or \emph{dense}, many words each
+changing a little (a new writing style), which no single $z$ reveals. Higher Criticism (HC;
+\citealp{donoho2004hc,donoho2015hc}) detects dense change by asking whether, across all words,
+small $p$-values are more common than chance allows.
 
-\paragraph{Findings.} Dream reports are stable; the way people write them is not.
-\begin{enumerate}
-  \item \textbf{The archive} supports longitudinal inference only under explicit rules: flair
-  labels, deletions, post length and a July 2023 change in archiving each create trends
-  (\S\ref{sec:data}).
-  \item \textbf{Dream types} exist at a coarse level, but their borders depend on how similarity
-  is measured, so we test change in words (\S\ref{sec:structure}).
-  \item \textbf{COVID} entered dream reports by name, through a handful of words such as
-  \emph{quarantine}; beyond them, vocabulary moved no more than in ordinary years
-  (\S\ref{sec:covid}).
-  \item \textbf{Writing} changed most. From late 2024 the em dash (---), a punctuation mark
-  associated with chat-model writing, rose from 0.79\% to 5.05\% of posts, also within returning
-  authors, and at least about 5--6\% of later posts carry AI-style changes. Without the em-dash
-  posts, vocabulary drifts as in ordinary years (\S\ref{sec:ai}).
-\end{enumerate}
-
-\paragraph{Contributions.} We (i) re-test a published COVID claim against placebos at equal sample
-size, with power bounds on what a null result could hide; (ii) show that HC calibrated by its
-theoretical null and by an empirical null \citep{efron2004null} answer different questions, since
-the empirical null absorbs dense change and would have missed the post-2024 shift, and that
-placebos must match an event in time span as well as sample size; and (iii) give detector-free
-evidence that AI-style writing has reached personal narratives, which earlier population-scale
-studies measured in formal text \citep{liang2024monitoring,kobak2025excess} or with a trained
-detector \citep{lacava2025machines}. Section~\ref{sec:related} reviews related work. Each later section sets up the
-next: \S\ref{sec:data} fixes the rules that make years comparable, \S\ref{sec:structure} chooses the
-unit of change (words rather than dream types), \S\ref{sec:covid} tests a known event, and
-\S\ref{sec:ai} asks whether the writing itself changed; \S\ref{sec:discussion} discusses
-limitations. We report aggregates only: no post text, usernames or post IDs appear in the paper.
-Code and results are at \repourl; an interactive website is at \siteurl.
+Our answer is that dream reports are stable, while the way people write them is not. The archive
+supports trend analysis only under explicit rules (\S\ref{sec:data}); dreams form coarse types whose
+borders depend on the method, so we measure change in words (\S\ref{sec:structure}); COVID entered
+dream reports by name, but beyond a handful of words vocabulary moved no more than in ordinary years
+(\S\ref{sec:covid}); and from late 2024 an AI-style punctuation break, also within returning authors,
+carries the decade's largest shift (\S\ref{sec:ai}). Methodologically, HC calibrated against the
+textbook normal null and against an \emph{empirical null} fitted to the data \citep{efron2004null}
+answer different questions: the empirical null treats change shared by many words as noise and
+would have missed the post-2024 shift. Placebos must also match an event in time span as well as
+sample size. Unlike studies of AI-assisted writing in formal text
+\citep{liang2024monitoring,kobak2025excess} or with a detector \citep{lacava2025machines}, our evidence
+concerns personal narratives and labels no post. We report aggregates only; code and results are at
+\repourl, and an interactive website is at \siteurl.

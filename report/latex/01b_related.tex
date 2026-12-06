@@ -2,52 +2,27 @@
 \label{sec:related}
 \owner{Keyu}{0.4}{What do we build on, and what is new?}
 
-Section~\ref{sec:intro} raised three questions: whether dream reports respond to waking events,
-how to detect change spread across thousands of words, and whether AI-assisted writing reaches
-personal text. We review each line of work in turn and say what it leaves open; each gap
-motivates one of \S\ref{sec:structure}--\S\ref{sec:ai}.
+\paragraph{Dreams and waking life.} Automated coding supports the continuity hypothesis
+\citep{schredl2003continuity,fogli2020dreams}, and content studies sort dreams into recurring kinds
+\citep{hall1966content,nielsen2003typical}. Pandemic surveys found more pandemic-themed and anxious
+dreams \citep{schredl2020covid,barrett2020covid,pesonen2020pandemic}; \citet{das2025dreams} brought
+the question to r/Dreams without a test against ordinary years.
 
-\paragraph{Dreams and waking life.} The continuity hypothesis holds that dreams reflect waking
-concerns \citep{schredl2003continuity}, and automated coding of thousands of dream reports has
-supported it \citep{fogli2020dreams}. Content studies also sort dreams into recurring kinds, from
-hand-coding schemes \citep{hall1966content} to lists of \emph{typical dreams} such as being chased
-or losing teeth \citep{nielsen2003typical}; \S\ref{sec:structure} asks whether such types emerge
-from r/Dreams without a coding scheme. During the pandemic, surveys found that people most affected by it reported the
-strongest changes in their dreams \citep{schredl2020covid}, with pandemic-themed and anxious
-dreams more common than in pre-pandemic norms \citep{barrett2020covid},
-and network analysis of Finnish lockdown dreams found pandemic-specific imagery in over half of
-bad-dream clusters \citep{pesonen2020pandemic}. \citet{das2025dreams} brought the question to
-r/Dreams with topic models but no test against ordinary years. We use the same kind of
-naturally occurring text and add that test (\S\ref{sec:covid}).
+\paragraph{Change across many words.} Testing 7{,}909 words one by one creates a multiple-testing
+problem: at the 5\% level about 400 would look significant by chance, and a Bonferroni correction
+keeps only words with $|z|$ above about 4.5, so many small changes are missed. HC instead uses all
+$p$-values at once: with no change they are spread evenly between 0 and 1, and HC measures, in
+standard errors, the largest excess of small ones \citep{donoho2004hc}; it is near-optimal when
+effects are rare and weak \citep{donoho2015hc}. Its null assumes independent tests, which words in
+the same post are not \citep{efron2007correlation,hall2010innovated}. The empirical null
+\citep{efron2004null} corrects for this by estimating ``no change'' from the bulk of the $z$'s, but
+in doing so it also absorbs change shared by many words, so we calibrate with in-time placebos
+\citep{bertrand2004did,abadie2015synth}.
 
-\paragraph{Detecting change across many words.} A word-level test of change faces a
-multiple-testing problem: among thousands of words some change by chance, and correcting for the
-number of tests keeps only the few largest changes, so an event that moves many words slightly is
-missed. HC detects sparse, weak signals
-spread over many tests \citep{donoho2004hc} and is near-optimal when effects are rare and weak
-\citep{donoho2015hc}. Its null calibration assumes independent tests; correlation among tests, as
-among words in the same post, widens and distorts the null \citep{efron2007correlation,hall2010innovated}.
-The empirical null re-estimates the null from the bulk of the statistics when the theoretical null
-fails \citep{efron2004null}, but by construction it also absorbs a change shared by many tests. We
-therefore calibrate against \emph{in-time placebos}, the same statistic on dates without an event, a
-standard check in policy evaluation and comparative case studies \citep{bertrand2004did,abadie2015synth}. Low-rank topic models
-\citep{ke2024svd} summarize what reports are about, but an event that touches a few words barely moves
-a low-rank summary, which is why we test words directly (\S\ref{sec:covid}--\S\ref{sec:ai}).
-
-\paragraph{AI-assisted writing at population scale.} Distributional estimates put
-AI-modified text at 6.5--16.9\% of the text in recent machine-learning peer reviews
-\citep{liang2024monitoring} and up to about a quarter of corporate press releases
-\citep{liang2025widespread}. \citet{kobak2025excess} tracked \emph{excess vocabulary} after
-ChatGPT, as in excess-mortality studies, and found that at least 13.5\% of 2024 biomedical
-abstracts were LLM-processed, an effect larger than COVID's. Such words are over-used by models
-for reasons that are still debated \citep{juzek2025delve}, and co-writing with feedback-tuned
-models makes essays more alike \citep{padmakumar2024diversity}. On Reddit, detector-based
-estimates find machine-generated text marginal overall but up to 9\% in some communities and
-months \citep{lacava2025machines}. Per-post detectors are a poor tool for our question: light
-paraphrasing evades them \citep{sadasivan2023detect}, and they flag non-native English writing as
-machine-generated far more often than native writing \citep{liang2023detectors}, so their counts
-mix AI use with who is writing. Distributional methods avoid labeling any post. These studies concern formal or public text. We study personal
-narratives; separate a change in a few markers from a change spread over many words; calibrate
-both against pre-ChatGPT placebo periods matched in sample size and time span; use a control
-community and returning authors; and adapt the excess-vocabulary idea with a held-out split of
-authors (\S\ref{sec:excess}).
+\paragraph{AI-assisted writing.} Distributional estimates find AI-modified text in 6.5--16.9\% of
+recent machine-learning peer reviews \citep{liang2024monitoring}, up to about a quarter of press
+releases \citep{liang2025widespread} and at least 13.5\% of 2024 biomedical abstracts
+\citep{kobak2025excess}; on Reddit a detector finds up to 9\% in some communities
+\citep{lacava2025machines}. Per-post detectors are evaded by paraphrasing \citep{sadasivan2023detect}
+and flag non-native writers more often \citep{liang2023detectors}, so we do not use them. These
+studies concern formal or public text; we study personal narratives and label no post.
