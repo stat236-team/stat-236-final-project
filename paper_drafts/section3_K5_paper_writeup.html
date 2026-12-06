@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 3 K=5 Draft</title>
+<style>
+:root{--page:#f9f9f9;--surface:#fff;--ink:#191919;--ink2:#666;--rule:#e4e4e4;--accent:#257de0;--callout:#eef5fd;--warn:#fff6e0;--fig:#f1f7ef;--figbar:#0aac23;--warnbar:#f2a600}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--page:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--rule:#2e2e2e;--accent:#338ced;--callout:#13243a;--warn:#2e2610;--fig:#14261a;--figbar:#2bb84a;--warnbar:#d28e05}}
+:root[data-theme="dark"]{--page:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--rule:#2e2e2e;--accent:#338ced;--callout:#13243a;--warn:#2e2610;--fig:#14261a;--figbar:#2bb84a;--warnbar:#d28e05}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:32px 16px 80px}
+h1{font-size:28px;line-height:1.2;margin:0 0 6px}
+h2{font-size:21px;margin:44px 0 10px;padding-top:14px;border-top:1px solid var(--rule)}
+h3{font-size:16px;margin:22px 0 6px}
+.sub{color:var(--ink2);margin-bottom:20px}
+.tag{display:inline-block;font-size:12px;font-weight:600;color:var(--accent);border:1px solid var(--rule);border-radius:999px;padding:0 8px;margin-right:6px;vertical-align:2px}
+.answer{background:var(--callout);border-radius:10px;padding:16px 20px;margin:18px 0}
+.warn{background:var(--warn);border-left:4px solid var(--warnbar);border-radius:8px;padding:12px 16px;margin:14px 0;font-size:15px}
+.fig{background:var(--fig);border-left:4px solid var(--figbar);border-radius:8px;padding:12px 16px;margin:14px 0;font-size:15px}
+.fig b:first-child{display:block;margin-bottom:2px}
+.result{margin:10px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 14px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{color:var(--ink2);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.ok{color:#0aac23;font-weight:600}.bad{color:#dc3c3d;font-weight:600}.mid{color:#c98a00;font-weight:600}
+.src{color:var(--ink2);font-size:13px;font-family:ui-monospace,Menlo,monospace}
+ul,ol{padding-left:20px}li{margin:3px 0}
+.toc{font-size:14px;color:var(--ink2)}.toc a{color:var(--accent);text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+<h1>Section 3 draft at K = 5</h1>
+<p class="sub">Do dreams form distinct types? · r/Dreams, Jan 2016 – Jun 2023 · 161,702 posts · laid out in the order of the Overleaf section (embeddings → network → SCORE → Mixed-SCORE → Topic-SCORE), with a suggested figure for each subsection</p>
+
+<div class="answer"><b>Headline.</b> Grouped by meaning, dream posts fall into five broad types: nightmares &amp; sleep paralysis, lucid dreams &amp; everyday places, romance, teeth, and adventure &amp; sci-fi stories. 79% of posts belong mainly to one type. Inside the types there are two or three clear subthemes each (teeth has none). Three of the five types hold up when each author keeps one post; two do not.</div>
+
+<div class="warn"><b>Read this first: K = 5 is weaker than K = 4, and the paper should say so.</b>
+<ul>
+<li><b>Both data checks still pick K = 4.</b> In the network, the big drop is after the 4th eigenvalue (3.9); the drop after the 5th is only 0.5. Split-sample reproducibility falls from 0.86 at K = 4 to 0.66 at K = 5. In the word topics, the last big drop is also after the 4th value (9.6, against 1.7 after the 5th).</li>
+<li><b>More posts are mixed.</b> Network: 20.5% at K = 5 against 12.6% at K = 4. Word topics: 36.7% against 20.1%.</li>
+<li><b>Less survives one post per author.</b> Network groups match the full data with ARI 0.33 (0.79 at K = 4), and the subset's own eigengap is still at 4. In the word topics, the music/games/media topic disappears (cosine 0.39).</li>
+</ul>
+<b>Suggested framing:</b> "We use K = 5 by analyst judgment because it separates nightmares from lucid and everyday dreams, which K = 4 merges. The eigengap and reproducibility favour K = 4, and we report K = 4 as a robustness check." That is honest and defensible, but don't describe K = 5 as what the data selected.</div>
+
+<p class="toc"><a href="#s0">3.0 Intro</a> · <a href="#s1">3.1 Data &amp; embeddings</a> · <a href="#s2">3.2 Network</a> · <a href="#s3">3.3 SCORE</a> · <a href="#s4">3.4 Mixed-SCORE</a> · <a href="#s5">3.5 Topic-SCORE in communities</a> · <a href="#s6">3.6 Words only</a> · <a href="#s7">3.7 Robustness &amp; limits</a> · <a href="#s8">3.8 Answer</a> · <a href="#else">Elsewhere</a> · <a href="#figs">Figure list</a></p>
+
+<h2 id="s0"><span class="tag">§3</span>Do dreams form distinct types? (opening paragraph)</h2>
+<p><b>What it says:</b> If dreams come in types, a network of dream reports should split into separate groups, and most posts should belong mainly to one group. We use a two-layer design. Layer 1 finds K broad groups and gives each post a weight for each group. Posts whose largest weight is at least 0.5 go into that group's <i>pure</i> set, and the rest go into a <i>mixed</i> bin, which we leave alone. Layer 2 runs Topic-SCORE inside each pure group to find its subthemes. We run the design twice. The main version builds layer 1 from ModernBERT meaning (SCORE / Mixed-SCORE). A word-only version builds layer 1 from Topic-SCORE. Both versions use the same cutoff and the same second layer.</p>
+<p><b>Table 3.1 (choices), updated rows:</b></p>
+<div class="scroll"><table>
+<tr><th>Setting</th><th>Choice</th><th>Reason</th></tr>
+<tr><td>Posts</td><td>161,702</td><td>dropped 27 Spanish, 179 "Dream/Sleep Fact" and 12 empty posts; removed the word <i>varzandeh</i></td></tr>
+<tr><td>Encoder</td><td>ModernBERT</td><td>reads whole posts (8,192 tokens)</td></tr>
+<tr><td>Links per post k</td><td>20</td><td>smallest within 2 SE; connected</td></tr>
+<tr><td>Types K (both layers 1)</td><td>5</td><td>analyst judgment; separates nightmares from lucid/everyday dreams (data checks favour 4; see §3.7)</td></tr>
+<tr><td>Mixed-SCORE</td><td>trim 2%, 10K centres</td><td>unchanged</td></tr>
+<tr><td>Pure / mixed cutoff τ</td><td>0.5</td><td>one group holds the majority of the weight</td></tr>
+<tr><td>Layer-2 vocabulary</td><td>refit per group: ≥ 0.2% of the group's posts, ≤ 50%</td><td>removes the words that define the whole group</td></tr>
+<tr><td>Subtopics per group</td><td>elbow, then stability</td><td>start at the elbow; step down until every subtopic matches at τ = 0.6 (cosine ≥ 0.85); with no elbow, take the largest stable number; groups under 2,000 posts are not split</td></tr>
+<tr><td>Topic-SCORE seed (word-only layer 1)</td><td>most typical of 20</td><td>one seed can flip topics</td></tr>
+</table></div>
+
+<h2 id="s1"><span class="tag">§3.1</span>Representing each dream</h2>
+<p class="result"><b>Key results</b> (unchanged by K):</p>
+<ul>
+<li><b>Data:</b> 161,702 posts after removing 218 that aren't English dream reports. 27 Spanish posts took a topic slot at every K. The 179 "Fact" posts are one author's sleep facts.</li>
+<li><b>Embeddings:</b> ModernBERT reads essentially every post in full; only 3 exceed its 8,192-token window. A 256-token encoder would cut off 39% of posts, and under it only 19% of each post's nearest neighbours would stay the same.</li>
+</ul>
+<div class="fig"><b>Figure: none needed.</b> Optional: a one-line histogram of post length with the 256-token cutoff marked, which shows why the long window matters.</div>
+<p class="src">stage1b_full_embeddings.json · stage9a_level1_topics.json (dropped)</p>
+
+<h2 id="s2"><span class="tag">§3.2</span>A network of similar dreams</h2>
+<p class="result"><b>Key results</b> (unchanged): each post is linked to its 20 most similar posts. The network is connected, with 2.75M links. Degrees are very uneven (median 26; top 1% above 132), which is the case SCORE was designed for.</p>
+<div class="fig"><b>Figure: none needed</b> (or move the k-selection curve to the appendix).</div>
+<p class="src">stage2_k.json</p>
+
+<h2 id="s3"><span class="tag">§3.3</span>SCORE: how many types?</h2>
+<p class="result"><b>Result: we use five types.</b> The spectrum is 67.3, 54.8, 54.4, 53.2, 49.3, 48.8, …: it falls steeply up to the 5th eigenvalue and is flat after it. We take K = 5 because the fifth type is interpretable: it splits the sleep/home nightmare group into <i>nightmares</i> and <i>lucid &amp; everyday</i> dreams. State the counter-evidence in the same paragraph: the single largest drop is after the 4th eigenvalue (3.9 vs 0.5 after the 5th), and reproducibility is 0.86 at K = 4 against 0.66 at K = 5.</p>
+<div class="fig"><b>Fig 3.1 (Choosing K).</b> (a) Top 12–20 eigenvalues, with the K = 5 cutoff and the K = 4 gap both marked. (b) Split-sample ARI ± 2 SE for K = 4–20, with K = 4 and K = 5 highlighted. The caption should name both, e.g. "The spectrum flattens after the 5th eigenvalue; the largest gap and the highest reproducibility are at K = 4."</div>
+<p class="src">stage3_score.json</p>
+
+<h2 id="s4"><span class="tag">§3.4</span>Mixed-SCORE: pure groups and one mixed group</h2>
+<p>Each post gets five membership weights. A post is pure if its largest weight is ≥ 0.5; otherwise it goes to the mixed bin.</p>
+<p class="result"><b>Result: 79% of posts belong mainly to one of five types; 21% are blends.</b> 14.9% are nearly pure (largest weight &gt; 0.8).</p>
+<div class="scroll"><table>
+<tr><th>Type (layer 1)</th><th class="n">Pure posts</th><th class="n">Share</th><th class="n">Median words</th><th>Distinctive words</th></tr>
+<tr><td>Adventure &amp; sci-fi stories</td><td class="n">41,794</td><td class="n">25.8%</td><td class="n">286</td><td>leader, guards, facility, aliens, crew, cult, prison</td></tr>
+<tr><td>Lucid dreams &amp; everyday places</td><td class="n">37,929</td><td class="n">23.5%</td><td class="n">133</td><td>deja, locations, lucid, journal, songs, remembering</td></tr>
+<tr><td>Nightmares &amp; sleep paralysis</td><td class="n">28,446</td><td class="n">17.6%</td><td class="n">140</td><td>snakes, paralysis, nuclear, terrors, spiders, stabbed</td></tr>
+<tr><td>Romance</td><td class="n">18,670</td><td class="n">11.5%</td><td class="n">147</td><td>cheating, romantic, dated, crush, breakup, kissed</td></tr>
+<tr><td>Teeth</td><td class="n">1,651</td><td class="n">1.0%</td><td class="n">107</td><td>tooth, teeth, jaw, loose, tongue, spit</td></tr>
+<tr><td><i>Mixed (left alone)</i></td><td class="n">33,212</td><td class="n">20.5%</td><td class="n">–</td><td>–</td></tr>
+</table></div>
+<p>Adventure stories are about twice as long as the others (median 286 words, against 107–147).</p>
+<div class="fig"><b>Fig 3.2 (Pure vs mixed).</b> A histogram of each post's largest Mixed-SCORE weight with the τ = 0.5 line, mixed bars in grey. Optionally add a stacked bar of the five types plus mixed. This replaces the old K = 4 vs K = 12 blend map. The network map (old Fig 3.2) can stay as an appendix figure coloured by the five types.</div>
+<p class="src">stage9c_embed_two_layer_K5.json · stage9_partB_tree_K5.json</p>
+
+<h2 id="s5"><span class="tag">§3.5</span>Topic-SCORE inside each type: subthemes</h2>
+<p>Inside each pure type we refit Topic-SCORE on that type's own vocabulary. The subtopic count starts at the type's elbow and steps down until every subtopic is stable at τ = 0.6 (cosine ≥ 0.85).</p>
+<p class="result"><b>Result: every type except teeth splits into 2–3 clear, stable subthemes.</b></p>
+<div class="scroll"><table>
+<tr><th>Type</th><th>Subtheme (share of the type's weight)</th><th class="n">Stable</th><th>Distinctive words</th><th>How the number was chosen</th></tr>
+<tr><td rowspan="3">Nightmares &amp; sleep paralysis</td><td>Murder &amp; violence (39%)</td><td class="n">0.94</td><td>murdering, violent, serial, stabbed, dying</td><td rowspan="3">no clear elbow; 3 all stable, 4 fails (0.39)</td></tr>
+<tr><td>Sleep paralysis &amp; false awakenings (33%)</td><td class="n">0.98</td><td>paralysis, awakenings, hallucinations, terrors</td></tr>
+<tr><td>Snakes, spiders &amp; explosions (28%)</td><td class="n">0.93</td><td>snake, spiders, nuke, bomb, explosion</td></tr>
+<tr><td rowspan="2">Lucid dreams &amp; everyday places</td><td>School &amp; everyday places (53%)</td><td class="n">0.89</td><td>graduated, toilet, classes, teacher, layout</td><td rowspan="2">elbow 3, one unstable (0.78) → 2</td></tr>
+<tr><td>Lucid dreaming &amp; dream recall (47%)</td><td class="n">0.98</td><td>lucid, journal, deja, rem, lucidity, tips</td></tr>
+<tr><td rowspan="2">Romance</td><td>Crushes, dating &amp; cheating (62%)</td><td class="n">0.97</td><td>cheating, crush, dated, relationship</td><td rowspan="2">elbow 2; both stable</td></tr>
+<tr><td>Love, marriage &amp; heartbreak (38%)</td><td class="n">0.91</td><td>marry, love, kiss, heartbroken, breakup</td></tr>
+<tr><td>Teeth</td><td><i>not split</i></td><td class="n">–</td><td>tooth, teeth, jaw, loose</td><td>1,651 posts, under the 2,000 minimum</td></tr>
+<tr><td rowspan="3">Adventure &amp; sci-fi stories</td><td>Aliens, planets &amp; fantasy (51%)</td><td class="n">0.96</td><td>spaceship, planet, aliens, government, sword</td><td rowspan="3">elbow 4, two unstable → 3 all stable</td></tr>
+<tr><td>Chases &amp; being followed (28%)</td><td class="n">0.92</td><td>bear, follows, yells, grabs, runs</td></tr>
+<tr><td>Missions, ships &amp; facilities (21%)</td><td class="n">0.94</td><td>warned, ship, species, facility, weapons</td></tr>
+</table></div>
+<div class="fig"><b>Fig 3.3 (The tree).</b> An icicle or tree diagram: five types on top (widths = posts), subthemes below, mixed as a grey block. This is the main figure of the section. <b>Table 3.2</b> holds the subtheme table above (names, shares, top words). Put the per-type elbow bar charts in the appendix.</div>
+<p class="src">stage9c_embed_two_layer_K5.json · stage9_partB_tree_K5.json</p>
+
+<h2 id="s6"><span class="tag">§3.6</span>Words only: topics within topics</h2>
+<p>The same design, but layer 1 is Topic-SCORE on word counts (K = 5; most typical of 20 seeds, 70% of seeds agree). Reproducibility is flat for K = 3–7 (0.72–0.75), so it doesn't pick K.</p>
+<p class="result"><b>Result: word topics find similar themes but blur more.</b> Only 63% of posts are pure (37% mixed, against 21% for meaning-based types), and just 9.9% are nearly pure.</p>
+<div class="scroll"><table>
+<tr><th>Topic (layer 1)</th><th class="n">Pure posts</th><th>Subthemes (weight · stable)</th></tr>
+<tr><td>Places, travel &amp; chases</td><td class="n">40,076 (24.8%)</td><td>Houses, family &amp; cars (46% · 0.98) · Roads, water &amp; disasters (41% · 0.96) · Chases &amp; being followed (13% · 0.96)</td></tr>
+<tr><td>Teeth &amp; animals</td><td class="n">20,128 (12.4%)</td><td>Snakes, spiders &amp; animals (60% · 0.97) · Teeth &amp; mouth (40% · 0.95)</td></tr>
+<tr><td>Sleep problems</td><td class="n">14,629 (9.0%)</td><td>Nightmares &amp; poor sleep (52% · 0.96) · Sleep paralysis &amp; false awakenings (48% · 0.94)</td></tr>
+<tr><td>Romance &amp; relationships</td><td class="n">14,067 (8.7%)</td><td>Crushes &amp; dating (57% · 0.95) · Exes, cheating &amp; sex (43% · 0.97)</td></tr>
+<tr><td>Music, games &amp; media</td><td class="n">13,521 (8.4%)</td><td>Games, apps &amp; websites (76% · 0.90) · Songs &amp; music (24% · <span class="mid">0.78</span>)</td></tr>
+<tr><td><i>Mixed</i></td><td class="n">59,281 (36.7%)</td><td>left alone</td></tr>
+</table></div>
+<div class="warn">Two subtopic choices here bend the rule; say so in a footnote. <b>Music/games/media</b> is split into 2 although "Songs &amp; music" is below the stability bar (0.78). <b>Sleep problems</b> has no clear elbow; it is split because both subtopics are stable (0.94, 0.96).</div>
+<p><b>One qualitative line on the comparison (not rerun at K = 5):</b> romance, teeth, sleep paralysis, lucid dreaming and chase dreams appear in both versions. Words alone mix teeth with animals, while meaning keeps teeth separate.</p>
+<div class="fig"><b>Fig (appendix) or a small panel next to Fig 3.3:</b> the word-only tree in the same style as Fig 3.3, so readers can compare the two trees side by side. Optional: the Topic-SCORE singular-value elbow.</div>
+<p class="src">stage9a_level1_topics.json · stage9b_two_layer.json (option "5") · stage9_partA_tree_K5.json</p>
+
+<h2 id="s7"><span class="tag">§3.7</span>Robustness and limitations</h2>
+<h3>One post per author (120,465 posts; every choice held fixed: K = 5, τ = 0.5, same subtopic counts)</h3>
+<div class="scroll"><table>
+<tr><th>Type</th><th class="n">Share (all → one per author)</th><th class="n">Same bin as full</th><th>Subthemes come back? (cosine)</th></tr>
+<tr><td>Romance</td><td class="n">11.5% → 14.6%</td><td class="n ok">83%</td><td><span class="ok">yes</span> (0.98, 1.00)</td></tr>
+<tr><td>Adventure &amp; sci-fi stories</td><td class="n">25.8% → 28.6%</td><td class="n ok">72%</td><td><span class="ok">yes</span> (0.97, 0.89, 0.99)</td></tr>
+<tr><td>Teeth</td><td class="n">1.0% → 0.9%</td><td class="n mid">64%</td><td>not split</td></tr>
+<tr><td>Lucid dreams &amp; everyday places</td><td class="n">23.5% → 32.7%</td><td class="n bad">45%</td><td>subthemes yes (0.98, 0.89), but the type itself moves (membership r = 0.45)</td></tr>
+<tr><td>Nightmares &amp; sleep paralysis</td><td class="n">17.6% → 5.8%</td><td class="n">83%</td><td><span class="mid">partly</span> (0.83, 0.63, 0.92); the type shrinks by two-thirds (r = 0.65)</td></tr>
+</table></div>
+<p class="result"><b>Result:</b> romance, teeth and adventure stories are robust, and so are most subthemes. The two types that K = 5 creates by splitting K = 4's sleep/home group are not: their border moves when repeat posters are removed. Overall agreement with the full data is ARI 0.33 (0.79 at K = 4), the mixed share is 17.4% (20.5% with all posts), and the subset's own eigengap is again at K = 4.</p>
+<p><b>Words-only version:</b> four of five topics come back (cosine 0.89–0.95). Music/games/media doesn't (0.39): it shrinks to 0.3% of posts, so prolific posters build it, as at K = 4. Agreement with the full data: ARI 0.15.</p>
+<div class="fig"><b>Fig 3.4 (Robustness).</b> A dot plot of cosine similarity to the full-data result for each type and subtheme, with the 0.85 line, in two panels (meaning, words). Add a small table of shares for all posts vs one post per author. Also add one appendix row: "at K = 4, all four types and all subthemes return (ARI 0.79)", since it's the main counterweight to choosing K = 5.</div>
+<h3>Limitations (bullets for the paper)</h3>
+<ul>
+<li><b>K is a judgment call.</b> K = 5 is chosen for interpretability; the eigengap and reproducibility favour K = 4. The nightmare and lucid/everyday types are the least stable.</li>
+<li><b>The cutoff is a rule, not a feature of the data.</b> The weight histograms have one peak and no natural dip.</li>
+<li><b>Subtopic counts are guided, not identified.</b> Second-layer elbows are weaker than first-layer ones.</li>
+<li><b>Borders depend on the method.</b> The same themes appear under meaning and under words, but posts are divided differently.</li>
+<li><b>One platform.</b> r/Dreams posters are not a random sample of dreamers.</li>
+</ul>
+<p class="src">stage9e_one_per_author_K5.json (K = 4 version: stage9e_one_per_author.json)</p>
+
+<h2 id="s8"><span class="tag">§3.8</span>Answer (closing paragraph)</h2>
+<p>Dreams on r/Dreams form a small number of broad types. Grouped by meaning, 79% of posts belong mainly to one of five: adventure &amp; sci-fi stories, lucid &amp; everyday dreams, nightmares &amp; sleep paralysis, romance, and teeth. Within types, dreams split further into a few recognizable subthemes, such as violent nightmares versus sleep paralysis, or crushes and cheating versus love and heartbreak. Romance, teeth and adventure stories, and most subthemes, survive one-post-per-author sampling. The split between nightmares and lucid/everyday dreams is less certain. About one post in five is a genuine blend of types. H2a therefore holds at the coarse level.</p>
+
+<h2 id="else">Elsewhere in the paper (lines to update)</h2>
+<ul>
+<li><b>Abstract:</b> "…dream reports form five broad types (79% of posts belong mainly to one), each with two or three subthemes; about one in five dreams is a blend."</li>
+<li><b>Introduction (contributions):</b> "a two-layer typology: Mixed-SCORE types from ModernBERT embeddings, then Topic-SCORE subthemes inside each pure type."</li>
+<li><b>Discussion:</b> replace the old "coarse types vs fine blends (K = 4 vs K = 12)" line with "a few broad types with stable subthemes; borders between nightmares and lucid/everyday dreams are the least certain."</li>
+<li><b>macros.tex story guide, §3 line:</b> "five types → subthemes; 21% mixed."</li>
+<li><b>Remove:</b> the K = 12 Topic-SCORE table, the K = 4 vs K = 12 blend figure, and the word co-occurrence network (move it to the appendix or drop it), since the new layout no longer uses them.</li>
+</ul>
+
+<h2 id="figs">Figure and table list</h2>
+<table>
+<tr><th>#</th><th>What</th><th>Where</th></tr>
+<tr><td>Tab 3.1</td><td>Every choice and why (updated rows above)</td><td>§3 opening</td></tr>
+<tr><td>Fig 3.1</td><td>Choosing K: eigenvalues + reproducibility, with K = 4 and K = 5 marked</td><td>§3.3</td></tr>
+<tr><td>Fig 3.2</td><td>Largest-weight histogram with τ = 0.5; pure vs mixed</td><td>§3.4</td></tr>
+<tr><td>Fig 3.3</td><td><b>Main figure:</b> type → subtheme tree (meaning-based)</td><td>§3.5</td></tr>
+<tr><td>Tab 3.2</td><td>Subthemes: names, shares, top words, stability</td><td>§3.5</td></tr>
+<tr><td>Fig 3.4</td><td>One post per author: cosine dot plot (both versions)</td><td>§3.7</td></tr>
+<tr><td>Appendix</td><td>Word-only tree; per-type elbow bars; network map coloured by 5 types; K = 4 results</td><td>Appendix</td></tr>
+</table>
+<p class="src">New code and outputs are uncommitted: src/act2_structure.py (K9=5 switch, PART_A_K5, PART_B_K5), results/act2/*_K5.json, data/act2/part{A,B}_assign_K5.npz. The K = 4 files are unchanged.</p>
+</main>
+</body>
+</html>

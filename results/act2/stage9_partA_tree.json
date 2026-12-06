@@ -1,0 +1,222 @@
+{
+ "K": 4,
+ "tau": 0.5,
+ "n_posts": 161702,
+ "mixed_posts": 32580,
+ "mixed_share": 0.2015,
+ "rule": "layer-1 K = 4; cutoff tau = 0.5 (one group holds the majority of a post's weight); layer-2 subtopics from each group's own elbow, kept only if every subtopic is stable (cosine >= 0.85 at tau 0.6) and readable",
+ "groups": [
+  {
+   "group": 0,
+   "name": "Media, games & places",
+   "words": [
+    "game",
+    "playing",
+    "people",
+    "movie",
+    "video",
+    "song",
+    "play",
+    "place",
+    "city",
+    "played"
+   ],
+   "posts": 34401,
+   "share_of_posts": 0.2127,
+   "median_words": 183,
+   "elbow_drops": [
+    76.8,
+    1.74,
+    15.82,
+    0.77,
+    3.85,
+    0.21
+   ],
+   "n_subtopics": null,
+   "why": "elbow 3, but two of the three subtopics are unreadable (scene/dude; characters/song): not split"
+  },
+  {
+   "group": 1,
+   "name": "Relationships & people",
+   "words": [
+    "mean",
+    "girl",
+    "years",
+    "sex",
+    "friend",
+    "boyfriend",
+    "love",
+    "crush",
+    "girlfriend",
+    "school"
+   ],
+   "posts": 23243,
+   "share_of_posts": 0.1437,
+   "median_words": 124,
+   "elbow_drops": [
+    83.22,
+    1.49,
+    0.99,
+    0.24,
+    1.19,
+    0.84
+   ],
+   "n_subtopics": null,
+   "why": "no elbow (flat after the first singular value): not split"
+  },
+  {
+   "group": 2,
+   "name": "Sleep & lucid dreaming",
+   "words": [
+    "lucid",
+    "sleep",
+    "wake",
+    "experience",
+    "asleep",
+    "vivid",
+    "real",
+    "control",
+    "life",
+    "able"
+   ],
+   "posts": 12666,
+   "share_of_posts": 0.0783,
+   "median_words": 115,
+   "elbow_drops": [
+    53.63,
+    5.44,
+    0.19,
+    1.42,
+    0.51,
+    1.02
+   ],
+   "n_subtopics": 2,
+   "why": "elbow 2 (drops 54, 5.4, then 0.2); both subtopics stable (0.95)",
+   "subtopics": [
+    {
+     "name": "Lucid dreaming & control",
+     "words": [
+      "lucid",
+      "long",
+      "sleep",
+      "days",
+      "night",
+      "control",
+      "write",
+      "waking",
+      "tips",
+      "understand"
+     ],
+     "weight": 0.2989,
+     "pure_share": 0.2739,
+     "stable": 0.955
+    },
+    {
+     "name": "Sleep problems & paralysis",
+     "words": [
+      "sleep",
+      "real",
+      "having",
+      "life",
+      "feeling",
+      "asleep",
+      "nightmares",
+      "paralysis",
+      "happens",
+      "does"
+     ],
+     "weight": 0.7011,
+     "pure_share": 0.7261,
+     "stable": 0.952
+    }
+   ],
+   "mixed_within": 0.0
+  },
+  {
+   "group": 3,
+   "name": "Body, threat & home",
+   "words": [
+    "room",
+    "head",
+    "black",
+    "blood",
+    "skin",
+    "door",
+    "hand",
+    "eyes",
+    "face",
+    "house"
+   ],
+   "posts": 58812,
+   "share_of_posts": 0.3637,
+   "median_words": 185,
+   "elbow_drops": [
+    137.36,
+    5.13,
+    4.56,
+    1.56,
+    1.95,
+    1.45
+   ],
+   "n_subtopics": 3,
+   "why": "elbow 3 (drops 137, 5.1, 4.6, then 1.6); all three subtopics stable (0.92-0.99)",
+   "subtopics": [
+    {
+     "name": "Animals & outdoor scenes",
+     "words": [
+      "water",
+      "cat",
+      "house",
+      "dog",
+      "black",
+      "white",
+      "night",
+      "away",
+      "big",
+      "cats"
+     ],
+     "weight": 0.4788,
+     "pure_share": 0.494,
+     "stable": 0.994
+    },
+    {
+     "name": "Teeth",
+     "words": [
+      "teeth",
+      "mouth",
+      "falling",
+      "pain",
+      "mean",
+      "does",
+      "blood",
+      "pulling",
+      "fall",
+      "mirror"
+     ],
+     "weight": 0.0496,
+     "pure_share": 0.0109,
+     "stable": 0.922
+    },
+    {
+     "name": "Bedroom & body sensations",
+     "words": [
+      "sleep",
+      "bed",
+      "wake",
+      "eyes",
+      "night",
+      "room",
+      "nightmare",
+      "body",
+      "awake",
+      "real"
+     ],
+     "weight": 0.4716,
+     "pure_share": 0.4656,
+     "stable": 0.993
+    }
+   ],
+   "mixed_within": 0.0296
+  }
+ ]
+}

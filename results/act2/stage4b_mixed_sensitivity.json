@@ -1,0 +1,1702 @@
+{
+ "k": 20,
+ "settings": [
+  {
+   "trim": 0,
+   "small_clusters": "10K"
+  },
+  {
+   "trim": 0.01,
+   "small_clusters": "10K"
+  },
+  {
+   "trim": 0.02,
+   "small_clusters": "5K"
+  },
+  {
+   "trim": 0.02,
+   "small_clusters": "10K"
+  },
+  {
+   "trim": 0.02,
+   "small_clusters": "20K"
+  },
+  {
+   "trim": 0.05,
+   "small_clusters": "10K"
+  }
+ ],
+ "across_K": [
+  {
+   "K": 4,
+   "settings": [
+    {
+     "trim": 0,
+     "small_clusters": "10K",
+     "mean_purity": 0.7101,
+     "median_purity": 0.7057,
+     "share_no_majority": 0.0993,
+     "share_nearly_pure": 0.3406,
+     "mean_adjusted_purity": 0.6135,
+     "median_adjusted_purity": 0.6076,
+     "share_adjusted_below_half": 0.352,
+     "mean_normalized_entropy": 0.4531,
+     "corr_vs_default": 0.9314
+    },
+    {
+     "trim": 0.01,
+     "small_clusters": "10K",
+     "mean_purity": 0.7273,
+     "median_purity": 0.7212,
+     "share_no_majority": 0.114,
+     "share_nearly_pure": 0.383,
+     "mean_adjusted_purity": 0.6364,
+     "median_adjusted_purity": 0.6283,
+     "share_adjusted_below_half": 0.3454,
+     "mean_normalized_entropy": 0.437,
+     "corr_vs_default": 0.9981
+    },
+    {
+     "trim": 0.02,
+     "small_clusters": "5K",
+     "mean_purity": 0.751,
+     "median_purity": 0.7543,
+     "share_no_majority": 0.0937,
+     "share_nearly_pure": 0.4363,
+     "mean_adjusted_purity": 0.668,
+     "median_adjusted_purity": 0.6724,
+     "share_adjusted_below_half": 0.306,
+     "mean_normalized_entropy": 0.3969,
+     "corr_vs_default": 0.9969
+    },
+    {
+     "trim": 0.02,
+     "small_clusters": "10K",
+     "mean_purity": 0.7176,
+     "median_purity": 0.7061,
+     "share_no_majority": 0.1264,
+     "share_nearly_pure": 0.3621,
+     "mean_adjusted_purity": 0.6234,
+     "median_adjusted_purity": 0.6081,
+     "share_adjusted_below_half": 0.3663,
+     "mean_normalized_entropy": 0.4549,
+     "corr_vs_default": 1.0
+    },
+    {
+     "trim": 0.02,
+     "small_clusters": "20K",
+     "mean_purity": 0.6952,
+     "median_purity": 0.6762,
+     "share_no_majority": 0.1557,
+     "share_nearly_pure": 0.3134,
+     "mean_adjusted_purity": 0.5936,
+     "median_adjusted_purity": 0.5682,
+     "share_adjusted_below_half": 0.4108,
+     "mean_normalized_entropy": 0.4928,
+     "corr_vs_default": 0.9982
+    },
+    {
+     "trim": 0.05,
+     "small_clusters": "10K",
+     "mean_purity": 0.7145,
+     "median_purity": 0.7046,
+     "share_no_majority": 0.1234,
+     "share_nearly_pure": 0.3558,
+     "mean_adjusted_purity": 0.6193,
+     "median_adjusted_purity": 0.6062,
+     "share_adjusted_below_half": 0.3684,
+     "mean_normalized_entropy": 0.4602,
+     "corr_vs_default": 0.9978
+    }
+   ],
+   "no_majority": {
+    "min": 0.0937,
+    "median": 0.1187,
+    "max": 0.1557
+   },
+   "adjusted_below_half": {
+    "min": 0.306,
+    "median": 0.35914999999999997,
+    "max": 0.4108
+   },
+   "nearly_pure": {
+    "min": 0.3134,
+    "max": 0.4363
+   },
+   "min_corr_vs_default": 0.9314
+  },
+  {
+   "K": 5,
+   "settings": [
+    {
+     "trim": 0,
+     "small_clusters": "10K",
+     "mean_purity": 0.6171,
+     "median_purity": 0.5915,
+     "share_no_majority": 0.2247,
+     "share_nearly_pure": 0.1292,
+     "mean_adjusted_purity": 0.5213,
+     "median_adjusted_purity": 0.4894,
+     "share_adjusted_below_half": 0.52,
+     "mean_normalized_entropy": 0.4979,
+     "corr_vs_default": 0.9946
+    },
+    {
+     "trim": 0.01,
+     "small_clusters": "10K",
+     "mean_purity": 0.6264,
+     "median_purity": 0.6044,
+     "share_no_majority": 0.2137,
+     "share_nearly_pure": 0.1437,
+     "mean_adjusted_purity": 0.5329,
+     "median_adjusted_purity": 0.5055,
+     "share_adjusted_below_half": 0.4898,
+     "mean_normalized_entropy": 0.4899,
+     "corr_vs_default": 0.9986
+    },
+    {
+     "trim": 0.02,
+     "small_clusters": "5K",
+     "mean_purity": 0.6473,
+     "median_purity": 0.6299,
+     "share_no_majority": 0.1857,
+     "share_nearly_pure": 0.1858,
+     "mean_adjusted_purity": 0.5592,
+     "median_adjusted_purity": 0.5374,
+     "share_adjusted_below_half": 0.4364,
+     "mean_normalized_entropy": 0.4727,
+     "corr_vs_default": 0.9838
+    },
+    {
+     "trim": 0.02,
+     "small_clusters": "10K",
+     "mean_purity": 0.6281,
+     "median_purity": 0.6038,
+     "share_no_majority": 0.2053,
+     "share_nearly_pure": 0.1485,
+     "mean_adjusted_purity": 0.5351,
+     "median_adjusted_purity": 0.5047,
+     "share_adjusted_below_half": 0.4913,
+     "mean_normalized_entropy": 0.4835,
+     "corr_vs_default": 1.0
+    },
+    {
+     "trim": 0.02,
+     "small_clusters": "20K",
+     "mean_purity": 0.6142,
+     "median_purity": 0.5898,
+     "share_no_majority": 0.2201,
+     "share_nearly_pure": 0.1195,
+     "mean_adjusted_purity": 0.5177,
+     "median_adjusted_purity": 0.4873,
+     "share_adjusted_below_half": 0.5252,
+     "mean_normalized_entropy": 0.4939,
+     "corr_vs_default": 0.9981
+    },
+    {
+     "trim": 0.05,
+     "small_clusters": "10K",
+     "mean_purity": 0.5858,
+     "median_purity": 0.5392,
+     "share_no_majority": 0.1248,
+     "share_nearly_pure": 0.1172,
+     "mean_adjusted_purity": 0.4822,
+     "median_adjusted_purity": 0.4241,
+     "share_adjusted_below_half": 0.7301,
+     "mean_normalized_entropy": 0.4552,
+     "corr_vs_default": 0.6457
+    }
+   ],
+   "no_majority": {
+    "min": 0.1248,
+    "median": 0.20950000000000002,
+    "max": 0.2247
+   },
+   "adjusted_below_half": {
+    "min": 0.4364,
+    "median": 0.50565,
+    "max": 0.7301
+   },
+   "nearly_pure": {
+    "min": 0.1172,
+    "max": 0.1858
+   },
+   "min_corr_vs_default": 0.6457
+  },
+  {
+   "K": 6,
+   "settings": [
+    {
+     "trim": 0,
+     "small_clusters": "10K",
+     "mean_purity": 0.5648,
+     "median_purity": 0.5522,
+     "share_no_majority": 0.2323,
+     "share_nearly_pure": 0.0411,
+     "mean_adjusted_purity": 0.4777,
+     "median_adjusted_purity": 0.4626,
+     "share_adjusted_below_half": 0.6796,
+     "mean_normalized_entropy": 0.4793,
+     "corr_vs_default": 0.6797
+    },
+    {
+     "trim": 0.01,
+     "small_clusters": "10K",
+     "mean_purity": 0.41,
+     "median_purity": 0.3505,
+     "share_no_majority": 0.8059,
+     "share_nearly_pure": 0.0314,
+     "mean_adjusted_purity": 0.292,
+     "median_adjusted_purity": 0.2205,
+     "share_adjusted_below_half": 0.8533,
+     "mean_normalized_entropy": 0.6981,
+     "corr_vs_default": 0.9714
+    },
+    {
+     "trim": 0.02,
+     "small_clusters": "5K",
+     "mean_purity": 0.5482,
+     "median_purity": 0.5114,
+     "share_no_majority": 0.423,
+     "share_nearly_pure": 0.0568,
+     "mean_adjusted_purity": 0.4578,
+     "median_adjusted_purity": 0.4137,
+     "share_adjusted_below_half": 0.7397,
+     "mean_normalized_entropy": 0.4996,
+     "corr_vs_default": 0.76
+    },
+    {
+     "trim": 0.02,
+     "small_clusters": "10K",
+     "mean_purity": 0.4353,
+     "median_purity": 0.3907,
+     "share_no_majority": 0.8021,
+     "share_nearly_pure": 0.0353,
+     "mean_adjusted_purity": 0.3224,
+     "median_adjusted_purity": 0.2689,
+     "share_adjusted_below_half": 0.8447,
+     "mean_normalized_entropy": 0.6932,
+     "corr_vs_default": 1.0
+    },
+    {
+     "trim": 0.02,
+     "small_clusters": "20K",
+     "mean_purity": 0.4158,
+     "median_purity": 0.3504,
+     "share_no_majority": 0.7941,
+     "share_nearly_pure": 0.0333,
+     "mean_adjusted_purity": 0.299,
+     "median_adjusted_purity": 0.2205,
+     "share_adjusted_below_half": 0.8535,
+     "mean_normalized_entropy": 0.6849,
+     "corr_vs_default": 0.9831
+    },
+    {
+     "trim": 0.05,
+     "small_clusters": "10K",
+     "mean_purity": 0.5594,
+     "median_purity": 0.5243,
+     "share_no_majority": 0.3255,
+     "share_nearly_pure": 0.0862,
+     "mean_adjusted_purity": 0.4712,
+     "median_adjusted_purity": 0.4292,
+     "share_adjusted_below_half": 0.7079,
+     "mean_normalized_entropy": 0.4983,
+     "corr_vs_default": 0.6642
+    }
+   ],
+   "no_majority": {
+    "min": 0.2323,
+    "median": 0.60855,
+    "max": 0.8059
+   },
+   "adjusted_below_half": {
+    "min": 0.6796,
+    "median": 0.7922,
+    "max": 0.8535
+   },
+   "nearly_pure": {
+    "min": 0.0314,
+    "max": 0.0862
+   },
+   "min_corr_vs_default": 0.6642
+  },
+  {
+   "K": 7,
+   "settings": [
+    {
+     "trim": 0,
+     "small_clusters": "10K",
+     "mean_purity": 0.437,
+     "median_purity": 0.4008,
+     "share_no_majority": 0.8004,
+     "share_nearly_pure": 0.0216,
+     "mean_adjusted_purity": 0.3432,
+     "median_adjusted_purity": 0.3009,
+     "share_adjusted_below_half": 0.8619,
+     "mean_normalized_entropy": 0.6742,
+     "corr_vs_default": 0.7804
+    },
+    {
+     "trim": 0.01,
+     "small_clusters": "10K",
+     "mean_purity": 0.4432,
+     "median_purity": 0.3885,
+     "share_no_majority": 0.7747,
+     "share_nearly_pure": 0.0298,
+     "mean_adjusted_purity": 0.3504,
+     "median_adjusted_purity": 0.2866,
+     "share_adjusted_below_half": 0.8327,
+     "mean_normalized_entropy": 0.6344,
+     "corr_vs_default": 0.8999
+    },
+    {
+     "trim": 0.02,
+     "small_clusters": "5K",
+     "mean_purity": 0.4165,
+     "median_purity": 0.3898,
+     "share_no_majority": 0.8354,
+     "share_nearly_pure": 0.0229,
+     "mean_adjusted_purity": 0.3193,
+     "median_adjusted_purity": 0.2881,
+     "share_adjusted_below_half": 0.9039,
+     "mean_normalized_entropy": 0.7116,
+     "corr_vs_default": 0.9665
+    },
+    {
+     "trim": 0.02,
+     "small_clusters": "10K",
+     "mean_purity": 0.4295,
+     "median_purity": 0.3969,
+     "share_no_majority": 0.8155,
+     "share_nearly_pure": 0.0269,
+     "mean_adjusted_purity": 0.3344,
+     "median_adjusted_purity": 0.2964,
+     "share_adjusted_below_half": 0.8547,
+     "mean_normalized_entropy": 0.7009,
+     "corr_vs_default": 1.0
+    },
+    {
+     "trim": 0.02,
+     "small_clusters": "20K",
+     "mean_purity": 0.4392,
+     "median_purity": 0.3966,
+     "share_no_majority": 0.8017,
+     "share_nearly_pure": 0.0249,
+     "mean_adjusted_purity": 0.3457,
+     "median_adjusted_purity": 0.296,
+     "share_adjusted_below_half": 0.8498,
+     "mean_normalized_entropy": 0.6407,
+     "corr_vs_default": 0.9389
+    },
+    {
+     "trim": 0.05,
+     "small_clusters": "10K",
+     "mean_purity": 0.5789,
+     "median_purity": 0.5474,
+     "share_no_majority": 0.3569,
+     "share_nearly_pure": 0.1167,
+     "mean_adjusted_purity": 0.5087,
+     "median_adjusted_purity": 0.472,
+     "share_adjusted_below_half": 0.5549,
+     "mean_normalized_entropy": 0.5124,
+     "corr_vs_default": 0.7315
+    }
+   ],
+   "no_majority": {
+    "min": 0.3569,
+    "median": 0.80105,
+    "max": 0.8354
+   },
+   "adjusted_below_half": {
+    "min": 0.5549,
+    "median": 0.85225,
+    "max": 0.9039
+   },
+   "nearly_pure": {
+    "min": 0.0216,
+    "max": 0.1167
+   },
+   "min_corr_vs_default": 0.7315
+  },
+  {
+   "K": 8,
+   "settings": [
+    {
+     "trim": 0,
+     "small_clusters": "10K",
+     "mean_purity": 0.4031,
+     "median_purity": 0.3675,
+     "share_no_majority": 0.8808,
+     "share_nearly_pure": 0.0213,
+     "mean_adjusted_purity": 0.3178,
+     "median_adjusted_purity": 0.2771,
+     "share_adjusted_below_half": 0.9219,
+     "mean_normalized_entropy": 0.6221,
+     "corr_vs_default": 0.6419
+    },
+    {
+     "trim": 0.01,
+     "small_clusters": "10K",
+     "mean_purity": 0.4288,
+     "median_purity": 0.407,
+     "share_no_majority": 0.8452,
+     "share_nearly_pure": 0.024,
+     "mean_adjusted_purity": 0.3471,
+     "median_adjusted_purity": 0.3223,
+     "share_adjusted_below_half": 0.9165,
+     "mean_normalized_entropy": 0.623,
+     "corr_vs_default": 0.769
+    },
+    {
+     "trim": 0.02,
+     "small_clusters": "5K",
+     "mean_purity": 0.491,
+     "median_purity": 0.4736,
+     "share_no_majority": 0.6796,
+     "share_nearly_pure": 0.0299,
+     "mean_adjusted_purity": 0.4183,
+     "median_adjusted_purity": 0.3985,
+     "share_adjusted_below_half": 0.8274,
+     "mean_normalized_entropy": 0.5226,
+     "corr_vs_default": 0.7411
+    },
+    {
+     "trim": 0.02,
+     "small_clusters": "10K",
+     "mean_purity": 0.3765,
+     "median_purity": 0.3233,
+     "share_no_majority": 0.86,
+     "share_nearly_pure": 0.0226,
+     "mean_adjusted_purity": 0.2874,
+     "median_adjusted_purity": 0.2266,
+     "share_adjusted_below_half": 0.9087,
+     "mean_normalized_entropy": 0.6444,
+     "corr_vs_default": 1.0
+    },
+    {
+     "trim": 0.02,
+     "small_clusters": "20K",
+     "mean_purity": 0.4062,
+     "median_purity": 0.376,
+     "share_no_majority": 0.8319,
+     "share_nearly_pure": 0.0197,
+     "mean_adjusted_purity": 0.3214,
+     "median_adjusted_purity": 0.2869,
+     "share_adjusted_below_half": 0.8912,
+     "mean_normalized_entropy": 0.6808,
+     "corr_vs_default": 0.9446
+    },
+    {
+     "trim": 0.05,
+     "small_clusters": "10K",
+     "mean_purity": 0.4584,
+     "median_purity": 0.4166,
+     "share_no_majority": 0.745,
+     "share_nearly_pure": 0.036,
+     "mean_adjusted_purity": 0.381,
+     "median_adjusted_purity": 0.3333,
+     "share_adjusted_below_half": 0.8308,
+     "mean_normalized_entropy": 0.5981,
+     "corr_vs_default": 0.6283
+    }
+   ],
+   "no_majority": {
+    "min": 0.6796,
+    "median": 0.8385499999999999,
+    "max": 0.8808
+   },
+   "adjusted_below_half": {
+    "min": 0.8274,
+    "median": 0.89995,
+    "max": 0.9219
+   },
+   "nearly_pure": {
+    "min": 0.0197,
+    "max": 0.036
+   },
+   "min_corr_vs_default": 0.6283
+  },
+  {
+   "K": 9,
+   "settings": [
+    {
+     "trim": 0,
+     "small_clusters": "10K",
+     "mean_purity": 0.4095,
+     "median_purity": 0.3909,
+     "share_no_majority": 0.9068,
+     "share_nearly_pure": 0.0228,
+     "mean_adjusted_purity": 0.3357,
+     "median_adjusted_purity": 0.3148,
+     "share_adjusted_below_half": 0.9282,
+     "mean_normalized_entropy": 0.6042,
+     "corr_vs_default": 0.7797
+    },
+    {
+     "trim": 0.01,
+     "small_clusters": "10K",
+     "mean_purity": 0.4743,
+     "median_purity": 0.4609,
+     "share_no_majority": 0.7572,
+     "share_nearly_pure": 0.0246,
+     "mean_adjusted_purity": 0.4086,
+     "median_adjusted_purity": 0.3935,
+     "share_adjusted_below_half": 0.8872,
+     "mean_normalized_entropy": 0.5753,
+     "corr_vs_default": 0.9767
+    },
+    {
+     "trim": 0.02,
+     "small_clusters": "5K",
+     "mean_purity": 0.4724,
+     "median_purity": 0.4469,
+     "share_no_majority": 0.7626,
+     "share_nearly_pure": 0.0329,
+     "mean_adjusted_purity": 0.4064,
+     "median_adjusted_purity": 0.3778,
+     "share_adjusted_below_half": 0.853,
+     "mean_normalized_entropy": 0.572,
+     "corr_vs_default": 0.9678
+    },
+    {
+     "trim": 0.02,
+     "small_clusters": "10K",
+     "mean_purity": 0.4639,
+     "median_purity": 0.4392,
+     "share_no_majority": 0.7871,
+     "share_nearly_pure": 0.0271,
+     "mean_adjusted_purity": 0.3969,
+     "median_adjusted_purity": 0.3692,
+     "share_adjusted_below_half": 0.8601,
+     "mean_normalized_entropy": 0.5886,
+     "corr_vs_default": 1.0
+    },
+    {
+     "trim": 0.02,
+     "small_clusters": "20K",
+     "mean_purity": 0.4591,
+     "median_purity": 0.4446,
+     "share_no_majority": 0.8082,
+     "share_nearly_pure": 0.0247,
+     "mean_adjusted_purity": 0.3915,
+     "median_adjusted_purity": 0.3752,
+     "share_adjusted_below_half": 0.9057,
+     "mean_normalized_entropy": 0.61,
+     "corr_vs_default": 0.9321
+    },
+    {
+     "trim": 0.05,
+     "small_clusters": "10K",
+     "mean_purity": 0.5552,
+     "median_purity": 0.5361,
+     "share_no_majority": 0.407,
+     "share_nearly_pure": 0.0638,
+     "mean_adjusted_purity": 0.4996,
+     "median_adjusted_purity": 0.4781,
+     "share_adjusted_below_half": 0.5444,
+     "mean_normalized_entropy": 0.4862,
+     "corr_vs_default": 0.7193
+    }
+   ],
+   "no_majority": {
+    "min": 0.407,
+    "median": 0.77485,
+    "max": 0.9068
+   },
+   "adjusted_below_half": {
+    "min": 0.5444,
+    "median": 0.87365,
+    "max": 0.9282
+   },
+   "nearly_pure": {
+    "min": 0.0228,
+    "max": 0.0638
+   },
+   "min_corr_vs_default": 0.7193
+  },
+  {
+   "K": 10,
+   "settings": [
+    {
+     "trim": 0,
+     "small_clusters": "10K",
+     "mean_purity": 0.3673,
+     "median_purity": 0.3276,
+     "share_no_majority": 0.8511,
+     "share_nearly_pure": 0.0193,
+     "mean_adjusted_purity": 0.297,
+     "median_adjusted_purity": 0.2529,
+     "share_adjusted_below_half": 0.9107,
+     "mean_normalized_entropy": 0.6702,
+     "corr_vs_default": 0.7382
+    },
+    {
+     "trim": 0.01,
+     "small_clusters": "10K",
+     "mean_purity": 0.374,
+     "median_purity": 0.3225,
+     "share_no_majority": 0.841,
+     "share_nearly_pure": 0.0225,
+     "mean_adjusted_purity": 0.3045,
+     "median_adjusted_purity": 0.2473,
+     "share_adjusted_below_half": 0.8923,
+     "mean_normalized_entropy": 0.6547,
+     "corr_vs_default": 0.7528
+    },
+    {
+     "trim": 0.02,
+     "small_clusters": "5K",
+     "mean_purity": 0.448,
+     "median_purity": 0.4148,
+     "share_no_majority": 0.8136,
+     "share_nearly_pure": 0.0327,
+     "mean_adjusted_purity": 0.3866,
+     "median_adjusted_purity": 0.3497,
+     "share_adjusted_below_half": 0.8725,
+     "mean_normalized_entropy": 0.5666,
+     "corr_vs_default": 0.9943
+    },
+    {
+     "trim": 0.02,
+     "small_clusters": "10K",
+     "mean_purity": 0.4542,
+     "median_purity": 0.425,
+     "share_no_majority": 0.7971,
+     "share_nearly_pure": 0.0314,
+     "mean_adjusted_purity": 0.3935,
+     "median_adjusted_purity": 0.3611,
+     "share_adjusted_below_half": 0.8754,
+     "mean_normalized_entropy": 0.5652,
+     "corr_vs_default": 1.0
+    },
+    {
+     "trim": 0.02,
+     "small_clusters": "20K",
+     "mean_purity": 0.4039,
+     "median_purity": 0.3711,
+     "share_no_majority": 0.8583,
+     "share_nearly_pure": 0.0256,
+     "mean_adjusted_purity": 0.3377,
+     "median_adjusted_purity": 0.3013,
+     "share_adjusted_below_half": 0.8806,
+     "mean_normalized_entropy": 0.6371,
+     "corr_vs_default": 0.8319
+    },
+    {
+     "trim": 0.05,
+     "small_clusters": "10K",
+     "mean_purity": 0.3899,
+     "median_purity": 0.3526,
+     "share_no_majority": 0.8462,
+     "share_nearly_pure": 0.0186,
+     "mean_adjusted_purity": 0.3221,
+     "median_adjusted_purity": 0.2807,
+     "share_adjusted_below_half": 0.8917,
+     "mean_normalized_entropy": 0.6345,
+     "corr_vs_default": 0.7207
+    }
+   ],
+   "no_majority": {
+    "min": 0.7971,
+    "median": 0.8435999999999999,
+    "max": 0.8583
+   },
+   "adjusted_below_half": {
+    "min": 0.8725,
+    "median": 0.88615,
+    "max": 0.9107
+   },
+   "nearly_pure": {
+    "min": 0.0186,
+    "max": 0.0327
+   },
+   "min_corr_vs_default": 0.7207
+  },
+  {
+   "K": 11,
+   "settings": [
+    {
+     "trim": 0,
+     "small_clusters": "10K",
+     "mean_purity": 0.3859,
+     "median_purity": 0.3383,
+     "share_no_majority": 0.8631,
+     "share_nearly_pure": 0.0366,
+     "mean_adjusted_purity": 0.3245,
+     "median_adjusted_purity": 0.2721,
+     "share_adjusted_below_half": 0.8884,
+     "mean_normalized_entropy": 0.6776,
+     "corr_vs_default": 0.9557
+    },
+    {
+     "trim": 0.01,
+     "small_clusters": "10K",
+     "mean_purity": 0.4011,
+     "median_purity": 0.3553,
+     "share_no_majority": 0.8512,
+     "share_nearly_pure": 0.0395,
+     "mean_adjusted_purity": 0.3412,
+     "median_adjusted_purity": 0.2909,
+     "share_adjusted_below_half": 0.8762,
+     "mean_normalized_entropy": 0.6715,
+     "corr_vs_default": 0.9869
+    },
+    {
+     "trim": 0.02,
+     "small_clusters": "5K",
+     "mean_purity": 0.3978,
+     "median_purity": 0.3534,
+     "share_no_majority": 0.8436,
+     "share_nearly_pure": 0.0456,
+     "mean_adjusted_purity": 0.3376,
+     "median_adjusted_purity": 0.2887,
+     "share_adjusted_below_half": 0.864,
+     "mean_normalized_entropy": 0.6202,
+     "corr_vs_default": 0.7331
+    },
+    {
+     "trim": 0.02,
+     "small_clusters": "10K",
+     "mean_purity": 0.4224,
+     "median_purity": 0.3843,
+     "share_no_majority": 0.8415,
+     "share_nearly_pure": 0.0407,
+     "mean_adjusted_purity": 0.3647,
+     "median_adjusted_purity": 0.3227,
+     "share_adjusted_below_half": 0.8671,
+     "mean_normalized_entropy": 0.6503,
+     "corr_vs_default": 1.0
+    },
+    {
+     "trim": 0.02,
+     "small_clusters": "20K",
+     "mean_purity": 0.3773,
+     "median_purity": 0.3192,
+     "share_no_majority": 0.8339,
+     "share_nearly_pure": 0.0236,
+     "mean_adjusted_purity": 0.315,
+     "median_adjusted_purity": 0.2511,
+     "share_adjusted_below_half": 0.8782,
+     "mean_normalized_entropy": 0.6687,
+     "corr_vs_default": 0.6872
+    },
+    {
+     "trim": 0.05,
+     "small_clusters": "10K",
+     "mean_purity": 0.4188,
+     "median_purity": 0.3883,
+     "share_no_majority": 0.8509,
+     "share_nearly_pure": 0.0253,
+     "mean_adjusted_purity": 0.3607,
+     "median_adjusted_purity": 0.3271,
+     "share_adjusted_below_half": 0.8809,
+     "mean_normalized_entropy": 0.5803,
+     "corr_vs_default": 0.6442
+    }
+   ],
+   "no_majority": {
+    "min": 0.8339,
+    "median": 0.8472500000000001,
+    "max": 0.8631
+   },
+   "adjusted_below_half": {
+    "min": 0.864,
+    "median": 0.8772,
+    "max": 0.8884
+   },
+   "nearly_pure": {
+    "min": 0.0236,
+    "max": 0.0456
+   },
+   "min_corr_vs_default": 0.6442
+  },
+  {
+   "K": 12,
+   "settings": [
+    {
+     "trim": 0,
+     "small_clusters": "10K",
+     "mean_purity": 0.3707,
+     "median_purity": 0.3694,
+     "share_no_majority": 0.9227,
+     "share_nearly_pure": 0.0191,
+     "mean_adjusted_purity": 0.3135,
+     "median_adjusted_purity": 0.312,
+     "share_adjusted_below_half": 0.9382,
+     "mean_normalized_entropy": 0.6317,
+     "corr_vs_default": 0.6875
+    },
+    {
+     "trim": 0.01,
+     "small_clusters": "10K",
+     "mean_purity": 0.3776,
+     "median_purity": 0.3208,
+     "share_no_majority": 0.8543,
+     "share_nearly_pure": 0.0411,
+     "mean_adjusted_purity": 0.321,
+     "median_adjusted_purity": 0.259,
+     "share_adjusted_below_half": 0.8764,
+     "mean_normalized_entropy": 0.6578,
+     "corr_vs_default": 0.9891
+    },
+    {
+     "trim": 0.02,
+     "small_clusters": "5K",
+     "mean_purity": 0.4087,
+     "median_purity": 0.3681,
+     "share_no_majority": 0.829,
+     "share_nearly_pure": 0.0342,
+     "mean_adjusted_purity": 0.3549,
+     "median_adjusted_purity": 0.3107,
+     "share_adjusted_below_half": 0.8595,
+     "mean_normalized_entropy": 0.6115,
+     "corr_vs_default": 0.8625
+    },
+    {
+     "trim": 0.02,
+     "small_clusters": "10K",
+     "mean_purity": 0.3954,
+     "median_purity": 0.341,
+     "share_no_majority": 0.8422,
+     "share_nearly_pure": 0.0404,
+     "mean_adjusted_purity": 0.3404,
+     "median_adjusted_purity": 0.2811,
+     "share_adjusted_below_half": 0.8657,
+     "mean_normalized_entropy": 0.642,
+     "corr_vs_default": 1.0
+    },
+    {
+     "trim": 0.02,
+     "small_clusters": "20K",
+     "mean_purity": 0.3902,
+     "median_purity": 0.3374,
+     "share_no_majority": 0.8534,
+     "share_nearly_pure": 0.0396,
+     "mean_adjusted_purity": 0.3347,
+     "median_adjusted_purity": 0.2771,
+     "share_adjusted_below_half": 0.8751,
+     "mean_normalized_entropy": 0.6423,
+     "corr_vs_default": 0.9943
+    },
+    {
+     "trim": 0.05,
+     "small_clusters": "10K",
+     "mean_purity": 0.2941,
+     "median_purity": 0.2301,
+     "share_no_majority": 0.908,
+     "share_nearly_pure": 0.0151,
+     "mean_adjusted_purity": 0.2299,
+     "median_adjusted_purity": 0.1601,
+     "share_adjusted_below_half": 0.9225,
+     "mean_normalized_entropy": 0.7262,
+     "corr_vs_default": 0.7166
+    }
+   ],
+   "no_majority": {
+    "min": 0.829,
+    "median": 0.85385,
+    "max": 0.9227
+   },
+   "adjusted_below_half": {
+    "min": 0.8595,
+    "median": 0.87575,
+    "max": 0.9382
+   },
+   "nearly_pure": {
+    "min": 0.0151,
+    "max": 0.0411
+   },
+   "min_corr_vs_default": 0.6875
+  },
+  {
+   "K": 13,
+   "settings": [
+    {
+     "trim": 0,
+     "small_clusters": "10K",
+     "mean_purity": 0.349,
+     "median_purity": 0.2996,
+     "share_no_majority": 0.8917,
+     "share_nearly_pure": 0.0255,
+     "mean_adjusted_purity": 0.2947,
+     "median_adjusted_purity": 0.2412,
+     "share_adjusted_below_half": 0.9106,
+     "mean_normalized_entropy": 0.6534,
+     "corr_vs_default": 0.976
+    },
+    {
+     "trim": 0.01,
+     "small_clusters": "10K",
+     "mean_purity": 0.3572,
+     "median_purity": 0.3096,
+     "share_no_majority": 0.8843,
+     "share_nearly_pure": 0.0243,
+     "mean_adjusted_purity": 0.3036,
+     "median_adjusted_purity": 0.252,
+     "share_adjusted_below_half": 0.9011,
+     "mean_normalized_entropy": 0.652,
+     "corr_vs_default": 0.9857
+    },
+    {
+     "trim": 0.02,
+     "small_clusters": "5K",
+     "mean_purity": 0.3836,
+     "median_purity": 0.3413,
+     "share_no_majority": 0.8437,
+     "share_nearly_pure": 0.0297,
+     "mean_adjusted_purity": 0.3322,
+     "median_adjusted_purity": 0.2864,
+     "share_adjusted_below_half": 0.8647,
+     "mean_normalized_entropy": 0.617,
+     "corr_vs_default": 0.8417
+    },
+    {
+     "trim": 0.02,
+     "small_clusters": "10K",
+     "mean_purity": 0.3792,
+     "median_purity": 0.3311,
+     "share_no_majority": 0.8622,
+     "share_nearly_pure": 0.0307,
+     "mean_adjusted_purity": 0.3274,
+     "median_adjusted_purity": 0.2753,
+     "share_adjusted_below_half": 0.8814,
+     "mean_normalized_entropy": 0.6396,
+     "corr_vs_default": 1.0
+    },
+    {
+     "trim": 0.02,
+     "small_clusters": "20K",
+     "mean_purity": 0.3643,
+     "median_purity": 0.3147,
+     "share_no_majority": 0.8761,
+     "share_nearly_pure": 0.0238,
+     "mean_adjusted_purity": 0.3113,
+     "median_adjusted_purity": 0.2576,
+     "share_adjusted_below_half": 0.8941,
+     "mean_normalized_entropy": 0.6412,
+     "corr_vs_default": 0.9829
+    },
+    {
+     "trim": 0.05,
+     "small_clusters": "10K",
+     "mean_purity": 0.3886,
+     "median_purity": 0.3516,
+     "share_no_majority": 0.8802,
+     "share_nearly_pure": 0.0194,
+     "mean_adjusted_purity": 0.3376,
+     "median_adjusted_purity": 0.2976,
+     "share_adjusted_below_half": 0.8965,
+     "mean_normalized_entropy": 0.6013,
+     "corr_vs_default": 0.9085
+    }
+   ],
+   "no_majority": {
+    "min": 0.8437,
+    "median": 0.87815,
+    "max": 0.8917
+   },
+   "adjusted_below_half": {
+    "min": 0.8647,
+    "median": 0.8953,
+    "max": 0.9106
+   },
+   "nearly_pure": {
+    "min": 0.0194,
+    "max": 0.0307
+   },
+   "min_corr_vs_default": 0.8417
+  },
+  {
+   "K": 14,
+   "settings": [
+    {
+     "trim": 0,
+     "small_clusters": "10K",
+     "mean_purity": 0.3127,
+     "median_purity": 0.2598,
+     "share_no_majority": 0.9019,
+     "share_nearly_pure": 0.0229,
+     "mean_adjusted_purity": 0.2598,
+     "median_adjusted_purity": 0.2029,
+     "share_adjusted_below_half": 0.9196,
+     "mean_normalized_entropy": 0.6816,
+     "corr_vs_default": 0.908
+    },
+    {
+     "trim": 0.01,
+     "small_clusters": "10K",
+     "mean_purity": 0.346,
+     "median_purity": 0.2832,
+     "share_no_majority": 0.856,
+     "share_nearly_pure": 0.0283,
+     "mean_adjusted_purity": 0.2957,
+     "median_adjusted_purity": 0.2281,
+     "share_adjusted_below_half": 0.8781,
+     "mean_normalized_entropy": 0.6513,
+     "corr_vs_default": 0.9891
+    },
+    {
+     "trim": 0.02,
+     "small_clusters": "5K",
+     "mean_purity": 0.3546,
+     "median_purity": 0.2991,
+     "share_no_majority": 0.863,
+     "share_nearly_pure": 0.0211,
+     "mean_adjusted_purity": 0.305,
+     "median_adjusted_purity": 0.2452,
+     "share_adjusted_below_half": 0.8816,
+     "mean_normalized_entropy": 0.6634,
+     "corr_vs_default": 0.9546
+    },
+    {
+     "trim": 0.02,
+     "small_clusters": "10K",
+     "mean_purity": 0.3476,
+     "median_purity": 0.2876,
+     "share_no_majority": 0.8578,
+     "share_nearly_pure": 0.0244,
+     "mean_adjusted_purity": 0.2974,
+     "median_adjusted_purity": 0.2329,
+     "share_adjusted_below_half": 0.8776,
+     "mean_normalized_entropy": 0.6556,
+     "corr_vs_default": 1.0
+    },
+    {
+     "trim": 0.02,
+     "small_clusters": "20K",
+     "mean_purity": 0.3088,
+     "median_purity": 0.2473,
+     "share_no_majority": 0.8874,
+     "share_nearly_pure": 0.02,
+     "mean_adjusted_purity": 0.2556,
+     "median_adjusted_purity": 0.1894,
+     "share_adjusted_below_half": 0.9023,
+     "mean_normalized_entropy": 0.6753,
+     "corr_vs_default": 0.9411
+    },
+    {
+     "trim": 0.05,
+     "small_clusters": "10K",
+     "mean_purity": 0.3708,
+     "median_purity": 0.3115,
+     "share_no_majority": 0.8347,
+     "share_nearly_pure": 0.0249,
+     "mean_adjusted_purity": 0.3224,
+     "median_adjusted_purity": 0.2586,
+     "share_adjusted_below_half": 0.859,
+     "mean_normalized_entropy": 0.6307,
+     "corr_vs_default": 0.9542
+    }
+   ],
+   "no_majority": {
+    "min": 0.8347,
+    "median": 0.8604,
+    "max": 0.9019
+   },
+   "adjusted_below_half": {
+    "min": 0.859,
+    "median": 0.87985,
+    "max": 0.9196
+   },
+   "nearly_pure": {
+    "min": 0.02,
+    "max": 0.0283
+   },
+   "min_corr_vs_default": 0.908
+  },
+  {
+   "K": 15,
+   "settings": [
+    {
+     "trim": 0,
+     "small_clusters": "10K",
+     "mean_purity": 0.3633,
+     "median_purity": 0.3382,
+     "share_no_majority": 0.9056,
+     "share_nearly_pure": 0.0233,
+     "mean_adjusted_purity": 0.3178,
+     "median_adjusted_purity": 0.2909,
+     "share_adjusted_below_half": 0.9215,
+     "mean_normalized_entropy": 0.6361,
+     "corr_vs_default": 0.7833
+    },
+    {
+     "trim": 0.01,
+     "small_clusters": "10K",
+     "mean_purity": 0.3448,
+     "median_purity": 0.3232,
+     "share_no_majority": 0.925,
+     "share_nearly_pure": 0.0168,
+     "mean_adjusted_purity": 0.298,
+     "median_adjusted_purity": 0.2748,
+     "share_adjusted_below_half": 0.937,
+     "mean_normalized_entropy": 0.6446,
+     "corr_vs_default": 0.7352
+    },
+    {
+     "trim": 0.02,
+     "small_clusters": "5K",
+     "mean_purity": 0.3654,
+     "median_purity": 0.3432,
+     "share_no_majority": 0.8915,
+     "share_nearly_pure": 0.018,
+     "mean_adjusted_purity": 0.32,
+     "median_adjusted_purity": 0.2963,
+     "share_adjusted_below_half": 0.9079,
+     "mean_normalized_entropy": 0.6048,
+     "corr_vs_default": 0.7016
+    },
+    {
+     "trim": 0.02,
+     "small_clusters": "10K",
+     "mean_purity": 0.3035,
+     "median_purity": 0.2315,
+     "share_no_majority": 0.8884,
+     "share_nearly_pure": 0.0205,
+     "mean_adjusted_purity": 0.2538,
+     "median_adjusted_purity": 0.1766,
+     "share_adjusted_below_half": 0.9023,
+     "mean_normalized_entropy": 0.702,
+     "corr_vs_default": 1.0
+    },
+    {
+     "trim": 0.02,
+     "small_clusters": "20K",
+     "mean_purity": 0.2974,
+     "median_purity": 0.2286,
+     "share_no_majority": 0.8948,
+     "share_nearly_pure": 0.0189,
+     "mean_adjusted_purity": 0.2472,
+     "median_adjusted_purity": 0.1735,
+     "share_adjusted_below_half": 0.9065,
+     "mean_normalized_entropy": 0.7029,
+     "corr_vs_default": 0.9861
+    },
+    {
+     "trim": 0.05,
+     "small_clusters": "10K",
+     "mean_purity": 0.3232,
+     "median_purity": 0.2642,
+     "share_no_majority": 0.8898,
+     "share_nearly_pure": 0.0169,
+     "mean_adjusted_purity": 0.2749,
+     "median_adjusted_purity": 0.2116,
+     "share_adjusted_below_half": 0.9062,
+     "mean_normalized_entropy": 0.706,
+     "corr_vs_default": 0.9476
+    }
+   ],
+   "no_majority": {
+    "min": 0.8884,
+    "median": 0.89315,
+    "max": 0.925
+   },
+   "adjusted_below_half": {
+    "min": 0.9023,
+    "median": 0.9072,
+    "max": 0.937
+   },
+   "nearly_pure": {
+    "min": 0.0168,
+    "max": 0.0233
+   },
+   "min_corr_vs_default": 0.7016
+  },
+  {
+   "K": 16,
+   "settings": [
+    {
+     "trim": 0,
+     "small_clusters": "10K",
+     "mean_purity": 0.3638,
+     "median_purity": 0.3218,
+     "share_no_majority": 0.855,
+     "share_nearly_pure": 0.0282,
+     "mean_adjusted_purity": 0.3214,
+     "median_adjusted_purity": 0.2766,
+     "share_adjusted_below_half": 0.877,
+     "mean_normalized_entropy": 0.6257,
+     "corr_vs_default": 0.9636
+    },
+    {
+     "trim": 0.01,
+     "small_clusters": "10K",
+     "mean_purity": 0.3666,
+     "median_purity": 0.324,
+     "share_no_majority": 0.8477,
+     "share_nearly_pure": 0.0224,
+     "mean_adjusted_purity": 0.3244,
+     "median_adjusted_purity": 0.2789,
+     "share_adjusted_below_half": 0.8713,
+     "mean_normalized_entropy": 0.6249,
+     "corr_vs_default": 0.9745
+    },
+    {
+     "trim": 0.02,
+     "small_clusters": "5K",
+     "mean_purity": 0.334,
+     "median_purity": 0.2699,
+     "share_no_majority": 0.8636,
+     "share_nearly_pure": 0.019,
+     "mean_adjusted_purity": 0.2896,
+     "median_adjusted_purity": 0.2212,
+     "share_adjusted_below_half": 0.8814,
+     "mean_normalized_entropy": 0.6271,
+     "corr_vs_default": 0.6608
+    },
+    {
+     "trim": 0.02,
+     "small_clusters": "10K",
+     "mean_purity": 0.362,
+     "median_purity": 0.3194,
+     "share_no_majority": 0.8534,
+     "share_nearly_pure": 0.0197,
+     "mean_adjusted_purity": 0.3195,
+     "median_adjusted_purity": 0.274,
+     "share_adjusted_below_half": 0.8765,
+     "mean_normalized_entropy": 0.625,
+     "corr_vs_default": 1.0
+    },
+    {
+     "trim": 0.02,
+     "small_clusters": "20K",
+     "mean_purity": 0.3649,
+     "median_purity": 0.3511,
+     "share_no_majority": 0.8953,
+     "share_nearly_pure": 0.0151,
+     "mean_adjusted_purity": 0.3225,
+     "median_adjusted_purity": 0.3078,
+     "share_adjusted_below_half": 0.9119,
+     "mean_normalized_entropy": 0.6303,
+     "corr_vs_default": 0.7666
+    },
+    {
+     "trim": 0.05,
+     "small_clusters": "10K",
+     "mean_purity": 0.3289,
+     "median_purity": 0.2959,
+     "share_no_majority": 0.91,
+     "share_nearly_pure": 0.0118,
+     "mean_adjusted_purity": 0.2842,
+     "median_adjusted_purity": 0.2489,
+     "share_adjusted_below_half": 0.9212,
+     "mean_normalized_entropy": 0.6573,
+     "corr_vs_default": 0.5742
+    }
+   ],
+   "no_majority": {
+    "min": 0.8477,
+    "median": 0.8593,
+    "max": 0.91
+   },
+   "adjusted_below_half": {
+    "min": 0.8713,
+    "median": 0.8792,
+    "max": 0.9212
+   },
+   "nearly_pure": {
+    "min": 0.0118,
+    "max": 0.0282
+   },
+   "min_corr_vs_default": 0.5742
+  },
+  {
+   "K": 17,
+   "settings": [
+    {
+     "trim": 0,
+     "small_clusters": "10K",
+     "mean_purity": 0.2803,
+     "median_purity": 0.241,
+     "share_no_majority": 0.9355,
+     "share_nearly_pure": 0.0139,
+     "mean_adjusted_purity": 0.2353,
+     "median_adjusted_purity": 0.1936,
+     "share_adjusted_below_half": 0.9431,
+     "mean_normalized_entropy": 0.7052,
+     "corr_vs_default": 0.7533
+    },
+    {
+     "trim": 0.01,
+     "small_clusters": "10K",
+     "mean_purity": 0.3627,
+     "median_purity": 0.321,
+     "share_no_majority": 0.8451,
+     "share_nearly_pure": 0.0243,
+     "mean_adjusted_purity": 0.3229,
+     "median_adjusted_purity": 0.2786,
+     "share_adjusted_below_half": 0.8668,
+     "mean_normalized_entropy": 0.6292,
+     "corr_vs_default": 0.6988
+    },
+    {
+     "trim": 0.02,
+     "small_clusters": "5K",
+     "mean_purity": 0.3325,
+     "median_purity": 0.274,
+     "share_no_majority": 0.8724,
+     "share_nearly_pure": 0.0168,
+     "mean_adjusted_purity": 0.2908,
+     "median_adjusted_purity": 0.2286,
+     "share_adjusted_below_half": 0.8882,
+     "mean_normalized_entropy": 0.635,
+     "corr_vs_default": 0.7804
+    },
+    {
+     "trim": 0.02,
+     "small_clusters": "10K",
+     "mean_purity": 0.3169,
+     "median_purity": 0.2884,
+     "share_no_majority": 0.929,
+     "share_nearly_pure": 0.0138,
+     "mean_adjusted_purity": 0.2742,
+     "median_adjusted_purity": 0.2439,
+     "share_adjusted_below_half": 0.938,
+     "mean_normalized_entropy": 0.6454,
+     "corr_vs_default": 1.0
+    },
+    {
+     "trim": 0.02,
+     "small_clusters": "20K",
+     "mean_purity": 0.3002,
+     "median_purity": 0.2671,
+     "share_no_majority": 0.9343,
+     "share_nearly_pure": 0.0123,
+     "mean_adjusted_purity": 0.2564,
+     "median_adjusted_purity": 0.2213,
+     "share_adjusted_below_half": 0.9435,
+     "mean_normalized_entropy": 0.6687,
+     "corr_vs_default": 0.9806
+    },
+    {
+     "trim": 0.05,
+     "small_clusters": "10K",
+     "mean_purity": 0.3005,
+     "median_purity": 0.2454,
+     "share_no_majority": 0.9091,
+     "share_nearly_pure": 0.0141,
+     "mean_adjusted_purity": 0.2567,
+     "median_adjusted_purity": 0.1982,
+     "share_adjusted_below_half": 0.923,
+     "mean_normalized_entropy": 0.6611,
+     "corr_vs_default": 0.8613
+    }
+   ],
+   "no_majority": {
+    "min": 0.8451,
+    "median": 0.91905,
+    "max": 0.9355
+   },
+   "adjusted_below_half": {
+    "min": 0.8668,
+    "median": 0.9305,
+    "max": 0.9435
+   },
+   "nearly_pure": {
+    "min": 0.0123,
+    "max": 0.0243
+   },
+   "min_corr_vs_default": 0.6988
+  },
+  {
+   "K": 18,
+   "settings": [
+    {
+     "trim": 0,
+     "small_clusters": "10K",
+     "mean_purity": 0.292,
+     "median_purity": 0.2525,
+     "share_no_majority": 0.9304,
+     "share_nearly_pure": 0.0153,
+     "mean_adjusted_purity": 0.2504,
+     "median_adjusted_purity": 0.2085,
+     "share_adjusted_below_half": 0.9383,
+     "mean_normalized_entropy": 0.6697,
+     "corr_vs_default": 0.8114
+    },
+    {
+     "trim": 0.01,
+     "small_clusters": "10K",
+     "mean_purity": 0.2814,
+     "median_purity": 0.2234,
+     "share_no_majority": 0.9119,
+     "share_nearly_pure": 0.0146,
+     "mean_adjusted_purity": 0.2391,
+     "median_adjusted_purity": 0.1777,
+     "share_adjusted_below_half": 0.922,
+     "mean_normalized_entropy": 0.6755,
+     "corr_vs_default": 0.8184
+    },
+    {
+     "trim": 0.02,
+     "small_clusters": "5K",
+     "mean_purity": 0.3475,
+     "median_purity": 0.3026,
+     "share_no_majority": 0.8575,
+     "share_nearly_pure": 0.0201,
+     "mean_adjusted_purity": 0.3091,
+     "median_adjusted_purity": 0.2616,
+     "share_adjusted_below_half": 0.8744,
+     "mean_normalized_entropy": 0.6382,
+     "corr_vs_default": 0.8818
+    },
+    {
+     "trim": 0.02,
+     "small_clusters": "10K",
+     "mean_purity": 0.3294,
+     "median_purity": 0.2905,
+     "share_no_majority": 0.8858,
+     "share_nearly_pure": 0.018,
+     "mean_adjusted_purity": 0.29,
+     "median_adjusted_purity": 0.2488,
+     "share_adjusted_below_half": 0.9036,
+     "mean_normalized_entropy": 0.6382,
+     "corr_vs_default": 1.0
+    },
+    {
+     "trim": 0.02,
+     "small_clusters": "20K",
+     "mean_purity": 0.2997,
+     "median_purity": 0.2593,
+     "share_no_majority": 0.9174,
+     "share_nearly_pure": 0.0126,
+     "mean_adjusted_purity": 0.2585,
+     "median_adjusted_purity": 0.2157,
+     "share_adjusted_below_half": 0.9286,
+     "mean_normalized_entropy": 0.6688,
+     "corr_vs_default": 0.8377
+    },
+    {
+     "trim": 0.05,
+     "small_clusters": "10K",
+     "mean_purity": 0.2636,
+     "median_purity": 0.1784,
+     "share_no_majority": 0.8919,
+     "share_nearly_pure": 0.0166,
+     "mean_adjusted_purity": 0.2203,
+     "median_adjusted_purity": 0.13,
+     "share_adjusted_below_half": 0.9039,
+     "mean_normalized_entropy": 0.7282,
+     "corr_vs_default": 0.7801
+    }
+   ],
+   "no_majority": {
+    "min": 0.8575,
+    "median": 0.9019,
+    "max": 0.9304
+   },
+   "adjusted_below_half": {
+    "min": 0.8744,
+    "median": 0.91295,
+    "max": 0.9383
+   },
+   "nearly_pure": {
+    "min": 0.0126,
+    "max": 0.0201
+   },
+   "min_corr_vs_default": 0.7801
+  },
+  {
+   "K": 19,
+   "settings": [
+    {
+     "trim": 0,
+     "small_clusters": "10K",
+     "mean_purity": 0.2885,
+     "median_purity": 0.2404,
+     "share_no_majority": 0.9136,
+     "share_nearly_pure": 0.0209,
+     "mean_adjusted_purity": 0.249,
+     "median_adjusted_purity": 0.1982,
+     "share_adjusted_below_half": 0.9208,
+     "mean_normalized_entropy": 0.6884,
+     "corr_vs_default": 0.8096
+    },
+    {
+     "trim": 0.01,
+     "small_clusters": "10K",
+     "mean_purity": 0.3265,
+     "median_purity": 0.2919,
+     "share_no_majority": 0.8949,
+     "share_nearly_pure": 0.018,
+     "mean_adjusted_purity": 0.2891,
+     "median_adjusted_purity": 0.2526,
+     "share_adjusted_below_half": 0.9064,
+     "mean_normalized_entropy": 0.6499,
+     "corr_vs_default": 0.9898
+    },
+    {
+     "trim": 0.02,
+     "small_clusters": "5K",
+     "mean_purity": 0.3422,
+     "median_purity": 0.2961,
+     "share_no_majority": 0.8569,
+     "share_nearly_pure": 0.0167,
+     "mean_adjusted_purity": 0.3056,
+     "median_adjusted_purity": 0.257,
+     "share_adjusted_below_half": 0.8767,
+     "mean_normalized_entropy": 0.6304,
+     "corr_vs_default": 0.7908
+    },
+    {
+     "trim": 0.02,
+     "small_clusters": "10K",
+     "mean_purity": 0.3287,
+     "median_purity": 0.296,
+     "share_no_majority": 0.8963,
+     "share_nearly_pure": 0.0175,
+     "mean_adjusted_purity": 0.2914,
+     "median_adjusted_purity": 0.2569,
+     "share_adjusted_below_half": 0.908,
+     "mean_normalized_entropy": 0.6488,
+     "corr_vs_default": 1.0
+    },
+    {
+     "trim": 0.02,
+     "small_clusters": "20K",
+     "mean_purity": 0.2777,
+     "median_purity": 0.2337,
+     "share_no_majority": 0.9257,
+     "share_nearly_pure": 0.0137,
+     "mean_adjusted_purity": 0.2376,
+     "median_adjusted_purity": 0.1912,
+     "share_adjusted_below_half": 0.9359,
+     "mean_normalized_entropy": 0.6993,
+     "corr_vs_default": 0.8085
+    },
+    {
+     "trim": 0.05,
+     "small_clusters": "10K",
+     "mean_purity": 0.2531,
+     "median_purity": 0.1751,
+     "share_no_majority": 0.9036,
+     "share_nearly_pure": 0.0127,
+     "mean_adjusted_purity": 0.2116,
+     "median_adjusted_purity": 0.1293,
+     "share_adjusted_below_half": 0.9144,
+     "mean_normalized_entropy": 0.7451,
+     "corr_vs_default": 0.7797
+    }
+   ],
+   "no_majority": {
+    "min": 0.8569,
+    "median": 0.89995,
+    "max": 0.9257
+   },
+   "adjusted_below_half": {
+    "min": 0.8767,
+    "median": 0.9112,
+    "max": 0.9359
+   },
+   "nearly_pure": {
+    "min": 0.0127,
+    "max": 0.0209
+   },
+   "min_corr_vs_default": 0.7797
+  },
+  {
+   "K": 20,
+   "settings": [
+    {
+     "trim": 0,
+     "small_clusters": "10K",
+     "mean_purity": 0.2743,
+     "median_purity": 0.2311,
+     "share_no_majority": 0.9258,
+     "share_nearly_pure": 0.0165,
+     "mean_adjusted_purity": 0.2361,
+     "median_adjusted_purity": 0.1906,
+     "share_adjusted_below_half": 0.9321,
+     "mean_normalized_entropy": 0.7039,
+     "corr_vs_default": 0.7116
+    },
+    {
+     "trim": 0.01,
+     "small_clusters": "10K",
+     "mean_purity": 0.2745,
+     "median_purity": 0.2313,
+     "share_no_majority": 0.9312,
+     "share_nearly_pure": 0.0124,
+     "mean_adjusted_purity": 0.2363,
+     "median_adjusted_purity": 0.1908,
+     "share_adjusted_below_half": 0.9392,
+     "mean_normalized_entropy": 0.6645,
+     "corr_vs_default": 0.7304
+    },
+    {
+     "trim": 0.02,
+     "small_clusters": "5K",
+     "mean_purity": 0.2841,
+     "median_purity": 0.2386,
+     "share_no_majority": 0.9216,
+     "share_nearly_pure": 0.0081,
+     "mean_adjusted_purity": 0.2465,
+     "median_adjusted_purity": 0.1986,
+     "share_adjusted_below_half": 0.9308,
+     "mean_normalized_entropy": 0.6834,
+     "corr_vs_default": 0.6594
+    },
+    {
+     "trim": 0.02,
+     "small_clusters": "10K",
+     "mean_purity": 0.3205,
+     "median_purity": 0.2797,
+     "share_no_majority": 0.9078,
+     "share_nearly_pure": 0.0143,
+     "mean_adjusted_purity": 0.2848,
+     "median_adjusted_purity": 0.2418,
+     "share_adjusted_below_half": 0.9221,
+     "mean_normalized_entropy": 0.6477,
+     "corr_vs_default": 1.0
+    },
+    {
+     "trim": 0.02,
+     "small_clusters": "20K",
+     "mean_purity": 0.2737,
+     "median_purity": 0.2365,
+     "share_no_majority": 0.9403,
+     "share_nearly_pure": 0.0111,
+     "mean_adjusted_purity": 0.2354,
+     "median_adjusted_purity": 0.1963,
+     "share_adjusted_below_half": 0.9473,
+     "mean_normalized_entropy": 0.6933,
+     "corr_vs_default": 0.7433
+    },
+    {
+     "trim": 0.05,
+     "small_clusters": "10K",
+     "mean_purity": 0.2419,
+     "median_purity": 0.1683,
+     "share_no_majority": 0.9267,
+     "share_nearly_pure": 0.0094,
+     "mean_adjusted_purity": 0.202,
+     "median_adjusted_purity": 0.1246,
+     "share_adjusted_below_half": 0.9351,
+     "mean_normalized_entropy": 0.7398,
+     "corr_vs_default": 0.6345
+    }
+   ],
+   "no_majority": {
+    "min": 0.9078,
+    "median": 0.92625,
+    "max": 0.9403
+   },
+   "adjusted_below_half": {
+    "min": 0.9221,
+    "median": 0.9336,
+    "max": 0.9473
+   },
+   "nearly_pure": {
+    "min": 0.0081,
+    "max": 0.0165
+   },
+   "min_corr_vs_default": 0.6345
+  }
+ ],
+ "summary": {
+  "median_setting_majority_mixed_at_every_K": false,
+  "runs_with_majority_mixed": "85/102",
+  "stable_K": []
+ }
+}

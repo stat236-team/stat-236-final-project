@@ -1,0 +1,982 @@
+{
+ "rules": {
+  "words": "binary post x word matrix, team tokenizer/stop list, cutoff 0.2%, max_df 0.5",
+  "link_strength": "positive PMI from post-level co-occurrence",
+  "min_cooccurrence": "60 posts: SE of a log ratio is about 1/sqrt(count), so 60 posts gives about +-0.13; fixed by precision, not tuned",
+  "choice": "smallest V, then smallest k, whose split-sample stability (ARI of SCORE word communities, averaged over K = [8, 12, 16]; 10 repeats of two 80 percent post subsamples) is within 2 SE of the best"
+ },
+ "grid": [
+  {
+   "V": 1000,
+   "k": 10,
+   "giant_share": 1.0,
+   "components": 1,
+   "edges": 7639,
+   "median_degree": 12.0,
+   "share_pairs_kept": 0.9423,
+   "stability_by_K": {
+    "8": [
+     0.655,
+     0.693,
+     0.728,
+     0.717,
+     0.651,
+     0.711,
+     0.745,
+     0.69,
+     0.725,
+     0.697
+    ],
+    "12": [
+     0.528,
+     0.661,
+     0.592,
+     0.689,
+     0.651,
+     0.652,
+     0.602,
+     0.652,
+     0.682,
+     0.589
+    ],
+    "16": [
+     0.687,
+     0.778,
+     0.73,
+     0.677,
+     0.685,
+     0.653,
+     0.669,
+     0.693,
+     0.733,
+     0.716
+    ]
+   },
+   "stability_mean": 0.6777,
+   "stability_se": 0.0082
+  },
+  {
+   "V": 1000,
+   "k": 20,
+   "giant_share": 1.0,
+   "components": 1,
+   "edges": 15365,
+   "median_degree": 25.0,
+   "share_pairs_kept": 0.9423,
+   "stability_by_K": {
+    "8": [
+     0.687,
+     0.641,
+     0.422,
+     0.598,
+     0.313,
+     0.465,
+     0.687,
+     0.506,
+     0.462,
+     0.447
+    ],
+    "12": [
+     0.569,
+     0.613,
+     0.714,
+     0.483,
+     0.532,
+     0.554,
+     0.635,
+     0.551,
+     0.52,
+     0.606
+    ],
+    "16": [
+     0.565,
+     0.439,
+     0.533,
+     0.309,
+     0.574,
+     0.514,
+     0.473,
+     0.598,
+     0.576,
+     0.642
+    ]
+   },
+   "stability_mean": 0.5409,
+   "stability_se": 0.0153
+  },
+  {
+   "V": 1000,
+   "k": 30,
+   "giant_share": 1.0,
+   "components": 1,
+   "edges": 23047,
+   "median_degree": 37.0,
+   "share_pairs_kept": 0.9423,
+   "stability_by_K": {
+    "8": [
+     0.782,
+     0.776,
+     0.526,
+     0.712,
+     0.804,
+     0.765,
+     0.728,
+     0.704,
+     0.684,
+     0.788
+    ],
+    "12": [
+     0.419,
+     0.492,
+     0.692,
+     0.342,
+     0.464,
+     0.45,
+     0.412,
+     0.413,
+     0.357,
+     0.483
+    ],
+    "16": [
+     0.657,
+     0.333,
+     0.509,
+     0.466,
+     0.449,
+     0.509,
+     0.59,
+     0.367,
+     0.6,
+     0.409
+    ]
+   },
+   "stability_mean": 0.556,
+   "stability_se": 0.0117
+  },
+  {
+   "V": 2000,
+   "k": 10,
+   "giant_share": 1.0,
+   "components": 1,
+   "edges": 14925,
+   "median_degree": 12.0,
+   "share_pairs_kept": 0.4934,
+   "stability_by_K": {
+    "8": [
+     0.462,
+     0.634,
+     0.468,
+     0.351,
+     0.329,
+     0.536,
+     0.508,
+     0.548,
+     0.577,
+     0.533
+    ],
+    "12": [
+     0.518,
+     0.561,
+     0.556,
+     0.637,
+     0.459,
+     0.559,
+     0.578,
+     0.641,
+     0.513,
+     0.542
+    ],
+    "16": [
+     0.527,
+     0.418,
+     0.507,
+     0.545,
+     0.538,
+     0.569,
+     0.468,
+     0.669,
+     0.567,
+     0.552
+    ]
+   },
+   "stability_mean": 0.529,
+   "stability_se": 0.0144
+  },
+  {
+   "V": 2000,
+   "k": 20,
+   "giant_share": 1.0,
+   "components": 1,
+   "edges": 29584,
+   "median_degree": 24.0,
+   "share_pairs_kept": 0.4934,
+   "stability_by_K": {
+    "8": [
+     0.693,
+     0.706,
+     0.582,
+     0.728,
+     0.617,
+     0.656,
+     0.618,
+     0.709,
+     0.697,
+     0.674
+    ],
+    "12": [
+     0.489,
+     0.707,
+     0.539,
+     0.583,
+     0.361,
+     0.431,
+     0.532,
+     0.707,
+     0.567,
+     0.579
+    ],
+    "16": [
+     0.476,
+     0.622,
+     0.642,
+     0.661,
+     0.516,
+     0.725,
+     0.69,
+     0.568,
+     0.58,
+     0.61
+    ]
+   },
+   "stability_mean": 0.6088,
+   "stability_se": 0.017
+  },
+  {
+   "V": 2000,
+   "k": 30,
+   "giant_share": 1.0,
+   "components": 1,
+   "edges": 44445,
+   "median_degree": 37.0,
+   "share_pairs_kept": 0.4934,
+   "stability_by_K": {
+    "8": [
+     0.549,
+     0.46,
+     0.698,
+     0.742,
+     0.491,
+     0.483,
+     0.469,
+     0.434,
+     0.431,
+     0.465
+    ],
+    "12": [
+     0.466,
+     0.552,
+     0.606,
+     0.548,
+     0.434,
+     0.36,
+     0.563,
+     0.388,
+     0.402,
+     0.431
+    ],
+    "16": [
+     0.472,
+     0.638,
+     0.537,
+     0.579,
+     0.38,
+     0.599,
+     0.551,
+     0.727,
+     0.583,
+     0.636
+    ]
+   },
+   "stability_mean": 0.5225,
+   "stability_se": 0.0189
+  },
+  {
+   "V": 3000,
+   "k": 10,
+   "giant_share": 1.0,
+   "components": 1,
+   "edges": 22940,
+   "median_degree": 11.0,
+   "share_pairs_kept": 0.2693,
+   "stability_by_K": {
+    "8": [
+     0.442,
+     0.618,
+     0.521,
+     0.518,
+     0.485,
+     0.537,
+     0.355,
+     0.498,
+     0.522,
+     0.577
+    ],
+    "12": [
+     0.527,
+     0.512,
+     0.498,
+     0.419,
+     0.461,
+     0.473,
+     0.516,
+     0.564,
+     0.494,
+     0.496
+    ],
+    "16": [
+     0.574,
+     0.512,
+     0.535,
+     0.552,
+     0.458,
+     0.567,
+     0.549,
+     0.548,
+     0.464,
+     0.471
+    ]
+   },
+   "stability_mean": 0.5087,
+   "stability_se": 0.0082
+  },
+  {
+   "V": 3000,
+   "k": 20,
+   "giant_share": 1.0,
+   "components": 1,
+   "edges": 46037,
+   "median_degree": 22.0,
+   "share_pairs_kept": 0.2693,
+   "stability_by_K": {
+    "8": [
+     0.645,
+     0.634,
+     0.597,
+     0.752,
+     0.612,
+     0.482,
+     0.574,
+     0.599,
+     0.748,
+     0.484
+    ],
+    "12": [
+     0.636,
+     0.46,
+     0.511,
+     0.659,
+     0.645,
+     0.555,
+     0.587,
+     0.448,
+     0.674,
+     0.648
+    ],
+    "16": [
+     0.431,
+     0.588,
+     0.458,
+     0.408,
+     0.46,
+     0.526,
+     0.602,
+     0.589,
+     0.512,
+     0.453
+    ]
+   },
+   "stability_mean": 0.5659,
+   "stability_se": 0.0125
+  },
+  {
+   "V": 3000,
+   "k": 30,
+   "giant_share": 1.0,
+   "components": 1,
+   "edges": 69415,
+   "median_degree": 33.0,
+   "share_pairs_kept": 0.2693,
+   "stability_by_K": {
+    "8": [
+     0.526,
+     0.471,
+     0.508,
+     0.517,
+     0.74,
+     0.671,
+     0.475,
+     0.631,
+     0.626,
+     0.785
+    ],
+    "12": [
+     0.566,
+     0.598,
+     0.548,
+     0.765,
+     0.567,
+     0.63,
+     0.687,
+     0.777,
+     0.502,
+     0.685
+    ],
+    "16": [
+     0.535,
+     0.499,
+     0.652,
+     0.558,
+     0.441,
+     0.481,
+     0.689,
+     0.669,
+     0.466,
+     0.503
+    ]
+   },
+   "stability_mean": 0.5922,
+   "stability_se": 0.0173
+  }
+ ],
+ "within_2se_of_best": [
+  [
+   1000,
+   10
+  ]
+ ],
+ "chosen": {
+  "V": 1000,
+  "k": 10
+ },
+ "giant_words": 1000,
+ "edges": 7639,
+ "eigenvalues": [
+  22.739,
+  19.064,
+  15.001,
+  13.635,
+  13.35,
+  13.119,
+  13.053,
+  12.697,
+  12.1,
+  11.739,
+  11.232,
+  11.156,
+  11.076,
+  11.002,
+  10.759,
+  10.55,
+  10.269,
+  10.031,
+  9.976,
+  9.863,
+  9.709,
+  9.538,
+  9.464,
+  9.426,
+  9.181,
+  9.089,
+  8.968,
+  8.945,
+  8.734,
+  8.693
+ ],
+ "stability_by_K": {
+  "K": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "mean": [
+   0.4912,
+   0.4988,
+   0.5814,
+   0.6111,
+   0.6649,
+   0.6501,
+   0.6419,
+   0.6342,
+   0.6361,
+   0.6459,
+   0.6853,
+   0.6851,
+   0.6849,
+   0.6768,
+   0.6568,
+   0.7135,
+   0.703
+  ],
+  "se": [
+   0.0321,
+   0.0185,
+   0.0178,
+   0.0221,
+   0.024,
+   0.0137,
+   0.0155,
+   0.0179,
+   0.0302,
+   0.0162,
+   0.0192,
+   0.0189,
+   0.01,
+   0.0232,
+   0.0271,
+   0.0169,
+   0.0167
+  ],
+  "within_2se_of_best": [
+   8,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ]
+ },
+ "fits": {
+  "6": {
+   "modularity_score": 0.358,
+   "modularity_spectral": 0.441,
+   "ari_score_vs_spectral": 0.244,
+   "ari_vs_topics": 0.08,
+   "nmi_vs_topics": 0.164,
+   "words_in_topic_vocab": 1000,
+   "communities": [
+    {
+     "size": 448,
+     "hub_words": [
+      "people",
+      "room",
+      "wake",
+      "house",
+      "away",
+      "looking",
+      "does",
+      "long",
+      "place",
+      "old",
+      "little",
+      "thats",
+      "different",
+      "left",
+      "reason"
+     ],
+     "main_topic": 5,
+     "main_topic_share": 0.292
+    },
+    {
+     "size": 224,
+     "hub_words": [
+      "night",
+      "having",
+      "did",
+      "help",
+      "sure",
+      "took",
+      "good",
+      "kept",
+      "asked",
+      "turned",
+      "ended",
+      "thinking",
+      "hear",
+      "saying",
+      "seen"
+     ],
+     "main_topic": 1,
+     "main_topic_share": 0.348
+    },
+    {
+     "size": 111,
+     "hub_words": [
+      "mean",
+      "years",
+      "ago",
+      "black",
+      "girl",
+      "face",
+      "family",
+      "white",
+      "mom",
+      "love",
+      "year",
+      "dead",
+      "woman",
+      "months",
+      "havent"
+     ],
+     "main_topic": 0,
+     "main_topic_share": 0.541
+    },
+    {
+     "size": 108,
+     "hub_words": [
+      "life",
+      "real",
+      "day",
+      "feeling",
+      "sleep",
+      "bed",
+      "times",
+      "body",
+      "past",
+      "bad",
+      "scared",
+      "vivid",
+      "mind",
+      "able",
+      "nightmare"
+     ],
+     "main_topic": 3,
+     "main_topic_share": 0.787
+    },
+    {
+     "size": 76,
+     "hub_words": [
+      "world",
+      "water",
+      "light",
+      "ground",
+      "hit",
+      "half",
+      "falling",
+      "sky",
+      "driving",
+      "beautiful",
+      "street",
+      "road",
+      "air",
+      "dog",
+      "deep"
+     ],
+     "main_topic": 5,
+     "main_topic_share": 0.461
+    },
+    {
+     "size": 33,
+     "hub_words": [
+      "weird",
+      "stuff",
+      "kinda",
+      "guys",
+      "basically",
+      "guess",
+      "super",
+      "crazy",
+      "die",
+      "shit",
+      "literally",
+      "idk",
+      "hell",
+      "lol",
+      "cause"
+     ],
+     "main_topic": 0,
+     "main_topic_share": 0.333
+    }
+   ]
+  },
+  "12": {
+   "modularity_score": 0.366,
+   "modularity_spectral": 0.477,
+   "ari_score_vs_spectral": 0.193,
+   "ari_vs_topics": 0.037,
+   "nmi_vs_topics": 0.196,
+   "words_in_topic_vocab": 1000,
+   "communities": [
+    {
+     "size": 472,
+     "hub_words": [
+      "night",
+      "people",
+      "room",
+      "wake",
+      "house",
+      "away",
+      "looking",
+      "long",
+      "place",
+      "old",
+      "little",
+      "thats",
+      "different",
+      "left",
+      "reason"
+     ],
+     "main_topic": 10,
+     "main_topic_share": 0.159
+    },
+    {
+     "size": 88,
+     "hub_words": [
+      "life",
+      "real",
+      "having",
+      "does",
+      "usually",
+      "vivid",
+      "mind",
+      "similar",
+      "happen",
+      "watching",
+      "best",
+      "happening",
+      "thoughts",
+      "believe",
+      "brain"
+     ],
+     "main_topic": 9,
+     "main_topic_share": 0.341
+    },
+    {
+     "size": 79,
+     "hub_words": [
+      "did",
+      "help",
+      "took",
+      "kept",
+      "asked",
+      "turned",
+      "hear",
+      "saying",
+      "ran",
+      "heard",
+      "hand",
+      "hard",
+      "fell",
+      "realized",
+      "phone"
+     ],
+     "main_topic": 1,
+     "main_topic_share": 0.215
+    },
+    {
+     "size": 66,
+     "hub_words": [
+      "bad",
+      "scared",
+      "nightmare",
+      "dead",
+      "died",
+      "kill",
+      "die",
+      "hands",
+      "nightmares",
+      "death",
+      "scary",
+      "fear",
+      "screaming",
+      "killed",
+      "holding"
+     ],
+     "main_topic": 11,
+     "main_topic_share": 0.333
+    },
+    {
+     "size": 62,
+     "hub_words": [
+      "home",
+      "car",
+      "world",
+      "water",
+      "ground",
+      "live",
+      "hit",
+      "falling",
+      "sky",
+      "driving",
+      "city",
+      "street",
+      "road",
+      "air",
+      "dog"
+     ],
+     "main_topic": 2,
+     "main_topic_share": 0.403
+    },
+    {
+     "size": 49,
+     "hub_words": [
+      "playing",
+      "meaning",
+      "post",
+      "share",
+      "sorry",
+      "understand",
+      "game",
+      "read",
+      "thanks",
+      "details",
+      "interesting",
+      "play",
+      "remembered",
+      "video",
+      "reading"
+     ],
+     "main_topic": 1,
+     "main_topic_share": 0.347
+    },
+    {
+     "size": 40,
+     "hub_words": [
+      "mean",
+      "years",
+      "ago",
+      "past",
+      "love",
+      "year",
+      "months",
+      "havent",
+      "recently",
+      "crying",
+      "happy",
+      "met",
+      "week",
+      "weeks",
+      "sad"
+     ],
+     "main_topic": 6,
+     "main_topic_share": 0.675
+    },
+    {
+     "size": 32,
+     "hub_words": [
+      "day",
+      "sleep",
+      "bed",
+      "able",
+      "later",
+      "asleep",
+      "waking",
+      "days",
+      "morning",
+      "awake",
+      "half",
+      "minutes",
+      "sleeping",
+      "hours",
+      "today"
+     ],
+     "main_topic": 1,
+     "main_topic_share": 0.375
+    },
+    {
+     "size": 32,
+     "hub_words": [
+      "weird",
+      "stuff",
+      "kinda",
+      "guys",
+      "basically",
+      "guess",
+      "super",
+      "crazy",
+      "shit",
+      "literally",
+      "idk",
+      "hell",
+      "lol",
+      "cause",
+      "anyways"
+     ],
+     "main_topic": 3,
+     "main_topic_share": 0.438
+    },
+    {
+     "size": 30,
+     "hub_words": [
+      "black",
+      "face",
+      "white",
+      "woman",
+      "red",
+      "hair",
+      "blue",
+      "wearing",
+      "green",
+      "skin",
+      "bright",
+      "clothes",
+      "brown",
+      "female",
+      "color"
+     ],
+     "main_topic": 4,
+     "main_topic_share": 0.267
+    },
+    {
+     "size": 26,
+     "hub_words": [
+      "girl",
+      "family",
+      "mom",
+      "dad",
+      "parents",
+      "mother",
+      "brother",
+      "kid",
+      "sister",
+      "kids",
+      "child",
+      "young",
+      "older",
+      "baby",
+      "father"
+     ],
+     "main_topic": 11,
+     "main_topic_share": 0.692
+    },
+    {
+     "size": 24,
+     "hub_words": [
+      "feeling",
+      "times",
+      "body",
+      "lucid",
+      "experience",
+      "reality",
+      "control",
+      "experienced",
+      "aware",
+      "self",
+      "state",
+      "intense",
+      "curious",
+      "fully",
+      "paralysis"
+     ],
+     "main_topic": 9,
+     "main_topic_share": 0.75
+    }
+   ]
+  }
+ }
+}

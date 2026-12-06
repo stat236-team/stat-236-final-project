@@ -1,0 +1,753 @@
+{
+ "bins": {
+  "rows_A": [
+   "Romance & relationships",
+   "Music, games & media",
+   "Teeth & animals",
+   "Sleep problems",
+   "Places, travel & chases",
+   "Mixed"
+  ],
+  "cols_B": [
+   "Nightmares & sleep paralysis",
+   "Lucid dreams & everyday places",
+   "Romance",
+   "Teeth",
+   "Adventure & sci-fi stories",
+   "Mixed"
+  ],
+  "table": [
+   [
+    1129,
+    1850,
+    7943,
+    22,
+    510,
+    2613
+   ],
+   [
+    488,
+    6156,
+    647,
+    40,
+    4343,
+    1847
+   ],
+   [
+    4621,
+    2685,
+    1147,
+    1309,
+    3801,
+    6565
+   ],
+   [
+    6433,
+    5755,
+    702,
+    55,
+    197,
+    1487
+   ],
+   [
+    6317,
+    5952,
+    1295,
+    17,
+    18372,
+    8123
+   ],
+   [
+    9458,
+    15531,
+    6936,
+    208,
+    14571,
+    12577
+   ]
+  ],
+  "ari": 0.0569,
+  "nmi": 0.1058,
+  "ari_shuffle_p99": 0.0004,
+  "ari_pure_in_both": 0.1836,
+  "pure_in_both_share": 0.5058
+ },
+ "mixed": {
+  "A": 0.3666,
+  "B": 0.2054,
+  "B_mixed_given_A_mixed": 0.2122,
+  "B_mixed_given_A_pure": 0.2015,
+  "kappa": 0.0118,
+  "purity_spearman": 0.0391
+ },
+ "leaves": {
+  "A": [
+   {
+    "id": "A0.0",
+    "name": "Romance & relationships / Crushes & dating",
+    "posts": 8289,
+    "top_lift_words": [
+     "crush",
+     "cheated",
+     "dating",
+     "relationship",
+     "friendship",
+     "heartbroken",
+     "kissed",
+     "rejected"
+    ]
+   },
+   {
+    "id": "A0.1",
+    "name": "Romance & relationships / Exes, cheating & sex",
+    "posts": 5778,
+    "top_lift_words": [
+     "graduated",
+     "dated",
+     "cheating",
+     "having",
+     "senior",
+     "sex",
+     "primary",
+     "cheat"
+    ]
+   },
+   {
+    "id": "A1.0",
+    "name": "Music, games & media / Songs & music",
+    "posts": 2345,
+    "top_lift_words": [
+     "song",
+     "lyrics",
+     "warned",
+     "characters",
+     "sing",
+     "songs",
+     "singing",
+     "sounding"
+    ]
+   },
+   {
+    "id": "A1.1",
+    "name": "Music, games & media / Games, apps & websites",
+    "posts": 11176,
+    "top_lift_words": [
+     "game",
+     "app",
+     "website",
+     "players",
+     "discord",
+     "video",
+     "mario",
+     "link"
+    ]
+   },
+   {
+    "id": "A2.0",
+    "name": "Teeth & animals / Teeth & mouth",
+    "posts": 7396,
+    "top_lift_words": [
+     "teeth",
+     "tooth",
+     "mouth",
+     "jaw",
+     "spit",
+     "tongue",
+     "loose",
+     "pain"
+    ]
+   },
+   {
+    "id": "A2.1",
+    "name": "Teeth & animals / Snakes, spiders & animals",
+    "posts": 12732,
+    "top_lift_words": [
+     "snake",
+     "snakes",
+     "cat",
+     "petting",
+     "biting",
+     "spider",
+     "cats",
+     "owl"
+    ]
+   },
+   {
+    "id": "A3.0",
+    "name": "Sleep problems / Sleep paralysis & false awakenings",
+    "posts": 7014,
+    "top_lift_words": [
+     "paralysis",
+     "sleep",
+     "awakenings",
+     "rem",
+     "awakening",
+     "false",
+     "hallucinations",
+     "vibrating"
+    ]
+   },
+   {
+    "id": "A3.1",
+    "name": "Sleep problems / Nightmares & poor sleep",
+    "posts": 7615,
+    "top_lift_words": [
+     "nightmares",
+     "rested",
+     "tips",
+     "melatonin",
+     "terrors",
+     "exhausted",
+     "vivid",
+     "affecting"
+    ]
+   },
+   {
+    "id": "A4.0",
+    "name": "Places, travel & chases / Roads, water & disasters",
+    "posts": 16478,
+    "top_lift_words": [
+     "highway",
+     "road",
+     "tsunami",
+     "water",
+     "lane",
+     "crashes",
+     "horizon",
+     "plane"
+    ]
+   },
+   {
+    "id": "A4.1",
+    "name": "Places, travel & chases / Houses, family & cars",
+    "posts": 19028,
+    "top_lift_words": [
+     "house",
+     "car",
+     "driveway",
+     "grandmas",
+     "parked",
+     "neighbors",
+     "bedrooms",
+     "haunted"
+    ]
+   },
+   {
+    "id": "A4.2",
+    "name": "Places, travel & chases / Chases & being followed",
+    "posts": 1815,
+    "top_lift_words": [
+     "follows",
+     "bear",
+     "catches",
+     "run",
+     "opens",
+     "enters",
+     "runs",
+     "grabs"
+    ]
+   }
+  ],
+  "B": [
+   {
+    "id": "B0.0",
+    "name": "Nightmares & sleep paralysis / Snakes, spiders & explosions",
+    "posts": 6478,
+    "top_lift_words": [
+     "snake",
+     "snakes",
+     "nuke",
+     "bitten",
+     "spiders",
+     "nuclear",
+     "spider",
+     "bomb"
+    ]
+   },
+   {
+    "id": "B0.1",
+    "name": "Nightmares & sleep paralysis / Sleep paralysis & false awakenings",
+    "posts": 8486,
+    "top_lift_words": [
+     "paralysis",
+     "awakenings",
+     "hallucinations",
+     "paralyzed",
+     "sleep",
+     "vibrating",
+     "terrors",
+     "hallucination"
+    ]
+   },
+   {
+    "id": "B0.2",
+    "name": "Nightmares & sleep paralysis / Murder & violence",
+    "posts": 11389,
+    "top_lift_words": [
+     "murdering",
+     "violent",
+     "serial",
+     "murdered",
+     "stabbed",
+     "violence",
+     "dying",
+     "murder"
+    ]
+   },
+   {
+    "id": "B1.0",
+    "name": "Lucid dreams & everyday places / Lucid dreaming & dream recall",
+    "posts": 17404,
+    "top_lift_words": [
+     "lucid",
+     "journal",
+     "deja",
+     "dreamers",
+     "rem",
+     "lucidity",
+     "tips",
+     "app"
+    ]
+   },
+   {
+    "id": "B1.1",
+    "name": "Lucid dreams & everyday places / School & everyday places",
+    "posts": 20525,
+    "top_lift_words": [
+     "bathrooms",
+     "stalls",
+     "graduated",
+     "mario",
+     "toilet",
+     "classes",
+     "locker",
+     "pee"
+    ]
+   },
+   {
+    "id": "B2.0",
+    "name": "Romance / Love, marriage & heartbreak",
+    "posts": 6944,
+    "top_lift_words": [
+     "marry",
+     "love",
+     "kiss",
+     "heartbroken",
+     "married",
+     "girl",
+     "happiness",
+     "kissed"
+    ]
+   },
+   {
+    "id": "B2.1",
+    "name": "Romance / Crushes, dating & cheating",
+    "posts": 11726,
+    "top_lift_words": [
+     "cheating",
+     "crush",
+     "cheated",
+     "cheat",
+     "friendship",
+     "dated",
+     "relationship",
+     "romantic"
+    ]
+   },
+   {
+    "id": "B3",
+    "name": "Teeth",
+    "posts": 1651,
+    "top_lift_words": [
+     "tooth",
+     "teeth",
+     "jaw",
+     "loose",
+     "tongue",
+     "spit",
+     "mouth",
+     "toe"
+    ]
+   },
+   {
+    "id": "B4.0",
+    "name": "Adventure & sci-fi stories / Chases & being followed",
+    "posts": 9839,
+    "top_lift_words": [
+     "bear",
+     "follows",
+     "yells",
+     "enters",
+     "notices",
+     "grabs",
+     "runs",
+     "begins"
+    ]
+   },
+   {
+    "id": "B4.1",
+    "name": "Adventure & sci-fi stories / Missions, ships & facilities",
+    "posts": 4840,
+    "top_lift_words": [
+     "warned",
+     "ship",
+     "species",
+     "train",
+     "facility",
+     "gang",
+     "weapons",
+     "ships"
+    ]
+   },
+   {
+    "id": "B4.2",
+    "name": "Adventure & sci-fi stories / Aliens, planets & fantasy",
+    "posts": 22483,
+    "top_lift_words": [
+     "vampire",
+     "spaceship",
+     "planet",
+     "aliens",
+     "tiger",
+     "wolves",
+     "horses",
+     "leader"
+    ]
+   }
+  ],
+  "cosine": [
+   [
+    -0.097,
+    0.189,
+    0.34,
+    0.334,
+    0.055,
+    0.743,
+    0.851,
+    0.35,
+    -0.269,
+    -0.246,
+    -0.397
+   ],
+   [
+    -0.13,
+    0.241,
+    0.419,
+    0.416,
+    0.051,
+    0.593,
+    0.754,
+    0.356,
+    -0.336,
+    -0.265,
+    -0.443
+   ],
+   [
+    -0.103,
+    -0.043,
+    -0.01,
+    0.311,
+    0.296,
+    0.092,
+    0.146,
+    0.1,
+    -0.034,
+    0.189,
+    0.149
+   ],
+   [
+    -0.34,
+    -0.232,
+    -0.192,
+    0.47,
+    0.382,
+    0.026,
+    0.062,
+    -0.07,
+    -0.054,
+    0.265,
+    0.203
+   ],
+   [
+    0.39,
+    0.475,
+    0.276,
+    0.045,
+    -0.108,
+    0.062,
+    0.099,
+    0.586,
+    -0.05,
+    -0.133,
+    -0.121
+   ],
+   [
+    0.473,
+    0.167,
+    -0.114,
+    -0.295,
+    0.037,
+    -0.015,
+    -0.068,
+    0.252,
+    0.256,
+    0.133,
+    0.248
+   ],
+   [
+    0.24,
+    0.865,
+    0.45,
+    0.559,
+    -0.001,
+    0.269,
+    0.327,
+    0.436,
+    -0.254,
+    -0.319,
+    -0.418
+   ],
+   [
+    0.024,
+    0.643,
+    0.556,
+    0.718,
+    -0.056,
+    0.329,
+    0.452,
+    0.408,
+    -0.393,
+    -0.334,
+    -0.503
+   ],
+   [
+    0.406,
+    -0.078,
+    0.021,
+    -0.261,
+    0.06,
+    -0.221,
+    -0.333,
+    -0.114,
+    0.566,
+    0.489,
+    0.7
+   ],
+   [
+    0.388,
+    0.034,
+    0.176,
+    -0.28,
+    0.142,
+    0.073,
+    0.038,
+    0.062,
+    0.452,
+    0.233,
+    0.351
+   ],
+   [
+    0.31,
+    0.186,
+    0.176,
+    -0.125,
+    0.04,
+    0.074,
+    0.032,
+    0.133,
+    0.527,
+    0.112,
+    0.181
+   ]
+  ],
+  "post_overlap": [
+   [
+    15,
+    3,
+    487,
+    209,
+    402,
+    1450,
+    3743,
+    7,
+    134,
+    49,
+    103
+   ],
+   [
+    8,
+    0,
+    609,
+    579,
+    660,
+    507,
+    2243,
+    15,
+    53,
+    58,
+    62
+   ],
+   [
+    25,
+    3,
+    85,
+    357,
+    669,
+    40,
+    97,
+    17,
+    29,
+    114,
+    523
+   ],
+   [
+    109,
+    32,
+    204,
+    2940,
+    2190,
+    269,
+    241,
+    23,
+    325,
+    653,
+    2465
+   ],
+   [
+    535,
+    621,
+    590,
+    304,
+    560,
+    82,
+    261,
+    1234,
+    197,
+    109,
+    463
+   ],
+   [
+    1706,
+    416,
+    231,
+    83,
+    1738,
+    381,
+    423,
+    75,
+    611,
+    276,
+    1842
+   ],
+   [
+    1,
+    3790,
+    137,
+    1862,
+    141,
+    117,
+    48,
+    15,
+    46,
+    20,
+    34
+   ],
+   [
+    7,
+    1070,
+    1336,
+    3721,
+    31,
+    317,
+    220,
+    40,
+    39,
+    14,
+    26
+   ],
+   [
+    1021,
+    94,
+    1256,
+    145,
+    1828,
+    200,
+    102,
+    5,
+    1707,
+    836,
+    5562
+   ],
+   [
+    1279,
+    195,
+    1352,
+    74,
+    3392,
+    495,
+    342,
+    10,
+    1794,
+    541,
+    3628
+   ],
+   [
+    103,
+    59,
+    134,
+    7,
+    167,
+    51,
+    12,
+    0,
+    782,
+    19,
+    20
+   ]
+  ],
+  "mutual_best_matches": [
+   {
+    "a": "Romance & relationships / Crushes & dating",
+    "b": "Romance / Crushes, dating & cheating",
+    "cosine": 0.851,
+    "share_of_a_in_b": 0.452,
+    "share_of_b_in_a": 0.319
+   },
+   {
+    "a": "Teeth & animals / Teeth & mouth",
+    "b": "Teeth",
+    "cosine": 0.586,
+    "share_of_a_in_b": 0.167,
+    "share_of_b_in_a": 0.747
+   },
+   {
+    "a": "Teeth & animals / Snakes, spiders & animals",
+    "b": "Nightmares & sleep paralysis / Snakes, spiders & explosions",
+    "cosine": 0.473,
+    "share_of_a_in_b": 0.134,
+    "share_of_b_in_a": 0.263
+   },
+   {
+    "a": "Sleep problems / Sleep paralysis & false awakenings",
+    "b": "Nightmares & sleep paralysis / Sleep paralysis & false awakenings",
+    "cosine": 0.865,
+    "share_of_a_in_b": 0.54,
+    "share_of_b_in_a": 0.447
+   },
+   {
+    "a": "Sleep problems / Nightmares & poor sleep",
+    "b": "Lucid dreams & everyday places / Lucid dreaming & dream recall",
+    "cosine": 0.718,
+    "share_of_a_in_b": 0.489,
+    "share_of_b_in_a": 0.214
+   },
+   {
+    "a": "Places, travel & chases / Roads, water & disasters",
+    "b": "Adventure & sci-fi stories / Aliens, planets & fantasy",
+    "cosine": 0.7,
+    "share_of_a_in_b": 0.338,
+    "share_of_b_in_a": 0.247
+   }
+  ]
+ }
+}
