@@ -1,6 +1,6 @@
 # Report drafts
 
-One file per section. Each file lists its owner, page budget, reviewer, due date, what it must include, and which results files to use. Assignments and the timeline are in [`../DIRECTION.md`](../DIRECTION.md). **Main text: about 8 pages. Full draft: Wed Dec 2. Submit: Sun Dec 6.**
+One file per section. Each file lists its owner, page budget, reviewer, due date, what it must include, and which results files to use. **Main text: about 8 pages. Full draft: Wed Dec 2. Submit: Sun Dec 6.**
 
 | File | Section | Owner | Pages | Status |
 |---|---|---|---|---|
