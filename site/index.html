@@ -15,14 +15,14 @@
   <div class="tooltip" id="tooltip" role="status" aria-live="polite"></div>
   <div class="popover" id="popover" role="dialog" hidden></div>
   <nav class="act-rail" id="act-rail" aria-label="Acts">
-    <a href="#archive"><i>I</i>Archive</a><a href="#types"><i>II</i>Types</a><a href="#covid"><i>III</i>COVID</a><a href="#writing"><i>IV</i>Writing</a>
+    <a href="#archive"><i>I</i>Data</a><a href="#types"><i>II</i>Types</a><a href="#covid"><i>III</i>COVID</a><a href="#writing"><i>IV</i>Writing</a>
   </nav>
 
   <header class="hero" id="top">
     <canvas id="hero-sky" aria-hidden="true"></canvas>
     <nav class="topnav">
       <a class="wordmark" href="#top">DREAMSPACE</a>
-      <div><a href="#archive">Archive</a><a href="#types">Types</a><a href="#covid">COVID</a><a href="#writing">Writing</a><a href="#conclusion">Conclusion</a><a class="nav-search" href="#search">Search a word</a></div>
+      <div><a href="#archive">Data</a><a href="#types">Types</a><a href="#covid">COVID</a><a href="#writing">Writing</a><a href="#conclusion">Conclusion</a><a class="nav-search" href="#search">Search a word</a></div>
     </nav>
     <div class="hero-copy">
       <h1>Did the dreams change,<br />or the way we <em>write</em> them?</h1>
@@ -53,7 +53,7 @@
           <p>Once in the first pandemic year, and again in 2023 when the archive starts keeping deleted posts. Any bump can look like a “change in dreams”, so each one has to be checked.</p>
         </article>
         <article class="story-step" data-step="2">
-          <h3>In July 2023 the archive changed how it saves posts.</h3>
+          <h3>In July 2023 our data source changed how it saves posts.</h3>
           <p>Before, 14–25% of posts a year lost their text to deletion; after, they are kept. So we study <em>what</em> people dream before July 2023, and <em>how they write</em> after it.</p>
         </article>
         <article class="story-step" data-step="3">
@@ -71,7 +71,7 @@
     <section class="roadmap" id="roadmap">
       <h2>Four questions, in four acts.</h2>
       <div class="roadmap-grid">
-        <a href="#archive" class="road-card"><span class="road-num">I</span><b>The archive</b><p>Can we trust ten years of Reddit posts as a steady ruler?</p></a>
+        <a href="#archive" class="road-card"><span class="road-num">I</span><b>The data</b><p>Did the data itself change over ten years?</p></a>
         <a href="#types" class="road-card"><span class="road-num">II</span><b>Dream types</b><p>Do dreams come in distinct kinds?</p></a>
         <a href="#covid" class="road-card"><span class="road-num">III</span><b>The pandemic</b><p>Did COVID change what people dream about?</p></a>
         <a href="#writing" class="road-card"><span class="road-num">IV</span><b>The writing</b><p>Did the way people write dreams change?</p></a>
@@ -82,19 +82,15 @@
     <!-- ============ ACT I: the archive ============ -->
     <header class="act-divider" id="archive" data-act="0">
       <span class="act-num">Act I</span>
-      <h2>The archive</h2>
-      <p>Can we trust ten years of Reddit posts as a steady ruler?</p>
+      <h2>The data</h2>
+      <p>Before asking if dreams changed: did the data itself change?</p>
     </header>
     <section class="act">
-      <p class="act-lede">No. Who posts, how long they write, which labels Reddit offers and which posts survive deletion all change over time, and each can fake a trend in “dreams”.</p>
+      <p class="act-lede">Yes, in four ways that have nothing to do with dreams. We downloaded the posts from a public Reddit archive, a copy of r/Dreams saved over ten years. How many people post, how long they write, which tags they can add, and which posts the archive keeps all shifted. Each one could fake a “change in dreams”.</p>
       <div class="card">
-        <div class="card-head"><h3 class="card-title">The archive drifts on its own: volume, length, deletions, labels</h3></div>
-        <p class="how">Switch tabs; hover for monthly values. Dashed lines mark events; the lighter right side is after the archive change.</p>
-        <div class="card-bar">
-          <div class="seg" id="archive-tabs" aria-label="Archive series"></div>
-          <p class="card-note" id="archive-note"></p>
-        </div>
-        <div class="chart" id="archive-chart"></div>
+        <div class="card-head"><h3 class="card-title">Four things changed that are not dreams</h3></div>
+        <p class="how">Hover a panel for monthly values.</p>
+        <div class="drift-grid" id="archive-chart"></div>
       </div>
 
       <div class="duo">
@@ -275,7 +271,7 @@
       <p class="chapter">Conclusion</p>
       <h2>Dream reports are stable.<br />The way people write them is not.</h2>
       <ul class="findings">
-        <li><span>I</span><p><b>The archive</b> changes on its own, so every change needs a fair comparison.</p></li>
+        <li><span>I</span><p><b>The data</b> changes on its own (more posters, shorter posts, new tags, deletions), so every change needs a fair comparison.</p></li>
         <li><span>II</span><p><b>Dreams</b> fall into five broad types, but most are blends underneath.</p></li>
         <li><span>III</span><p><b>COVID</b> showed up as words like <em>quarantine</em>, not as different dreams.</p></li>
         <li><span>IV</span><p><b>Writing</b> changed: from late 2024, about one post in twenty has an em dash.</p></li>

@@ -449,56 +449,80 @@
   // ------------------------------------------------------------------ ACT I archive
   function archive() {
     const M = D.monthly;
-    const series = {
-      posts: { label: "Posts per month", values: M.clean, fmt: fmtInt, bars: true,
-        note: "Clean posts per month. The pandemic surge more than doubled the sample." },
-      removed: { label: "Deleted or removed", values: M.removed_share, fmt: (v) => pct(v, 0),
-        note: "Share of submissions removed or deleted. Before July 2023 these lose their text; after it, the archive keeps them." },
-      length: { label: "Post length", values: M.median_words, fmt: (v) => fmtInt(v) + " words",
-        note: "Median words per post. Shorter posts make every word rarer, so every word test here is length-adjusted." },
-      flair: { label: "No flair", values: M.no_flair_share, fmt: (v) => pct(v, 0),
-        note: "Share of posts with no flair (a tag like “Nightmare” or “Lucid Dream” that posters can pick). As Reddit added new tags, more posts got one." },
+    const yearAvg = (vals, y) => {
+      const v = months.map((m, i) => (m.startsWith(y) ? vals[i] : null)).filter((x) => x !== null && x !== undefined);
+      return v.reduce((a, b) => a + b, 0) / v.length;
     };
-    const anns = [
-      { month: "2020-03", label: "COVID-19" },
-      { month: "2020-11", label: "Nightmare flair" },
-      { month: "2022-11", label: "ChatGPT" },
-      { month: "2023-07", label: "Archive change" },
+    const years = [...new Set(months.map((m) => m.slice(0, 4)))];
+    const tagged = M.no_flair_share.map((v) => (v === null ? null : 1 - v));
+    const removedPeak = years.filter((y) => y < "2023").reduce((b, y) => (yearAvg(M.removed_share, y) > yearAvg(M.removed_share, b) ? y : b), "2016");
+    const shortest = years.reduce((b, y) => (yearAvg(M.median_words, y) < yearAvg(M.median_words, b) ? y : b), "2016");
+    const tagPeak = years.filter((y) => y < "2023").reduce((b, y) => (yearAvg(tagged, y) > yearAvg(tagged, b) ? y : b), "2016");
+    const round10 = (v) => fmtInt(Math.round(v / 10) * 10);
+    const panels = [
+      { title: "More people posting", vals: M.clean, fmt: fmtInt, axis: (v) => (v >= 1000 ? (v / 1000).toFixed(v % 1000 ? 1 : 0) + "k" : v),
+        fromto: `about ${round10(yearAvg(M.clean, "2016"))} → ${round10(yearAvg(M.clean, "2025"))} posts a month <small>(2016 → 2025)</small>`,
+        why: "More posts make any test find a “change” more easily, even between two ordinary years.",
+        events: [["2020-03", "COVID"], ["2023-07", "archive change"]] },
+      { title: "Deleted posts: lost, then kept", vals: M.removed_share, fmt: (v) => pct(v, 0), axis: (v) => pct(v, 0),
+        fromto: `up to ${pct(yearAvg(M.removed_share, removedPeak), 0)} lost their text → about ${pct(yearAvg(M.removed_share, "2024"), 0)} <small>(${removedPeak} → 2024)</small>`,
+        why: "Before mid-2023 deleted posts vanished; after, the archive keeps them. The posts we can read are a different mix.",
+        events: [["2023-07", "archive change"]], shade: true },
+      { title: "Posts got shorter, then longer", vals: M.median_words, fmt: (v) => fmtInt(v) + " words", axis: (v) => fmtInt(v),
+        fromto: `${fmtInt(yearAvg(M.median_words, "2016"))} → ${fmtInt(yearAvg(M.median_words, shortest))} → ${fmtInt(yearAvg(M.median_words, "2026"))} words <small>(median, 2016 → ${shortest} → 2026)</small>`,
+        why: "Shorter posts contain fewer of every word, so our word tests compare posts of similar length.",
+        events: [] },
+      { title: "Tags went from rare to common", vals: tagged, fmt: (v) => pct(v, 0), axis: (v) => pct(v, 0),
+        fromto: `${pct(yearAvg(tagged, "2016"), 0)} → ${pct(yearAvg(tagged, tagPeak), 0)} of posts carry a tag <small>(2016 → ${tagPeak})</small>`,
+        why: "Reddit tags (called “flair”), such as Nightmare, change which words people write. The quiz below shows one.",
+        events: [["2020-11", "Nightmare tag"]] },
     ];
-    let key = "posts";
-    const note = $("#archive-note");
-    seg($("#archive-tabs"), Object.entries(series).map(([k, v]) => ({ key: k, label: v.label })), key, (k) => { key = k; render(); });
+    const box = $("#archive-chart");
+    box.innerHTML = "";
+    const cells = panels.map((p) => {
+      const d = document.createElement("div"); d.className = "drift";
+      d.innerHTML = `<h4>${p.title}</h4><p class="fromto">${p.fromto}</p><div class="drift-chart"></div><p class="why">${p.why}</p>`;
+      box.appendChild(d);
+      return d;
+    });
     function render() {
-      const s = series[key];
-      note.textContent = s.note;
-      const f = frame($("#archive-chart"), 330, { t: 40, r: 18, b: 30, l: 54 });
-      const x = lin(-0.5, months.length - 0.5, f.m.l, f.m.l + f.iw);
-      const vals = s.values;
-      const hi = Math.max(...vals.filter((v) => v !== null));
-      const lo = s.bars ? 0 : Math.min(...vals.filter((v) => v !== null));
-      const ticks = niceTicks(s.bars ? 0 : lo * 0.9, hi * 1.05, 5);
-      const y = lin(ticks[0], ticks[ticks.length - 1], f.m.t + f.ih, f.m.t);
-      yAxis(f, y, ticks, s.fmt === fmtInt ? (v) => (v >= 1000 ? v / 1000 + "k" : v) : s.fmt === series.length.fmt ? (v) => v : (v) => pct(v, 0));
-      el("rect", { x: x(mIndex("2023-07") - 0.5), y: f.m.t, width: x(months.length - 0.5) - x(mIndex("2023-07") - 0.5), height: f.ih, fill: "rgba(255,255,255,.025)" }, f.svg);
-      if (s.bars) {
-        // a column of dots per month, one dot per 200 posts, dropping in
-        const PER = 200;
-        const step = y(0) - y(PER);
-        const rr = Math.max(1.1, Math.min(step * 0.42, (f.iw / months.length) * 0.36));
-        vals.forEach((v, i) => {
-          const g = el("g", { class: "drop", style: `--d:${(i * 0.012).toFixed(3)}s` }, f.svg);
-          const n = Math.round(v / PER);
-          for (let k = 0; k < n; k++) el("circle", { cx: x(i), cy: y(0) - (k + 0.5) * step, r: rr, fill: i >= mIndex("2023-07") ? C.dim : C.text, opacity: 0.85 }, g);
+      panels.forEach((p, j) => {
+        const holder = cells[j].querySelector(".drift-chart");
+        const f = frame(holder, 140, { t: 18, r: 10, b: 24, l: 40 });
+        const x = lin(0, months.length - 1, f.m.l, f.m.l + f.iw);
+        const sm = movingAvg(p.vals, 1);
+        const vv = sm.filter((v) => v !== null);
+        const lo0 = Math.min(...vv), hi0 = Math.max(...vv);
+        const lo = p.vals === M.clean || p.vals === M.removed_share ? 0 : Math.max(0, lo0 - (hi0 - lo0) * 0.15);
+        const y = lin(lo, hi0 + (hi0 - lo) * 0.08, f.m.t + f.ih, f.m.t);
+        if (p.shade) {
+          const xa = x(mIndex("2023-07"));
+          el("rect", { x: xa, y: f.m.t, width: f.m.l + f.iw - xa, height: f.ih, fill: "rgba(255,255,255,.04)" }, f.svg);
+        }
+        const nice = (v) => (p.vals === M.median_words ? Math.round(v / 10) * 10 : p.vals === M.clean ? Math.round(v / 500) * 500 : Math.round(v * 20) / 20);
+        [...new Set([lo === 0 ? 0 : nice(lo0), nice(hi0)])].forEach((v) => {
+          el("line", { x1: f.m.l, x2: f.m.l + f.iw, y1: y(v), y2: y(v), stroke: "rgba(255,255,255,.07)" }, f.svg);
+          text(f.svg, f.m.l - 6, y(v) + 3.5, p.axis(v), "tick", { "text-anchor": "end" });
         });
-        text(f.svg, f.m.l + f.iw, f.m.t - 30, "one dot = 200 posts", "tick", { "text-anchor": "end" });
-      } else {
-        drawIn(el("path", { d: linePath(vals, x, y), fill: "none", stroke: C.text, "stroke-width": 2 }, f.svg));
-      }
-      yearAxis(f, x);
-      annotate(f, x, anns, -26);
-      monthHover(f, x, [0, months.length - 1], (i, g) => {
-        el("circle", { cx: x(i), cy: y(vals[i]), r: 4, fill: C.acid }, g);
-        return `<span class="tt-k">${monthName(months[i])}</span><br><b>${s.fmt(vals[i])}</b>`;
+        for (let yr = 2016; yr <= 2026; yr += 2) {
+          const i = mIndex(`${yr}-01`);
+          if (i >= 0) text(f.svg, x(i), f.H - 6, String(yr), "tick", { "text-anchor": "middle" });
+        }
+        p.events.forEach(([m, lab], k) => {
+          const px = x(mIndex(m));
+          el("line", { x1: px, x2: px, y1: f.m.t - 4, y2: f.m.t + f.ih, class: "ann-line" }, f.svg);
+          const end = px > f.m.l + f.iw * 0.7;
+          text(f.svg, px + (end ? -4 : 4), f.m.t + 4 + k * 12, lab, "ann-text", { "text-anchor": end ? "end" : "start" });
+        });
+        const pts = sm.map((v, i) => (v === null ? null : [x(i), y(v)])).filter(Boolean);
+        const line = pathOf(pts);
+        el("path", { d: `${line}L${pts[pts.length - 1][0]},${f.m.t + f.ih}L${pts[0][0]},${f.m.t + f.ih}Z`, fill: "rgba(242,240,234,.07)" }, f.svg);
+        drawIn(el("path", { d: line, fill: "none", stroke: C.text, "stroke-width": 1.8 }, f.svg));
+        monthHover(f, x, [0, months.length - 1], (i, g) => {
+          if (p.vals[i] === null || p.vals[i] === undefined) return "";
+          el("circle", { cx: x(i), cy: y(sm[i]), r: 3.5, fill: C.acid }, g);
+          return `<span class="tt-k">${monthName(months[i])}</span><br><b>${p.fmt(p.vals[i])}</b>`;
+        });
       });
     }
     onResize(render, "#archive-chart");
@@ -1457,6 +1481,7 @@
       [/\bPeriod A\b/, "January 2016 to June 2023, before the archive changed how it saves posts. Used for questions about dream content."],
       [/\bPeriod B\b/, "July 2023 to September 2026, after the archive started keeping deleted posts. Used for questions about writing."],
       [/\blength-adjusted\b/i, "Compared within posts of similar length, since long posts use more of every word."],
+      [/\barchive\b/i, "A public copy of Reddit that saved r/Dreams posts over ten years; we downloaded our posts from it. From July 2023 it also keeps posts that were later deleted."],
       [/\bsubreddit\b/i, "A forum on Reddit about one topic, named like r/Dreams."],
       [/\bem dash\b/i, "The long dash (—). Rare in casual typing, and widely reported as over-used by AI chat assistants."],
     ];

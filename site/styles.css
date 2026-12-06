@@ -314,7 +314,7 @@ footer{min-height:90px;gap:16px;padding:0 max(24px,calc((100vw - 1240px)/2));dis
 .rise{animation:rise 1.4s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
 @keyframes rise{from{transform:translateY(var(--h,60px));opacity:0}to{transform:none;opacity:1}}
 .roadmap>.chapter,.answer>.chapter,.road-tip{max-width:none}
-#archive-chart{min-height:330px}#pandemic-chart{min-height:290px}#game-chart{min-height:320px}#marker-chart{min-height:360px}#calib-chart{min-height:230px}
+#archive-chart{min-height:520px}#pandemic-chart{min-height:290px}#game-chart{min-height:320px}#marker-chart{min-height:360px}#calib-chart{min-height:230px}
 #power-chart{min-height:240px}#vent-chart{min-height:220px}#size-chart{min-height:190px}#roll-chart{min-height:220px}#author-chart{min-height:200px}#kvote-chart{min-height:200px}
 .answer-caveat{max-width:none}
 .flair-def{margin:0 0 14px;padding:12px 14px;border-radius:10px;background:rgba(255,255,255,.04);color:var(--dim);font-size:.82rem;line-height:1.6}
@@ -377,3 +377,11 @@ footer{min-height:90px;gap:16px;padding:0 max(24px,calc((100vw - 1240px)/2));dis
 .term{border-bottom:1px dotted rgba(220,232,77,.75);cursor:help;outline:none}
 .term:hover,.term:focus-visible{color:var(--acid)}
 .tooltip .tt-def{display:block;max-width:280px;white-space:normal;line-height:1.45}
+/* Act I: four drift panels */
+.drift-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.drift{border:1px solid var(--line);border-radius:12px;padding:16px 16px 12px;background:rgba(255,255,255,.015)}
+.drift h4{margin:0;font:400 1.3rem/1.2 var(--font-serif);letter-spacing:-.01em}
+.drift .fromto{margin:6px 0 4px;color:var(--acid);font-size:.9rem;font-weight:600}
+.drift .fromto small{color:var(--faint);font-weight:400;font-size:.76rem}
+.drift .why{margin:6px 0 0;color:var(--dim);font-size:.82rem;line-height:1.45}
+@media (max-width:760px){.drift-grid{grid-template-columns:1fr}}
