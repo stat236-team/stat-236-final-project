@@ -1,0 +1,1260 @@
+{
+  "design": "Period B only: Jul 2023\u2013Oct 2024 versus Nov 2024\u2013Sep 2026; one post per author/month; equal sample sizes over 20 seeded draws; Period-A fixed vocabulary plus 12 prespecified style features; post-length-standardized z scores.",
+  "period_b_posts_after_author_month_sampling": 135278,
+  "period_a_vocabulary_size": 7909,
+  "n_style_features": 12,
+  "full": {
+    "equal_n_per_group": 53352,
+    "n_draws": 20,
+    "event_median": {
+      "hc_plus": 155.31,
+      "empirical_null_hc": 57.288,
+      "max_abs_z": 32.129,
+      "empirical_null_center": 0.203,
+      "empirical_null_scale": 1.302
+    },
+    "period_b_adjacent_placebos": [
+      {
+        "windows": [
+          "2023-07..2024-01",
+          "2024-02..2024-08"
+        ],
+        "equal_n_per_group": 20851,
+        "hc_plus": 3.895268026153813,
+        "empirical_null_hc": 4.765994501558401,
+        "max_abs_z": 6.168128630478439,
+        "empirical_null_center": -0.022458167991473446,
+        "empirical_null_scale": 0.997444973704396
+      },
+      {
+        "windows": [
+          "2023-08..2024-02",
+          "2024-03..2024-09"
+        ],
+        "equal_n_per_group": 21545,
+        "hc_plus": 3.856268601984172,
+        "empirical_null_hc": 3.330412024861724,
+        "max_abs_z": 7.009315979906718,
+        "empirical_null_center": 0.0160441824072489,
+        "empirical_null_scale": 1.012208839821542
+      },
+      {
+        "windows": [
+          "2023-09..2024-03",
+          "2024-04..2024-10"
+        ],
+        "equal_n_per_group": 22486,
+        "hc_plus": 4.8742219119600225,
+        "empirical_null_hc": 4.679902432440977,
+        "max_abs_z": 8.84331532605002,
+        "empirical_null_center": 0.01144912513749023,
+        "empirical_null_scale": 1.0109353369788923
+      }
+    ],
+    "empirical_null_hc_event_over_max_placebo": 12.02,
+    "top30_up": [
+      {
+        "feature": "STYLE_em_dash",
+        "median_z": 32.13,
+        "is_style_feature": true,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "STYLE_genuinely_style",
+        "median_z": 13.77,
+        "is_style_feature": true,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "genuinely",
+        "median_z": 13.77,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": true
+      },
+      {
+        "feature": "STYLE_paragraph_break",
+        "median_z": 12.26,
+        "is_style_feature": true,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "STYLE_en_dash",
+        "median_z": 10.49,
+        "is_style_feature": true,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "strange",
+        "median_z": 9.2,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "completely",
+        "median_z": 9.02,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "era",
+        "median_z": 8.75,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "experienced",
+        "median_z": 8.45,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "feels",
+        "median_z": 8.44,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "honestly",
+        "median_z": 8.4,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "solo",
+        "median_z": 8.34,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "STYLE_colon",
+        "median_z": 8.06,
+        "is_style_feature": true,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "com",
+        "median_z": 7.9,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "suddenly",
+        "median_z": 7.89,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "afterward",
+        "median_z": 7.62,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "symbolic",
+        "median_z": 7.52,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "fully",
+        "median_z": 7.47,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "los",
+        "median_z": 7.42,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "deeply",
+        "median_z": 7.4,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "clearly",
+        "median_z": 7.3,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "shifted",
+        "median_z": 7.29,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "image",
+        "median_z": 7.17,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "moment",
+        "median_z": 7.05,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "brain",
+        "median_z": 6.88,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "las",
+        "median_z": 6.57,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "especially",
+        "median_z": 6.48,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "intense",
+        "median_z": 6.45,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "exact",
+        "median_z": 6.4,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "app",
+        "median_z": 6.09,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      }
+    ],
+    "top30_down": [
+      {
+        "feature": "mean",
+        "median_z": -10.65,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "does",
+        "median_z": -8.77,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "meaning",
+        "median_z": -6.79,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "means",
+        "median_z": -6.78,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "friends",
+        "median_z": -6.64,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "sex",
+        "median_z": -6.2,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "friend",
+        "median_z": -5.86,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "boyfriend",
+        "median_z": -5.78,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "girl",
+        "median_z": -5.77,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "shit",
+        "median_z": -5.68,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "girlfriend",
+        "median_z": -5.13,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "starts",
+        "median_z": -5.04,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "start",
+        "median_z": -4.93,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "proceeded",
+        "median_z": -4.85,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "help",
+        "median_z": -4.6,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "able",
+        "median_z": -4.43,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "having",
+        "median_z": -4.38,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "run",
+        "median_z": -4.16,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "laying",
+        "median_z": -4.13,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "night",
+        "median_z": -4.03,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "awoke",
+        "median_z": -3.96,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "awhile",
+        "median_z": -3.89,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "fucking",
+        "median_z": -3.81,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "brother",
+        "median_z": -3.7,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "kill",
+        "median_z": -3.64,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "shouts",
+        "median_z": -3.64,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "greeted",
+        "median_z": -3.63,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "dad",
+        "median_z": -3.62,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "tldr",
+        "median_z": -3.6,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "couple",
+        "median_z": -3.57,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      }
+    ]
+  },
+  "drop_style_and_five_ai_words": {
+    "equal_n_per_group": 53352,
+    "n_draws": 20,
+    "event_median": {
+      "hc_plus": 148.914,
+      "empirical_null_hc": 50.291,
+      "max_abs_z": 10.902,
+      "empirical_null_center": 0.207,
+      "empirical_null_scale": 1.308
+    },
+    "period_b_adjacent_placebos": [
+      {
+        "windows": [
+          "2023-07..2024-01",
+          "2024-02..2024-08"
+        ],
+        "equal_n_per_group": 20851,
+        "hc_plus": 3.297885786163401,
+        "empirical_null_hc": 4.263163718726123,
+        "max_abs_z": 4.919450375689907,
+        "empirical_null_center": -0.029273839228111054,
+        "empirical_null_scale": 0.9876593398477342
+      },
+      {
+        "windows": [
+          "2023-08..2024-02",
+          "2024-03..2024-09"
+        ],
+        "equal_n_per_group": 21545,
+        "hc_plus": 3.6563323756428576,
+        "empirical_null_hc": 2.5256283739232575,
+        "max_abs_z": 4.237773863334629,
+        "empirical_null_center": 0.009758519706881446,
+        "empirical_null_scale": 1.0201728371201453
+      },
+      {
+        "windows": [
+          "2023-09..2024-03",
+          "2024-04..2024-10"
+        ],
+        "equal_n_per_group": 22486,
+        "hc_plus": 3.5243679817838625,
+        "empirical_null_hc": 2.790863564979592,
+        "max_abs_z": 4.2672391927153415,
+        "empirical_null_center": 0.009275917225058047,
+        "empirical_null_scale": 1.0123886728791467
+      }
+    ],
+    "empirical_null_hc_event_over_max_placebo": 11.797,
+    "top30_up": [
+      {
+        "feature": "strange",
+        "median_z": 9.4,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "completely",
+        "median_z": 9.11,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "era",
+        "median_z": 8.83,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "experienced",
+        "median_z": 8.39,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "solo",
+        "median_z": 8.34,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "honestly",
+        "median_z": 8.14,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "feels",
+        "median_z": 8.1,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "com",
+        "median_z": 7.97,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "suddenly",
+        "median_z": 7.94,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "fully",
+        "median_z": 7.77,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "afterward",
+        "median_z": 7.67,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "symbolic",
+        "median_z": 7.52,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "deeply",
+        "median_z": 7.51,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "shifted",
+        "median_z": 7.45,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "los",
+        "median_z": 7.41,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "clearly",
+        "median_z": 7.26,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "image",
+        "median_z": 7.06,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "moment",
+        "median_z": 7.03,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "brain",
+        "median_z": 6.99,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "las",
+        "median_z": 6.74,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "exact",
+        "median_z": 6.27,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "intense",
+        "median_z": 6.2,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "especially",
+        "median_z": 6.13,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "app",
+        "median_z": 6.13,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "heavy",
+        "median_z": 5.98,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "journaling",
+        "median_z": 5.91,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "lowkey",
+        "median_z": 5.7,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "trump",
+        "median_z": 5.65,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "appeared",
+        "median_z": 5.64,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "exactly",
+        "median_z": 5.61,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      }
+    ],
+    "top30_down": [
+      {
+        "feature": "mean",
+        "median_z": -10.9,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "does",
+        "median_z": -9.05,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "friends",
+        "median_z": -6.83,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "meaning",
+        "median_z": -6.82,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "means",
+        "median_z": -6.51,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "sex",
+        "median_z": -6.29,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "friend",
+        "median_z": -5.91,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "shit",
+        "median_z": -5.71,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "boyfriend",
+        "median_z": -5.66,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "girl",
+        "median_z": -5.66,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "girlfriend",
+        "median_z": -5.16,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "starts",
+        "median_z": -5.05,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "start",
+        "median_z": -5.03,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "help",
+        "median_z": -4.95,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "proceeded",
+        "median_z": -4.84,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "able",
+        "median_z": -4.37,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "having",
+        "median_z": -4.3,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "awoke",
+        "median_z": -4.21,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "night",
+        "median_z": -4.09,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "run",
+        "median_z": -4.08,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "laying",
+        "median_z": -4.08,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "awhile",
+        "median_z": -4.01,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "greeted",
+        "median_z": -3.84,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "couple",
+        "median_z": -3.79,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "dad",
+        "median_z": -3.76,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "fucking",
+        "median_z": -3.75,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "confused",
+        "median_z": -3.72,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "nice",
+        "median_z": -3.66,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "grab",
+        "median_z": -3.65,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "kill",
+        "median_z": -3.63,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      }
+    ]
+  },
+  "drop_em_dash_posts": {
+    "equal_n_per_group": 52639,
+    "n_draws": 20,
+    "event_median": {
+      "hc_plus": 76.553,
+      "empirical_null_hc": 38.737,
+      "max_abs_z": 12.465,
+      "empirical_null_center": 0.135,
+      "empirical_null_scale": 1.231
+    },
+    "period_b_adjacent_placebos": [
+      {
+        "windows": [
+          "2023-07..2024-01",
+          "2024-02..2024-08"
+        ],
+        "equal_n_per_group": 20625,
+        "hc_plus": 3.9014396965241844,
+        "empirical_null_hc": 5.09252997397329,
+        "max_abs_z": 6.382757371946431,
+        "empirical_null_center": -0.03795404262574355,
+        "empirical_null_scale": 0.9893396432544093
+      },
+      {
+        "windows": [
+          "2023-08..2024-02",
+          "2024-03..2024-09"
+        ],
+        "equal_n_per_group": 21303,
+        "hc_plus": 3.965845399881146,
+        "empirical_null_hc": 3.606589784662229,
+        "max_abs_z": 7.44257478819816,
+        "empirical_null_center": 0.002056476207799753,
+        "empirical_null_scale": 1.012041593674385
+      },
+      {
+        "windows": [
+          "2023-09..2024-03",
+          "2024-04..2024-10"
+        ],
+        "equal_n_per_group": 22227,
+        "hc_plus": 3.4761568849101776,
+        "empirical_null_hc": 3.365381948519416,
+        "max_abs_z": 9.215294306206303,
+        "empirical_null_center": -0.01556447753565932,
+        "empirical_null_scale": 1.010620896756809
+      }
+    ],
+    "empirical_null_hc_event_over_max_placebo": 7.607,
+    "top30_up": [
+      {
+        "feature": "STYLE_genuinely_style",
+        "median_z": 12.47,
+        "is_style_feature": true,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "genuinely",
+        "median_z": 12.47,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": true
+      },
+      {
+        "feature": "STYLE_paragraph_break",
+        "median_z": 9.91,
+        "is_style_feature": true,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "era",
+        "median_z": 8.77,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "solo",
+        "median_z": 8.04,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "los",
+        "median_z": 7.58,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "com",
+        "median_z": 7.18,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "honestly",
+        "median_z": 6.99,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "feels",
+        "median_z": 6.87,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "las",
+        "median_z": 6.77,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "image",
+        "median_z": 6.05,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "STYLE_en_dash",
+        "median_z": 5.97,
+        "is_style_feature": true,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "fully",
+        "median_z": 5.96,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "lowkey",
+        "median_z": 5.93,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "trump",
+        "median_z": 5.88,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "experienced",
+        "median_z": 5.81,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "strange",
+        "median_z": 5.74,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "completely",
+        "median_z": 5.69,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "brain",
+        "median_z": 5.67,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "clearly",
+        "median_z": 5.49,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "symbolic",
+        "median_z": 5.41,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "afterward",
+        "median_z": 5.37,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "sin",
+        "median_z": 5.3,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "exact",
+        "median_z": 5.23,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "deeply",
+        "median_z": 5.17,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "context",
+        "median_z": 5.16,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "journaling",
+        "median_z": 4.98,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "shifted",
+        "median_z": 4.85,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "especially",
+        "median_z": 4.82,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "pattern",
+        "median_z": 4.76,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      }
+    ],
+    "top30_down": [
+      {
+        "feature": "mean",
+        "median_z": -10.26,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "does",
+        "median_z": -8.8,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "meaning",
+        "median_z": -6.77,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "friends",
+        "median_z": -6.55,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "means",
+        "median_z": -6.41,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "girl",
+        "median_z": -6.11,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "friend",
+        "median_z": -5.69,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "sex",
+        "median_z": -5.64,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "STYLE_semicolon",
+        "median_z": -5.58,
+        "is_style_feature": true,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "girlfriend",
+        "median_z": -5.38,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "boyfriend",
+        "median_z": -5.3,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "shit",
+        "median_z": -4.82,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "help",
+        "median_z": -4.47,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "interpretation",
+        "median_z": -4.41,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "start",
+        "median_z": -4.04,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "proceeded",
+        "median_z": -4.01,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "starts",
+        "median_z": -3.98,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "night",
+        "median_z": -3.83,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "greeted",
+        "median_z": -3.82,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "shouts",
+        "median_z": -3.8,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "run",
+        "median_z": -3.73,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "jumped",
+        "median_z": -3.72,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "kissing",
+        "median_z": -3.68,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "meanings",
+        "median_z": -3.65,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "able",
+        "median_z": -3.63,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "documentary",
+        "median_z": -3.57,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "school",
+        "median_z": -3.54,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "confused",
+        "median_z": -3.48,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "brother",
+        "median_z": -3.46,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      },
+      {
+        "feature": "wether",
+        "median_z": -3.42,
+        "is_style_feature": false,
+        "is_prespecified_ai_word": false
+      }
+    ]
+  },
+  "planted_shift_self_test": {
+    "design": "Random split within Jul 2023\u2013Oct 2024; 10 of 200 eligible words receive an artificial 100% document-frequency rise.",
+    "n_per_group": 20000,
+    "n_features": 200,
+    "n_planted": 10,
+    "null_empirical_hc": -2.61,
+    "planted_empirical_hc": 1.345,
+    "minimum_planted_z": 4.692,
+    "passed": true
+  },
+  "privacy": "Only feature names and aggregate test statistics are saved; no post text, quotes, usernames, or IDs.",
+  "interpretation_guardrail": "The test detects a broad distributional writing shift. It does not classify individual posts or establish that AI caused the shift."
+}

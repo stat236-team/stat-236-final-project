@@ -281,6 +281,8 @@ python act3_extensions.py ai_markers      # AI-writing markers 2016-2026 and alt
 python act3_extensions.py eerie           # would a naive 2025-26 analysis say dreams got eerier?
 for y in 2022 2024 2025 2026; do python fetch_archive.py --subreddit Vent --start $y-03 --end $y-06 --first $y-03,$y-03; done   # ~50 min
 python act3_extensions.py vent_ai         # AI-writing markers in r/Dreams vs r/Vent
+python ai_hc_detector.py                  # Period-B HC detector, placebos, marker-removal sensitivity
+python ai_same_author.py                  # paired returning-author check for the em-dash shift
 python act3_extensions.py web             # website data: results/act3/web_covid_panel.json
 python act3_extensions.py figure          # report figure: results/act3/fig_act3_main.png
 python act3_extensions.py tables          # appendix tables: report/A_act3_tables.md

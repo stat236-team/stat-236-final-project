@@ -1,0 +1,15 @@
+{
+  "design": "Authors with at least one clean r/Dreams post in both Jul 2023\u2013Oct 2024 and Nov 2024\u2013Sep 2026; paired change in each author's share of posts containing an em dash.",
+  "n_paired_authors": 3189,
+  "posts_before": 6757,
+  "posts_after": 6605,
+  "mean_author_change_percentage_points": 1.564,
+  "paired_bootstrap_95_ci_percentage_points": [
+    1.012,
+    2.129
+  ],
+  "share_authors_zero_before_positive_after": 0.0285,
+  "underpowered_n_below_500": false,
+  "privacy": "Aggregate statistics only; no usernames or post identifiers are saved.",
+  "limitation": "This conditions on returning authors and does not identify AI use; it tests whether author turnover alone explains the punctuation shift."
+}
