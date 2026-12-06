@@ -8,7 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&amp;display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20" />
+  <link rel="stylesheet" href="styles.css?v=21" />
+  <link rel="stylesheet" href="opening.css?v=3" />
 </head>
 <body>
   <a class="skip" href="#story">Skip to the analysis</a>
@@ -18,19 +19,62 @@
     <a href="#archive"><i>I</i>Data</a><a href="#types"><i>II</i>Types</a><a href="#covid"><i>III</i>COVID</a><a href="#writing"><i>IV</i>Writing</a>
   </nav>
 
+  <!-- ============ OPENING 1: what are people dreaming about now? ============ -->
+  <section class="now" id="now" aria-labelledby="now-title">
+    <canvas id="now-sky" aria-hidden="true"></canvas>
+    <div class="now-bar">
+      <a class="wordmark" href="#now">DREAMSPACE</a>
+      <button class="pill" type="button" id="contents-open" aria-haspopup="dialog" aria-expanded="false" aria-controls="contents">Contents ☰</button>
+    </div>
+    <p class="now-eyebrow" id="now-eyebrow">r/Dreams · July–September 2026</p>
+    <h1 id="now-title">What are people dreaming about <em>now</em>?</h1>
+    <div class="now-words" id="now-words" aria-label="Words rising in dream reports"></div>
+    <p class="now-hint" id="now-hint" aria-live="polite"></p>
+    <div class="now-cta">
+      <button class="pill ghost" type="button" id="now-style">…and how they write them</button>
+      <a class="pill primary" href="#top">Why these words? ↓</a>
+    </div>
+    <a class="scroll-cue" href="#top" aria-hidden="true" tabindex="-1">SCROLL</a>
+  </section>
+
+  <!-- contents menu -->
+  <div class="contents" id="contents" role="dialog" aria-modal="true" aria-label="Contents" hidden>
+    <button class="pill contents-close" type="button" id="contents-close">Close ✕</button>
+    <nav>
+      <ol>
+        <li><a href="#top"><span>?</span>The question</a></li>
+        <li><a href="#archive"><span>I</span>The data</a></li>
+        <li><a href="#types"><span>II</span>Dream types</a></li>
+        <li><a href="#covid"><span>III</span>The pandemic</a></li>
+        <li><a href="#writing"><span>IV</span>The writing</a></li>
+        <li><a href="#conclusion"><span>→</span>Conclusion</a></li>
+        <li><a href="#search"><span>⌕</span>Your turn: search a word</a></li>
+        <li><a href="#bday"><span>✦</span>Your turn: your birthday's dreams</a></li>
+      </ol>
+    </nav>
+  </div>
+
+
   <header class="hero" id="top">
     <canvas id="hero-sky" aria-hidden="true"></canvas>
-    <nav class="topnav">
-      <a class="wordmark" href="#top">DREAMSPACE</a>
-      <div><a href="#archive">Data</a><a href="#types">Types</a><a href="#covid">COVID</a><a href="#writing">Writing</a><a href="#conclusion">Conclusion</a><a class="nav-search" href="#search">Search a word</a></div>
-    </nav>
     <div class="hero-copy">
-      <h1>Did the dreams change,<br />or the way we <em>write</em> them?</h1>
+      <p class="hero-bridge">Some of those rising words are new things to dream about. Others are a new way of writing. Telling the two apart is what this project is about.</p>
+      <h2 class="hero-title">Did the dreams change,<br />or the way we <em>write</em> them?</h2>
       <p class="lede">We read ten years of posts on r/Dreams, a Reddit forum where people describe their dreams, and asked one strict question of every apparent change: is it bigger than the drift between two ordinary years of the same size?</p>
-      <p class="short-answer">In short: what people dream about barely moved, but how they write it did. From late 2024, about one post in twenty uses an em dash (—).</p>
+      <div class="guess" id="guess">
+        <p class="guess-q">Guess first: since 2016, which changed more?</p>
+        <div class="guess-btns">
+          <button type="button" data-a="dreams">What people dream about</button>
+          <button type="button" data-a="writing">How they write it</button>
+        </div>
+        <div class="guess-out">
+          <p class="short-answer"><b class="guess-verdict"></b>What people dream about barely moved, but how they write it did. From late 2024, about one post in twenty uses an em dash (—).</p>
+          <div class="guess-spark" id="guess-spark" aria-label="Share of r/Dreams posts with an em dash, by month"></div>
+        </div>
+      </div>
       <div class="hero-ctas">
         <a class="start-link" href="#story">Start the story <span>↓</span></a>
-        <a class="search-link" href="#search">Search your dream word <span>→</span></a>
+        <a class="search-link" href="#play">Skip to your turn <span>→</span></a>
       </div>
     </div>
   </header>
@@ -279,6 +323,11 @@
       <p class="answer-caveat">This fits AI-assisted editing, but does not prove it, and no single post is labelled as AI-written.</p>
     </section>
 
+    <header class="act-divider turn-divider" id="play">
+      <span class="act-num">Your turn</span>
+      <h2>Explore it yourself</h2>
+      <p>Search any dream word, or see what people dream about around your birthday.</p>
+    </header>
     <section class="search" id="search" aria-labelledby="search-title">
       <h2 id="search-title">What do you dream about?</h2>
       <p class="search-lede">Type any dream word and watch how often it shows up in r/Dreams, year by year. Add up to three words to compare them.</p>
@@ -300,6 +349,28 @@
         <p class="word-fine">Share of clean posts each year that use the word, from the paper’s 7,909-word vocabulary (three letters or more, no stop words). The archive keeps different posts from mid-2023 on, and 2026 covers January to September, so read late years as a rough continuation.</p>
       </div>
     </section>
+
+
+    <!-- ============ YOUR TURN 2: your birthday, every year ============ -->
+    <section class="bday" id="bday" aria-labelledby="bday-title">
+      <p class="now-eyebrow">The same week, every year, 2016–2026</p>
+      <h2 id="bday-title">What do people dream about around <em>your birthday</em>?</h2>
+      <p class="bday-sub">Pick the day. We'll gather ten years of dreams from that week.</p>
+      <form class="bday-form" id="bday-form">
+        <label class="skip" for="bday-month">Month</label>
+        <select id="bday-month"></select>
+        <label class="skip" for="bday-day">Day</label>
+        <select id="bday-day"></select>
+        <button class="pill primary" type="submit">Recall ✦</button>
+      </form>
+      <p class="bday-note">Just the day and month. It stays in your browser.</p>
+      <div class="bday-result" id="bday-result" aria-live="polite" hidden></div>
+    </section>
+    <div class="recall" id="recall" aria-hidden="true" hidden>
+      <canvas id="recall-canvas"></canvas>
+      <div class="recall-year" id="recall-year">2016</div>
+      <div class="recall-label" id="recall-label"></div>
+    </div>
 
     <section class="notes" id="notes">
       <div class="notes-inner">
@@ -325,6 +396,8 @@
   </footer>
 
   <script src="data.js?v=22"></script>
-  <script src="app.js?v=22"></script>
+  <script src="app.js?v=24"></script>
+  <script src="extras.js?v=2"></script>
+  <script src="opening.js?v=4"></script>
 </body>
 </html>

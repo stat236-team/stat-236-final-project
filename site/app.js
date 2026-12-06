@@ -1250,14 +1250,15 @@
     // act dividers fade in; rail highlights the current act
     const rail = $("#act-rail"), links = [...rail.querySelectorAll("a")];
     const dividers = [...document.querySelectorAll(".act-divider")];
+    const acts = dividers.filter((d) => !d.classList.contains("turn-divider"));
     const ioIn = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) e.target.classList.add("in"); }), { threshold: 0.35 });
     dividers.forEach((d) => ioIn.observe(d));
     function onScroll() {
-      const first = dividers[0].getBoundingClientRect().top;
+      const first = acts[0].getBoundingClientRect().top;
       const end = $("#conclusion").getBoundingClientRect().top;
       rail.classList.toggle("show", first < window.innerHeight * 0.5 && end > window.innerHeight * 0.4);
       let cur = -1;
-      dividers.forEach((d, i) => { if (d.getBoundingClientRect().top < window.innerHeight * 0.5) cur = i; });
+      acts.forEach((d, i) => { if (d.getBoundingClientRect().top < window.innerHeight * 0.5) cur = i; });
       links.forEach((a, i) => a.classList.toggle("on", i === cur));
     }
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -1537,5 +1538,46 @@
 
   // ------------------------------------------------------------------ boot
   const run = (fn) => { try { fn(); } catch (e) { console.error(fn.name, e); } };
-  [chrome, heroSky, story, archive, nightmare, sampleSize, constellation, kDial, kVote, pandemicLine, game, powerGrid, ventBars, markers, calibration, rolling, authors, excessWords, wordSearch, glossary].forEach(run);
+
+  // under the title: guess which changed, then see the em dash line
+  function heroGuess() {
+    const box = $("#guess");
+    if (!box) return;
+    box.classList.add("ask");
+    const btns = [...box.querySelectorAll(".guess-btns button")];
+    btns.forEach((b) => b.addEventListener("click", () => {
+      const right = b.dataset.a === "writing";
+      btns.forEach((o) => { o.disabled = true; o.classList.toggle("picked", o === b); o.classList.toggle("right", o.dataset.a === "writing"); });
+      box.querySelector(".guess-verdict").textContent = right ? "You're right. " : "Not quite. ";
+      box.classList.remove("ask");
+      box.classList.add("told");
+      drawSpark();
+    }));
+    function drawSpark() {
+      const host = $("#guess-spark");
+      const f = frame(host, 96, { t: 14, r: 64, b: 20, l: 4 });
+      const v = movingAvg(D.monthly.markers.em_dash, 1);
+      const x = lin(0, months.length - 1, f.m.l, f.m.l + f.iw);
+      const top = Math.max(...v.filter((z) => z !== null));
+      const y = lin(0, top, f.m.t + f.ih, f.m.t);
+      const g = el("g", { class: "axis" }, f.svg);
+      [2016, 2020, 2024].forEach((yr) => {
+        const i = mIndex(yr + "-01");
+        if (i >= 0) text(g, x(i), f.H - 4, String(yr), "tick", { "text-anchor": yr === 2016 ? "start" : "middle" });
+      });
+      const c = mIndex("2022-11");
+      if (c >= 0) {
+        el("line", { x1: x(c), x2: x(c), y1: f.m.t, y2: f.m.t + f.ih, stroke: C.faint, "stroke-dasharray": "2 3" }, f.svg);
+        text(f.svg, x(c) - 6, f.m.t + 8, "ChatGPT", "tick", { "text-anchor": "end" });
+      }
+      drawIn(el("path", { d: linePath(v, x, y), fill: "none", stroke: C.violet, "stroke-width": 2 }, f.svg));
+      let k = v.length - 1;
+      while (k > 0 && v[k] === null) k--;
+      el("circle", { cx: x(k), cy: y(v[k]), r: 4, fill: C.violet }, f.svg);
+      text(f.svg, x(k) + 8, y(v[k]) + 4, pct(v[k]) + " use —", "tick strong");
+    }
+    window.addEventListener("resize", () => { if (box.classList.contains("told")) drawSpark(); });
+  }
+
+  [chrome, heroSky, heroGuess, story, archive, nightmare, sampleSize, constellation, kDial, kVote, pandemicLine, game, powerGrid, ventBars, markers, calibration, rolling, authors, excessWords, wordSearch, glossary].forEach(run);
 })();

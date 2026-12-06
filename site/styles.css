@@ -36,8 +36,8 @@ h1,h2,h3{margin:0;font-weight:400}
 .wordmark{color:var(--acid)}
 .hero-copy{position:relative;z-index:2;margin:auto 0;padding:80px 0 60px;max-width:880px}
 .hero .eyebrow{margin-bottom:28px}
-.hero h1{font-family:var(--font-serif);font-size:clamp(3.4rem,7.4vw,7.6rem);line-height:.9;letter-spacing:-.045em}
-.hero h1 em{color:var(--violet)}
+.hero h1,.hero .hero-title{font-family:var(--font-serif);font-size:clamp(3.4rem,7.4vw,7.6rem);line-height:.9;letter-spacing:-.045em}
+.hero h1 em,.hero .hero-title em{color:var(--violet)}
 .lede{max-width:600px;margin:36px 0;color:var(--dim);font-size:1.08rem}
 .start-link{text-decoration:none;display:inline-flex;gap:18px;align-items:center;border-bottom:1px solid var(--acid);padding-bottom:8px;color:var(--acid);font:500 .72rem var(--font-mono);letter-spacing:.08em;text-transform:uppercase}
 .hero-meta{position:relative;z-index:2;min-height:76px;display:grid;grid-template-columns:repeat(4,1fr);align-items:center;border-top:1px solid var(--line);color:var(--dim);font:.66rem var(--font-mono);letter-spacing:.06em}
@@ -385,3 +385,21 @@ footer{min-height:90px;gap:16px;padding:0 max(24px,calc((100vw - 1240px)/2));dis
 .drift .fromto small{color:var(--faint);font-weight:400;font-size:.76rem}
 .drift .why{margin:6px 0 0;color:var(--dim);font-size:.82rem;line-height:1.45}
 @media (max-width:760px){.drift-grid{grid-template-columns:1fr}}
+.hero-bridge{max-width:640px;margin:0 0 26px;color:var(--dim);font:400 clamp(1.15rem,1.8vw,1.45rem)/1.4 var(--font-serif)}
+.hero .hero-title{margin:0}
+.turn-divider{min-height:60vh}
+.guess{max-width:620px;margin:-14px 0 34px}
+.guess-q{margin:0 0 12px;color:var(--text);font-size:1.02rem;font-weight:600}
+.guess-btns{display:flex;flex-wrap:wrap;gap:10px}
+.guess-btns button{cursor:pointer;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--text);font:500 .95rem var(--font-sans);transition:border-color .2s,background .2s}
+.guess-btns button:hover:not(:disabled){border-color:var(--acid)}
+.guess-btns button:disabled{cursor:default;opacity:.45}
+.guess-btns button.right{opacity:1;border-color:var(--violet);background:rgba(152,135,239,.14)}
+.guess-btns button.picked:not(.right){opacity:.8;text-decoration:line-through}
+.guess.ask .guess-out{display:none}
+.guess-out{margin-top:18px;animation:fadeUp .5s ease both}
+.guess .short-answer{margin:0 0 6px}
+.guess-verdict{color:var(--acid)!important}
+.guess-spark svg{display:block;max-width:100%}
+.guess-spark .tick.strong{fill:var(--violet);font-weight:600}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}

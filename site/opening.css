@@ -1,0 +1,86 @@
+/* Opening screens (Sumin): "dreaming now", contents menu, birthday recall.
+   Uses the tokens from styles.css (--night, --acid, --violet, the three fonts). */
+
+/* ---------- screen 1: what are people dreaming about now? ---------- */
+.now{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;text-align:center;padding:84px 16px 72px;background:radial-gradient(ellipse at 50% 42%,#1d2150 0,var(--night) 66%)}
+.now canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.now-bar{position:absolute;z-index:3;top:0;left:0;right:0;height:64px;display:flex;justify-content:space-between;align-items:center;padding:0 max(16px,calc((100vw - 1240px)/2))}
+.now-bar .wordmark{text-decoration:none;font-size:.7rem;font-weight:600;letter-spacing:.12em;color:var(--acid)}
+.now-eyebrow{position:relative;z-index:2;margin:0 0 20px;font:500 .68rem/1.4 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--acid)}
+.now h1{position:relative;z-index:2;margin:0;font:400 clamp(2.7rem,7.6vw,7rem)/.94 var(--font-serif);letter-spacing:-.045em;max-width:11.5ch}
+.now h1 em{color:var(--violet)}
+.now-words{position:relative;z-index:2;width:min(860px,100%);min-height:150px;margin:34px auto 6px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 10px}
+.now-word{border:0;background:none;padding:2px 6px;cursor:pointer;font-family:var(--font-serif);line-height:1.1;color:var(--text);opacity:0;filter:blur(8px);transform:translateY(var(--dy,0px));transition:opacity 1.2s ease,filter 1.2s ease,color .2s;white-space:nowrap;text-shadow:0 0 22px rgba(152,135,239,.55)}
+.now-word.on{opacity:var(--o,1);filter:blur(0)}
+.now-word:hover,.now-word:focus-visible,.now-word.picked{color:var(--acid);outline:none;opacity:1}
+.now-word.style{color:var(--violet);font-style:italic}
+.now-word.style:hover,.now-word.style:focus-visible,.now-word.style.picked{color:#c9bfff}
+.now-hint{position:relative;z-index:2;margin:6px auto 0;color:var(--dim);font-size:.95rem;min-height:3em;max-width:44ch}
+.now-hint b{color:var(--text);font-weight:600}
+.now-cta{position:relative;z-index:2;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.pill{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;background:rgba(18,21,52,.72);padding:11px 18px;font:500 .7rem var(--font-mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;text-decoration:none;color:var(--text)}
+.pill:hover,.pill:focus-visible{border-color:var(--acid);color:var(--acid);outline:none}
+.pill.primary{border-color:var(--acid);color:var(--acid)}
+.pill.ghost{background:none}
+.scroll-cue{position:absolute;z-index:2;bottom:20px;left:50%;transform:translateX(-50%);font:500 .6rem var(--font-mono);letter-spacing:.16em;color:var(--faint);text-decoration:none;animation:cue 2.4s ease-in-out infinite}
+@keyframes cue{50%{transform:translate(-50%,6px)}}
+
+/* ---------- contents menu ---------- */
+.contents{position:fixed;inset:0;z-index:95;display:grid;place-items:center;background:rgba(6,7,20,.9);backdrop-filter:blur(10px);padding:16px;opacity:0;transition:opacity .25s}
+.contents.open{opacity:1}
+.contents nav{width:min(520px,100%)}
+.contents ol{list-style:none;margin:0;padding:0}
+.contents li a{display:flex;gap:16px;align-items:baseline;padding:15px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--text);font:400 clamp(1.35rem,4vw,1.9rem)/1.1 var(--font-serif)}
+.contents li a:hover,.contents li a:focus-visible{color:var(--acid);outline:none}
+.contents li a span{flex:0 0 3ch;font:500 .64rem var(--font-mono);letter-spacing:.12em;color:var(--faint)}
+.contents-close{position:absolute;top:16px;right:16px}
+
+/* ---------- screen 2: your birthday ---------- */
+.bday{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 16px;background:radial-gradient(ellipse at 50% 62%,#181b44 0,var(--night) 70%);border-top:1px solid var(--line-2)}
+.bday .now-eyebrow{margin-bottom:18px}
+.bday h2{margin:0;font:400 clamp(2.3rem,6.2vw,5.4rem)/1 var(--font-serif);letter-spacing:-.04em;max-width:13ch}
+.bday h2 em{color:var(--acid)}
+.bday-sub{margin:18px auto 28px;color:var(--dim);font-size:1rem}
+.bday-form{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+.bday-form select{appearance:none;-webkit-appearance:none;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px 18px;font:400 1.2rem var(--font-serif);color:var(--text);cursor:pointer;text-align:center}
+.bday-form select:focus-visible{outline:2px solid var(--acid);outline-offset:2px}
+.bday-note{margin:14px 0 0;font:.62rem var(--font-mono);letter-spacing:.06em;color:var(--faint)}
+
+/* the recall ritual (about 1.6 s) */
+.recall{position:fixed;inset:0;z-index:96;display:grid;place-items:center;background:radial-gradient(circle at 50% 50%,rgba(29,33,80,.97),rgba(6,7,20,.99));opacity:0;pointer-events:none;transition:opacity .3s}
+.recall.on{opacity:1;pointer-events:auto}
+.recall canvas{position:absolute;inset:0;width:100%;height:100%}
+.recall-year{position:relative;font:400 clamp(4.2rem,15vw,10.5rem)/1 var(--font-serif);letter-spacing:-.05em;color:var(--text);text-shadow:0 0 46px rgba(152,135,239,.85)}
+.recall-label{position:absolute;bottom:17%;left:16px;right:16px;text-align:center;font:500 .68rem var(--font-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--acid)}
+
+/* the result */
+.bday-result{width:min(1240px,100%);margin-top:44px;scroll-margin-top:48px}
+.bday-headline{margin:0 auto 6px;max-width:26ch;font:400 clamp(1.5rem,3.6vw,2.5rem)/1.15 var(--font-serif);letter-spacing:-.02em}
+.bday-headline em{color:var(--acid)}
+.bday-kicker{margin:0 auto 24px;color:var(--dim);font-size:.9rem}
+.bday-sky{position:relative;width:100%;height:clamp(440px,48vw,560px);margin:6px auto 0}
+.c-moon{position:absolute;left:50%;top:50%;width:104px;height:104px;margin:-52px 0 0 -52px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 38% 35%,#fffdf2 0,#e9e6d6 45%,#bdb9a8 100%);box-shadow:0 0 60px rgba(242,240,234,.35),0 0 140px rgba(152,135,239,.35);opacity:0;transform:scale(.6);transition:opacity .8s ease,transform .8s ease}
+.c-moon.on{opacity:1;transform:none}
+.c-moon span{font:500 .78rem var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--night)}
+.c-word{position:absolute;border:0;background:none;padding:0 4px;cursor:pointer;font-family:var(--font-serif);line-height:1.15;white-space:nowrap;color:var(--text);opacity:0;filter:blur(6px);transition:opacity 1s ease,filter 1s ease,color .2s;animation:float 7s ease-in-out infinite}
+.c-word.on{opacity:.92;filter:blur(0)}
+.c-word.faint.on{opacity:.5}
+.c-word.strong{color:var(--acid);text-shadow:0 0 26px rgba(220,232,77,.45)}
+.c-word.strong.on{opacity:1}
+.c-word:hover,.c-word:focus-visible,.c-word.picked{color:var(--acid);opacity:1;outline:none}
+@keyframes float{50%{transform:translateY(-5px)}}
+.c-hint{margin:8px auto 0;min-height:2.8em;max-width:52ch;color:var(--dim);font-size:.92rem}
+.c-hint b{color:var(--text)}
+.bday-foot{margin:14px auto 0;color:var(--faint);font:.62rem/1.6 var(--font-mono);max-width:78ch}
+.bday-again{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
+
+@media (prefers-reduced-motion:reduce){
+  .now-word,.c-word,.c-moon{transition:none;filter:none;animation:none}
+  .scroll-cue{animation:none}
+}
+@media (max-width:640px){
+  .now{padding-top:76px}
+  .now-words{min-height:200px;gap:0 6px}
+  .bday-sky{height:620px}
+  .now-bar .pill{padding:9px 14px}
+}
