@@ -197,7 +197,7 @@ Overleaf draft. The notes are printed only while `\drafttrue` is set in `main.te
    (percentage points or percent).
 5. Table 1 is now `table*` to fix float placement. Restyle it if wanted.
 6. ~~Website and repository URLs~~: done (`\siteurl`, `\repourl`). The repository is
-   private: make it public, or say "available on request", before submission.
+   still private; the team has decided to make it public before submission, so the link stays.
 
 **Keyu (§2, §6; Tables B.7–B.9)**
 1. The website (`site/`) still shows the old 57.3 headline. Rebuild it from
@@ -212,5 +212,7 @@ Overleaf draft. The notes are printed only while `\drafttrue` is set in `main.te
 2. The Abstract is drafted (Dec 6). Re-check its numbers once §4–§6 are final.
 3. Cut to about 8 pages. The draft is 22 pages with references, appendix and review notes,
    and about 17 before the References.
-4. Settle the title. Switch to `\draftfalse` for submission, which hides every red note and
+4. Make `stat236-team/stat-236-final-project` public before submission (team decision, Dec 6).
+   Check first that no raw data, caches or `citation_pilot/` are tracked.
+5. Settle the title. Switch to `\draftfalse` for submission, which hides every red note and
    `\todo`.
