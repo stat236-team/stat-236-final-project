@@ -56,6 +56,11 @@
     b.textContent = w.word;
     b.style.fontSize = size(w.z) + "rem";
     b.style.setProperty("--dy", (Math.random() * 18 - 9).toFixed(0) + "px");
+    // after fading in, each word drifts on its own slow loop (different speed, phase and sway)
+    b.style.setProperty("--dur", (7 + Math.random() * 5).toFixed(1) + "s");
+    b.style.setProperty("--delay", (-Math.random() * 10).toFixed(1) + "s");
+    b.style.setProperty("--sx", (Math.random() * 8 - 4).toFixed(1) + "px");
+    b.style.setProperty("--sy", (3 + Math.random() * 4).toFixed(1) + "px");
     b.style.setProperty("--o", Math.min(1, 0.62 + (w.z - 2.5) * 0.14).toFixed(2));
     b.addEventListener("click", () => {
       if (picked) picked.classList.remove("picked");
@@ -76,7 +81,6 @@
     order.forEach((o, k) => (k % 2 ? slots.push(o) : slots.unshift(o)));
     slots.forEach((o) => addWord(o.w, false, 500 + order.indexOf(o) * 170));
     hint.textContent = defaultHint;
-    $("#now-eyebrow").textContent = `r/Dreams · July–September 2026 · ${fmtInt(N.posts_now)} dreams`;
 
     const styleBtn = $("#now-style");
     let styleEls = [];

@@ -6,12 +6,18 @@
 .now canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .now-bar{position:absolute;z-index:3;top:0;left:0;right:0;height:64px;display:flex;justify-content:space-between;align-items:center;padding:0 max(16px,calc((100vw - 1240px)/2))}
 .now-bar .wordmark{text-decoration:none;font-size:.7rem;font-weight:600;letter-spacing:.12em;color:var(--acid)}
-.now-eyebrow{position:relative;z-index:2;margin:0 0 20px;font:500 .68rem/1.4 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--acid)}
 .now h1,.now h2{position:relative;z-index:2;margin:0;font:400 clamp(2.7rem,7.6vw,7rem)/.94 var(--font-serif);letter-spacing:-.045em;max-width:11.5ch}
 .now h1 em,.now h2 em{color:var(--violet)}
 .now-words{position:relative;z-index:2;width:min(860px,100%);min-height:150px;margin:34px auto 6px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 10px}
 .now-word{border:0;background:none;padding:2px 6px;cursor:pointer;font-family:var(--font-serif);line-height:1.1;color:var(--text);opacity:0;filter:blur(8px);transform:translateY(var(--dy,0px));transition:opacity 1.2s ease,filter 1.2s ease,color .2s;white-space:nowrap;text-shadow:0 0 22px rgba(152,135,239,.55)}
-.now-word.on{opacity:var(--o,1);filter:blur(0)}
+.now-word.on{opacity:var(--o,1);filter:blur(0);animation:drift var(--dur,9s) ease-in-out var(--delay,0s) infinite}
+.now-word.on:hover,.now-word.on:focus-visible{animation-play-state:paused}
+@keyframes drift{
+  0%,100%{transform:translate(0,var(--dy,0px))}
+  25%{transform:translate(var(--sx,3px),calc(var(--dy,0px) - var(--sy,5px)))}
+  50%{transform:translate(0,calc(var(--dy,0px) - var(--sy,5px) * 2))}
+  75%{transform:translate(calc(var(--sx,3px) * -1),calc(var(--dy,0px) - var(--sy,5px)))}
+}
 .now-word:hover,.now-word:focus-visible,.now-word.picked{color:var(--acid);outline:none;opacity:1}
 .now-word.style{color:var(--violet);font-style:italic}
 .now-word.style:hover,.now-word.style:focus-visible,.now-word.style.picked{color:#c9bfff}
@@ -37,7 +43,6 @@
 
 /* ---------- screen 2: your birthday ---------- */
 .bday{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 16px;background:radial-gradient(ellipse at 50% 62%,#181b44 0,var(--night) 70%);border-top:1px solid var(--line-2)}
-.bday .now-eyebrow{margin-bottom:18px}
 .bday h1,.bday h2{margin:0;font:400 clamp(2.3rem,6.2vw,5.4rem)/1 var(--font-serif);letter-spacing:-.04em;max-width:13ch}
 .bday h1 em,.bday h2 em{color:var(--acid)}
 .bday-sub{margin:18px auto 28px;color:var(--dim);font-size:1rem}
