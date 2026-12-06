@@ -255,7 +255,7 @@
       <div class="bday-sky" id="bday-sky" aria-label="Words that stand out around ${esc(label)}"></div>
       <p class="c-hint" id="c-hint" aria-live="polite">Bigger words stand out more. Tap one.</p>
       <p class="bday-foot">Words more common in dreams posted within three days of ${esc(label)} (every year 2016–2026, pooled) than in all other dreams. Bright words are strong signals; small faint ones may be chance. Aggregates only: no post is shown, and your date never leaves this page.</p>
-      <div class="bday-again"><button class="pill ghost" type="button" id="bday-again">Try another date</button><a class="pill primary" href="#notes">How we did it ↓</a></div>`;
+      <div class="bday-again"><button class="pill ghost" type="button" id="bday-again">Try another date</button><a class="pill primary" href="#top">Now, the bigger question ↓</a></div>`;
     result.hidden = false;
     constellation($("#bday-sky"), e, short, $("#c-hint"));
     $("#bday-again").addEventListener("click", () => { $("#bday").scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); mSel.focus(); });

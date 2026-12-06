@@ -385,7 +385,6 @@ footer{min-height:90px;gap:16px;padding:0 max(24px,calc((100vw - 1240px)/2));dis
 .drift .fromto small{color:var(--faint);font-weight:400;font-size:.76rem}
 .drift .why{margin:6px 0 0;color:var(--dim);font-size:.82rem;line-height:1.45}
 @media (max-width:760px){.drift-grid{grid-template-columns:1fr}}
-.hero-bridge{max-width:640px;margin:0 0 26px;color:var(--dim);font:400 clamp(1.15rem,1.8vw,1.45rem)/1.4 var(--font-serif)}
 .hero .hero-title{margin:0}
 .turn-divider{min-height:60vh}
 .guess{max-width:620px;margin:-14px 0 34px}
