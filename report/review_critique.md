@@ -147,6 +147,21 @@ Severity: **[M]** major (affects a claim), **[m]** minor (clarity, motivation or
 
 ## D. Remaining TODO list (after this pass)
 
+Dec 6, third pass (motivation and figures):
+- Every section now opens by saying why it is needed and ends by handing off to the next.
+  Insertions in teammates' sections (§3 Mert, §4 Ingrid, §5 Sumin) are wrapped in `\kadd{}`,
+  teal in draft mode and plain black in the final version: owners, please check, edit and
+  remove the wrapper.
+- Figures: Fig. 1 (`src/fig_data_monthly.py`) and Fig. 5 (`src/fig_covid_main.py`, same data
+  as `fig_act3_main.png`) were redrawn with plain-language axis labels; Fig. 6 relabelled. All
+  six captions now say how to read the panel. Fig. 5 is `[!tp]` and Fig. 6 sits before the §6
+  text, so both now land next to their sections, not after the References.
+- §6 was condensed on Overleaf by a parallel session (14.9k to 6.2k characters); the motivation
+  pass was applied to the condensed text, not by restoring the longer version.
+- New references: `liang2023detectors`, `sadasivan2023detect` (why no per-post detector),
+  `nielsen2003typical` (typical dreams, motivating §4).
+- Length: the PDF is 24 pages (References from p. 18) against an ~8-page target.
+
 Dec 6, second pass:
 - The Abstract and Introduction are rewritten. Terms are defined at first use (continuity
   hypothesis, sparse/dense change, HC, placebo, empirical null, flair, pure post, em dash).

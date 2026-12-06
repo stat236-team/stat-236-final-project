@@ -2,17 +2,28 @@
 \label{sec:related}
 \owner{Keyu}{0.4}{What do we build on, and what is new?}
 
+Section~\ref{sec:intro} raised three questions: whether dream reports respond to waking events,
+how to detect change spread across thousands of words, and whether AI-assisted writing reaches
+personal text. We review each line of work in turn and say what it leaves open; each gap
+motivates one of \S\ref{sec:structure}--\S\ref{sec:ai}.
+
 \paragraph{Dreams and waking life.} The continuity hypothesis holds that dreams reflect waking
 concerns \citep{schredl2003continuity}, and automated coding of thousands of dream reports has
-supported it \citep{fogli2020dreams}. During the pandemic, surveys found that people most affected by it reported the
+supported it \citep{fogli2020dreams}. Content studies also sort dreams into recurring kinds, from
+hand-coding schemes \citep{hall1966content} to lists of \emph{typical dreams} such as being chased
+or losing teeth \citep{nielsen2003typical}; \S\ref{sec:structure} asks whether such types emerge
+from r/Dreams without a coding scheme. During the pandemic, surveys found that people most affected by it reported the
 strongest changes in their dreams \citep{schredl2020covid}, with pandemic-themed and anxious
 dreams more common than in pre-pandemic norms \citep{barrett2020covid},
 and network analysis of Finnish lockdown dreams found pandemic-specific imagery in over half of
 bad-dream clusters \citep{pesonen2020pandemic}. \citet{das2025dreams} brought the question to
 r/Dreams with topic models but no test against ordinary years. We use the same kind of
-naturally occurring text and add that test.
+naturally occurring text and add that test (\S\ref{sec:covid}).
 
-\paragraph{Detecting change across many words.} HC detects sparse, weak signals
+\paragraph{Detecting change across many words.} A word-level test of change faces a
+multiple-testing problem: among thousands of words some change by chance, and correcting for the
+number of tests keeps only the few largest changes, so an event that moves many words slightly is
+missed. HC detects sparse, weak signals
 spread over many tests \citep{donoho2004hc} and is near-optimal when effects are rare and weak
 \citep{donoho2015hc}. Its null calibration assumes independent tests; correlation among tests, as
 among words in the same post, widens and distorts the null \citep{efron2007correlation,hall2010innovated}.
@@ -21,7 +32,7 @@ fails \citep{efron2004null}, but by construction it also absorbs a change shared
 therefore calibrate against \emph{in-time placebos}, the same statistic on dates without an event, a
 standard check in policy evaluation and comparative case studies \citep{bertrand2004did,abadie2015synth}. Low-rank topic models
 \citep{ke2024svd} summarize what reports are about, but an event that touches a few words barely moves
-a low-rank summary, which is why we test words directly.
+a low-rank summary, which is why we test words directly (\S\ref{sec:covid}--\S\ref{sec:ai}).
 
 \paragraph{AI-assisted writing at population scale.} Distributional estimates put
 AI-modified text at 6.5--16.9\% of the text in recent machine-learning peer reviews
@@ -32,7 +43,10 @@ abstracts were LLM-processed, an effect larger than COVID's. Such words are over
 for reasons that are still debated \citep{juzek2025delve}, and co-writing with feedback-tuned
 models makes essays more alike \citep{padmakumar2024diversity}. On Reddit, detector-based
 estimates find machine-generated text marginal overall but up to 9\% in some communities and
-months \citep{lacava2025machines}. These studies concern formal or public text. We study personal
+months \citep{lacava2025machines}. Per-post detectors are a poor tool for our question: light
+paraphrasing evades them \citep{sadasivan2023detect}, and they flag non-native English writing as
+machine-generated far more often than native writing \citep{liang2023detectors}, so their counts
+mix AI use with who is writing. Distributional methods avoid labeling any post. These studies concern formal or public text. We study personal
 narratives; separate a change in a few markers from a change spread over many words; calibrate
 both against pre-ChatGPT placebo periods matched in sample size and time span; use a control
 community and returning authors; and adapt the excess-vocabulary idea with a held-out split of
