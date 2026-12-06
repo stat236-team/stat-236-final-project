@@ -1,57 +1,124 @@
 \section{Did COVID change dream reports?}
 \label{sec:covid}
-\owner{Sumin}{2.2}{Did COVID change dream reports?}
+\owner{Sumin}{1.9}{Did COVID change dream reports?}
 
-With no clean fine-grained dream types (Section~3), we test change at the level of words. Pandemic-era surveys reported more anxious, pandemic-themed dreams; we ask whether, beyond the drift an online community shows every year, the words in r/Dreams posts changed at COVID onset and at three other events fixed in advance. We use Period~A only (\S\ref{sec:data}).
+COVID is the cleanest test of the continuity hypothesis that the decade offers: a shock that
+reached almost everyone on a known date, after which surveys reported changed dreams. Because type
+borders depend on the method (\S\ref{sec:structure}), we test change in words, within Period~A.
 
-\subsection{Calendar-matched comparison design}
-We keep one random post per author per month (144{,}096 posts) and compare each 4-month window with the same months $k$ years earlier, which removes seasonality. Four events were fixed in the code before any result was seen, and all four are reported: COVID onset (Mar--Jun 2020 vs.\ 2019), COVID two years on (2021 vs.\ 2019), the Ukraine invasion (2022 vs.\ 2021) and Ukraine skipping the COVID years (2022 vs.\ 2019).
-\src{act3\_results.json}
-
-\subsection{Higher Criticism and maximum-$|z|$}
-Each post is coded by which of 7{,}909 words it contains (words in at least 100 posts and at most half). For each word $j$, $z_j$ is a two-proportion $z$-statistic for the change in the share of posts containing it, standardized over ten post-length deciles because posts became shorter (\S\ref{sec:data}). Higher Criticism \citep{donoho2004hc} detects \emph{rare and weak} change spread over many words: with $p_{(1)}\le\dots\le p_{(p)}$ the sorted two-sided $p$-values, restricted to $p_{(i)}\ge 1/p$,
+\paragraph{Design and statistics.} We keep one random post per author per month (144{,}096 posts)
+and compare each 4-month window with the same months $k$ years earlier, which removes seasonality.
+Four events were fixed in the code before any result was seen, and all are reported: COVID onset
+(Mar--Jun 2020 vs.\ 2019), two years on (2021 vs.\ 2019), the Ukraine invasion (2022 vs.\ 2021) and
+Ukraine vs.\ 2019. Each post is coded by which of 7{,}909 words it contains (words in at least 100
+posts and at most half). Because posts became shorter, we compare shares within ten post-length
+deciles $b$: with $n_{1b}$ and $n_{0b}$ posts in the event and baseline windows, shares
+$\hat p_{1bj}$ and $\hat p_{0bj}$ of posts containing word $j$, pooled share $\bar p_{bj}$ and weights
+$w_b=(n_{1b}+n_{0b})/\sum_{b'}(n_{1b'}+n_{0b'})$,
+\[
+z_j=\frac{\sum_b w_b\,(\hat p_{1bj}-\hat p_{0bj})}{\sqrt{\sum_b w_b^2\,\bar p_{bj}(1-\bar p_{bj})\,(1/n_{1b}+1/n_{0b})}} .
+\]
+On random half-splits of the same months these $z_j$ have mean 0.00 and SD 0.99--1.01. The largest
+$|z_j|$ detects \emph{rare and strong} change; Higher Criticism \citep{donoho2004hc} detects
+\emph{rare and weak} change spread over many words: with $p_{(1)}\le\dots\le p_{(p)}$ the sorted
+two-sided $p$-values, restricted to $p_{(i)}\ge 1/p$,
 \[
 \mathrm{HC}^+=\max_{i\le\alpha_0 p}\ \frac{\sqrt{p}\,(i/p-p_{(i)})}{\sqrt{p_{(i)}(1-p_{(i)})}},\qquad \alpha_0=0.5 .
 \]
-The largest $|z_j|$ detects \emph{rare and strong} change in a few words. To name the words that changed, we use the local false discovery rate $\mathrm{lfdr}(z)=\pi_0 f_0(z)/f(z)$ with an empirical null $f_0$ \citep{efron2004null}, $f$ fitted by Lindsey's method, and a threshold of 0.2; on synthetic data it recovers planted signals as well as the oracle lfdr. Each event is re-tested with a fixed list of 24 pandemic or 23 war words removed (Appendix~\ref{app:tables}).
-\src{act3\_lfdr.json}
+We use the conventional $\alpha_0=0.5$; COVID's HC$^+$ is attained at the 12th smallest $p$-value, so
+$\alpha_0=0.25$ or $0.75$ leaves it unchanged (Table~\ref{tab:b-robust}). Four-month windows cover
+the first lockdown wave (March--June 2020) and keep at least 2{,}100 posts per window; 2-month windows
+are too noisy (their placebo maximum exceeds COVID's HC$^+$), and 6-month windows give the same
+conclusions. We name changed words by a local false discovery rate below 0.2 \citep{efron2004null},
+and re-test each event with 24 pandemic or 23 war words removed (Tables~\ref{tab:b-events}
+and~\ref{tab:b-lfdr}).
+\src{act3\_results.json; act3\_lfdr.json; act3\_robustness.json}
 
-\subsection{Placebo and empirical-null calibration}
-New posters, memes and posting style make a permutation null reject for almost every ordinary year-pair. We therefore compare each event with \emph{placebos}: the same statistic on ordinary year-pairs with the same lag, both windows before March 2020 (35 pairs at lag~1, 23 at lag~2, 11 at lag~3). With 35 placebos the smallest possible $p$-value is $1/36=0.028$, so we report whether an event ``beats every placebo''. As a second calibration, HC is recomputed after standardizing each comparison by its empirical null \citep{efron2004null}.
-\src{act3\_results.json}
+\paragraph{Calibration.} A permutation test asks whether two windows differ at all, and ordinary
+years always do (new posters, memes, posting style); words also move together, so the $z_j$ are
+wider than $N(0,1)$ even without an event (empirical-null $\hat\sigma=1.01$--$1.10$ in the 35 lag-1
+placebos below). A permutation null therefore rejects for almost every ordinary year-pair, so we
+compare each event with \emph{placebos}: the same statistic on ordinary year-pairs with the same
+lag, both windows before March 2020 (35 pairs at lag~1, 23 at lag~2, 11 at lag~3), and report
+whether it beats every placebo. Neighbouring placebos share up to three of their four months, so
+an event's rank among them is not a valid $p$-value such as $1/36$; only 6 lag-1, 6 lag-2 and 3
+lag-3 placebos use windows with no posts in common, which would allow at best $p=1/7$ and $1/4$.
+Every event also beats these disjoint placebos (Table~\ref{tab:covid}). HC is also recomputed after
+the empirical null \citep{efron2004null}, which re-centres and re-scales the $z_j$ by the bulk
+of words. COVID onset's $\hat\sigma=1.07$ lies inside the placebo range, so the bulk of words did not
+spread more than in ordinary years, and the empirical null does not hide a broad shift. Because the
+COVID windows (11{,}245 and 7{,}574 posts) are more than twice the median placebo, we also
+subsample COVID to placebo size (20 draws), and we measure power by planting rises of 10--200\% in 3
+to 1{,}000 words into a placebo pair (Tables~\ref{tab:b-equal} and~\ref{tab:b-power}).
+\src{act3\_by\_window.csv; act3\_recent\_placebos.json; act3\_power.json}
 
-\subsection{Equal-sample-size and power experiments}
-Test statistics grow with sample size, and the COVID windows (11{,}245 and 7{,}574 posts) are more than twice the median placebo (4{,}672 and 3{,}144), so we also subsample COVID to placebo size (20 draws). For power, we plant rises of 10--200\% in $k=3$ to 1{,}000 words into a placebo pair. Robustness variants change the window length, vocabulary threshold and $\alpha_0$.
-\src{act3\_recent\_placebos.json (part a); act3\_power.json; act3\_robustness.json}
-
-\subsection{Literal COVID-word results}
-The pandemic entered dream posts by name: posts naming it rose from 0.1--0.5\% of every month in 2016--2019 to 6.0\% in April 2020 (Fig.~\ref{fig:covid}a). At COVID onset HC$^+$ is 10.56 against a placebo maximum of 6.93, and the largest change, \emph{quarantine} ($z=10.5$), is twice the largest in any placebo (5.2). Local fdr flags nine words, seven of them pandemic words (\emph{quarantine, covid, coronavirus, pandemic, virus, lockdown, corona}); no placebo has more than one (Fig.~\ref{fig:covid}c). This survives the sample-size check: at placebo size, COVID's largest $|z|$ (6.0--7.7) and its lfdr count (3--6 words) beat every placebo in all 20 draws (Fig.~\ref{fig:covid}b).
-\src{web\_covid\_panel.json; act3\_results.json; act3\_lfdr.json}
-
-\subsection{Results after removing event words}
-Beyond those words we find no broad change. At placebo size, HC$^+$ beats every placebo in only 35\% of draws; without the pandemic words it falls into the placebo range (empirical-null $p=0.11$; 0 of 20 equal-size draws beat every placebo), and lfdr keeps only the fading \emph{thanos} (a 2019 film). Without them, only one of eight robustness variants still beats every placebo after the empirical null. The power simulation bounds what this can hide: HC$^+$ always detects a 20\% rise in 300 words or 35\% in 100, and the max-$|z|$ test detects three words that double, a regime HC misses. Any broad change in how dreams were described was smaller than these. Two years on (2021 vs.\ 2019) the remaining words are \emph{lol}, \emph{nightmare} and \emph{recurring} rising and \emph{mobile} and \emph{post} falling: slang, labels and posting format, not dream content (the October 2020 flairs are discussed in \S\ref{sec:ai}).
-\src{act3\_recent\_placebos.json; act3\_robustness.json; act3\_power.json; act3\_lfdr.json}
-
-\subsection{Context vs.\ dream-content analysis}
-Even the literal words mostly describe waking life. Among the 2{,}035 posts from March 2020 to June 2021 that name the pandemic, sentence patterns place it only in waking-life context (``since quarantine\ldots'') in 30\% and only inside the dream in 9\%; the rest are mixed or ambiguous. The patterns are a heuristic, not checked by hand.
-\src{act3\_context\_vs\_dream.json}
-
-\subsection{r/Vent control experiment}
-We ran the same test on r/Vent, a subreddit of first-person posts about waking life, at 2{,}500 posts per window in both subreddits (Fig.~\ref{fig:covid}d). Both show the literal shift, but only r/Vent also shifts broadly: its HC$^+$ is 1.6$\times$ its largest placebo, against 0.9$\times$ for r/Dreams, and without pandemic words it still changes (\emph{risk, safe, grocery} up; \emph{school, interview} down). Caveats: only six placebo pairs have enough posts in both, and r/Vent is about daily life by design.
-\src{act3\_control\_vent.json}
-
-\subsection{Ukraine and robustness results}
-The Ukraine invasion also appears as words: in 2022 vs.\ 2021, HC$^+$ (7.14) just beats every placebo, carried by \emph{ukraine} and \emph{russia}, and without the war words it does not ($p=0.33$). What remains (\emph{fridge}, \emph{presumably}, a falling \emph{pandemic}) reflects faster drift after 2020, not the war. Against 2019 the 2022 window does not stand out ($p=0.083$, 11 placebos). Restricting to posts that narrate a dream weakens the COVID result, but so do random subsamples of the same size. Full tables are in Appendix~\ref{app:tables}.
-\src{act3\_results.json; act3\_lfdr.json}
-
-\paragraph{Takeaway.} Calibrated against ordinary years at equal sample sizes, COVID entered r/Dreams as a handful of named words, mostly as waking-life context, with no detectable broad change in how dreams were described, while a waking-life community changed broadly. If the dreams did not change detectably, what did? Section~\ref{sec:ai} shows that the way people \emph{write} them did.
-
-\begin{figure*}[t]
-\centering
-\IfFileExists{fig_act3_main.png}{\includegraphics[width=\textwidth]{fig_act3_main.png}}{\figplaceholder{5cm}{Upload \texttt{results/act3/fig\_act3\_main.png} to the project root.}}
-\caption{COVID in r/Dreams, Period A. (a) Share of posts naming the pandemic. (b) COVID onset vs.\ the 35 pre-COVID placebo year-pairs: its largest single-word change beats every placebo even at placebo sample size (open circles), while its broad shift (HC$^+$) overlaps them. (c) Words flagged by local fdr for each event, with all words and with event words removed; black bars mark the largest placebo. (d) COVID onset relative to the largest placebo (dashed line) in r/Dreams and the r/Vent control.}
+\begin{figure}[t]
+\begin{minipage}[c]{0.6\linewidth}
+\IfFileExists{fig_covid_main.pdf}{\includegraphics[width=\linewidth]{fig_covid_main.pdf}}{\figplaceholder{5cm}{Upload \texttt{results/act3/fig\_covid\_main.pdf} to the project root.}}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.37\linewidth}
+\small
+\caption{\textbf{COVID in r/Dreams, Period~A.} \textbf{(a)} Percentage of posts naming the
+pandemic. \textbf{(b)} 4-month windows vs.\ the same months a year earlier: HC$^+$ (many small
+changes) against the largest single-word $|z|$; grey: 35 ordinary year-pairs, dashed lines at their
+maxima. COVID onset (filled) beats every placebo on both axes; at placebo size (open circles) only on
+the vertical axis in every draw. \textbf{(c)} Words flagged by local fdr per event, with all words
+(purple) and event words removed (grey); black lines: most in any placebo. \textbf{(d)} COVID onset
+relative to the largest placebo in r/Dreams and r/Vent; above 1 beats every placebo.}
 \label{fig:covid}
-\end{figure*}
+\end{minipage}
+\end{figure}
+
+\paragraph{The pandemic entered by name.} Posts naming it rose from 0.1--0.5\% of every month in
+2016--2019 to 6.0\% in April 2020 (Fig.~\ref{fig:covid}a). At COVID onset HC$^+$ is 10.56 against a
+placebo maximum of 6.93 (Table~\ref{tab:covid}), and the largest change, \emph{quarantine}
+($z=10.5$), is twice the largest in any placebo (5.2). Local fdr flags nine words, seven of them
+pandemic words; no placebo has more than one. At placebo size, COVID's largest $|z|$ (6.0--7.7) and
+lfdr count (3--6 words) beat every placebo in all 20 draws (Fig.~\ref{fig:covid}b). Even these words
+mostly describe waking life: sentence patterns place the pandemic only in waking-life context in 30\%
+of the posts naming it and only inside the dream in 9\% (Table~\ref{tab:b-context}; a heuristic, not
+checked by hand).
+\src{act3\_results.json; act3\_lfdr.json; act3\_context\_vs\_dream.json}
+
+\paragraph{Beyond those words, no broad change.} At placebo size HC$^+$ beats every placebo in only
+35\% of draws, and without the pandemic words in none; at full size and after the empirical null,
+3 of 35 placebos exceed it, and lfdr keeps only the fading \emph{thanos} (a 2019 film). The power
+simulation bounds what this can hide: HC$^+$ always detects a 20\% rise in 300 words or 35\% in 100,
+and the max-$|z|$ test detects three words that double. Two years on, HC$^+$ stays above its
+placebos without pandemic words, but the remaining words (\emph{lol}, \emph{nightmare},
+\emph{recurring}, \emph{mobile}, \emph{post}) are slang, labels and posting format
+(\S\ref{sec:platform}). All 23 lag-2 placebos predate 2020, and year-to-year drift was faster
+afterwards (after the empirical null, 13 of the 24 one-year comparisons starting in 2021--22 beat
+every placebo), so this comparison is anti-conservative: beating them is weak evidence of an event. In
+r/Vent, a subreddit about waking life, the same test at 2{,}500 posts per window finds a broad shift
+(HC$^+$ 1.6 times its largest placebo, against 0.9 in r/Dreams; Fig.~\ref{fig:covid}d), suggestive
+only: six overlapping placebo pairs allow at best $p=1/7$. The Ukraine invasion also appears only as
+words: in 2022 vs.\ 2021 HC$^+$ (7.14) just beats every placebo, carried by \emph{ukraine} and
+\emph{russia}, but without the war words 11 of 35 placebos exceed it.
+\src{act3\_recent\_placebos.json; act3\_power.json; act3\_control\_vent.json}
+
+\begin{table}[t]
+\centering\small
+\caption{The four pre-specified events (Period A). HC$^+$ with the largest placebo and the
+largest disjoint placebo (no shared posts) in brackets; HC$^+$ with the event words removed and the
+largest placebo for it; empirical-null width $\hat\sigma$ with the placebo range; number of words
+with local fdr $<0.2$ (most in any placebo in brackets). Placebos (all/disjoint) in parentheses.}
+\label{tab:covid}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Event & HC$^+$ [max; disjoint] & No event words & $\hat\sigma$ [placebos] & lfdr \\
+\midrule
+COVID onset, 2020 vs.\ 2019 (35/6) & 10.56 [6.93; 5.55] & 7.11 [7.0]$^\dagger$ & 1.07 [1.01--1.10] & 9 [1] \\
+Two years on, 2021 vs.\ 2019 (23/6) & 16.77 [12.30; 8.17] & 14.52 [12.3] & 1.08 [1.02--1.13] & 8 [2] \\
+Ukraine, 2022 vs.\ 2021 (35/6) & 7.14 [6.93; 5.55] & 5.01 [7.0] & 1.01 [1.01--1.10] & 5 [1] \\
+Ukraine, 2022 vs.\ 2019 (11/3) & 18.76 [11.92; 9.35] & 17.13 [12.0] & 1.09 [1.07--1.12] & 9 [10] \\
+\bottomrule
+\end{tabular}\\[2pt]
+\parbox{0.9\linewidth}{\footnotesize $^\dagger$After the empirical null 2.37, exceeded by 3 of 35
+placebos; one lfdr word (\emph{thanos}).}
+\end{table}
+
+\takeaway{COVID entered r/Dreams as a handful of named words, mostly as waking-life context; beyond them, dream vocabulary moved no more than in ordinary years. What changed instead was how dreams are written (\S\ref{sec:ai}).}
 
 % PARKED (Ingrid's former 4.6, not in the new plan, decide or cut): theme- and
 % meaning-level COVID tests, homogenization in spring 2020, SESTM nightmare index
