@@ -7,7 +7,7 @@ posts, Table B.11 "adjusted" column). Posts are resampled with replacement withi
 ten post-length bins are fixed at their full-sample cut points, and the pooled bin weights are
 recomputed in each replicate. Reports the point estimate, the 2.5% and 97.5% percentiles of the
 relative change, and whether the interval excludes zero.
-Writes results/report/sensitivity_bootstrap.json.
+Writes results/data/sensitivity_bootstrap.json.
 """
 import json
 import os
@@ -65,8 +65,8 @@ def main():
                             "excludes_zero": bool(a > 0 or z < 0)}
                         for k, p, a, z in zip(ITEMS, point, lo, hi)}}
     out["n_excluding_zero"] = int(sum(v["excludes_zero"] for v in out["features"].values()))
-    os.makedirs(os.path.join(ROOT, "results", "report"), exist_ok=True)
-    json.dump(out, open(os.path.join(ROOT, "results", "report", "sensitivity_bootstrap.json"), "w"), indent=1)
+    os.makedirs(os.path.join(ROOT, "results", "data"), exist_ok=True)
+    json.dump(out, open(os.path.join(ROOT, "results", "data", "sensitivity_bootstrap.json"), "w"), indent=1)
     print(json.dumps(out, indent=1))
 
 

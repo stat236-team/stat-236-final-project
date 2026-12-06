@@ -7,7 +7,7 @@
     python act3_extensions.py web       # aggregate JSON for the website's COVID panel
     python act3_extensions.py control   # same COVID test on a control subreddit (r/Vent)
     python act3_extensions.py figure    # main report figure (Fig. 4.1, Period A only; run act3_lfdr.py first)
-    python act3_extensions.py tables    # appendix tables: results/report/A_act3_tables.md
+    python act3_extensions.py tables    # appendix tables: results/act3/A_act3_tables.md
     python act3_extensions.py context   # pandemic words: waking-life context or dream content?
     python act3_extensions.py ai_markers  # AI-writing markers 2016-2026, with alternative explanations
     python act3_extensions.py eerie     # would a naive 2025-26 analysis say dreams got eerier?
@@ -575,7 +575,7 @@ def figure():
 
 # --------------------------------------------------------------------------------------
 def tables():
-    """Appendix tables for Act 3, generated from the saved results (results/report/A_act3_tables.md)."""
+    """Appendix tables for Act 3, generated from the saved results (results/act3/A_act3_tables.md)."""
     L = lambda f: json.load(open(os.path.join(OUT, f)))
     res, rec, pw, rob, ctl, pc = (L("act3_results.json"), L("act3_recent_placebos.json"), L("act3_power.json"),
                                   L("act3_robustness.json"), L("act3_control_vent.json"), L("act3_pc_diagnostic.json"))
@@ -757,7 +757,7 @@ def tables():
                f"{cs['share_draws_more_disc_than_every_placebo']:.0%} of draws. Without pandemic words: {cs['removed_n_disc_median_range'][1]}–"
                f"{cs['removed_n_disc_median_range'][2]} words; more than every placebo in {cs['removed_share_draws_more_than_every_placebo']:.0%} of draws. "
                "Figure: `results/act3/fig_lfdr.png`."]
-    path = os.path.join(A.ROOT, "results", "report", "A_act3_tables.md")
+    path = os.path.join(A.ROOT, "results", "act3", "A_act3_tables.md")
     open(path, "w").write("\n".join(md) + "\n")
     print("wrote", path)
 

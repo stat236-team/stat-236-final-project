@@ -1,6 +1,6 @@
 """Appendix Tables B.1-B.7 (Section on COVID, Period A) as LaTeX, from results/act3/.
 
-Writes results/report/B_tables_sumin.tex, the block that goes into B_tables.tex in Overleaf.
+Writes results/act3/B_tables_sumin.tex, the block that goes into B_tables.tex in Overleaf.
 Placebo counts are "k of n placebos at least as large", not p-values: neighbouring placebo
 windows overlap, so a rank among them is not a valid 1/(n+1) p-value.
 
@@ -13,7 +13,7 @@ import pandas as pd
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 RES = os.path.join(ROOT, "results", "act3")
-OUT = os.path.join(ROOT, "results", "report", "B_tables_sumin.tex")
+OUT = os.path.join(ROOT, "results", "act3", "B_tables_sumin.tex")
 
 SHORT = {"COVID onset: Mar-Jun 2020 vs 2019": "COVID onset, 2020 vs.\\ 2019",
          "COVID, two years on: Mar-Jun 2021 vs 2019": "Two years on, 2021 vs.\\ 2019",

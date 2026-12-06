@@ -2,7 +2,7 @@
 
     python report_data.py
 
-Writes results/report/report_data.json. Main window 2016-2022; later years are reported
+Writes results/data/report_data.json. Main window 2016-2022; later years are reported
 separately because the archive stopped recording removals in July 2023.
 """
 import json
@@ -23,7 +23,7 @@ from topic_methods import describe, nmf_anchor  # noqa: E402
 from topicscore import estimate_W, match_topics, topic_score  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-OUT = os.path.join(ROOT, "results", "report")
+OUT = os.path.join(ROOT, "results", "data")
 SLANG = r"\b(?:idk|lmao|lol|irl|tho|cuz|wanna|kinda|yall|ppl|pov|bruh|ngl)\b"
 THERAPY = r"\b(?:trauma\w*|toxic|ptsd|anxiety)\b"
 K_GRID = [6, 8, 10, 12, 15]

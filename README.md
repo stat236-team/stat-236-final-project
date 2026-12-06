@@ -19,7 +19,7 @@ whether it is larger than the change between two ordinary periods of the same si
 ## Data and privacy
 
 The raw r/Dreams and r/Vent files come from the Arctic Shift archive and are not in this repository.
-Team members can get them from the shared Drive folder (see [`PROJECT_GUIDE.md`](PROJECT_GUIDE.md)) and
+Team members can get them from the team's shared Drive folder and
 place them in `data/dreams/raw/` and `data/vent/raw/`. Usernames are replaced by salted hashes at
 download. Everything committed is aggregate statistics, figures or word lists; no post text,
 usernames or post IDs.
@@ -41,7 +41,7 @@ repository root:
 | 6. Writing and AI | `python src/act3_extensions.py ai_markers\|eerie\|vent_ai`, `python src/ai_hc_detector.py`, `python src/ai_same_author.py`, `python src/ai_rolling_cutoff.py`, `python src/ai_composition.py`, `python src/ai_calibration.py`, `python src/fig_ai_section5.py` |
 | Website | `python src/site_word_trends.py`, `python src/build_site_data.py site/data.js` |
 
-Results are written to `results/` (by section: `act2/`, `act3/`, `ai/`, `report/`).
+Results are written to `results/` (by section: `data/`, `act2/`, `act3/`, `ai/`).
 
 ## Repository layout
 

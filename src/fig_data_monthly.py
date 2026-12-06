@@ -1,7 +1,7 @@
 """Figure 1 (Section 3): monthly clean posts and the share of posts whose text was lost.
 
 Aggregates only. Reads results/data_check_monthly.csv (written by src/check_data.py) and writes
-results/report/fig_data_monthly.{pdf,png}. Labels are written for readers outside the field:
+results/data/fig_data_monthly.{pdf,png}. Labels are written for readers outside the field:
 each axis says what is counted, and the two shaded periods say what each one is used for.
 """
 import os
@@ -13,7 +13,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import pandas as pd  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "results", "report")
+OUT = os.path.join(ROOT, "results", "data")
 os.makedirs(OUT, exist_ok=True)
 
 BLUE, INK, INK2, GRID, SHADE = "#2a6fdb", "#191919", "#5f5f5f", "#ebebeb", "#efeee9"

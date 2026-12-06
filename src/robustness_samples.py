@@ -5,7 +5,7 @@
 Three samples: all clean posts, clean posts with dream phrasing in the text, and
 dream-flaired posts (the Das et al. filter). 2018 is the first year with enough
 flaired posts. Changes are length-adjusted as in report_data.py.
-Writes results/report/robustness_samples.json.
+Writes results/data/robustness_samples.json.
 """
 import json
 import os
@@ -42,7 +42,7 @@ def main():
         out["samples"][name] = {"posts_2018": int((s.month.str[:4] == "2018").sum()),
                                 "posts_2022": int((s.month.str[:4] == "2022").sum()),
                                 "change": (adj.loc["2022"] / adj.loc["2018"] - 1).round(3).tolist()}
-    json.dump(out, open(os.path.join(ROOT, "results", "report", "robustness_samples.json"), "w"), indent=1)
+    json.dump(out, open(os.path.join(ROOT, "results", "data", "robustness_samples.json"), "w"), indent=1)
     print(json.dumps(out, indent=1))
 
 
