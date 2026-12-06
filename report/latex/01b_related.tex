@@ -1,0 +1,37 @@
+\section{Related work}
+\label{sec:related}
+\owner{Keyu}{0.4}{What do we build on, and what is new?}
+
+\paragraph{Dreams and waking life.} The continuity hypothesis holds that dreams reflect waking
+concerns \citep{schredl2003continuity}, and automated coding of thousands of dream reports has
+supported it \citep{fogli2020dreams}. During the pandemic, surveys found that people most affected by it reported the
+strongest changes in their dreams \citep{schredl2020covid}, with pandemic-themed and anxious
+dreams more common than in pre-pandemic norms \citep{barrett2020covid},
+and network analysis of Finnish lockdown dreams found pandemic-specific imagery in over half of
+bad-dream clusters \citep{pesonen2020pandemic}. \citet{das2025dreams} brought the question to
+r/Dreams with topic models but no test against ordinary years. We use the same kind of
+naturally occurring text and add that test.
+
+\paragraph{Detecting change across many words.} Higher Criticism detects sparse, weak signals
+spread over many tests \citep{donoho2004hc}, and the empirical null recalibrates large-scale
+testing when the theoretical null fails \citep{efron2004null}, as it does for text that drifts
+every year. Low-rank topic models \citep{ke2024svd} summarize what reports are about but, as we
+show, can miss a rare and strong event signal.
+
+\paragraph{AI-assisted writing at population scale.} Distributional estimates put
+AI-modified text at 6.5--16.9\% of the text in recent machine-learning peer reviews
+\citep{liang2024monitoring} and up to about a quarter of corporate press releases
+\citep{liang2025widespread}. \citet{kobak2025excess} tracked \emph{excess vocabulary} after
+ChatGPT, as in excess-mortality studies, and found that at least 13.5\% of 2024 biomedical
+abstracts were LLM-processed, an effect larger than COVID's. Such words are over-used by models
+for reasons that are still debated \citep{juzek2025delve}, and co-writing with feedback-tuned
+models makes essays more alike \citep{padmakumar2024diversity}. On Reddit, detector-based
+estimates find machine-generated text marginal overall but up to 9\% in some communities and
+months \citep{lacava2025machines}. These studies concern formal or public text. We study personal
+narratives, separate writing change from content change with placebo-calibrated tests and a
+control community, and adapt the excess-vocabulary idea with a held-out split of authors
+(\S\ref{sec:excess}).
+
+\takeaway{Prior work shows that events enter dreams and that AI tools change formal writing,
+but rarely compares a period with ordinary years at equal sample size, least of all for
+personal narratives. We bring placebo-calibrated, many-word tests to both questions.}

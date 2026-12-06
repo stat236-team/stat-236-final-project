@@ -1,0 +1,155 @@
+\section{Did AI and platform changes alter dream writing?}
+\label{sec:ai}
+\owner{Keyu}{1.4}{Did AI and platform changes alter dream writing?}
+
+Section~\ref{sec:covid} found that the words people use to describe their dreams barely moved
+at COVID onset. Here we ask whether the way dreams are \emph{written} changed after 2023, how
+much of that change survives calibration, and whether platform changes can manufacture trends.
+
+\subsection{Post-2023 study design}
+After July 2023 the archive keeps posts that authors later deleted (\S\ref{sec:data}), so this
+section uses Period~B (Jul 2023--Sep 2026) on its own and compares it with Period~A only on the
+direction of change. All tests keep one random post per author per month (135{,}278 posts) and
+use the length-standardized $z$-statistics, 7{,}909-word Period~A vocabulary and empirical-null
+HC of \S\ref{sec:covid}.
+\src{ai\_hc\_detector.json}
+
+\emph{Markers fixed in advance:} the em dash (---), a widely noted feature of AI-polished text,
+and the intensifiers \emph{genuinely, incredibly, completely, unsettling, lingering}. As keyboard
+controls we track the typed double hyphen, spaced hyphens and curly apostrophes, which change
+with phones rather than with AI, and slang (\emph{lol, idk}). The pre-ChatGPT baseline is Jul
+2021--Nov 2022.
+
+\emph{Vocabulary-wide test.} We add 12 punctuation and layout features to the vocabulary and
+compare Jul 2023--Oct 2024 with Nov 2024--Sep 2026, the first month in which the em-dash share
+exceeds twice its pre-ChatGPT maximum. Because this cutoff was chosen from the data, we calibrate
+it three ways: against adjacent 7-month block pairs before the cutoff, at equal sample size, and
+with a \emph{rolling cutoff} that repeats the test at all 26 months from Feb 2024 to Mar 2026 with
+7-month blocks on each side. Two further checks follow the 3{,}189 authors who posted in both
+windows, and estimate how much AI-style vocabulary appears in posts without an em dash
+(\S\ref{sec:excess}).
+
+\begin{figure*}[t]
+\centering
+\IfFileExists{fig_ai_section5.pdf}{\includegraphics[width=\textwidth]{fig_ai_section5.pdf}}{\figplaceholder{5cm}{Upload \texttt{results/ai/fig\_ai\_section5.pdf} to the project root.}}
+\caption{\textbf{The post-2023 writing shift} (Period~B, one post per author per month).
+\textbf{(a)} Empirical-null HC comparing the 7 months before each cutoff with the 7 months from it
+(median of 10 equal-size draws); grey band: range of the cutoffs before November 2024; shaded:
+cutoffs whose later block reaches the Jun--Sep 2026 moderation change. \textbf{(b)} Jul 2023--Oct
+2024 vs.\ Nov 2024--Sep 2026 at the placebos' sample size (filled) against the largest adjacent
+7-month placebo (open). *Restricted: English, non-question posts without an em dash, with style
+features and AI words removed. \textbf{(c)} Change from the pre-cutoff mean (3-month average) in
+the em-dash share and, among posts without an em dash, in the share using em-dash-linked words
+(selected on the other half of authors) or prevalence-matched random words. Yearly marker shares are in
+Table~\ref{tab:ai-markers}.}
+\label{fig:ai}
+\end{figure*}
+
+\subsection{A sharp break in punctuation}
+The em dash appeared in 0.79\% of posts before ChatGPT and in 5.05\% in 2025--26
+(6.4$\times$; length-adjusted), first passing twice its old peak in November 2024
+(Fig.~\ref{fig:ai}c; Table~\ref{tab:ai-markers}). At COVID's sample size, Mar--Jun 2025 vs.\ 2024 gives $z=16.2$,
+larger than any word change at COVID onset (10.5). In 2025--26, AI-style intensifiers are much
+more common in em-dash posts than in other posts (\emph{genuinely} 2.6$\times$,
+\emph{incredibly} 3.3$\times$, \emph{unsettling} and \emph{lingering} 4.5$\times$), while
+slang is \emph{less} common (0.57$\times$). The keyboard controls do not move (double hyphen
+0.88$\times$, spaced hyphen 1.05$\times$, curly apostrophe 1.13$\times$;
+Table~\ref{tab:ai-markers}), which rules out a keyboard or autocorrect change.
+\src{ai\_markers.json}
+
+The break is spread across the community: 3{,}798 em-dash posts in 2025--26 come from 3{,}631
+authors, and the top ten write 1.1\%. It is not only a change in who posts: among the 3{,}189
+returning authors, the share of each author's posts with an em dash rose by 1.56 percentage
+points (paired bootstrap 95\% CI 1.01--2.13). And it is sharp: the largest single-feature change
+($|z|=17.5$, the em dash) is larger at November 2024 than at any of the other 25 cutoffs.
+r/Vent, a waking-life subreddit, jumps in the same year (Mar--Jun em-dash share 1.2\% in 2024
+vs.\ 4.2\% in 2025, $z=12.4$ at a common 8{,}751 posts; r/Dreams 1.2\% vs.\ 5.8\%, $z=16.7$),
+after both were flat from 2021 to 2022. The change is platform-wide, though larger in dream
+reports (6.9$\times$ vs.\ 4.2$\times$ their 2022 level). In both, the em dash dips in 2026 while
+\emph{genuinely} keeps rising ($z=5.1$ and 6.1, 2026 vs.\ 2025), so no single marker tracks
+AI-style writing for long.
+\src{ai\_markers.json; ai\_same\_author.json; ai\_rolling\_cutoff.json; ai\_markers\_vent.json}
+
+\subsection{Beyond the markers, dream vocabulary stays put}
+At full size (53{,}352 posts per window) the Nov 2024 split gives empirical-null HC of 57.3,
+against at most 4.8 for the adjacent placebos, and it stays far above them without the style
+features and AI words (50.3 vs.\ 4.3) or without em-dash posts (38.7 vs.\ 5.1). Three checks show
+how much of this is a broad change in dream writing.
+
+First, the size of the windows inflates it. At the placebos' size (about 21{,}000 posts) the same
+three comparisons give 26.8, 21.6 and 15.1 (Fig.~\ref{fig:ai}b). Second, it is not a break at the
+chosen cutoff (Fig.~\ref{fig:ai}a). With equal 7-month blocks, November 2024 ranks 15th of 26
+cutoffs (HC 6.1, against 4.9 for the largest earlier cutoff), and without the markers or the
+em-dash posts it falls inside the range of the earlier cutoffs (4.4 vs.\ 4.5; 5.1 vs.\ 6.2). The
+largest values come around February 2025, when the em dash was rising fastest, and in 2026, when
+moderation changed (\S\ref{sec:platform}). Third, part of it is composition. After the cutoff,
+likely-Spanish posts rise from 0.04\% to 0.52\% of posts, posts have 23\% more paragraphs (3.1
+vs.\ 3.8) and are 7\% longer, while question-style posts barely change (22.4\% vs.\ 21.6\%).
+The leading falling words are \emph{mean, does} and \emph{meaning}; the leading rising words,
+after the markers, are \emph{strange, completely, experienced} and \emph{symbolic}.
+\src{ai\_hc\_detector.json; ai\_rolling\_cutoff.json; ai\_composition.json}
+
+We therefore ran the test on what remains: English, non-question posts without an em dash, with
+the style features and AI words removed. At equal size (16{,}145 posts per window) HC is 4.6,
+\emph{inside} the placebo range (largest 5.1; Fig.~\ref{fig:ai}b). Once AI-style markers, language
+and post type are set aside, the words people use to describe their dreams moved no more over two
+years than between adjacent half-years, the same stability \S\ref{sec:covid} found for COVID.
+A planted-signal check (ten of 200 words doubled in a before/before split) confirms that the
+statistics respond to real shifts: all ten planted words reach $|z|>4.6$.
+\src{ai\_composition.json; ai\_hc\_detector.json}
+
+\subsection{How much writing is AI-styled?}
+\label{sec:excess}
+The em dash flags only part of AI-polished text. Following the excess-vocabulary logic of
+\citet{kobak2025excess}, we split authors at random into two halves. In one half we select words
+whose use after November 2024 is concentrated in em-dash posts (at least twice as common there)
+and that rose after the cutoff (by at least 30\%): 358 words, led by \emph{hesitation, stretched,
+strangely, beneath, whispered, afterward} and \emph{silence}, a literary narrating voice rather
+than dream content. In the other half, among posts \emph{without} an em dash, the length-adjusted
+share using at least one of these words rose from 63.5\% to 65.9\% (+2.45 points, 95\% CI
+1.79--3.14; Fig.~\ref{fig:ai}c). Prevalence-matched random word sets rise by $-0.01$ points (median
+of 200; maximum 1.02), and the same words do not rise across the pre-cutoff placebo split
+($-0.6$). A stricter selection (70 words) gives the same rise (+2.49). Adding this excess to the
+em-dash excess (+3.4 points in the same half) suggests that at least about 5--6\% of post-cutoff
+reports (5.1--5.8\% across selection thresholds) carry AI-style changes, roughly 40\% of them
+without an em dash. This is a population-level bound; no post is labeled.
+\src{ai\_excess\_vocab.json}
+
+\subsection{Platform changes manufacture trends}
+\label{sec:platform}
+\emph{Flair relabeling.} A ``Nightmare'' flair appeared in October 2020. The word
+\emph{nightmare} rose from 10.5\% to 11.8\% of all posts, but among posts \emph{without} that flair
+it fell to 8.6\%: the flair relabeled nightmares rather than revealing more of them, and an
+independent SESTM nightmare index is flat over the same period.
+\src{act3\_robustness.json; pilot3/results/sestm\_results.json}
+
+\emph{Moderation in 2026.} The removed share of raw posts, 1.5--3.0\% in Jan--May 2026, is 7.8\%,
+11.2\% and 9.1\% in Jun--Aug 2026, and the share of posts without flair drops from 44--47\% to
+35--37\% from July 2026. Every rolling cutoff whose later block reaches these months mixes writing
+change with a change in which posts survive, which explains the late peak in Fig.~\ref{fig:ai}a.
+\src{data\_check\_monthly.csv}
+
+\emph{An artificial ``eerier dreams'' trend.} From Jul 2023--Jun 2024 to Jan 2025--Sep 2026 the top
+rising words suggest dreams growing stranger and more introspective (\emph{genuinely, strange,
+symbolic, deeply, psychological}), and an eerie-word lexicon rises from 10.9\% to 12.2\% of posts
+($z=6.6$). Dropping only the em-dash posts (about 5\% of later posts) cuts the top 30 words' $z$ by
+22\% on average (\emph{unsettling} 5.6 $\to$ 3.6, \emph{surreal} 3.0 $\to$ 1.2); dropping as many
+random posts changes them by 0\% (Table~\ref{tab:ai-eerie}). Because the em dash misses much
+AI-styled text (\S\ref{sec:excess}), 22\% is a lower bound.
+\src{ai\_eerie\_check.json}
+
+\subsection{Interpretation and limitations}
+The timing, the co-occurring intensifiers, the flat keyboard controls, the within-author rise and
+the parallel jump in r/Vent are all consistent with AI-assisted editing, but they do not prove it:
+the data are observational, the cutoff was chosen from the em-dash series, and part of the change
+is composition (non-English posts, formatting) and, in 2026, moderation. Our marker and vocabulary
+estimates are lower bounds on AI-touched text, and we cannot tell AI-polished from AI-generated
+reports. We never classify an individual post as AI-written.
+
+\takeaway{The decade's sharpest change in r/Dreams is in how dreams are \emph{written}: a
+community-wide AI-style punctuation break in late 2024 and AI-style vocabulary in at least about
+5--6\% of later reports. Once these markers, language and post type are set aside, the vocabulary
+of dream content is as stable as between ordinary half-years. Platform features (flairs,
+moderation) and AI-styled text can each manufacture trends as large as real ones, so post-2024
+studies of online self-reports need fixed markers, keyboard controls, returning authors, a control
+community and placebo calibration at equal sample size.}

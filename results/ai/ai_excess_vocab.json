@@ -1,0 +1,117 @@
+{
+  "thresholds": {
+    "min_lift": 2.0,
+    "min_ratio": 1.3,
+    "min_prevalence": 0.002
+  },
+  "combined_lower_bound_pp_all_posts": 5.78,
+  "combined_reading": "em-dash excess (all posts) + excess of em-dash-linked words among non-em-dash posts x their share",
+  "design": "Authors split at random (seed 247) into selection and evaluation halves. Selection: words with lift >= 2 in em-dash vs other posts after Nov 2024, after/before ratio >= 1.3 and prevalence >= 0.2%. Evaluation: posts without an em dash; length-adjusted share using >= 1 selected word, Jul 2023-Oct 2024 vs Nov 2024-Sep 2026. Posts resampled with replacement for the CI.",
+  "n_selected_words": 358,
+  "selected_words_by_lift": [
+    "hesitation",
+    "stretched",
+    "strangely",
+    "beneath",
+    "whispered",
+    "afterward",
+    "unnatural",
+    "silence",
+    "silently",
+    "belonged",
+    "enormous",
+    "carefully",
+    "swallowed",
+    "ancient",
+    "data",
+    "stepped",
+    "truth",
+    "slipped",
+    "shifted",
+    "quietly",
+    "subtle",
+    "froze",
+    "twisted",
+    "drifted",
+    "vanished",
+    "reacted",
+    "awareness",
+    "tool",
+    "layer",
+    "symbolic",
+    "endlessly",
+    "unusually",
+    "scattered",
+    "psychological",
+    "meaningful",
+    "weight",
+    "symbols",
+    "patterns",
+    "vast",
+    "endless"
+  ],
+  "share_non_em_dash_posts_using_selected_words": {
+    "before": 0.6347,
+    "after": 0.6592,
+    "gap_pp": 2.45,
+    "bootstrap_95_ci_pp": [
+      1.79,
+      3.14
+    ]
+  },
+  "placebo_split_gap_pp": -0.6,
+  "random_matched_sets_gap_pp": {
+    "median": -0.01,
+    "p95": 0.54,
+    "max": 1.02
+  },
+  "excess_beyond_random_median_pp": 2.47,
+  "em_dash_share_evaluation_half": {
+    "before": 0.0141,
+    "after": 0.0484,
+    "gap_pp": 3.43
+  },
+  "reading": "A rise in em-dash-linked words among posts that have no em dash, beyond matched random words, indicates AI-style writing that the em dash misses. It is a population-level estimate, not a label for any post, and selected words can also rise for other reasons.",
+  "sensitivity": {
+    "lift>=3.0,ratio>=1.5": {
+      "n_selected_words": 70,
+      "share_non_em_dash_posts_using_selected_words": {
+        "before": 0.1633,
+        "after": 0.1882,
+        "gap_pp": 2.49,
+        "bootstrap_95_ci_pp": [
+          1.89,
+          3.06
+        ]
+      },
+      "placebo_split_gap_pp": 0.31,
+      "random_matched_sets_gap_pp": {
+        "median": 0.35,
+        "p95": 1.03,
+        "max": 1.38
+      },
+      "excess_beyond_random_median_pp": 2.14,
+      "combined_lower_bound_pp_all_posts": 5.47
+    },
+    "lift>=1.5,ratio>=1.2": {
+      "n_selected_words": 777,
+      "share_non_em_dash_posts_using_selected_words": {
+        "before": 0.8713,
+        "after": 0.885,
+        "gap_pp": 1.36,
+        "bootstrap_95_ci_pp": [
+          0.93,
+          1.81
+        ]
+      },
+      "placebo_split_gap_pp": -0.54,
+      "random_matched_sets_gap_pp": {
+        "median": -0.43,
+        "p95": -0.06,
+        "max": 0.03
+      },
+      "excess_beyond_random_median_pp": 1.8,
+      "combined_lower_bound_pp_all_posts": 5.14
+    }
+  }
+}

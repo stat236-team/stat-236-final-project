@@ -67,7 +67,7 @@ The raw data and caches are gitignored. Never commit or redistribute them.
 - New returning-author analysis: `src/ai_same_author.py`
 - Existing AI-marker, r/Vent, and eerie results: `results/act3/`
 - New robustness results and explanation: `results/ai/`
-- Report drafts: `report/`
+- Report drafts: `report/`; Keyu's Overleaf sections mirrored in `report/latex/`
 - Interactive site: `site/index.html`, `site/styles.css`, `site/app.js`, `site/data.js`
 
 ## Reproduce the current Keyu experiment
@@ -104,6 +104,14 @@ sizes across 20 seeded draws, post-length standardization, and adjacent Period-B
 - Mean within-author em-dash-share change: +1.56 percentage points
 - Paired bootstrap 95% CI: +1.01 to +2.13 percentage points
 - Planted-shift self-test: passed
+- At the smallest placebo size (20,851/window): HC 26.8 / 21.6 / 15.1 (full / no style-AI /
+  no em-dash posts), so the full-size 57.3 is inflated by window size
+- Rolling cutoff (26 cutoffs, 7-month blocks): Nov 2024 ranks 15th of 26 on HC; only the
+  em-dash single-feature |z| (17.5) ranks 1st. The broad shift is gradual, not a sharp break
+- Restricted detector (English, non-question, no em dash, no style/AI words, n=16,145):
+  HC 4.6, inside the placebo range (largest 5.1)
+- Held-out excess vocabulary: +2.45 pp (95% CI 1.79–3.14) in non-em-dash posts; at least
+  about 5–6% of post-cutoff posts carry AI-style changes (5.1–5.8% across thresholds)
 
 Read exact values from:
 
@@ -112,17 +120,16 @@ Read exact values from:
 - `results/act3/ai_markers.json`
 - `results/act3/ai_eerie_check.json`
 - `results/act3/ai_markers_vent.json`
+- `results/ai/ai_rolling_cutoff.json`, `ai_composition.json`, `ai_excess_vocab.json`
 
 ## Most valuable next analyses
 
-1. **Rolling-cutoff falsification:** repeat the Period-B detector at every eligible cutoff
-   and report the rank of November 2024. This addresses the fact that the cutoff was partly
-   motivated by the observed em-dash trend.
+1. ~~Rolling-cutoff falsification~~ (done: `src/ai_rolling_cutoff.py`).
 2. **Full r/Vent HC comparison:** run the vocabulary-wide detector—not only marker trends—on
    the shared r/Vent data. This distinguishes a Reddit-wide writing shift from a shift more
    specific to r/Dreams.
-3. **Platform/composition checks:** examine monthly post length, paragraph count, flair mix,
-   removal/deletion rates, and author concentration around November 2024.
+3. ~~Platform/composition checks~~ (done: `src/ai_composition.py`; moderation change Jun–Sep
+   2026 is in `results/data_check_monthly.csv`).
 
 Do not add many exploratory analyses merely to increase volume. Prioritize calibrated
 falsification tests that could overturn the headline.
