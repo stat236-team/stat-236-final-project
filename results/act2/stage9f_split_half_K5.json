@@ -1,0 +1,107 @@
+{
+ "reps": 10,
+ "note": "cosine between matched subthemes fitted on disjoint random halves of a group",
+ "A": [
+  {
+   "group": "Romance & relationships",
+   "n_subtopics": 2,
+   "posts": 14067,
+   "min_cos_median": 0.876,
+   "min_cos_range": [
+    0.796,
+    0.916
+   ],
+   "mean_cos_median": 0.908
+  },
+  {
+   "group": "Music, games & media",
+   "n_subtopics": 2,
+   "posts": 13521,
+   "min_cos_median": 0.742,
+   "min_cos_range": [
+    0.63,
+    0.801
+   ],
+   "mean_cos_median": 0.834
+  },
+  {
+   "group": "Teeth & animals",
+   "n_subtopics": 2,
+   "posts": 20128,
+   "min_cos_median": 0.958,
+   "min_cos_range": [
+    0.945,
+    0.976
+   ],
+   "mean_cos_median": 0.964
+  },
+  {
+   "group": "Sleep problems",
+   "n_subtopics": 2,
+   "posts": 14629,
+   "min_cos_median": 0.962,
+   "min_cos_range": [
+    0.938,
+    0.975
+   ],
+   "mean_cos_median": 0.968
+  },
+  {
+   "group": "Places, travel & chases",
+   "n_subtopics": 3,
+   "posts": 40076,
+   "min_cos_median": 0.075,
+   "min_cos_range": [
+    0.033,
+    0.751
+   ],
+   "mean_cos_median": 0.665
+  }
+ ],
+ "B": [
+  {
+   "group": "Nightmares & sleep paralysis",
+   "n_subtopics": 3,
+   "posts": 28446,
+   "min_cos_median": 0.575,
+   "min_cos_range": [
+    0.151,
+    0.695
+   ],
+   "mean_cos_median": 0.811
+  },
+  {
+   "group": "Lucid dreams & everyday places",
+   "n_subtopics": 2,
+   "posts": 37929,
+   "min_cos_median": 0.996,
+   "min_cos_range": [
+    0.944,
+    0.996
+   ],
+   "mean_cos_median": 0.996
+  },
+  {
+   "group": "Romance",
+   "n_subtopics": 2,
+   "posts": 18670,
+   "min_cos_median": 0.902,
+   "min_cos_range": [
+    0.87,
+    0.955
+   ],
+   "mean_cos_median": 0.934
+  },
+  {
+   "group": "Adventure & sci-fi stories",
+   "n_subtopics": 3,
+   "posts": 41794,
+   "min_cos_median": 0.497,
+   "min_cos_range": [
+    0.022,
+    0.817
+   ],
+   "mean_cos_median": 0.77
+  }
+ ]
+}

@@ -1886,5 +1886,50 @@ def stage9e():
     save(f"stage9e_one_per_author{SFX}.json", out)
 
 
+def stage9f(reps=10):
+    """Split-half check of the layer-2 subthemes (review request): inside each split pure group, fit
+    Topic-SCORE with the chosen number of subthemes on two random halves of the group's posts (vocabulary
+    from the whole group) and match the halves' subthemes by cosine. Unlike the tau-0.6 refit, the halves
+    share no posts. Also reports how many subthemes the rule keeps at stability bars 0.80 / 0.85 / 0.90."""
+    from topicscore import match_topics
+    keep = np.load(os.path.join(BASE, "l1_keep.npy"))
+    df = corpus()[keep].reset_index(drop=True)
+    rng = np.random.default_rng(SEED + 9600)
+    out = dict(reps=reps, note="cosine between matched subthemes fitted on disjoint random halves of a group")
+    for part, tree_name in (("A", f"stage9_partA_tree{SFX}.json"), ("B", f"stage9_partB_tree{SFX}.json")):
+        tree = json.load(open(os.path.join(OUT, tree_name)))
+        if part == "A":
+            W1 = np.load(os.path.join(BASE, f"l1_topics_K{K9}.npz"), allow_pickle=True)["W"]
+        else:
+            W1 = full_pi(K9)[0][keep]
+            W1 = W1 / np.clip(W1.sum(1, keepdims=True), 1e-12, None)
+        mx, am = W1.max(1), W1.argmax(1)
+        res = []
+        for g in tree["groups"]:
+            K2 = g.get("n_subtopics")
+            if not K2:
+                continue
+            idx = np.where((am == g["group"]) & (mx >= TAU_MAIN))[0]
+            X, _ = group_counts(df.low.values[idx])
+            X = X[np.asarray(X.sum(1)).ravel() > 0]
+            sims = []
+            for r in range(reps):
+                perm = rng.permutation(X.shape[0])
+                h1, h2 = perm[: len(perm) // 2], perm[len(perm) // 2:]
+                A1 = fit_topics(X[h1].T.tocsc(), K2, 0)
+                A2 = fit_topics(X[h2].T.tocsc(), K2, 0)
+                _, s_ = match_topics(A1 / A1.sum(0), A2 / A2.sum(0))
+                sims.append(np.sort(s_))
+            S = np.array(sims)
+            res.append(dict(group=g["name"], n_subtopics=K2, posts=int(len(idx)),
+                            min_cos_median=round(float(np.median(S[:, 0])), 3),
+                            min_cos_range=[round(float(S[:, 0].min()), 3), round(float(S[:, 0].max()), 3)],
+                            mean_cos_median=round(float(np.median(S.mean(1))), 3)))
+            log(f"[{part}] {g['name']}: K2={K2}, split-half worst-subtheme cosine median {res[-1]['min_cos_median']} "
+                f"(range {res[-1]['min_cos_range']}), mean {res[-1]['mean_cos_median']}")
+        out[part] = res
+    save(f"stage9f_split_half{SFX}.json", out)
+
+
 if __name__ == "__main__":
-    {"embed": embed, "embed_full": embed_full, "kgrid": kgrid, "kgrid_more": kgrid_more, "stage3": stage3, "stage4": stage4, "stage4b": stage4b, "stage5": stage5, "stage5b": stage5b, "stage6": stage6, "stage7": stage7, "stage8": stage8, "stage9a": stage9a, "stage9b": stage9b, "stage9_save_a": stage9_save_a, "stage9c": stage9c, "stage9_save_b": stage9_save_b, "stage9d": stage9d, "stage9e": stage9e}[sys.argv[1]]()
+    {"embed": embed, "embed_full": embed_full, "kgrid": kgrid, "kgrid_more": kgrid_more, "stage3": stage3, "stage4": stage4, "stage4b": stage4b, "stage5": stage5, "stage5b": stage5b, "stage6": stage6, "stage7": stage7, "stage8": stage8, "stage9a": stage9a, "stage9b": stage9b, "stage9_save_a": stage9_save_a, "stage9c": stage9c, "stage9_save_b": stage9_save_b, "stage9d": stage9d, "stage9e": stage9e, "stage9f": stage9f}[sys.argv[1]]()
