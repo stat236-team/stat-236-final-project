@@ -1,6 +1,5 @@
 \section{Introduction}
 \label{sec:intro}
-\owner{Keyu (draft, Dec 6); Mert to approve}{0.8}{Why does the question need calibration, and what do we add?}
 
 Do world events change what we dream? The \emph{continuity hypothesis} holds that dreams reflect
 waking concerns \citep{schredl2003continuity}, and surveys during the first COVID-19 lockdowns
@@ -14,33 +13,24 @@ trends with no test and no comparison with ordinary years.
 
 But an online archive is not a fixed instrument \citep{ruths2014social,lazer2014parable,proferes2021reddit}.
 Who posts, how long they write, which posts survive deletion and which tools help them write all
-change, and any of these can produce a trend that follows an event. Sample size adds a second
-problem. COVID-era months hold about 2.4 times as many posts as the years before, and with tens of
-thousands of posts even a tiny difference gives a tiny $p$-value; since a community's members and
-slang drift every year, a test of ``no change'' rejects even between two ordinary years. We
-therefore ask whether dream posts changed \emph{more than between two ordinary periods of the same
-sample size and length}. Such an event-free comparison is a \emph{placebo}, as in a drug trial: it
-shows how large a statistic gets without an event \citep{bertrand2004did,abadie2015synth}, and an
-event counts only if it beats every placebo.
-
-We measure change word by word. For each of 7{,}909 common words, a $z$-statistic divides the
-change in the share of posts containing the word by its standard error; without real change,
-$|z|>2$ happens only about 5\% of the time. Change can be \emph{sparse}, a few words changing a lot
-(\emph{quarantine} in 2020), which the largest $|z|$ detects, or \emph{dense}, many words each
-changing a little (a new writing style), which no single $z$ reveals. Higher Criticism (HC;
-\citealp{donoho2004hc,donoho2015hc}) detects dense change by asking whether, across all words,
-small $p$-values are more common than chance allows.
+change, and any of these can produce a trend that follows an event. Sample size changes too:
+COVID-era months hold about 2.4 times as many posts as the years before, and at this scale even a
+tiny difference gives a tiny $p$-value, so a test of ``no change'' rejects even between two ordinary
+years. We therefore ask whether dream posts changed \emph{more than between two ordinary periods of
+the same sample size and length}; such an event-free comparison is a \emph{placebo}, as in a drug
+trial \citep{bertrand2004did,abadie2015synth}. For each of 7{,}909 common words, a $z$-statistic
+measures the change in the share of posts containing it, in standard errors. The largest $|z|$
+detects \emph{sparse} change (a few words changing a lot), and Higher Criticism (HC;
+\citealp{donoho2004hc,donoho2015hc}) \emph{dense} change (many words each changing a little).
 
 Our answer is that dream reports are stable, while the way people write them is not. The archive
 supports trend analysis only under explicit rules (\S\ref{sec:data}); dreams form coarse types whose
-borders depend on the method, so we measure change in words (\S\ref{sec:structure}); COVID entered
-dream reports by name, but beyond a handful of words vocabulary moved no more than in ordinary years
-(\S\ref{sec:covid}); and from late 2024 an AI-style punctuation break, also within returning authors,
-carries the decade's largest shift (\S\ref{sec:ai}). Methodologically, HC calibrated against the
-textbook normal null and against an \emph{empirical null} fitted to the data \citep{efron2004null}
-answer different questions: the empirical null treats change shared by many words as noise and
-would have missed the post-2024 shift. Placebos must also match an event in time span as well as
-sample size. Unlike studies of AI-assisted writing in formal text
+borders depend on the method (\S\ref{sec:structure}); COVID entered dream reports by name, but beyond
+a handful of words vocabulary moved no more than in ordinary years (\S\ref{sec:covid}); and from late
+2024 an AI-style punctuation break, also within returning authors, carries the decade's largest
+shift (\S\ref{sec:ai}). Methodologically, an \emph{empirical null} fitted to the data
+\citep{efron2004null} hides change shared by many words, and placebos must match an event in time
+span as well as sample size. Unlike studies of AI-assisted writing in formal text
 \citep{liang2024monitoring,kobak2025excess} or with a detector \citep{lacava2025machines}, our evidence
 concerns personal narratives and labels no post. We report aggregates only; code and results are at
 \repourl, and an interactive website is at \siteurl.

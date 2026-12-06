@@ -1,6 +1,5 @@
 \section{Related work}
 \label{sec:related}
-\owner{Keyu}{0.4}{What do we build on, and what is new?}
 
 \paragraph{Dreams and waking life.} Automated coding supports the continuity hypothesis
 \citep{schredl2003continuity,fogli2020dreams}, and content studies sort dreams into recurring kinds
@@ -8,21 +7,19 @@
 dreams \citep{schredl2020covid,barrett2020covid,pesonen2020pandemic}; \citet{das2025dreams} brought
 the question to r/Dreams without a test against ordinary years.
 
-\paragraph{Change across many words.} Testing 7{,}909 words one by one creates a multiple-testing
-problem: at the 5\% level about 400 would look significant by chance, and a Bonferroni correction
-keeps only words with $|z|$ above about 4.5, so many small changes are missed. HC instead uses all
-$p$-values at once: with no change they are spread evenly between 0 and 1, and HC measures, in
-standard errors, the largest excess of small ones \citep{donoho2004hc}; it is near-optimal when
-effects are rare and weak \citep{donoho2015hc}. Its null assumes independent tests, which words in
-the same post are not \citep{efron2007correlation,hall2010innovated}. The empirical null
-\citep{efron2004null} corrects for this by estimating ``no change'' from the bulk of the $z$'s, but
-in doing so it also absorbs change shared by many words, so we calibrate with in-time placebos
-\citep{bertrand2004did,abadie2015synth}.
+\paragraph{Change across many words.} Of 7{,}909 words tested one by one, about 400 look
+significant at the 5\% level by chance, and a Bonferroni correction keeps only the few largest
+changes. HC instead asks whether small $p$-values are more common than the even spread expected
+under no change \citep{donoho2004hc}, and is near-optimal when effects are rare and weak
+\citep{donoho2015hc}. Its null assumes independent tests, which words in the same post are not
+\citep{efron2007correlation,hall2010innovated}. The empirical null \citep{efron2004null} estimates
+``no change'' from the bulk of the $z$'s instead, but thereby also absorbs change shared by many
+words, so we calibrate with in-time placebos \citep{bertrand2004did,abadie2015synth}.
 
 \paragraph{AI-assisted writing.} Distributional estimates find AI-modified text in 6.5--16.9\% of
 recent machine-learning peer reviews \citep{liang2024monitoring}, up to about a quarter of press
 releases \citep{liang2025widespread} and at least 13.5\% of 2024 biomedical abstracts
 \citep{kobak2025excess}; on Reddit a detector finds up to 9\% in some communities
 \citep{lacava2025machines}. Per-post detectors are evaded by paraphrasing \citep{sadasivan2023detect}
-and flag non-native writers more often \citep{liang2023detectors}, so we do not use them. These
+and flag non-native writers more often \citep{liang2023detectors}. These
 studies concern formal or public text; we study personal narratives and label no post.
