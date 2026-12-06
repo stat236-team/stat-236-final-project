@@ -4,11 +4,12 @@ Snapshot of the sections Keyu owns in the team Overleaf project, kept here so th
 can be reviewed alongside the code that produces every number in it. Overleaf is the source
 of truth for the full paper.
 
-- `05_ai_platform.tex`: the AI and platform section (`\label{sec:ai}`), with its takeaway box
+- `05_ai_platform.tex`: the AI and platform section (§6, `\label{sec:ai}`), with its takeaway box
   and Figure `fig:ai` (`results/ai/fig_ai_section5.pdf`, uploaded to the Overleaf root).
-- `B_tables_keyu.tex`: appendix Tables B.7 (`tab:ai-markers`) and B.8 (`tab:ai-eerie`).
-- `01b_related.tex`: the related-work section; its BibTeX entries are in the Overleaf
-  `references.bib`.
+- `B_tables_keyu.tex`: appendix Tables B.7 (`tab:ai-markers`), B.8 (`tab:ai-eerie`) and B.9
+  (`tab:ai-calib`, from `results/ai/ai_calibration.json`).
+- `01b_related.tex`: the related-work section (§2, no takeaway box); its BibTeX entries are in
+  the Overleaf `references.bib`.
 
 Takeaway boxes use this preamble (in Overleaf `macros.tex`):
 
@@ -23,3 +24,17 @@ Takeaway boxes use this preamble (in Overleaf `macros.tex`):
 ```
 
 Every number in these files comes from a committed file named in the adjacent `\src{}` note.
+
+Reviewer notes to teammates use this macro (Overleaf `macros.tex`); they print in red only
+while `\drafttrue` is set in `main.tex`:
+
+```latex
+\definecolor{reviewcolor}{HTML}{D00000}
+\ifdraft
+  \newcommand{\review}[1]{{\color{reviewcolor}\small\textbf{[Review:}~#1\textbf{]}}}
+\else
+  \newcommand{\review}[1]{}
+\fi
+```
+
+The full referee report and the TODO list by owner are in `report/review_critique.md`.

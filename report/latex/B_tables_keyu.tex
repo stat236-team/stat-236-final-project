@@ -1,4 +1,7 @@
-% ---- Tables B.7--B.8 (Keyu, Section 5) ---------------------------------------------------
+% Appendix B numbers its tables B.1, B.2, ... (set at the top of the Overleaf B_tables.tex):
+%   \setcounter{table}{0}\renewcommand{\thetable}{B.\arabic{table}}
+%   \renewcommand{\theHtable}{B.\arabic{table}}\addtocounter{table}{6}% Sumin's B.1--B.6
+% ---- Tables B.7--B.9 (Keyu, Section 6) ---------------------------------------------------
 \begin{table}[h]
 \centering\footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -27,7 +30,7 @@ r/Dreams & 0.63 & 0.84 & 0.79 & 1.17 & 5.79 & 5.05 \\
 r/Vent   & 0.69 & 0.84 & 0.81 & 1.19 & 4.20 & 2.58 \\
 \bottomrule
 \end{tabular}
-\caption{Table B.7. AI-associated and control markers. Top: r/Dreams, share of posts containing
+\caption{AI-associated and control markers. Top: r/Dreams, share of posts containing
 each marker, length-adjusted ($^a$pre-ChatGPT baseline, Jul 2021--Nov 2022; 2023~H1 is Period~A,
 later columns Period~B). Bottom: em-dash share in Mar--Jun of each year, one post per author per
 month, length-adjusted within each subreddit. At a common 8{,}751 posts per window, 2025 vs.\ 2024
@@ -59,11 +62,45 @@ eerie lexicon      & 6.6  & 5.2  & 6.7 \\
 top 30 rising words, mean change in $z$ & --- & $-22\%$ & $0\%$ \\
 \bottomrule
 \end{tabular}
-\caption{Table B.8. The artificial ``eerier dreams'' trend (Period~B; one post per author per month;
+\caption{The artificial ``eerier dreams'' trend (Period~B; one post per author per month;
 length-standardized $z$; 38{,}028 earlier and 74{,}471 later posts). Removing the 3{,}792 later and
 419 earlier em-dash posts weakens the apparent rise; removing the same number of random posts
 does not. The eerie lexicon covers \emph{unsettling, eerie, ominous, haunting, uneasy, dread,
 surreal, lingering, uncanny, disturbing, creepy, liminal} and their variants; its share rises from
 10.9\% to 12.2\% of posts (10.8\% to 11.9\% without em-dash posts). \src{ai\_eerie\_check.json}}
 \label{tab:ai-eerie}
+\end{table}
+
+\begin{table}[h]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+& \multicolumn{3}{c}{Headline split$^a$ [largest placebo]} & \multicolumn{2}{c}{Rolling HC$^+$ $>$ all} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-6}
+Variant & HC$^+$ & $\hat\sigma$ & HC (emp.\ null) & before & after \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{6{,}000 posts per window}} \\
+All posts & 9.1 [7.6] & 1.069 [1.058] & 3.9 [5.9] & 1/9 & 8/17 \\
+No style/AI words & 8.1 [7.1] & 1.067 [1.056] & 1.9 [3.9] & 1/9 & 7/17 \\
+No em-dash posts & 5.6 [8.7] & 1.038 [1.064] & 2.8 [6.5] & 0/9 & 4/17 \\
+Restricted$^b$ & 6.1 [6.9] & 1.043 [1.058] & 1.8 [4.9] & 0/9 & 0/17 \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{10{,}000 posts per window}} \\
+All posts & 17.3 [14.9] & 1.102 [1.073] & 10.1 [11.9] & 0/9 & 11/17 \\
+No style/AI words & 12.7 [10.1] & 1.097 [1.071] & 6.3 [6.8] & 0/9 & 11/17 \\
+No em-dash posts & 9.7 [15.4] & 1.064 [1.067] & 5.9 [12.7] & 0/9 & 5/17 \\
+Restricted$^b$ & 6.7 [10.4] & 1.028 [1.075] & 4.0 [6.7] & 0/9 & 2/17 \\
+\bottomrule
+\end{tabular}
+\caption{Calibration of the post-2023 writing shift against pre-ChatGPT drift (Period~B against
+Period~A before December 2022; one post per author per month; pandemic and war words removed;
+median of ten equal-size draws). $^a$Jul 2023--Oct 2024 vs.\ Nov 2024--Sep 2026, against Period-A
+splits with the same window lengths (16 and 23 months): 45 placements at 6{,}000 posts,
+45 (restricted 34) at 10{,}000. Rolling: number of 7-month cutoffs before and
+from November 2024 at which HC$^+$ exceeds every placebo pair of adjacent 7-month blocks
+(49 pairs, restricted 43, at 6{,}000; 38 and 34 at 10{,}000). $\hat\sigma$: empirical-null
+scale, a dense-change index. $^b$English, non-question posts without an em dash; style
+features and five AI words removed. \src{ai\_calibration.json}}
+\label{tab:ai-calib}
 \end{table}

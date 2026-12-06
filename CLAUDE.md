@@ -80,6 +80,10 @@ python src/act3_extensions.py ai_markers
 python src/act3_extensions.py eerie
 python src/ai_hc_detector.py
 python src/ai_same_author.py
+python src/ai_rolling_cutoff.py
+python src/ai_composition.py      # also writes ai_excess_vocab.json
+python src/ai_calibration.py      # ~2.5 min; pre-ChatGPT calibration (current headline)
+python src/fig_ai_section5.py
 ```
 
 The r/Vent marker comparison is already committed at
@@ -92,26 +96,59 @@ python src/act3_extensions.py vent_ai
 
 ## Current verified results
 
-The canonical Period-A vocabulary contains 7,909 words. The post-2023 detector compares
-Jul 2023–Oct 2024 with Nov 2024–Sep 2026 using one post per author per month, equal sample
-sizes across 20 seeded draws, post-length standardization, and adjacent Period-B placebos.
+The canonical Period-A vocabulary contains 7,909 words. The **current** calibration is
+`src/ai_calibration.py` → `results/ai/ai_calibration.json`. It compares Period B against
+pre-ChatGPT Period-A placebos (2016-01..2022-11):
 
-- Full empirical-null HC: 57.3; largest adjacent Period-B placebo: 4.8
-- Remove all 12 style features and five prespecified AI-associated words: 50.3; largest
-  placebo: 4.3
-- Remove every em-dash post: 38.7; largest placebo: 5.1
-- Returning authors in both windows: 3,189
-- Mean within-author em-dash-share change: +1.56 percentage points
-- Paired bootstrap 95% CI: +1.01 to +2.13 percentage points
-- Planted-shift self-test: passed
-- At the smallest placebo size (20,851/window): HC 26.8 / 21.6 / 15.1 (full / no style-AI /
-  no em-dash posts), so the full-size 57.3 is inflated by window size
-- Rolling cutoff (26 cutoffs, 7-month blocks): Nov 2024 ranks 15th of 26 on HC; only the
-  em-dash single-feature |z| (17.5) ranks 1st. The broad shift is gradual, not a sharp break
-- Restricted detector (English, non-question, no em dash, no style/AI words, n=16,145):
-  HC 4.6, inside the placebo range (largest 5.1)
-- Held-out excess vocabulary: +2.45 pp (95% CI 1.79–3.14) in non-em-dash posts; at least
-  about 5–6% of post-cutoff posts carry AI-style changes (5.1–5.8% across thresholds)
+- one post per author per month
+- median of 10 equal-size draws
+- a common 6,000 posts per window, with 10,000 as a robustness tier
+- pandemic and war words dropped
+
+It reports theoretical HC+, empirical-null HC, max|z| and the empirical-null scale σ̂, a
+dense-change index.
+
+Headline split, Jul 2023–Oct 2024 vs Nov 2024–Sep 2026, against 45 Period-A placebos with the
+same window lengths (16 and 23 months), at n=6,000. Each value is event [largest placebo]:
+
+| Sample | HC+ | σ̂ | empirical-null HC |
+|---|---|---|---|
+| All posts | 9.1 [7.6] | 1.069 [1.058] | 3.9 [5.9] |
+| No em-dash posts | 5.6 [8.7] | — | — |
+| Restricted | 6.1 [6.9] | — | — |
+
+Restricted means English, non-question posts, no em dash, and no style or AI words.
+
+- **Dense shift:** with all posts, the shift beats every placebo in the dense statistics but
+  not in the empirical-null HC.
+- **What removes it:** dropping em-dash posts (about 5% of later posts) or using the
+  restricted sample brings everything back inside ordinary drift.
+- **Rolling cutoffs:** 49 Period-A pairs of 7-month blocks. HC+ exceeds every placebo at:
+  - 8 of 17 cutoffs from Nov 2024 with all posts, against 1 of 9 before
+  - 4 of 17 without em-dash posts
+  - 0 of 17 for the restricted sample
+  - at n=10,000: 11, 5 and 2 of 17
+- **Power:** HC+ in the restricted sample detects +20% in 300 words or +10% in 1,000 words
+  with power of at least 0.9.
+- **Returning authors:** 3,189 people. Their em-dash share rises +1.56 pp (95% CI 1.01–2.13,
+  from `ai_same_author.json`). Two pre-ChatGPT placebo splits give −0.06 pp and +0.23 pp,
+  and both CIs cover 0.
+- **Em-dash cutoff rule:** 1.5× / 2× / 2.5× / 3× the pre-ChatGPT maximum dates the break to
+  2024-08 / 2024-11 / 2024-11 / 2025-02.
+- **Excess vocabulary** (unchanged): +2.45 pp (95% CI 1.79–3.14) in non-em-dash posts. At
+  least about 5–6% of post-cutoff posts carry AI-style changes (5.1–5.8%).
+- **Flair:** the word "nightmare" steps up at the Nov–Dec 2020 Nightmare-flair launch (rolling
+  z 4.29), not at COVID onset (−1.66). The SESTM index has no step there.
+
+**Superseded** — do not cite in prose. These claims came from only three overlapping Period-B
+placebos with an unmatched window length:
+
+- empirical-null HC 57.3 vs 4.8
+- 50.3 / 38.7
+- rolling rank 15 of 26
+- restricted 4.6 vs 5.1
+
+The paper's AI section is now **§6** (§2 is related work); its appendix tables are B.7–B.9.
 
 Read exact values from:
 
@@ -121,6 +158,8 @@ Read exact values from:
 - `results/act3/ai_eerie_check.json`
 - `results/act3/ai_markers_vent.json`
 - `results/ai/ai_rolling_cutoff.json`, `ai_composition.json`, `ai_excess_vocab.json`
+- `results/ai/ai_calibration.json` (current headline)
+- Referee-style critique and remaining TODO list: `report/review_critique.md`
 
 ## Most valuable next analyses
 
