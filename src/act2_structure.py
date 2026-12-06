@@ -1326,5 +1326,565 @@ def kgrid_more(extra=10):
     log(f"within 2 SE of best: {d['within_2se_of_best']}; chosen k = {d['chosen_k']}")
 
 
+# ---------------- Stage 9: two-layer topic tree (professor's design) ----------------
+# Layer 1: Topic-SCORE at a small K chosen by the elbow of the singular values plus reading the topics.
+# Each post gets topic weights W (least squares, clipped, renormalized); a post whose largest weight is
+# >= tau joins that topic's pure group, otherwise it goes to a "mixed" bin. Layer 2 refits Topic-SCORE
+# inside each pure group. Stage 9a only fits candidate K for layer 1 so the analyst can inspect them.
+L1_KS = [3, 4, 5, 6, 7]
+N_SEEDS = 20
+USERNAMES = {"varzandeh"}    # only username frequent enough (>= 0.2% of posts) to enter the vocabulary
+TAUS = [0.5, 0.6, 0.7]
+
+
+def stage9a(cut=0.002):
+    import topicscore as ts
+    from topicscore import estimate_W
+    X, vocab = count_matrix(cut)
+    df = corpus()
+    # Non-English posts: at every K one topic slot went to ~27 Spanish posts (words like "era", "normal").
+    # Rule: Spanish function words are >= 15% of the post's words and outnumber English ones (26-33 posts
+    # for thresholds 0.10-0.30). Posts with no vocabulary words carry no topic information either.
+    import re
+    sp_w = {"que", "de", "la", "el", "en", "y", "los", "las", "una", "por", "con", "para", "mi", "pero", "es",
+            "muy", "sueño", "yo", "estaba", "como", "lo", "se", "del", "al", "un", "me"}
+    en_w = {"the", "and", "i", "was", "to", "a", "of", "in", "my", "it", "that", "me", "we"}
+
+    def is_spanish(t):
+        w = re.findall(r"[a-záéíóúñü]+", t.lower())
+        if not w:
+            return False
+        s_, e_ = sum(x in sp_w for x in w) / len(w), sum(x in en_w for x in w) / len(w)
+        return s_ >= 0.15 and s_ > e_
+    spanish = np.array([is_spanish(t) for t in df.low.values])
+    # Usernames are not dream content: u/varzandeh (an interpreter many posts are addressed to, 116 posts,
+    # 2 posters write almost all) formed its own topic. Drop username columns before fitting.
+    ucols = [i for i, w in enumerate(vocab) if w in USERNAMES]
+    if ucols:
+        mask = np.ones(len(vocab), bool)
+        mask[ucols] = False
+        X, vocab = X[:, np.where(mask)[0]], vocab[mask]
+    # One author's daily "Dream/Sleep Fact #" series (179 posts) are facts about sleep, not dream reports.
+    facts = df.low.str.contains("sleep fact #", regex=False).values | \
+        df.low.str.contains("dream/sleep fact", regex=False).values
+    empty = np.asarray(X.sum(1)).ravel() == 0
+    keep = ~spanish & ~empty & ~facts
+    log(f"dropping {spanish.sum()} non-English, {(facts & ~spanish).sum()} 'sleep fact' and "
+        f"{(empty & ~spanish & ~facts).sum()} empty posts; removed username columns {list(USERNAMES)}; {keep.sum():,} kept")
+    np.save(os.path.join(BASE, "l1_keep.npy"), keep)
+    D = X[keep].T.tocsc()
+    df = df[keep].reset_index(drop=True)
+    sing = np.array(ts.topic_score(D, 30, return_all=True)["sing"])
+    drops = -np.diff(sing)
+    log("singular values:", np.round(sing[:10], 1).tolist())
+    log("drops after index i:", np.round(drops[:10], 1).tolist())
+    fits, As = {}, {}
+    rng = np.random.default_rng(SEED + 9000)
+    from topicscore import match_topics
+    seed_info = {}
+    for K in L1_KS:
+        # Vertex hunting starts k-means from random points, and one fixed seed can land on a minority
+        # arrangement (after the cleaning, seed 0 did). Fit N_SEEDS seeds and keep the most typical one:
+        # the fit whose worst-matched topic agrees best, on average, with all the other fits.
+        cands = [fit_topics(D, K, s) for s in range(N_SEEDS)]
+        M = np.array([[match_topics(a_, b_)[1].min() for b_ in cands] for a_ in cands])
+        best = int(np.argmax(M.mean(1)))
+        A = cands[best]
+        seed_info[str(K)] = dict(seed=best, n_seeds=N_SEEDS, agree_share=round(float((M[best] >= 0.9).mean()), 3))
+        log(f"K={K}: typical seed {best}; {seed_info[str(K)]['agree_share']:.0%} of seeds give the same topics")
+        W = estimate_W(D, A).T.astype(np.float32)          # n x K
+        np.savez(os.path.join(BASE, f"l1_topics_K{K}.npz"), A=A, W=W, vocab=vocab)
+        As[K] = A
+        mx, am = W.max(1), W.argmax(1)
+        desc = describe_topics(A, vocab)
+        for t, d_ in enumerate(desc):
+            d_["avg_weight"] = round(float(W[:, t].mean()), 4)
+            d_["share_largest"] = round(float((am == t).mean()), 4)
+            d_["pure_share"] = {str(tau): round(float(((am == t) & (mx >= tau)).mean()), 4) for tau in TAUS}
+            d_["median_words_pure"] = int(np.median(df.n_words.values[(am == t) & (mx >= 0.6)])) \
+                if ((am == t) & (mx >= 0.6)).any() else None
+        fits[str(K)] = dict(topics=desc,
+                            mixed_share={str(tau): round(float((mx < tau).mean()), 4) for tau in TAUS},
+                            max_weight_quantiles={str(q): round(float(np.quantile(mx, q)), 3)
+                                                  for q in (0.1, 0.25, 0.5, 0.75, 0.9)},
+                            max_weight_hist=np.histogram(mx, bins=20, range=(0, 1))[0].tolist())
+        log(f"K={K}: mixed share at tau 0.5/0.6/0.7 =", fits[str(K)]["mixed_share"])
+        for t, d_ in enumerate(desc):
+            log(f"  T{t} avg {d_['avg_weight']:.1%} largest {d_['share_largest']:.1%} pure@.6 "
+                f"{d_['pure_share']['0.6']:.1%}: {', '.join(d_['anchor_words'][:10])}")
+            # console only (never saved): a few typical posts per topic, for reading
+            idx = np.where((am == t) & (mx >= 0.7) & (df.n_words.values >= 60))[0]
+            for i in rng.choice(idx, min(3, len(idx)), replace=False):
+                print("      >", " ".join(df.text.values[i].split()[:30]))
+    lineage = {}
+    for K in L1_KS[1:]:
+        a, b = As[K - 1] / np.linalg.norm(As[K - 1], axis=0), As[K] / np.linalg.norm(As[K], axis=0)
+        S = a.T @ b                                        # (K-1) x K cosine
+        lineage[f"{K-1}->{K}"] = np.round(S, 3).tolist()
+    st = topic_stability(D, L1_KS, REPS_T, SEED + 9100)       # split-half topic match, as in Stage 5b
+    st = dict(K=L1_KS, mean=[round(float(np.mean(st[K])), 4) for K in L1_KS],
+              se=[round(float(np.std(st[K], ddof=1) / np.sqrt(REPS_T)), 4) for K in L1_KS])
+    log("stability by K:", st)
+    save("stage9a_level1_topics.json", dict(
+        cutoff=cut, vocab=int(len(vocab)), n_posts=int(D.shape[1]),
+        dropped=dict(non_english=int(spanish.sum()), sleep_fact_series=int((facts & ~spanish).sum()),
+                     empty=int((empty & ~spanish & ~facts).sum()), username_words=sorted(USERNAMES)),
+        singular_values=np.round(sing[:30], 3).tolist(), drops=np.round(drops[:29], 3).tolist(),
+        stability_by_K=st, seed_choice=seed_info, fits=fits, lineage_cosine=lineage))
+
+
+L1_OPTIONS = [4]             # both K = 4 and K = 5 were fitted first; the analyst later chose K = 5
+K9 = int(os.environ.get("K9", 4))                     # layer-1 K for the saved trees, Part B and robustness
+SFX = "" if K9 == 4 else f"_K{K9}"                    # K = 4 outputs keep their original names
+TAU_MAIN, TAU_CHECK = 0.5, 0.6
+MIN_GROUP = 2000             # a pure group smaller than this is reported as one theme, not split
+L2_KS = [2, 3, 4, 5]
+
+
+def group_counts(texts, cut=0.002, max_share=0.5):
+    """Within-group word counts: vocabulary refit on the group itself (words in >= 0.2% of the group's
+    posts, and in at most half of them, so the words that define the whole group drop out)."""
+    from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS, CountVectorizer
+    vec = CountVectorizer(tokenizer=tokens, lowercase=False, token_pattern=None,
+                          stop_words=sorted(ENGLISH_STOP_WORDS | GENERIC | USERNAMES),
+                          min_df=max(10, int(np.ceil(cut * len(texts)))), max_df=max_share)
+    X = vec.fit_transform(texts).tocsr().astype(np.float32)
+    return X, vec.get_feature_names_out()
+
+
+def layer2_groups(df, W1, group_words, rng, tag):
+    """Shared by both parts: cut layer-1 weights W1 (n x K) at TAU_MAIN into K pure groups + mixed, then
+    fit Topic-SCORE with L2_KS subtopics inside each pure group (own vocabulary), with the elbow
+    (singular values) and a stability check at TAU_CHECK. group_words: list of word lists naming groups."""
+    import topicscore as ts
+    from topicscore import estimate_W, match_topics
+    mx, am = W1.max(1), W1.argmax(1)
+    groups = []
+    for t in range(W1.shape[1]):
+        g = dict(topic=t, words=list(group_words[t]),
+                 size={str(tau): int(((am == t) & (mx >= tau)).sum()) for tau in (0.5, 0.55, 0.6, 0.7)})
+        idx = np.where((am == t) & (mx >= TAU_MAIN))[0]
+        g["median_words"] = int(np.median(df.n_words.values[idx])) if len(idx) else None
+        if len(idx) < MIN_GROUP:
+            g["split"] = False
+            groups.append(g)
+            continue
+        X, vocab = group_counts(df.low.values[idx])
+        ok = np.asarray(X.sum(1)).ravel() > 0
+        D = X[ok].T.tocsc()
+        sing = np.array(ts.topic_score(D, 15, return_all=True)["sing"])
+        g.update(split=True, n_fit=int(ok.sum()), vocab=int(len(vocab)),
+                 singular_values=np.round(sing[:15], 2).tolist(), drops=np.round(-np.diff(sing[:15]), 2).tolist())
+        idx2 = np.where((am == t) & (mx >= TAU_CHECK))[0]          # sensitivity: stricter cutoff, own vocabulary
+        X2, vocab2 = group_counts(df.low.values[idx2])
+        D2 = X2[np.asarray(X2.sum(1)).ravel() > 0].T.tocsc()
+        fits = {}
+        for K2 in L2_KS:
+            A = fit_topics(D, K2, 0)
+            W = estimate_W(D, A).T
+            m2, a2 = W.max(1), W.argmax(1)
+            d2 = describe_topics(A, vocab)
+            for s_, d_ in enumerate(d2):
+                d_["avg_weight"] = round(float(W[:, s_].mean()), 4)
+                d_["share_largest"] = round(float((a2 == s_).mean()), 4)
+                d_["pure_share"] = round(float(((a2 == s_) & (m2 >= TAU_MAIN)).mean()), 4)
+                d_["top_words"], d_["anchor_words"] = d_["top_words"][:10], d_["anchor_words"][:10]
+            A2 = fit_topics(D2, K2, 0)
+            common = sorted(set(vocab) & set(vocab2))
+            i1 = {w: i for i, w in enumerate(vocab)}
+            i2 = {w: i for i, w in enumerate(vocab2)}
+            B1, B2 = A[[i1[w] for w in common]], A2[[i2[w] for w in common]]
+            _, sims = match_topics(B1 / B1.sum(0), B2 / B2.sum(0))
+            fits[str(K2)] = dict(topics=d2, mixed_share=round(float((m2 < TAU_MAIN).mean()), 4),
+                                 match_vs_tau_check=[round(float(x), 3) for x in sims])
+            log(f"{tag} group {t} ({len(idx):,} posts) K2={K2}: mixed {fits[str(K2)]['mixed_share']:.0%}, "
+                f"match at tau {TAU_CHECK}: {fits[str(K2)]['match_vs_tau_check']}")
+            for s_, d_ in enumerate(d2):
+                log(f"     S{s_} {d_['avg_weight']:.0%}: {', '.join(d_['anchor_words'][:10])}")
+                if K2 == 3:               # console only: a couple of typical posts, never saved
+                    j = np.where((a2 == s_) & (m2 >= 0.6))[0]
+                    for i in rng.choice(j, min(2, len(j)), replace=False):
+                        print("        >", " ".join(df.low.values[idx[ok]][i].split()[:25]))
+        g["layer2"] = fits
+        groups.append(g)
+    return groups, {str(tau): int((mx < tau).sum()) for tau in (0.5, 0.55, 0.6, 0.7)}
+
+
+def stage9b():
+    """Part A (topics within topics): Topic-SCORE layer-1 weights, cutoff, layer-2 Topic-SCORE per pure group."""
+    keep = np.load(os.path.join(BASE, "l1_keep.npy"))
+    df = corpus()[keep].reset_index(drop=True)
+    rng = np.random.default_rng(SEED + 9200)
+    out = dict(tau_main=TAU_MAIN, tau_check=TAU_CHECK, min_group=MIN_GROUP, n_posts=int(len(df)), options={})
+    prev = os.path.join(OUT, "stage9b_two_layer.json")
+    if os.path.exists(prev):                      # keep options fitted earlier on the same posts
+        old_ = json.load(open(prev))
+        if old_.get("n_posts") == out["n_posts"]:
+            out["options"] = old_["options"]
+    opts = [int(k) for k in os.environ["L1"].split(",")] if os.environ.get("L1") else L1_OPTIONS
+    for K in opts:
+        z = np.load(os.path.join(BASE, f"l1_topics_K{K}.npz"), allow_pickle=True)
+        desc1 = describe_topics(z["A"], z["vocab"])
+        groups, mixed = layer2_groups(df, z["W"], [d["anchor_words"][:10] for d in desc1], rng, f"A K={K}")
+        out["options"][str(K)] = dict(groups=groups, mixed=mixed)
+        save("stage9b_two_layer.json", out)
+
+
+# Analyst choices for Part A (K = 4), made by reading the stage-9b fits. Rule: the elbow of each group's own
+# singular values gives the number of subtopics; a split is kept only if every subtopic is stable at the
+# stricter cutoff (matched cosine >= 0.85 at tau 0.6) and readable; otherwise the group stays one theme.
+PART_A = dict(
+    K=4,
+    names={0: "Media, games & places", 1: "Relationships & people", 2: "Sleep & lucid dreaming",
+           3: "Body, threat & home"},
+    k2={0: None, 1: None, 2: 2, 3: 3},
+    why={0: "elbow 3, but two of the three subtopics are unreadable (scene/dude; characters/song): not split",
+         1: "no elbow (flat after the first singular value): not split",
+         2: "elbow 2 (drops 54, 5.4, then 0.2); both subtopics stable (0.95)",
+         3: "elbow 3 (drops 137, 5.1, 4.6, then 1.6); all three subtopics stable (0.92-0.99)"},
+    # names from each subtopic's most over-used words (stage 9d, top_lift_words), not only its frequent words
+    sub_names={2: {0: "Lucid dreaming & control", 1: "Sleep problems & paralysis"},
+               3: {0: "Animals & outdoor scenes", 1: "Teeth", 2: "Bedroom & body sensations"}})
+
+
+# Part A at K = 5 (the analyst's final choice). Subtopic counts as read from the stage-9b fits and approved:
+# elbow of each group's own singular values plus stability at tau 0.6 (matched cosine >= 0.85).
+PART_A_K5 = dict(
+    K=5,
+    names={0: "Romance & relationships", 1: "Music, games & media", 2: "Teeth & animals",
+           3: "Sleep problems", 4: "Places, travel & chases"},
+    k2={0: 2, 1: 2, 2: 2, 3: 2, 4: 3},
+    why={0: "elbow 2 (drops 60, 3.5, then 1.2); both subtopics stable (0.95, 0.97)",
+         1: "elbow 3 (drops 28, 21, then 3.1), but the 3rd subtopic is tiny (5%) and unstable (0.40); 2 kept, "
+            "one subtopic below the stability bar (0.78, 0.90): weakest split",
+         2: "elbow 2 (drops 71, 3.9, then 1.5); both stable (0.95, 0.97); a 3rd (food) is unstable (0.67)",
+         3: "no clear elbow (drops 64, 1.7, 0.8), but the 2-way split is stable (0.94, 0.96) and readable",
+         4: "elbow 3 (drops 97, 21, then 2.3); all three stable (0.96, 0.98, 0.96)"},
+    # names from each leaf's most over-used words vs the corpus (scratch leaf-words check), not frequent words
+    sub_names={0: {0: "Crushes & dating", 1: "Exes, cheating & sex"},
+               1: {0: "Songs & music", 1: "Games, apps & websites"},
+               2: {0: "Teeth & mouth", 1: "Snakes, spiders & animals"},
+               3: {0: "Sleep paralysis & false awakenings", 1: "Nightmares & poor sleep"},
+               4: {0: "Roads, water & disasters", 1: "Houses, family & cars", 2: "Chases & being followed"}})
+
+
+def _save_tree(part, W1, layer2_json, assign_name, out_name):
+    """Freeze one part: the chosen tree (aggregates) and, under data/, each post's bin and subtopic."""
+    from topicscore import estimate_W
+    keep = np.load(os.path.join(BASE, "l1_keep.npy"))
+    df = corpus()[keep].reset_index(drop=True)
+    mx, am = W1.max(1), W1.argmax(1)
+    bin_ = np.where(mx >= TAU_MAIN, am, -1)                       # -1 = mixed
+    sub = np.full(len(df), -1)
+    tree = []
+    for g in layer2_json["groups"]:
+        t = g["topic"]
+        k2 = part["k2"][t]
+        node = dict(group=t, name=part["names"][t], words=g.get("words", g.get("anchor_words")),
+                    posts=g["size"][str(TAU_MAIN)], share_of_posts=round(g["size"][str(TAU_MAIN)] / len(df), 4),
+                    median_words=g["median_words"], elbow_drops=g.get("drops", [])[:6], n_subtopics=k2,
+                    why=part["why"][t])
+        if k2:
+            f = g["layer2"][str(k2)]
+            node["subtopics"] = [dict(name=part["sub_names"][t][i], words=s_["anchor_words"], weight=s_["avg_weight"],
+                                      pure_share=s_["pure_share"], stable=f["match_vs_tau_check"][i])
+                                 for i, s_ in enumerate(f["topics"])]
+            node["mixed_within"] = f["mixed_share"]
+            idx = np.where(bin_ == t)[0]                          # refit to label each post (same seed, same data)
+            X, vocab = group_counts(df.low.values[idx])
+            ok = np.asarray(X.sum(1)).ravel() > 0
+            D = X[ok].T.tocsc()
+            W = estimate_W(D, fit_topics(D, k2, 0)).T
+            sub[idx[ok]] = np.where(W.max(1) >= TAU_MAIN, W.argmax(1), -1)
+        tree.append(node)
+    np.savez(os.path.join(BASE, assign_name), keep=keep, bin=bin_, sub=sub, maxw=mx.astype(np.float32))
+    save(out_name, dict(K=part["K"], tau=TAU_MAIN, n_posts=int(len(df)), mixed_posts=int((bin_ == -1).sum()),
+                        mixed_share=round(float((bin_ == -1).mean()), 4), rule=(
+        f"layer-1 K = {part['K']}; cutoff tau = 0.5 (one group holds the majority of a post's weight); layer-2 subtopics "
+        "from each group's own elbow, kept only if every subtopic is stable (cosine >= 0.85 at tau 0.6) and "
+        "readable"), groups=tree))
+
+
+def stage9_save_a():
+    part = PART_A if K9 == 4 else PART_A_K5
+    z = np.load(os.path.join(BASE, f"l1_topics_K{part['K']}.npz"), allow_pickle=True)
+    d = json.load(open(os.path.join(OUT, "stage9b_two_layer.json")))["options"][str(part["K"])]
+    _save_tree(part, z["W"], d, f"partA_assign{SFX}.npz", f"stage9_partA_tree{SFX}.json")
+
+
+# Analyst choices for Part B (same rule as Part A), made by reading the stage-9c fits.
+PART_B = dict(
+    K=4,
+    names={0: "Romance", 1: "Teeth", 2: "Sleep & home nightmares", 3: "Action narratives"},
+    k2={0: 2, 1: None, 2: 2, 3: 2},
+    why={0: "elbow 2 (drops 74, 9.6, 3.7, 1.7); 3 adds a tiny unreadable subtopic; both stable (0.99)",
+         1: "no elbow (flat after the first singular value): not split",
+         2: "elbow 2 (drops 124, 16.7, 2.5); both stable (0.99)",
+         3: "elbow 2 (drops 119, 15.2, 0.8); both stable (0.94-0.97); borderline readable"},
+    sub_names={0: {0: "Love & heartbreak", 1: "Relationships, sex & school"},
+               2: {0: "Lucid dreaming & sleep experiences", 1: "Animals & the supernatural"},
+               3: {0: "Violence & police", 1: "Games, war & sci-fi worlds"}})
+
+
+# Part B at K = 5, same rule: start from each group's elbow; if any subtopic is unstable at tau 0.6 (cosine
+# < 0.85) step down until all are stable; with no clear elbow, take the largest K2 before the first failure.
+PART_B_K5 = dict(
+    K=5,
+    names={0: "Nightmares & sleep paralysis", 1: "Lucid dreams & everyday places", 2: "Romance", 3: "Teeth",
+           4: "Adventure & sci-fi stories"},
+    k2={0: 3, 1: 2, 2: 2, 3: None, 4: 3},
+    why={0: "no clear elbow (drops 87, 2.9, 2.2, 3.2); 2 and 3 all stable (0.93-0.98), 4 fails (0.39): 3",
+         1: "elbow 3 (drops 93, 7.9, 4.1, then 1.3), but one of 3 is unstable (0.78); 2 is stable (0.98, 0.89)",
+         2: "elbow 2 (drops 55, 17.5, then 4.0); both stable (0.91, 0.97); a 3rd is tiny and unstable (0.16)",
+         3: "1,651 posts, below the 2,000-post minimum: not split",
+         4: "elbow 4 (drops 100, 5.4, 4.1, 15.1, then 0.3), but two of 4 are unstable (0.69, 0.70); 3 all stable "
+            "(0.92-0.96)"},
+    sub_names={0: {0: "Snakes, spiders & explosions", 1: "Sleep paralysis & false awakenings", 2: "Murder & violence"},
+               1: {0: "Lucid dreaming & dream recall", 1: "School & everyday places"},
+               2: {0: "Love, marriage & heartbreak", 1: "Crushes, dating & cheating"},
+               4: {0: "Chases & being followed", 1: "Missions, ships & facilities", 2: "Aliens, planets & fantasy"}})
+
+
+def stage9_save_b():
+    part = PART_B if K9 == 4 else PART_B_K5
+    keep = np.load(os.path.join(BASE, "l1_keep.npy"))
+    Pi = np.load(os.path.join(WORK, f"mixed_Pi_K{K9}.npy"))[keep]
+    Pi = Pi / np.clip(Pi.sum(1, keepdims=True), 1e-12, None)
+    d = json.load(open(os.path.join(OUT, f"stage9c_embed_two_layer{SFX}.json")))
+    _save_tree(part, Pi, d, f"partB_assign{SFX}.npz", f"stage9_partB_tree{SFX}.json")
+
+
+def full_pi(K):
+    """Mixed-SCORE weights (and SCORE hard labels) at K on the full ModernBERT network, cached under data/."""
+    p, q = os.path.join(WORK, f"mixed_Pi_K{K}.npy"), os.path.join(WORK, f"score_labels_K{K}.npy")
+    if not (os.path.exists(p) and os.path.exists(q)):
+        A, _ = knn_graph(neighbor_lists(), chosen_k())
+        vals, vecs = top_eigs(A, max(K_CHOICES))
+        np.save(p, mixed_score(vals, vecs, K).astype(np.float32))
+        np.save(q, kmeans(score_ratios(vecs, K)[0], K))
+        log(f"Mixed-SCORE and SCORE labels at K = {K} saved")
+    return np.load(p), np.load(q)
+
+
+def stage9c():
+    """Part B (topics within communities): Mixed-SCORE K = 4 weights from the ModernBERT network, same posts,
+    same cutoff and the same layer-2 procedure as Part A."""
+    keep = np.load(os.path.join(BASE, "l1_keep.npy"))
+    df = corpus()[keep].reset_index(drop=True)
+    Pi_full, lab_full = full_pi(K9)
+    Pi = Pi_full[keep]
+    Pi = Pi / np.clip(Pi.sum(1, keepdims=True), 1e-12, None)
+    Xb, vb = word_matrix()
+    Xb = Xb[keep]
+    am, mx = Pi.argmax(1), Pi.max(1)
+    words = [distinctive_words(Xb, vb, (am == t) & (mx >= TAU_MAIN), 10) for t in range(Pi.shape[1])]
+    lab4 = lab_full[keep]
+    cross = [[int(((am == t) & (mx >= TAU_MAIN) & (lab4 == c)).sum()) for c in range(K9)] for t in range(K9)]
+    rng = np.random.default_rng(SEED + 9300)
+    groups, mixed = layer2_groups(df, Pi, words, rng, f"B K={K9}")
+    save(f"stage9c_embed_two_layer{SFX}.json", dict(tau_main=TAU_MAIN, tau_check=TAU_CHECK, n_posts=int(len(df)),
+                                              groups=groups, mixed=mixed,
+                                              pure_group_vs_score_hard_label=cross))
+
+
+def stage9d():
+    """Compare Part A (words -> words) with Part B (meaning -> words) on the same posts."""
+    from scipy.stats import spearmanr
+    from sklearn.metrics import adjusted_rand_score as ARI, normalized_mutual_info_score as NMI, cohen_kappa_score
+    a = np.load(os.path.join(BASE, f"partA_assign{SFX}.npz"))
+    b = np.load(os.path.join(BASE, f"partB_assign{SFX}.npz"))
+    ta = json.load(open(os.path.join(OUT, f"stage9_partA_tree{SFX}.json")))
+    tb = json.load(open(os.path.join(OUT, f"stage9_partB_tree{SFX}.json")))
+    keep = a["keep"]
+    rng = np.random.default_rng(SEED + 9400)
+    ba, bb = a["bin"], b["bin"]
+    na = [g["name"] for g in ta["groups"]] + ["Mixed"]
+    nb = [g["name"] for g in tb["groups"]] + ["Mixed"]
+    ia, ib = np.where(ba < 0, K9, ba), np.where(bb < 0, K9, bb)
+    table = [[int(((ia == r) & (ib == c)).sum()) for c in range(K9 + 1)] for r in range(K9 + 1)]
+    ari, nmi = ARI(ia, ib), NMI(ia, ib)
+    null = [ARI(ia, rng.permutation(ib)) for _ in range(200)]
+    both = (ba >= 0) & (bb >= 0)
+    mixed_a, mixed_b = ba < 0, bb < 0
+    rho = spearmanr(a["maxw"], b["maxw"]).correlation
+    log(f"bins: ARI {ari:.3f} (shuffle p99 {np.quantile(null, .99):.4f}), NMI {nmi:.3f}; "
+        f"pure in both: ARI {ARI(ba[both], bb[both]):.3f}")
+    log(f"mixed: P(B mixed | A mixed) {mixed_b[mixed_a].mean():.1%}, P(B mixed | A pure) {mixed_b[~mixed_a].mean():.1%}, "
+        f"kappa {cohen_kappa_score(mixed_a, mixed_b):.3f}; Spearman of purity {rho:.3f}")
+
+    def leaves(assign, tree, tag):
+        lab = np.array([f"{tag}-Mixed"] * len(assign["bin"]), dtype=object)
+        names = {}
+        for g in tree["groups"]:
+            t = g["group"]
+            m = assign["bin"] == t
+            if g.get("subtopics"):
+                for i, s_ in enumerate(g["subtopics"]):
+                    lab[m & (assign["sub"] == i)] = f"{tag}{t}.{i}"
+                    names[f"{tag}{t}.{i}"] = f"{g['name']} / {s_['name']}"
+                lab[m & (assign["sub"] < 0)] = f"{tag}{t}.mix"
+                names[f"{tag}{t}.mix"] = f"{g['name']} / mixed within"
+            else:
+                lab[m] = f"{tag}{t}"
+                names[f"{tag}{t}"] = g["name"]
+        names[f"{tag}-Mixed"] = "Mixed"
+        return lab, names
+    la, names_a = leaves(a, ta, "A")
+    lb, names_b = leaves(b, tb, "B")
+    X, vocab = count_matrix(0.002)
+    m_ = ~np.isin(vocab, list(USERNAMES))
+    X, vocab = X[keep][:, np.where(m_)[0]], vocab[m_]
+    X = X.multiply(1 / np.clip(np.asarray(X.sum(1)), 1, None)).tocsr()   # word shares per post
+    base = np.asarray(X.mean(0)).ravel() + 1e-6
+    def profile(mask):                                                   # log lift of each word vs the corpus
+        return np.log((np.asarray(X[mask].mean(0)).ravel() + 1e-6) / base)
+    real_a = [k for k in names_a if not k.endswith(("Mixed", ".mix"))]
+    real_b = [k for k in names_b if not k.endswith(("Mixed", ".mix"))]
+    Pa = {k: profile(la == k) for k in real_a}
+    Pb = {k: profile(lb == k) for k in real_b}
+    cos = np.array([[float(Pa[x] @ Pb[y] / np.linalg.norm(Pa[x]) / np.linalg.norm(Pb[y])) for y in real_b] for x in real_a])
+    overlap = np.array([[int(((la == x) & (lb == y)).sum()) for y in real_b] for x in real_a])
+    size_a = {k: int((la == k).sum()) for k in real_a}
+    size_b = {k: int((lb == k).sum()) for k in real_b}
+    mutual = []
+    for i, x in enumerate(real_a):
+        j = int(cos[i].argmax())
+        if int(cos[:, j].argmax()) == i:
+            mutual.append(dict(a=names_a[x], b=names_b[real_b[j]], cosine=round(float(cos[i, j]), 3),
+                               share_of_a_in_b=round(overlap[i, j] / size_a[x], 3),
+                               share_of_b_in_a=round(overlap[i, j] / size_b[real_b[j]], 3)))
+    top = lambda P: [str(vocab[i]) for i in np.argsort(-P)[:8]]
+    log("leaf profile cosine (rows A, cols B):")
+    for i, x in enumerate(real_a):
+        log(f"  {names_a[x][:45]:45s} {' '.join(f'{c:5.2f}' for c in cos[i])}")
+    log("cols: " + " | ".join(names_b[y] for y in real_b))
+    for m in mutual:
+        log(f"  MATCH {m['a']}  <->  {m['b']}: cosine {m['cosine']}, {m['share_of_a_in_b']:.0%} of A's posts in B's leaf")
+    save(f"stage9d_compare{SFX}.json", dict(
+        bins=dict(rows_A=na, cols_B=nb, table=table, ari=round(ari, 4), nmi=round(nmi, 4),
+                  ari_shuffle_p99=round(float(np.quantile(null, .99)), 4),
+                  ari_pure_in_both=round(ARI(ba[both], bb[both]), 4), pure_in_both_share=round(float(both.mean()), 4)),
+        mixed=dict(A=round(float(mixed_a.mean()), 4), B=round(float(mixed_b.mean()), 4),
+                   B_mixed_given_A_mixed=round(float(mixed_b[mixed_a].mean()), 4),
+                   B_mixed_given_A_pure=round(float(mixed_b[~mixed_a].mean()), 4),
+                   kappa=round(float(cohen_kappa_score(mixed_a, mixed_b)), 4), purity_spearman=round(float(rho), 4)),
+        leaves=dict(A=[dict(id=k, name=names_a[k], posts=size_a[k], top_lift_words=top(Pa[k])) for k in real_a],
+                    B=[dict(id=k, name=names_b[k], posts=size_b[k], top_lift_words=top(Pb[k])) for k in real_b],
+                    cosine=np.round(cos, 3).tolist(), post_overlap=overlap.tolist(), mutual_best_matches=mutual)))
+
+
+def stage9e():
+    """Robustness: rerun both parts on one random post per author, with every choice held fixed (K = 4,
+    tau = 0.5, the same number of subtopics per group), and check that the same groups and subthemes return."""
+    from scipy.optimize import linear_sum_assignment
+    from sklearn.metrics import adjusted_rand_score as ARI
+    import topicscore as ts
+    from topicscore import estimate_W, match_topics
+    keep = np.load(os.path.join(BASE, "l1_keep.npy"))
+    df = corpus()[keep].reset_index(drop=True)
+    rng = np.random.default_rng(SEED + 8000)
+    order = rng.permutation(len(df))
+    first = ~pd.Series(df.author_key.values[order]).duplicated().values   # first post of each author in a random order
+    sub = np.sort(order[first])
+    dsub = df.iloc[sub].reset_index(drop=True)
+    log(f"one post per author: {len(sub):,} of {len(df):,} posts")
+    out = dict(n_posts=int(len(sub)), n_full=int(len(df)))
+
+    def cos_match(A_full, v_full, A_new, v_new):
+        common = sorted(set(v_full) & set(v_new))
+        i1 = {w: i for i, w in enumerate(v_full)}
+        i2 = {w: i for i, w in enumerate(v_new)}
+        B1, B2 = A_full[[i1[w] for w in common]], A_new[[i2[w] for w in common]]
+        perm, sims = match_topics(B1 / B1.sum(0), B2 / B2.sum(0))
+        return perm, sims
+
+    def layer2_check(tree, bins_full_sub, W_new, col_of_group, tag):
+        """For each split group: refit the full-data subtopics, fit the same number on the subset group,
+        match them. For each unsplit group: report the subset group's elbow drops."""
+        mx, am = W_new.max(1), W_new.argmax(1)
+        res = []
+        for g in tree["groups"]:
+            t = g["group"]
+            c = col_of_group[t]
+            idx_new = np.where((am == c) & (mx >= TAU_MAIN))[0]
+            r = dict(group=g["name"], posts=int(len(idx_new)), share=round(len(idx_new) / len(dsub), 4),
+                     full_share=g["share_of_posts"],
+                     same_bin_as_full=round(float((bins_full_sub[idx_new] == t).mean()), 4) if len(idx_new) else None)
+            Xn, vn = group_counts(dsub.low.values[idx_new])
+            Dn = Xn[np.asarray(Xn.sum(1)).ravel() > 0].T.tocsc()
+            sing = np.array(ts.topic_score(Dn, 8, return_all=True)["sing"])
+            r["elbow_drops"] = np.round(-np.diff(sing[:8]), 2).tolist()
+            if g.get("subtopics"):
+                k2 = len(g["subtopics"])
+                full_idx = np.where(FULL_BINS[tag] == t)[0]
+                Xf, vf = group_counts(df.low.values[full_idx])
+                Df = Xf[np.asarray(Xf.sum(1)).ravel() > 0].T.tocsc()
+                Af = fit_topics(Df, k2, 0)
+                An = fit_topics(Dn, k2, 0)
+                perm, sims = cos_match(Af, vf, An, vn)
+                r["subtopics"] = [dict(name=g["subtopics"][i]["name"], cosine_vs_full=round(float(sims[i]), 3))
+                                  for i in range(k2)]
+            log(f"[{tag}] {g['name']}: {r['share']:.1%} of posts (full {g['share_of_posts']:.1%}), "
+                f"same bin as full {r['same_bin_as_full']}, elbow drops {r['elbow_drops'][:5]}, "
+                f"subtopics {[(x['name'], x['cosine_vs_full']) for x in r.get('subtopics', [])]}")
+            res.append(r)
+        return res
+
+    FULL_BINS = dict(A=np.load(os.path.join(BASE, f"partA_assign{SFX}.npz"))["bin"],
+                     B=np.load(os.path.join(BASE, f"partB_assign{SFX}.npz"))["bin"])
+
+    # ---- Part A: Topic-SCORE layer 1 on the subset (typical of N_SEEDS seeds), matched to the full topics
+    X, vocab = count_matrix(0.002)
+    m_ = ~np.isin(vocab, list(USERNAMES))
+    X, vocab = X[keep][:, np.where(m_)[0]], vocab[m_]
+    D = X[sub].T.tocsc()
+    sing = np.array(ts.topic_score(D, 10, return_all=True)["sing"])
+    cands = [fit_topics(D, K9, s_) for s_ in range(N_SEEDS)]
+    M = np.array([[match_topics(a_, b_)[1].min() for b_ in cands] for a_ in cands])
+    A_new = cands[int(np.argmax(M.mean(1)))]
+    zf = np.load(os.path.join(BASE, f"l1_topics_K{K9}.npz"), allow_pickle=True)
+    perm, sims = match_topics(zf["A"], A_new)                     # full topic i <-> subset topic perm[i]
+    W_new = estimate_W(D, A_new).T
+    bins_new = np.where(W_new.max(1) >= TAU_MAIN, np.argsort(perm)[W_new.argmax(1)], -1)   # in full-topic labels
+    fa = FULL_BINS["A"][sub]
+    ta = json.load(open(os.path.join(OUT, f"stage9_partA_tree{SFX}.json")))
+    log(f"[A] singular value drops {np.round(-np.diff(sing[:8]), 1).tolist()}; topic cosine vs full {np.round(sims, 3)}; "
+        f"mixed {(bins_new < 0).mean():.1%} (full {ta['mixed_share']:.1%}); bin ARI vs full {ARI(fa, bins_new):.3f}")
+    out["A"] = dict(drops=np.round(-np.diff(sing[:8]), 2).tolist(), topic_cosine_vs_full=np.round(sims, 3).tolist(),
+                    seeds_agree=round(float((M[int(np.argmax(M.mean(1)))] >= 0.9).mean()), 3),
+                    mixed_share=round(float((bins_new < 0).mean()), 4), full_mixed_share=ta["mixed_share"],
+                    bin_ari_vs_full=round(float(ARI(fa, bins_new)), 4),
+                    same_bin_share=round(float((fa == bins_new).mean()), 4),
+                    groups=layer2_check(ta, fa, W_new, {t: int(perm[t]) for t in range(K9)}, "A"))
+    save(f"stage9e_one_per_author{SFX}.json", out)
+
+    # ---- Part B: ModernBERT network on the subset, Mixed-SCORE K = 4, columns matched to the full weights
+    nodes = np.where(keep)[0][sub]                                 # corpus row indices
+    Nb = subset_neighbors(nodes)
+    Aadj, _ = knn_graph(Nb, chosen_k())
+    vals, vecs = top_eigs(Aadj, 20)
+    gaps = vals[1:-1] - vals[2:]
+    Pi = mixed_score(vals, vecs, K9)
+    Pi = Pi / np.clip(Pi.sum(1, keepdims=True), 1e-12, None)
+    Pf = np.load(os.path.join(WORK, f"mixed_Pi_K{K9}.npy"))[keep][sub]
+    Pf = Pf / np.clip(Pf.sum(1, keepdims=True), 1e-12, None)
+    C = Pf.T @ Pi                                                  # full column x subset column
+    rr, cc = linear_sum_assignment(-C)
+    col = dict(zip(rr, cc))
+    inv = np.empty(K9, int)
+    inv[cc] = rr
+    bins_b = np.where(Pi.max(1) >= TAU_MAIN, inv[Pi.argmax(1)], -1)
+    fb = FULL_BINS["B"][sub]
+    tb = json.load(open(os.path.join(OUT, f"stage9_partB_tree{SFX}.json")))
+    corr = [round(float(np.corrcoef(Pf[:, i], Pi[:, col[i]])[0, 1]), 3) for i in range(K9)]
+    log(f"[B] largest eigengap at K = {int(np.argmax(gaps[:19]) + 2)}; membership corr vs full {corr}; "
+        f"mixed {(bins_b < 0).mean():.1%} (full {tb['mixed_share']:.1%}); bin ARI vs full {ARI(fb, bins_b):.3f}")
+    out["B"] = dict(largest_gap_K=int(np.argmax(gaps[:19]) + 2), membership_corr_vs_full=corr,
+                    mixed_share=round(float((bins_b < 0).mean()), 4), full_mixed_share=tb["mixed_share"],
+                    bin_ari_vs_full=round(float(ARI(fb, bins_b)), 4), same_bin_share=round(float((fb == bins_b).mean()), 4),
+                    groups=layer2_check(tb, fb, Pi, col, "B"))
+    save(f"stage9e_one_per_author{SFX}.json", out)
+
+
 if __name__ == "__main__":
-    {"embed": embed, "embed_full": embed_full, "kgrid": kgrid, "kgrid_more": kgrid_more, "stage3": stage3, "stage4": stage4, "stage4b": stage4b, "stage5": stage5, "stage5b": stage5b, "stage6": stage6, "stage7": stage7, "stage8": stage8}[sys.argv[1]]()
+    {"embed": embed, "embed_full": embed_full, "kgrid": kgrid, "kgrid_more": kgrid_more, "stage3": stage3, "stage4": stage4, "stage4b": stage4b, "stage5": stage5, "stage5b": stage5b, "stage6": stage6, "stage7": stage7, "stage8": stage8, "stage9a": stage9a, "stage9b": stage9b, "stage9_save_a": stage9_save_a, "stage9c": stage9c, "stage9_save_b": stage9_save_b, "stage9d": stage9d, "stage9e": stage9e}[sys.argv[1]]()
