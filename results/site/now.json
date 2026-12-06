@@ -1,0 +1,593 @@
+{
+ "note": "Length-standardized z for the share of posts using each word, latest months vs the same months a year earlier (one post per author per month). 'style' = the rise falls by more than 30% when posts with an em dash are dropped, or the word is a known AI-style word or an -ly adverb; these are listed separately in rising_style. Explicit words, dates, link residue and non-English function words are never listed; 'sensitive' marks religion or ethnicity words, which the opening screen does not show.",
+ "three_months": {
+  "label": "Jul-Sep 2026 vs Jul-Sep 2025",
+  "posts_now": 9379,
+  "posts_year_before": 11067,
+  "rising": [
+   {
+    "word": "inside",
+    "z": 5.1,
+    "z_without_em_dash_posts": 4.9,
+    "pct_now": 12.95,
+    "pct_year_before": 9.99,
+    "sensitive": false
+   },
+   {
+    "word": "backrooms",
+    "z": 4.5,
+    "z_without_em_dash_posts": 4.0,
+    "pct_now": 0.66,
+    "pct_year_before": 0.23,
+    "sensitive": false
+   },
+   {
+    "word": "enormous",
+    "z": 3.7,
+    "z_without_em_dash_posts": 3.0,
+    "pct_now": 0.7,
+    "pct_year_before": 0.3,
+    "sensitive": false
+   },
+   {
+    "word": "era",
+    "z": 3.7,
+    "z_without_em_dash_posts": 3.3,
+    "pct_now": 1.06,
+    "pct_year_before": 0.56,
+    "sensitive": false
+   },
+   {
+    "word": "traveling",
+    "z": 3.7,
+    "z_without_em_dash_posts": 3.7,
+    "pct_now": 1.08,
+    "pct_year_before": 0.57,
+    "sensitive": false
+   },
+   {
+    "word": "limit",
+    "z": 3.6,
+    "z_without_em_dash_posts": 3.7,
+    "pct_now": 0.26,
+    "pct_year_before": 0.05,
+    "sensitive": false
+   },
+   {
+    "word": "rope",
+    "z": 3.4,
+    "z_without_em_dash_posts": 3.5,
+    "pct_now": 0.58,
+    "pct_year_before": 0.24,
+    "sensitive": false
+   },
+   {
+    "word": "bubble",
+    "z": 3.3,
+    "z_without_em_dash_posts": 3.5,
+    "pct_now": 0.34,
+    "pct_year_before": 0.11,
+    "sensitive": false
+   },
+   {
+    "word": "chicken",
+    "z": 3.3,
+    "z_without_em_dash_posts": 3.8,
+    "pct_now": 0.58,
+    "pct_year_before": 0.26,
+    "sensitive": false
+   },
+   {
+    "word": "arrived",
+    "z": 3.3,
+    "z_without_em_dash_posts": 2.8,
+    "pct_now": 1.77,
+    "pct_year_before": 1.09,
+    "sensitive": false
+   },
+   {
+    "word": "proof",
+    "z": 3.3,
+    "z_without_em_dash_posts": 2.9,
+    "pct_now": 0.46,
+    "pct_year_before": 0.18,
+    "sensitive": false
+   },
+   {
+    "word": "waking",
+    "z": 3.2,
+    "z_without_em_dash_posts": 3.1,
+    "pct_now": 9.96,
+    "pct_year_before": 8.29,
+    "sensitive": false
+   },
+   {
+    "word": "curious",
+    "z": 3.2,
+    "z_without_em_dash_posts": 2.7,
+    "pct_now": 4.44,
+    "pct_year_before": 3.48,
+    "sensitive": false
+   },
+   {
+    "word": "sequence",
+    "z": 3.1,
+    "z_without_em_dash_posts": 3.1,
+    "pct_now": 0.86,
+    "pct_year_before": 0.47,
+    "sensitive": false
+   },
+   {
+    "word": "relatives",
+    "z": 3.1,
+    "z_without_em_dash_posts": 3.2,
+    "pct_now": 0.88,
+    "pct_year_before": 0.49,
+    "sensitive": false
+   },
+   {
+    "word": "elbow",
+    "z": 3.1,
+    "z_without_em_dash_posts": 2.6,
+    "pct_now": 0.22,
+    "pct_year_before": 0.05,
+    "sensitive": false
+   },
+   {
+    "word": "standard",
+    "z": 3.1,
+    "z_without_em_dash_posts": 3.1,
+    "pct_now": 0.38,
+    "pct_year_before": 0.14,
+    "sensitive": false
+   },
+   {
+    "word": "hella",
+    "z": 3.1,
+    "z_without_em_dash_posts": 3.2,
+    "pct_now": 0.22,
+    "pct_year_before": 0.06,
+    "sensitive": false
+   }
+  ],
+  "rising_style": [
+   {
+    "word": "completely",
+    "z": 8.5,
+    "z_without_em_dash_posts": 7.1,
+    "pct_now": 11.0,
+    "pct_year_before": 7.13,
+    "sensitive": false
+   },
+   {
+    "word": "genuinely",
+    "z": 7.7,
+    "z_without_em_dash_posts": 6.1,
+    "pct_now": 4.74,
+    "pct_year_before": 2.54,
+    "sensitive": false
+   },
+   {
+    "word": "simply",
+    "z": 6.7,
+    "z_without_em_dash_posts": 5.9,
+    "pct_now": 3.08,
+    "pct_year_before": 1.53,
+    "sensitive": false
+   },
+   {
+    "word": "incredibly",
+    "z": 5.0,
+    "z_without_em_dash_posts": 3.5,
+    "pct_now": 3.41,
+    "pct_year_before": 2.1,
+    "sensitive": false
+   },
+   {
+    "word": "afterward",
+    "z": 4.6,
+    "z_without_em_dash_posts": 3.6,
+    "pct_now": 0.85,
+    "pct_year_before": 0.33,
+    "sensitive": false
+   },
+   {
+    "word": "experienced",
+    "z": 4.5,
+    "z_without_em_dash_posts": 4.5,
+    "pct_now": 7.32,
+    "pct_year_before": 5.56,
+    "sensitive": false
+   },
+   {
+    "word": "heavily",
+    "z": 4.2,
+    "z_without_em_dash_posts": 4.1,
+    "pct_now": 1.49,
+    "pct_year_before": 0.8,
+    "sensitive": false
+   },
+   {
+    "word": "naturally",
+    "z": 4.1,
+    "z_without_em_dash_posts": 3.8,
+    "pct_now": 1.13,
+    "pct_year_before": 0.55,
+    "sensitive": false
+   }
+  ],
+  "falling": [
+   {
+    "word": "insight",
+    "z": -4.6,
+    "z_without_em_dash_posts": -4.0,
+    "pct_now": 1.06,
+    "pct_year_before": 1.78,
+    "sensitive": false
+   },
+   {
+    "word": "heres",
+    "z": -4.3,
+    "z_without_em_dash_posts": -3.3,
+    "pct_now": 1.43,
+    "pct_year_before": 2.1,
+    "sensitive": false
+   },
+   {
+    "word": "help",
+    "z": -4.1,
+    "z_without_em_dash_posts": -4.0,
+    "pct_now": 12.62,
+    "pct_year_before": 13.92,
+    "sensitive": false
+   },
+   {
+    "word": "presence",
+    "z": -3.9,
+    "z_without_em_dash_posts": -3.1,
+    "pct_now": 1.52,
+    "pct_year_before": 2.11,
+    "sensitive": false
+   },
+   {
+    "word": "letting",
+    "z": -3.9,
+    "z_without_em_dash_posts": -3.3,
+    "pct_now": 0.81,
+    "pct_year_before": 1.27,
+    "sensitive": false
+   },
+   {
+    "word": "began",
+    "z": -3.8,
+    "z_without_em_dash_posts": -2.9,
+    "pct_now": 3.94,
+    "pct_year_before": 4.64,
+    "sensitive": false
+   },
+   {
+    "word": "wood",
+    "z": -3.7,
+    "z_without_em_dash_posts": -3.3,
+    "pct_now": 0.6,
+    "pct_year_before": 0.99,
+    "sensitive": false
+   },
+   {
+    "word": "soothing",
+    "z": -3.5,
+    "z_without_em_dash_posts": -3.8,
+    "pct_now": 0.06,
+    "pct_year_before": 0.25,
+    "sensitive": false
+   },
+   {
+    "word": "soft",
+    "z": -3.5,
+    "z_without_em_dash_posts": -1.8,
+    "pct_now": 0.87,
+    "pct_year_before": 1.28,
+    "sensitive": false
+   },
+   {
+    "word": "mean",
+    "z": -3.5,
+    "z_without_em_dash_posts": -3.9,
+    "pct_now": 14.14,
+    "pct_year_before": 15.77,
+    "sensitive": false
+   }
+  ]
+ },
+ "last_month": {
+  "label": "Sep 2026 vs Sep 2025",
+  "posts_now": 3063,
+  "posts_year_before": 3477,
+  "rising": [
+   {
+    "word": "era",
+    "z": 3.6,
+    "z_without_em_dash_posts": 3.3,
+    "pct_now": 1.67,
+    "pct_year_before": 0.66,
+    "sensitive": false
+   },
+   {
+    "word": "inside",
+    "z": 3.2,
+    "z_without_em_dash_posts": 2.9,
+    "pct_now": 12.99,
+    "pct_year_before": 9.69,
+    "sensitive": false
+   },
+   {
+    "word": "happening",
+    "z": 3.1,
+    "z_without_em_dash_posts": 2.8,
+    "pct_now": 9.57,
+    "pct_year_before": 7.02,
+    "sensitive": false
+   },
+   {
+    "word": "drew",
+    "z": 3.0,
+    "z_without_em_dash_posts": 3.2,
+    "pct_now": 0.82,
+    "pct_year_before": 0.26,
+    "sensitive": false
+   },
+   {
+    "word": "act",
+    "z": 3.0,
+    "z_without_em_dash_posts": 3.3,
+    "pct_now": 1.89,
+    "pct_year_before": 0.89,
+    "sensitive": false
+   },
+   {
+    "word": "biggest",
+    "z": 2.9,
+    "z_without_em_dash_posts": 3.0,
+    "pct_now": 1.14,
+    "pct_year_before": 0.46,
+    "sensitive": false
+   },
+   {
+    "word": "list",
+    "z": 2.9,
+    "z_without_em_dash_posts": 2.5,
+    "pct_now": 1.04,
+    "pct_year_before": 0.4,
+    "sensitive": false
+   },
+   {
+    "word": "processing",
+    "z": 2.8,
+    "z_without_em_dash_posts": 2.0,
+    "pct_now": 1.04,
+    "pct_year_before": 0.4,
+    "sensitive": false
+   },
+   {
+    "word": "werent",
+    "z": 2.8,
+    "z_without_em_dash_posts": 2.2,
+    "pct_now": 3.79,
+    "pct_year_before": 2.33,
+    "sensitive": false
+   },
+   {
+    "word": "crime",
+    "z": 2.7,
+    "z_without_em_dash_posts": 2.3,
+    "pct_now": 0.88,
+    "pct_year_before": 0.32,
+    "sensitive": false
+   },
+   {
+    "word": "river",
+    "z": 2.7,
+    "z_without_em_dash_posts": 2.7,
+    "pct_now": 1.18,
+    "pct_year_before": 0.52,
+    "sensitive": false
+   },
+   {
+    "word": "building",
+    "z": 2.6,
+    "z_without_em_dash_posts": 2.7,
+    "pct_now": 6.07,
+    "pct_year_before": 4.23,
+    "sensitive": false
+   },
+   {
+    "word": "relatives",
+    "z": 2.6,
+    "z_without_em_dash_posts": 2.7,
+    "pct_now": 1.01,
+    "pct_year_before": 0.4,
+    "sensitive": false
+   },
+   {
+    "word": "traveling",
+    "z": 2.6,
+    "z_without_em_dash_posts": 2.7,
+    "pct_now": 1.04,
+    "pct_year_before": 0.46,
+    "sensitive": false
+   },
+   {
+    "word": "deceased",
+    "z": 2.6,
+    "z_without_em_dash_posts": 2.5,
+    "pct_now": 1.27,
+    "pct_year_before": 0.6,
+    "sensitive": false
+   },
+   {
+    "word": "working",
+    "z": 2.6,
+    "z_without_em_dash_posts": 2.4,
+    "pct_now": 4.31,
+    "pct_year_before": 2.93,
+    "sensitive": false
+   },
+   {
+    "word": "company",
+    "z": 2.6,
+    "z_without_em_dash_posts": 3.3,
+    "pct_now": 0.91,
+    "pct_year_before": 0.37,
+    "sensitive": false
+   },
+   {
+    "word": "built",
+    "z": 2.5,
+    "z_without_em_dash_posts": 2.6,
+    "pct_now": 1.73,
+    "pct_year_before": 0.92,
+    "sensitive": false
+   }
+  ],
+  "rising_style": [
+   {
+    "word": "genuinely",
+    "z": 5.5,
+    "z_without_em_dash_posts": 4.2,
+    "pct_now": 5.13,
+    "pct_year_before": 2.39,
+    "sensitive": false
+   },
+   {
+    "word": "completely",
+    "z": 5.2,
+    "z_without_em_dash_posts": 4.8,
+    "pct_now": 11.26,
+    "pct_year_before": 7.08,
+    "sensitive": false
+   },
+   {
+    "word": "especially",
+    "z": 4.1,
+    "z_without_em_dash_posts": 3.9,
+    "pct_now": 4.37,
+    "pct_year_before": 2.33,
+    "sensitive": false
+   },
+   {
+    "word": "appearing",
+    "z": 3.5,
+    "z_without_em_dash_posts": 2.5,
+    "pct_now": 1.76,
+    "pct_year_before": 0.72,
+    "sensitive": false
+   },
+   {
+    "word": "afterward",
+    "z": 3.5,
+    "z_without_em_dash_posts": 3.3,
+    "pct_now": 0.85,
+    "pct_year_before": 0.2,
+    "sensitive": false
+   },
+   {
+    "word": "apparently",
+    "z": 3.1,
+    "z_without_em_dash_posts": 2.4,
+    "pct_now": 4.37,
+    "pct_year_before": 2.67,
+    "sensitive": false
+   },
+   {
+    "word": "weirdest",
+    "z": 3.0,
+    "z_without_em_dash_posts": 3.0,
+    "pct_now": 2.74,
+    "pct_year_before": 1.58,
+    "sensitive": false
+   }
+  ],
+  "falling": [
+   {
+    "word": "starting",
+    "z": -3.4,
+    "z_without_em_dash_posts": -3.3,
+    "pct_now": 2.61,
+    "pct_year_before": 3.85,
+    "sensitive": false
+   },
+   {
+    "word": "gold",
+    "z": -3.3,
+    "z_without_em_dash_posts": -3.1,
+    "pct_now": 0.42,
+    "pct_year_before": 1.06,
+    "sensitive": false
+   },
+   {
+    "word": "wood",
+    "z": -3.2,
+    "z_without_em_dash_posts": -2.8,
+    "pct_now": 0.52,
+    "pct_year_before": 1.15,
+    "sensitive": false
+   },
+   {
+    "word": "letting",
+    "z": -3.1,
+    "z_without_em_dash_posts": -2.8,
+    "pct_now": 0.62,
+    "pct_year_before": 1.24,
+    "sensitive": false
+   },
+   {
+    "word": "eyes",
+    "z": -3.1,
+    "z_without_em_dash_posts": -3.2,
+    "pct_now": 11.66,
+    "pct_year_before": 13.14,
+    "sensitive": false
+   },
+   {
+    "word": "occur",
+    "z": -3.1,
+    "z_without_em_dash_posts": -3.1,
+    "pct_now": 0.23,
+    "pct_year_before": 0.78,
+    "sensitive": false
+   },
+   {
+    "word": "tired",
+    "z": -3.1,
+    "z_without_em_dash_posts": -3.1,
+    "pct_now": 1.99,
+    "pct_year_before": 3.02,
+    "sensitive": false
+   },
+   {
+    "word": "drive",
+    "z": -3.1,
+    "z_without_em_dash_posts": -3.4,
+    "pct_now": 1.6,
+    "pct_year_before": 2.5,
+    "sensitive": false
+   },
+   {
+    "word": "wake",
+    "z": -3.1,
+    "z_without_em_dash_posts": -3.1,
+    "pct_now": 17.76,
+    "pct_year_before": 20.19,
+    "sensitive": false
+   },
+   {
+    "word": "attempting",
+    "z": -2.8,
+    "z_without_em_dash_posts": -2.7,
+    "pct_now": 0.2,
+    "pct_year_before": 0.63,
+    "sensitive": false
+   }
+  ]
+ }
+}

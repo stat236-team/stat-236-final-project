@@ -222,6 +222,7 @@ Use this section if you want to run a new analysis, by hand or with an AI agent.
 | `src/act3_extensions.py` | **Act 3 extensions:** equal-size and post-2023 placebos, largest single-word z, power simulation, robustness, nightmare/flair check, PC-adjusted diagnostic, r/Vent control, website data, main figure, appendix tables |
 | `src/act3_lfdr.py` | **Section 4, which words changed:** Efron local false discovery rate (Lindsey's method, empirical null) for each pre-specified event, calibrated against the placebo pairs and at placebo sample size |
 | `src/act3_latex_tables.py` | **Section 4 appendix:** writes Tables B.1–B.7 (events × post sample, local fdr words, sample size, robustness, power, PC diagnostic, context vs. dream) as LaTeX to `report/overleaf/B_tables_sumin.tex` |
+| `src/site_now_birthday.py` | **Website opening screens:** words rising in the latest months vs. a year earlier, and the words that stand out in dreams posted around each calendar day, pooled over 2016–2026 (aggregates and word lists only); writes `results/site/now.json`, `results/site/birthday.json` and, with `--site`, the website's `extras.js` |
 | `src/fetch_archive.py` | Fetcher for any subreddit and month range (2016-01 to 2026-09 by default; also control subreddits) |
 | `src/check_data.py` | Monthly data audit: removals, flair mix, narrative vs. question markers, length, event and AI-style vocabulary |
 | `src/explore.py`, `src/report_data.py`, `src/robustness_samples.py` | Act 1 descriptives and long-run (2016 → 2022) change, length-adjusted, across three post samples |
@@ -287,6 +288,7 @@ python act3_extensions.py web             # website data: results/act3/web_covid
 python act3_lfdr.py --selftest            # local fdr recovers planted words (compared with the oracle)
 python act3_lfdr.py                       # which words changed: Efron local fdr per event vs placebos
 python act3_latex_tables.py               # appendix Tables B.1-B.7 as LaTeX (report/overleaf/B_tables_sumin.tex)
+python site_now_birthday.py --site ../../stat236-team.github.io   # website: dreaming now + birthday recall data
 python act3_extensions.py figure          # Section 4 figure (Period A only): results/act3/fig_act3_main.png
 python act3_extensions.py tables          # appendix tables: report/A_act3_tables.md
 ```
