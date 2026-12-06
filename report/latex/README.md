@@ -8,6 +8,8 @@ of truth for the full paper.
   and Figure `fig:ai` (`results/ai/fig_ai_section5.pdf`, uploaded to the Overleaf root).
 - `B_tables_keyu.tex`: appendix Tables B.7 (`tab:ai-markers`), B.8 (`tab:ai-eerie`) and B.9
   (`tab:ai-calib`, from `results/ai/ai_calibration.json`).
+- `00_abstract.tex`, `01_introduction.tex`: Abstract and §1, drafted by Keyu on Dec 6 (owners:
+  all / Mert to approve). The introduction ends with four numbered contributions.
 - `01b_related.tex`: the related-work section (§2, no takeaway box); its BibTeX entries are in
   the Overleaf `references.bib`.
 
@@ -24,6 +26,8 @@ Takeaway boxes use this preamble (in Overleaf `macros.tex`):
 ```
 
 Every number in these files comes from a committed file named in the adjacent `\src{}` note.
+The `\src{}` tags are kept in the source but no longer print; the repository link
+(`\repourl`, defined in `macros.tex` with `\siteurl`) appears in §1 and Appendix A instead.
 
 Reviewer notes to teammates use this macro (Overleaf `macros.tex`); they print in red only
 while `\drafttrue` is set in `main.tex`:

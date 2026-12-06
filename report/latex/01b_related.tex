@@ -12,14 +12,14 @@ bad-dream clusters \citep{pesonen2020pandemic}. \citet{das2025dreams} brought th
 r/Dreams with topic models but no test against ordinary years. We use the same kind of
 naturally occurring text and add that test.
 
-\paragraph{Detecting change across many words.} Higher Criticism (HC) detects sparse, weak signals
+\paragraph{Detecting change across many words.} HC detects sparse, weak signals
 spread over many tests \citep{donoho2004hc} and is near-optimal when effects are rare and weak
 \citep{donoho2015hc}. Its null calibration assumes independent tests; correlation among tests, as
 among words in the same post, widens and distorts the null \citep{efron2007correlation,hall2010innovated}.
 The empirical null re-estimates the null from the bulk of the statistics when the theoretical null
 fails \citep{efron2004null}, but by construction it also absorbs a change shared by many tests. We
 therefore calibrate against \emph{in-time placebos}, the same statistic on dates without an event, a
-standard check in comparative case studies \citep{abadie2015synth}. Low-rank topic models
+standard check in policy evaluation and comparative case studies \citep{bertrand2004did,abadie2015synth}. Low-rank topic models
 \citep{ke2024svd} summarize what reports are about, but an event that touches a few words barely moves
 a low-rank summary, which is why we test words directly.
 

@@ -147,6 +147,14 @@ Severity: **[M]** major (affects a claim), **[m]** minor (clarity, motivation or
 
 ## D. Remaining TODO list (after this pass)
 
+Dec 6, second pass:
+- The Abstract and Introduction are rewritten. Terms are defined at first use (continuity
+  hypothesis, sparse/dense change, HC, placebo, empirical null, flair, pure post, em dash).
+  Six references were added (Hall & Van de Castle 1966; Domhoff 2003; Ruths & Pfeffer 2014;
+  Lazer et al. 2014; Proferes et al. 2021; Bertrand et al. 2004). The introduction ends with four
+  numbered contributions, each set against related work.
+- The `\src{…json}` tags no longer print. One repository link replaces them.
+
 Every item below also appears as a red `[Review: …]` note at the place it applies in the
 Overleaf draft. The notes are printed only while `\drafttrue` is set in `main.tex`.
 
@@ -163,7 +171,7 @@ Overleaf draft. The notes are printed only while `\drafttrue` is set in `main.te
    `act3_robustness.json`.
 6. Lag-2 placebos ("two years on") come only from before 2020. State this, and say that
    drift speeding up after 2020 makes the test anti-conservative.
-7. Add one sentence on why §5 tests words rather than the §4 type shares (A7).
+7. ~~Why words rather than type shares (A7)~~: done in the first sentence of §5.
 8. Validate the context-vs-dream heuristic. The r/Vent placebo count only allows p ≥ 1/7.
 
 **Ingrid (§4 Structure)**
@@ -175,18 +183,21 @@ Overleaf draft. The notes are printed only while `\drafttrue` is set in `main.te
    split-half refit instead, and give reasons for the 0.85 threshold and the 2,000-post
    minimum.
 4. Reconcile the 4,067-word vocabulary with the 7,909-word one used in §5–§6.
-5. The `[Owner: Ingrid]` tag prints as plain text. Use the `\owner` macro.
-6. The hand-off sentence into §5 overstates "no clean types" (A7).
+5. ~~`[Owner: Ingrid]` plain text~~: done (now uses `\owner`).
+6. ~~Hand-off into §5 (A7)~~: done. Type shares are not a stable outcome because borders depend
+   on the method (ARI 0.06), so §5 tests words. The same sentence now opens §5.
 
 **Mert (§1 Introduction, §3 Data; Table B.10)**
-1. Make the type count and the "68–94% blends" claim in the Abstract and Introduction match
-   §4: five types, 20.5% mixed (A6). The story guide in `macros.tex` also says four.
-2. Rule (iv): say whether it is one post per author per window or per month (A5).
+1. ~~Type count in Abstract/Introduction (A6)~~: done. Keyu rewrote the Abstract and §1 on
+   Dec 6, and the story guide now says five types. Mert, please review §1.
+2. ~~Rule (iv) wording (A5)~~: done. It now reads one post per author per month whenever periods
+   are compared; the takeaway was updated to match.
 3. Add uncertainty to Table B.10: bootstrap intervals or post counts per cell.
 4. Say how the 14 features were chosen, and resolve the "within 2 points" ambiguity
    (percentage points or percent).
 5. Table 1 is now `table*` to fix float placement. Restyle it if wanted.
-6. Fill in the website URL and the repository URL in Appendix A.
+6. ~~Website and repository URLs~~: done (`\siteurl`, `\repourl`). The repository is
+   private: make it public, or say "available on request", before submission.
 
 **Keyu (§2, §6; Tables B.7–B.9)**
 1. The website (`site/`) still shows the old 57.3 headline. Rebuild it from
@@ -198,7 +209,7 @@ Overleaf draft. The notes are printed only while `\drafttrue` is set in `main.te
 **All**
 1. The Discussion needs an owner and a rewrite. PC-adjusted HC is never defined, so define it
    or cut it.
-2. Write the Abstract last, once §4–§6 are final.
+2. The Abstract is drafted (Dec 6). Re-check its numbers once §4–§6 are final.
 3. Cut to about 8 pages. The draft is 22 pages with references, appendix and review notes,
    and about 17 before the References.
 4. Settle the title. Switch to `\draftfalse` for submission, which hides every red note and
