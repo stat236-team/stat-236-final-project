@@ -16,13 +16,14 @@ import scipy.sparse as sp
 from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS, CountVectorizer
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data"))  # shared loaders in src/data
 from check_data import DREAM_FLAIRS, NARRATIVE, NOT_DREAM_FLAIRS, QUESTION, load  # noqa: E402
 from course_methods_check import GENERIC, fit_lda, tokens  # noqa: E402
 from explore import MOTIFS, PEOPLE, TONE, flags, load_clean  # noqa: E402
 from topic_methods import describe, nmf_anchor  # noqa: E402
 from topicscore import estimate_W, match_topics, topic_score  # noqa: E402
 
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 OUT = os.path.join(ROOT, "results", "data")
 SLANG = r"\b(?:idk|lmao|lol|irl|tho|cuz|wanna|kinda|yall|ppl|pov|bruh|ngl)\b"
 THERAPY = r"\b(?:trauma\w*|toxic|ptsd|anxiety)\b"

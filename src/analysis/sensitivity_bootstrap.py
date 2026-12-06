@@ -1,6 +1,6 @@
 """Bootstrap intervals for the 2018 -> 2022 length-adjusted changes (aggregates only).
 
-    python src/sensitivity_bootstrap.py
+    python src/analysis/sensitivity_bootstrap.py
 
 Uses the same 14 features, clean posts and length adjustment as robustness_samples.py (all clean
 posts, Table B.11 "adjusted" column). Posts are resampled with replacement within each year; the
@@ -17,11 +17,12 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data"))  # shared loaders in src/data
 from explore import flags, load_clean  # noqa: E402
 from report_data import length_adjusted  # noqa: E402
 from robustness_samples import ITEMS  # noqa: E402
 
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 B = 1000
 SEED = 236
 

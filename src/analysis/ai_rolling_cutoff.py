@@ -7,7 +7,7 @@ the W months before it with the W months after it (equal-length adjacent blocks,
 block length as the detector's placebos), and reports the rank of November 2024.
 
 Same corpus, vocabulary, author/month sampling, length standardization and statistics as
-src/ai_hc_detector.py. The first three cutoffs (Feb-Apr 2024) reproduce that script's
+src/analysis/ai_hc_detector.py. The first three cutoffs (Feb-Apr 2024) reproduce that script's
 adjacent Period-B placebo windows.
 """
 import json
@@ -21,6 +21,7 @@ import scipy.sparse as sp
 from sklearn.feature_extraction.text import CountVectorizer
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data"))  # shared loaders in src/data
 import act3_change as A  # noqa: E402
 import ai_hc_detector as D  # noqa: E402
 

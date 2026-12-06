@@ -25,7 +25,7 @@ import requests
 
 API = "https://arctic-shift.photon-reddit.com/api/posts/search"
 FIELDS = "id,author,created_utc,title,selftext,link_flair_text"
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 DAY = 86400
 
 

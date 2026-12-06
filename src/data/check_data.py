@@ -22,7 +22,7 @@ import pandas as pd
 import requests
 from scipy.stats import norm
 
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 RAW = os.path.join(ROOT, "data", "dreams", "raw")
 OUT = os.path.join(ROOT, "results")
 URL = re.compile(r"https?://\S+|www\.\S+")

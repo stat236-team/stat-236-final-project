@@ -1,8 +1,8 @@
 """Yearly share of clean posts that use each vocabulary word, for the website's word search.
 
-    python src/site_word_trends.py
+    python src/analysis/site_word_trends.py
 
-The vocabulary is the canonical Period-A vocabulary of src/act3_change.py (presence, df >= 100,
+The vocabulary is the canonical Period-A vocabulary of src/analysis/act3_change.py (presence, df >= 100,
 <= 50% of posts, after one post per author per month; 7,909 words). Each word's yearly value is
 the share of all clean posts in that calendar year that contain it. Aggregates only: no post
 text, usernames or post IDs are written.
@@ -21,11 +21,12 @@ import pandas as pd
 from sklearn.feature_extraction.text import CountVectorizer
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data"))  # shared loaders in src/data
 from act3_change import PERIOD_A_END, build  # noqa: E402
 from course_methods_check import tokens  # noqa: E402
 from explore import load_clean  # noqa: E402
 
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 OUT = os.path.join(ROOT, "results", "site")
 EXPECTED_VOCAB = 7909
 

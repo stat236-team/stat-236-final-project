@@ -25,13 +25,14 @@ from sklearn.decomposition import LatentDirichletAllocation
 from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS, CountVectorizer
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data"))  # shared loaders in src/data
 from explore import load_clean  # noqa: E402
 from hc import hc_stat, two_prop_z  # noqa: E402
 from hc_adjusted import empirical_null, hc_empirical_null  # noqa: E402
 from topic_methods import describe, nmf_anchor  # noqa: E402
 from topicscore import estimate_W, match_topics, topic_score  # noqa: E402
 
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 OUT = os.path.join(ROOT, "results", "course_methods")
 K = 12
 SEED = 0

@@ -2,9 +2,9 @@
 
 Run one stage at a time (each writes results/act2/stageN_*.json):
 
-    modal run src/modal_embed.py                           # Stage 1: whole-post ModernBERT embeddings (GPU)
-    .venv/bin/python src/act2_structure.py embed_full      # load them, neighbor lists, compare with MiniLM
-    .venv/bin/python src/act2_structure.py kgrid           # then kgrid_more, stage3, stage4, stage4b, stage5, stage5b, stage6
+    modal run src/analysis/modal_embed.py                           # Stage 1: whole-post ModernBERT embeddings (GPU)
+    .venv/bin/python src/analysis/act2_structure.py embed_full      # load them, neighbor lists, compare with MiniLM
+    .venv/bin/python src/analysis/act2_structure.py kgrid           # then kgrid_more, stage3, stage4, stage4b, stage5, stage5b, stage6
 
 Choice rule used throughout (fixed before running): pick the smallest value whose neutral
 criterion (connectivity / reproducibility / precision) is within 2 standard errors of the best.
@@ -21,13 +21,14 @@ import numpy as np
 import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
+ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(HERE, "..", "data"))  # shared loaders in src/data
 from load_dreams import load_clean  # noqa: E402  (team's shared loader)
 
 RAW = os.path.join(ROOT, "data", "dreams", "raw")
 BASE = os.path.join(ROOT, "data", "act2")          # git-ignored caches shared by all variants (posts, word counts)
-# Main analysis: whole-post ModernBERT embeddings (src/modal_embed.py, then `embed_full`).
+# Main analysis: whole-post ModernBERT embeddings (src/analysis/modal_embed.py, then `embed_full`).
 # EMB=minilm reproduces the earlier truncated MiniLM run (Stage 1 `embed`), archived in results/act2/archive_minilm.
 VARIANT = os.environ.get("EMB", "full")
 WORK = BASE if VARIANT == "minilm" else os.path.join(ROOT, "data", "act2_full")   # embedding-dependent caches
@@ -346,7 +347,7 @@ def kgrid():
     log(f"chosen k = {chosen}")
 
 
-# ---------------- shared word rules (copied verbatim from src/course_methods_check.py on main) ----------------
+# ---------------- shared word rules (copied verbatim from src/analysis/course_methods_check.py on main) ----------------
 GENERIC = {"dream", "dreams", "dreamt", "dreamed", "dreaming", "like", "just", "know", "really", "got", "get", "went",
            "going", "said", "told", "thing", "things", "im", "dont", "didnt", "remember", "woke", "felt", "feel",
            "think", "time", "one", "also", "could", "would", "back", "way", "saw", "see", "something", "someone",
@@ -782,7 +783,7 @@ def stage5():
             log(f"  T{d_['topic']} ({d_['avg_weight']:.1%}): {', '.join(d_['anchor_words'][:8])}")
 
     save("stage5_topics.json", dict(
-        word_rules="team tokenizer + GENERIC stop list (src/course_methods_check.py on main); max_df 0.5",
+        word_rules="team tokenizer + GENERIC stop list (src/analysis/course_methods_check.py on main); max_df 0.5",
         cutoff=dict(rule="smallest min-share whose split-half topic stability (mean matched cosine, averaged over "
                          "K = 8, 12, 16; 15 repeats) is within 2 SE of the best", grid=cut_rows,
                     within_2se_of_best=[CUTOFFS[i] for i in near], chosen=cut),
@@ -854,7 +855,7 @@ def stage5b(cut=0.002):
         vs_05[str(K)] = [round(float(x), 3) for x in match_topics(Ao / Ao.sum(0), An / An.sum(0))[1]]
         log(f"K={K}: matched cosine 0.2% vs 0.5% topics: {vs_05[str(K)]}")
     save("stage5b_topics_cut0.2.json", dict(
-        cutoff=dict(chosen=cut, why=("team default (src/course_methods_check.py); the 2-SE stability rule chose "
+        cutoff=dict(chosen=cut, why=("team default (src/analysis/course_methods_check.py); the 2-SE stability rule chose "
                                      "the grid edge 0.5% because stability rises as words are dropped"),
                     rule_choice_was=0.005),
         vocab=int(len(vocab)), singular_values=np.round(sing[:30], 3).tolist(),

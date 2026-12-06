@@ -16,7 +16,7 @@ import requests
 
 API = "https://arctic-shift.photon-reddit.com/api/posts/search"
 FIELDS = "id,author,created_utc,title,selftext,link_flair_text"
-OUT = os.path.join(os.path.dirname(__file__), "..", "data", "dreams", "raw")
+OUT = os.path.join(os.path.dirname(__file__), "..", "..", "data", "dreams", "raw")
 SALT = "stat236-pilot"
 os.makedirs(OUT, exist_ok=True)
 

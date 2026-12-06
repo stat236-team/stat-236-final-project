@@ -14,11 +14,12 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data"))  # shared loaders in src/data
 from check_data import DREAM_FLAIRS, NARRATIVE, NOT_DREAM_FLAIRS  # noqa: E402
 from explore import MOTIFS, PEOPLE, TONE, flags, load_clean  # noqa: E402
 from report_data import SLANG, THERAPY, length_adjusted  # noqa: E402
 
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 ITEMS = {"internet slang": SLANG, "therapy words": THERAPY, "monsters / demons": MOTIFS["monsters / demons"],
          "'nightmare' named": TONE["'nightmare' named"], "sleep paralysis": MOTIFS["sleep paralysis"],
          "killing someone": MOTIFS["killing someone"], "mother": PEOPLE["mother"], "sibling": PEOPLE["sibling"],

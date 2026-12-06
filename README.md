@@ -30,16 +30,19 @@ usernames or post IDs.
 pip install -r requirements.txt
 ```
 
-All scripts use the shared loader and cleaning rules in `src/explore.py` (`load_clean()`). Run from the
-repository root:
+**Load the data first.** `src/data/load_dreams.py` reads the raw files and applies the cleaning rule used
+everywhere (author-deleted and moderator-removed posts dropped, at least 30 words after links are removed).
+`python src/data/load_dreams.py` checks the counts (399,952 raw posts, 313,470 clean); in your own code,
+`from load_dreams import load_clean`. `src/data/explore.py` applies the same rule with a cache and is what
+most analysis scripts import. Run from the repository root:
 
 | Section | Commands |
 |---|---|
-| 3. Data | `python src/check_data.py`, `python src/fig_data_monthly.py`, `python src/robustness_samples.py`, `python src/sensitivity_bootstrap.py` |
-| 4. Dream types | `python src/act2_structure.py <stage>` (stages listed at the end of the file), `python src/make_sec3_figures.py` |
-| 5. COVID | `python src/act3_change.py`, `python src/act3_extensions.py recent\|power\|robust\|control\|context`, `python src/act3_lfdr.py`, `python src/act3_latex_tables.py` |
-| 6. Writing and AI | `python src/act3_extensions.py ai_markers\|eerie\|vent_ai`, `python src/ai_hc_detector.py`, `python src/ai_same_author.py`, `python src/ai_rolling_cutoff.py`, `python src/ai_composition.py`, `python src/ai_calibration.py`, `python src/fig_ai_section5.py` |
-| Website | `python src/site_word_trends.py`, `python src/build_site_data.py site/data.js` |
+| 3. Data | `python src/data/check_data.py`, `python src/analysis/fig_data_monthly.py`, `python src/analysis/robustness_samples.py`, `python src/analysis/sensitivity_bootstrap.py` |
+| 4. Dream types | `python src/analysis/act2_structure.py <stage>` (stages listed at the end of the file), `python src/analysis/make_sec3_figures.py` |
+| 5. COVID | `python src/analysis/act3_change.py`, `python src/analysis/act3_extensions.py recent\|power\|robust\|control\|context`, `python src/analysis/act3_lfdr.py`, `python src/analysis/act3_latex_tables.py` |
+| 6. Writing and AI | `python src/analysis/act3_extensions.py ai_markers\|eerie\|vent_ai`, `python src/analysis/ai_hc_detector.py`, `python src/analysis/ai_same_author.py`, `python src/analysis/ai_rolling_cutoff.py`, `python src/analysis/ai_composition.py`, `python src/analysis/ai_calibration.py`, `python src/analysis/fig_ai_section5.py` |
+| Website | `python src/analysis/site_word_trends.py`, `python src/analysis/build_site_data.py site/data.js` |
 
 Results are written to `results/` (by section: `data/`, `act2/`, `act3/`, `ai/`).
 
@@ -47,7 +50,8 @@ Results are written to `results/` (by section: `data/`, `act2/`, `act3/`, `ai/`)
 
 | Path | Contents |
 |---|---|
-| `src/` | All analysis code |
+| `src/data/` | Download, loading and cleaning (`load_dreams.py`, `explore.py`, `check_data.py`) |
+| `src/analysis/` | All analyses, figures and the website data builder |
 | `results/` | Committed aggregate results and figures, by section |
 | `site/` | Interactive website |
 | `Project-Instruction-2026.pdf` | Course project guidelines |

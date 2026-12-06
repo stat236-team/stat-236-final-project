@@ -1,7 +1,7 @@
 """Section 3 figures (K = 5, two-layer design). Reads aggregates from results/act2 and, for the network map
 only, embeddings and bin labels under data/ (no post text). Writes PDF + PNG to results/act2/figures/.
 
-    .venv/bin/python src/make_sec3_figures.py [k|map|treeB|treeA|flowB|flowA|flowcol|all]
+    .venv/bin/python src/analysis/make_sec3_figures.py [k|map|treeB|treeA|flowB|flowA|flowcol|all]
 """
 import json
 import os
@@ -13,7 +13,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
 import numpy as np
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 RES = os.path.join(ROOT, "results", "act2")
 FIG = os.path.join(ROOT, "results", "act2", "figures")
 os.makedirs(FIG, exist_ok=True)

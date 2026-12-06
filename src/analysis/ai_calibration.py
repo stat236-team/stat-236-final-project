@@ -36,6 +36,7 @@ import scipy.sparse as sp
 from sklearn.feature_extraction.text import CountVectorizer
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data"))  # shared loaders in src/data
 import act3_change as A  # noqa: E402
 import ai_hc_detector as D  # noqa: E402
 from ai_composition import QUESTION, spanish_flag  # noqa: E402

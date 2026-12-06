@@ -7,8 +7,8 @@ Input:  data/act2_full/texts.json.gz  (list of post texts in corpus() order; wri
 Output: data/act2_full/emb_raw.f16    (float16, n x 768, L2-normalized, same row order)
         data/act2_full/tokens.json     (token length of every post)
 
-    modal run src/modal_embed.py --n 2000     # timing test on a random 2,000 posts (incl. the longest)
-    modal run src/modal_embed.py              # all posts
+    modal run src/analysis/modal_embed.py --n 2000     # timing test on a random 2,000 posts (incl. the longest)
+    modal run src/analysis/modal_embed.py              # all posts
 
 The local side uses only the standard library (the Modal CLI has its own Python).
 """
@@ -23,7 +23,7 @@ import modal
 MODEL = "nomic-ai/modernbert-embed-base"
 PREFIX = "clustering: "
 MAXLEN = 8192
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "data", "act2_full")
 
 

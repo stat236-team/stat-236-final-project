@@ -14,9 +14,9 @@ Design (aggregates only; no post text, authors or IDs are written):
   * Higher Criticism (HC+) over the vocabulary, calibrated three ways:
       1. placebo distribution: the same statistic on all pre-COVID year-pairs;
       2. empirical null (Efron): standardize each comparison's z-scores by their central
-         peak, then HC+ (src/hc_adjusted.py);
+         peak, then HC+ (src/analysis/hc_adjusted.py);
       3. PC-adjusted HC: remove the top drift directions learned from the placebo z-vectors,
-         with a leave-one-out placebo reference (src/hc_adjusted.py).
+         with a leave-one-out placebo reference (src/analysis/hc_adjusted.py).
   * Events are fixed in advance (EVENTS below). Each is also run with its event vocabulary
     removed, and on dream-narrative posts / with question posts excluded (composition).
 Outputs: results/act3/act3_results.json, results/act3/act3_by_window.csv, results/act3/*.png
@@ -37,13 +37,14 @@ from scipy.stats import norm
 from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS, CountVectorizer
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data"))  # shared loaders in src/data
 from check_data import NARRATIVE, QUESTION  # noqa: E402
 from course_methods_check import GENERIC, tokens  # noqa: E402
 from explore import load_clean  # noqa: E402
 from hc import hc_stat  # noqa: E402
 from hc_adjusted import DriftModel, hc_empirical_null, leave_one_out_placebo_hc, two_sided  # noqa: E402
 
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 OUT = os.path.join(ROOT, "results", "act3")
 PERIOD_A_END = "2023-07-01"
 WIN = 4            # window length in months
