@@ -1,0 +1,458 @@
+{
+ "bins": {
+  "rows_A": [
+   "Media, games & places",
+   "Relationships & people",
+   "Sleep & lucid dreaming",
+   "Body, threat & home",
+   "Mixed"
+  ],
+  "cols_B": [
+   "Romance",
+   "Teeth",
+   "Sleep & home nightmares",
+   "Action narratives",
+   "Mixed"
+  ],
+  "table": [
+   [
+    3301,
+    118,
+    7123,
+    19547,
+    4312
+   ],
+   [
+    13009,
+    228,
+    4283,
+    2200,
+    3523
+   ],
+   [
+    697,
+    158,
+    11158,
+    268,
+    385
+   ],
+   [
+    3374,
+    1752,
+    26849,
+    19179,
+    7658
+   ],
+   [
+    4690,
+    343,
+    12520,
+    10451,
+    4576
+   ]
+  ],
+  "ari": 0.0804,
+  "nmi": 0.1168,
+  "ari_shuffle_p99": 0.0006,
+  "ari_pure_in_both": 0.1467,
+  "pure_in_both_share": 0.7003
+ },
+ "mixed": {
+  "A": 0.2015,
+  "B": 0.1265,
+  "B_mixed_given_A_mixed": 0.1405,
+  "B_mixed_given_A_pure": 0.123,
+  "kappa": 0.0203,
+  "purity_spearman": 0.045
+ },
+ "leaves": {
+  "A": [
+   {
+    "id": "A0",
+    "name": "Media, games & places",
+    "posts": 34401,
+    "top_lift_words": [
+     "game",
+     "lyrics",
+     "song",
+     "players",
+     "mario",
+     "york",
+     "map",
+     "video"
+    ]
+   },
+   {
+    "id": "A1",
+    "name": "Relationships & people",
+    "posts": 23243,
+    "top_lift_words": [
+     "cheating",
+     "dated",
+     "cheated",
+     "cheat",
+     "relationship",
+     "crush",
+     "dating",
+     "friendship"
+    ]
+   },
+   {
+    "id": "A2.0",
+    "name": "Sleep & lucid dreaming / Lucid dreaming & control",
+    "posts": 3469,
+    "top_lift_words": [
+     "lucid",
+     "tips",
+     "lucidity",
+     "method",
+     "control",
+     "dreamer",
+     "increase",
+     "practicing"
+    ]
+   },
+   {
+    "id": "A2.1",
+    "name": "Sleep & lucid dreaming / Sleep problems & paralysis",
+    "posts": 9197,
+    "top_lift_words": [
+     "rem",
+     "paralysis",
+     "sleep",
+     "awakenings",
+     "rested",
+     "wake",
+     "exhausted",
+     "nightmares"
+    ]
+   },
+   {
+    "id": "A3.0",
+    "name": "Body, threat & home / Animals & outdoor scenes",
+    "posts": 29052,
+    "top_lift_words": [
+     "snake",
+     "cat",
+     "snakes",
+     "cats",
+     "dog",
+     "wolf",
+     "owl",
+     "kitten"
+    ]
+   },
+   {
+    "id": "A3.1",
+    "name": "Body, threat & home / Teeth",
+    "posts": 640,
+    "top_lift_words": [
+     "teeth",
+     "tooth",
+     "spit",
+     "loose",
+     "mouth",
+     "jaw",
+     "tongue",
+     "pulling"
+    ]
+   },
+   {
+    "id": "A3.2",
+    "name": "Body, threat & home / Bedroom & body sensations",
+    "posts": 27380,
+    "top_lift_words": [
+     "bed",
+     "eyes",
+     "eyelids",
+     "sheets",
+     "numb",
+     "louder",
+     "body",
+     "laying"
+    ]
+   }
+  ],
+  "B": [
+   {
+    "id": "B0.0",
+    "name": "Romance / Love & heartbreak",
+    "posts": 13521,
+    "top_lift_words": [
+     "kiss",
+     "marry",
+     "heartbroken",
+     "kissed",
+     "love",
+     "girl",
+     "dating",
+     "breakup"
+    ]
+   },
+   {
+    "id": "B0.1",
+    "name": "Romance / Relationships, sex & school",
+    "posts": 11550,
+    "top_lift_words": [
+     "cheating",
+     "graduated",
+     "cheat",
+     "crush",
+     "sex",
+     "cheated",
+     "pregnancy",
+     "intimate"
+    ]
+   },
+   {
+    "id": "B1",
+    "name": "Teeth",
+    "posts": 2599,
+    "top_lift_words": [
+     "tooth",
+     "teeth",
+     "jaw",
+     "spit",
+     "tongue",
+     "loose",
+     "toes",
+     "toe"
+    ]
+   },
+   {
+    "id": "B2.0",
+    "name": "Sleep & home nightmares / Lucid dreaming & sleep experiences",
+    "posts": 28877,
+    "top_lift_words": [
+     "rem",
+     "lucid",
+     "tips",
+     "awakenings",
+     "deja",
+     "journal",
+     "lucidity",
+     "inception"
+    ]
+   },
+   {
+    "id": "B2.1",
+    "name": "Sleep & home nightmares / Animals & the supernatural",
+    "posts": 33056,
+    "top_lift_words": [
+     "snakes",
+     "snake",
+     "spiders",
+     "cat",
+     "cats",
+     "kitten",
+     "possessed",
+     "demon"
+    ]
+   },
+   {
+    "id": "B3.0",
+    "name": "Action narratives / Violence & police",
+    "posts": 23870,
+    "top_lift_words": [
+     "shoots",
+     "yells",
+     "pulls",
+     "cop",
+     "officers",
+     "approaches",
+     "gang",
+     "runs"
+    ]
+   },
+   {
+    "id": "B3.1",
+    "name": "Action narratives / Games, war & sci-fi worlds",
+    "posts": 27775,
+    "top_lift_words": [
+     "mario",
+     "nuclear",
+     "nuke",
+     "pokemon",
+     "robots",
+     "russia",
+     "war",
+     "rocket"
+    ]
+   }
+  ],
+  "cosine": [
+   [
+    -0.093,
+    -0.124,
+    -0.297,
+    -0.127,
+    -0.457,
+    0.374,
+    0.678
+   ],
+   [
+    0.721,
+    0.857,
+    0.296,
+    0.298,
+    -0.146,
+    -0.395,
+    -0.352
+   ],
+   [
+    0.282,
+    0.415,
+    0.334,
+    0.806,
+    0.197,
+    -0.44,
+    -0.341
+   ],
+   [
+    0.237,
+    0.409,
+    0.39,
+    0.868,
+    0.263,
+    -0.516,
+    -0.472
+   ],
+   [
+    -0.212,
+    -0.342,
+    0.13,
+    -0.51,
+    0.465,
+    0.639,
+    0.389
+   ],
+   [
+    0.286,
+    0.39,
+    0.701,
+    0.366,
+    0.353,
+    -0.147,
+    -0.176
+   ],
+   [
+    -0.013,
+    -0.035,
+    0.356,
+    0.209,
+    0.755,
+    0.028,
+    -0.268
+   ]
+  ],
+  "post_overlap": [
+   [
+    1895,
+    1406,
+    118,
+    4827,
+    2296,
+    6106,
+    13441
+   ],
+   [
+    5338,
+    7671,
+    228,
+    2469,
+    1814,
+    978,
+    1222
+   ],
+   [
+    86,
+    26,
+    12,
+    3240,
+    0,
+    13,
+    35
+   ],
+   [
+    371,
+    214,
+    146,
+    7880,
+    38,
+    98,
+    122
+   ],
+   [
+    1120,
+    262,
+    485,
+    54,
+    9368,
+    7984,
+    5164
+   ],
+   [
+    3,
+    1,
+    549,
+    9,
+    44,
+    6,
+    2
+   ],
+   [
+    1417,
+    461,
+    539,
+    2551,
+    14165,
+    3312,
+    2236
+   ]
+  ],
+  "mutual_best_matches": [
+   {
+    "a": "Media, games & places",
+    "b": "Action narratives / Games, war & sci-fi worlds",
+    "cosine": 0.678,
+    "share_of_a_in_b": 0.391,
+    "share_of_b_in_a": 0.484
+   },
+   {
+    "a": "Relationships & people",
+    "b": "Romance / Relationships, sex & school",
+    "cosine": 0.857,
+    "share_of_a_in_b": 0.33,
+    "share_of_b_in_a": 0.664
+   },
+   {
+    "a": "Sleep & lucid dreaming / Sleep problems & paralysis",
+    "b": "Sleep & home nightmares / Lucid dreaming & sleep experiences",
+    "cosine": 0.868,
+    "share_of_a_in_b": 0.857,
+    "share_of_b_in_a": 0.273
+   },
+   {
+    "a": "Body, threat & home / Animals & outdoor scenes",
+    "b": "Action narratives / Violence & police",
+    "cosine": 0.639,
+    "share_of_a_in_b": 0.275,
+    "share_of_b_in_a": 0.334
+   },
+   {
+    "a": "Body, threat & home / Teeth",
+    "b": "Teeth",
+    "cosine": 0.701,
+    "share_of_a_in_b": 0.858,
+    "share_of_b_in_a": 0.211
+   },
+   {
+    "a": "Body, threat & home / Bedroom & body sensations",
+    "b": "Sleep & home nightmares / Animals & the supernatural",
+    "cosine": 0.755,
+    "share_of_a_in_b": 0.517,
+    "share_of_b_in_a": 0.429
+   }
+  ]
+ }
+}

@@ -1,0 +1,243 @@
+{
+ "K": 4,
+ "tau": 0.5,
+ "n_posts": 161702,
+ "mixed_posts": 20454,
+ "mixed_share": 0.1265,
+ "rule": "layer-1 K = 4; cutoff tau = 0.5 (one group holds the majority of a post's weight); layer-2 subtopics from each group's own elbow, kept only if every subtopic is stable (cosine >= 0.85 at tau 0.6) and readable",
+ "groups": [
+  {
+   "group": 0,
+   "name": "Romance",
+   "words": [
+    "relationship",
+    "girl",
+    "love",
+    "crush",
+    "dating",
+    "met",
+    "sex",
+    "romantic",
+    "kissed",
+    "girlfriend"
+   ],
+   "posts": 25071,
+   "share_of_posts": 0.155,
+   "median_words": 148,
+   "elbow_drops": [
+    74.31,
+    9.55,
+    3.73,
+    1.67,
+    2.94,
+    0.47
+   ],
+   "n_subtopics": 2,
+   "why": "elbow 2 (drops 74, 9.6, 3.7, 1.7); 3 adds a tiny unreadable subtopic; both stable (0.99)",
+   "subtopics": [
+    {
+     "name": "Love & heartbreak",
+     "words": [
+      "girl",
+      "love",
+      "future",
+      "wake",
+      "face",
+      "life",
+      "youre",
+      "asked",
+      "real",
+      "sure"
+     ],
+     "weight": 0.5318,
+     "pure_share": 0.5393,
+     "stable": 0.994
+    },
+    {
+     "name": "Relationships, sex & school",
+     "words": [
+      "school",
+      "does",
+      "mean",
+      "night",
+      "having",
+      "friend",
+      "life",
+      "people",
+      "sex",
+      "high"
+     ],
+     "weight": 0.4682,
+     "pure_share": 0.4607,
+     "stable": 0.998
+    }
+   ],
+   "mixed_within": 0.0
+  },
+  {
+   "group": 1,
+   "name": "Teeth",
+   "words": [
+    "teeth",
+    "tooth",
+    "mouth",
+    "spit",
+    "jaw",
+    "loose",
+    "tongue",
+    "falling",
+    "pulling",
+    "mirror"
+   ],
+   "posts": 2599,
+   "share_of_posts": 0.0161,
+   "median_words": 99,
+   "elbow_drops": [
+    19.16,
+    1.74,
+    1.1,
+    1.54,
+    0.35,
+    0.1
+   ],
+   "n_subtopics": null,
+   "why": "no elbow (flat after the first singular value): not split"
+  },
+  {
+   "group": 2,
+   "name": "Sleep & home nightmares",
+   "words": [
+    "sleep",
+    "paralysis",
+    "lucid",
+    "nightmares",
+    "wake",
+    "asleep",
+    "awake",
+    "nightmare",
+    "bed",
+    "experience"
+   ],
+   "posts": 61933,
+   "share_of_posts": 0.383,
+   "median_words": 142,
+   "elbow_drops": [
+    123.79,
+    16.7,
+    2.49,
+    3.63,
+    1.17,
+    1.98
+   ],
+   "n_subtopics": 2,
+   "why": "elbow 2 (drops 124, 16.7, 2.5); both stable (0.99)",
+   "subtopics": [
+    {
+     "name": "Lucid dreaming & sleep experiences",
+     "words": [
+      "lucid",
+      "wake",
+      "sleep",
+      "life",
+      "vivid",
+      "real",
+      "having",
+      "night",
+      "people",
+      "experience"
+     ],
+     "weight": 0.4708,
+     "pure_share": 0.4663,
+     "stable": 0.997
+    },
+    {
+     "name": "Animals & the supernatural",
+     "words": [
+      "house",
+      "room",
+      "black",
+      "door",
+      "cat",
+      "white",
+      "mean",
+      "eyes",
+      "bed",
+      "away"
+     ],
+     "weight": 0.5292,
+     "pure_share": 0.5337,
+     "stable": 0.993
+    }
+   ],
+   "mixed_within": 0.0
+  },
+  {
+   "group": 3,
+   "name": "Action narratives",
+   "words": [
+    "people",
+    "building",
+    "inside",
+    "ran",
+    "outside",
+    "run",
+    "gun",
+    "man",
+    "running",
+    "ground"
+   ],
+   "posts": 51645,
+   "share_of_posts": 0.3194,
+   "median_words": 260,
+   "elbow_drops": [
+    118.74,
+    15.2,
+    0.77,
+    1.95,
+    0.75,
+    3.12
+   ],
+   "n_subtopics": 2,
+   "why": "elbow 2 (drops 119, 15.2, 0.8); both stable (0.94-0.97); borderline readable",
+   "subtopics": [
+    {
+     "name": "Violence & police",
+     "words": [
+      "leave",
+      "starts",
+      "man",
+      "gets",
+      "watch",
+      "people",
+      "room",
+      "hes",
+      "start",
+      "door"
+     ],
+     "weight": 0.4681,
+     "pure_share": 0.4622,
+     "stable": 0.97
+    },
+    {
+     "name": "Games, war & sci-fi worlds",
+     "words": [
+      "people",
+      "night",
+      "weird",
+      "house",
+      "world",
+      "took",
+      "did",
+      "game",
+      "room",
+      "real"
+     ],
+     "weight": 0.5319,
+     "pure_share": 0.5378,
+     "stable": 0.94
+    }
+   ],
+   "mixed_within": 0.0
+  }
+ ]
+}

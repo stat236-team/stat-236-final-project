@@ -1,0 +1,368 @@
+{
+ "K": 5,
+ "tau": 0.5,
+ "n_posts": 161702,
+ "mixed_posts": 59281,
+ "mixed_share": 0.3666,
+ "rule": "layer-1 K = 5; cutoff tau = 0.5 (one group holds the majority of a post's weight); layer-2 subtopics from each group's own elbow, kept only if every subtopic is stable (cosine >= 0.85 at tau 0.6) and readable",
+ "groups": [
+  {
+   "group": 0,
+   "name": "Romance & relationships",
+   "words": [
+    "girl",
+    "sex",
+    "having",
+    "crush",
+    "relationship",
+    "years",
+    "friend",
+    "mean",
+    "love",
+    "does"
+   ],
+   "posts": 14067,
+   "share_of_posts": 0.087,
+   "median_words": 122,
+   "elbow_drops": [
+    59.86,
+    3.49,
+    1.19,
+    1.78,
+    0.77,
+    0.38
+   ],
+   "n_subtopics": 2,
+   "why": "elbow 2 (drops 60, 3.5, then 1.2); both subtopics stable (0.95, 0.97)",
+   "subtopics": [
+    {
+     "name": "Crushes & dating",
+     "words": [
+      "girl",
+      "friend",
+      "mean",
+      "does",
+      "friends",
+      "real",
+      "life",
+      "night",
+      "person",
+      "guy"
+     ],
+     "weight": 0.574,
+     "pure_share": 0.5893,
+     "stable": 0.945
+    },
+    {
+     "name": "Exes, cheating & sex",
+     "words": [
+      "having",
+      "years",
+      "ago",
+      "school",
+      "months",
+      "love",
+      "reoccurring",
+      "year",
+      "recently",
+      "mean"
+     ],
+     "weight": 0.426,
+     "pure_share": 0.4107,
+     "stable": 0.969
+    }
+   ],
+   "mixed_within": 0.0
+  },
+  {
+   "group": 1,
+   "name": "Music, games & media",
+   "words": [
+    "game",
+    "video",
+    "playing",
+    "song",
+    "music",
+    "play",
+    "movie",
+    "book",
+    "new",
+    "played"
+   ],
+   "posts": 13521,
+   "share_of_posts": 0.0836,
+   "median_words": 125,
+   "elbow_drops": [
+    27.6,
+    21.54,
+    3.12,
+    2.28,
+    4.07,
+    0.68
+   ],
+   "n_subtopics": 2,
+   "why": "elbow 3 (drops 28, 21, then 3.1), but the 3rd subtopic is tiny (5%) and unstable (0.40); 2 kept, one subtopic below the stability bar (0.78, 0.90): weakest split",
+   "subtopics": [
+    {
+     "name": "Songs & music",
+     "words": [
+      "weird",
+      "people",
+      "did",
+      "song",
+      "characters",
+      "best",
+      "later",
+      "man",
+      "brain",
+      "called"
+     ],
+     "weight": 0.2386,
+     "pure_share": 0.1734,
+     "stable": 0.779
+    },
+    {
+     "name": "Games, apps & websites",
+     "words": [
+      "lucid",
+      "new",
+      "world",
+      "read",
+      "game",
+      "place",
+      "video",
+      "phone",
+      "share",
+      "person"
+     ],
+     "weight": 0.7614,
+     "pure_share": 0.8266,
+     "stable": 0.897
+    }
+   ],
+   "mixed_within": 0.0
+  },
+  {
+   "group": 2,
+   "name": "Teeth & animals",
+   "words": [
+    "teeth",
+    "mouth",
+    "hand",
+    "blood",
+    "head",
+    "snake",
+    "skin",
+    "black",
+    "room",
+    "falling"
+   ],
+   "posts": 20128,
+   "share_of_posts": 0.1245,
+   "median_words": 117,
+   "elbow_drops": [
+    71.15,
+    3.94,
+    1.48,
+    1.28,
+    0.76,
+    0.46
+   ],
+   "n_subtopics": 2,
+   "why": "elbow 2 (drops 71, 3.9, then 1.5); both stable (0.95, 0.97); a 3rd (food) is unstable (0.67)",
+   "subtopics": [
+    {
+     "name": "Teeth & mouth",
+     "words": [
+      "teeth",
+      "mouth",
+      "falling",
+      "pain",
+      "mean",
+      "having",
+      "does",
+      "fall",
+      "night",
+      "weird"
+     ],
+     "weight": 0.3999,
+     "pure_share": 0.3674,
+     "stable": 0.952
+    },
+    {
+     "name": "Snakes, spiders & animals",
+     "words": [
+      "cat",
+      "black",
+      "white",
+      "mean",
+      "night",
+      "weird",
+      "dog",
+      "head",
+      "face",
+      "snake"
+     ],
+     "weight": 0.6001,
+     "pure_share": 0.6326,
+     "stable": 0.972
+    }
+   ],
+   "mixed_within": 0.0
+  },
+  {
+   "group": 3,
+   "name": "Sleep problems",
+   "words": [
+    "sleep",
+    "wake",
+    "asleep",
+    "nightmares",
+    "vivid",
+    "happens",
+    "experience",
+    "lucid",
+    "waking",
+    "experienced"
+   ],
+   "posts": 14629,
+   "share_of_posts": 0.0905,
+   "median_words": 126,
+   "elbow_drops": [
+    64.17,
+    1.73,
+    0.76,
+    1.23,
+    0.39,
+    0.24
+   ],
+   "n_subtopics": 2,
+   "why": "no clear elbow (drops 64, 1.7, 0.8), but the 2-way split is stable (0.94, 0.96) and readable",
+   "subtopics": [
+    {
+     "name": "Sleep paralysis & false awakenings",
+     "words": [
+      "sleep",
+      "paralysis",
+      "bed",
+      "eyes",
+      "asleep",
+      "body",
+      "room",
+      "awake",
+      "real",
+      "open"
+     ],
+     "weight": 0.4788,
+     "pure_share": 0.4795,
+     "stable": 0.939
+    },
+    {
+     "name": "Nightmares & poor sleep",
+     "words": [
+      "vivid",
+      "nightmares",
+      "lucid",
+      "life",
+      "night",
+      "having",
+      "sleep",
+      "real",
+      "day",
+      "does"
+     ],
+     "weight": 0.5212,
+     "pure_share": 0.5205,
+     "stable": 0.956
+    }
+   ],
+   "mixed_within": 0.0
+  },
+  {
+   "group": 4,
+   "name": "Places, travel & chases",
+   "words": [
+    "car",
+    "house",
+    "driving",
+    "door",
+    "room",
+    "running",
+    "road",
+    "outside",
+    "run",
+    "away"
+   ],
+   "posts": 40076,
+   "share_of_posts": 0.2478,
+   "median_words": 242,
+   "elbow_drops": [
+    96.58,
+    21.0,
+    2.3,
+    0.17,
+    5.93,
+    0.78
+   ],
+   "n_subtopics": 3,
+   "why": "elbow 3 (drops 97, 21, then 2.3); all three stable (0.96, 0.98, 0.96)",
+   "subtopics": [
+    {
+     "name": "Roads, water & disasters",
+     "words": [
+      "water",
+      "sky",
+      "flying",
+      "plane",
+      "people",
+      "earth",
+      "ocean",
+      "beach",
+      "sun",
+      "fly"
+     ],
+     "weight": 0.4089,
+     "pure_share": 0.4112,
+     "stable": 0.958
+    },
+    {
+     "name": "Houses, family & cars",
+     "words": [
+      "house",
+      "car",
+      "mom",
+      "room",
+      "dad",
+      "people",
+      "door",
+      "died",
+      "ran",
+      "passed"
+     ],
+     "weight": 0.4612,
+     "pure_share": 0.4748,
+     "stable": 0.981
+    },
+    {
+     "name": "Chases & being followed",
+     "words": [
+      "gets",
+      "streets",
+      "doesnt",
+      "wake",
+      "demon",
+      "follow",
+      "starts",
+      "man",
+      "follows",
+      "bear"
+     ],
+     "weight": 0.1299,
+     "pure_share": 0.0453,
+     "stable": 0.963
+    }
+   ],
+   "mixed_within": 0.0687
+  }
+ ]
+}

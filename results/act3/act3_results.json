@@ -407,15 +407,15 @@
      "edit"
     ],
     "event_words_removed": {
-     "words_removed": 24,
-     "HC_plus": 17.96,
-     "i_star": 23,
+     "words_removed": 23,
+     "HC_plus": 17.13,
+     "i_star": 22,
      "placebo_p_HC_plus": 0.0833,
-     "ratio_to_max_placebo": 1.5,
-     "HC_empirical_null": 9.22,
+     "ratio_to_max_placebo": 1.43,
+     "HC_empirical_null": 9.01,
      "placebo_p_empirical_null": 0.0833,
      "top_up": [
-      "ukraine",
+      "covid",
       "lol",
       "context",
       "liminal",
@@ -425,8 +425,8 @@
       "backrooms",
       "rooms",
       "abt",
-      "putin",
-      "literally"
+      "literally",
+      "pandemic"
      ],
      "top_down": [
       "mobile",
@@ -821,7 +821,7 @@
      "midnight"
     ],
     "event_words_removed": {
-     "words_removed": 24,
+     "words_removed": 23,
      "HC_plus": 6.74,
      "i_star": 20,
      "placebo_p_HC_plus": 0.5833,
@@ -829,7 +829,7 @@
      "HC_empirical_null": 6.98,
      "placebo_p_empirical_null": 0.0833,
      "top_up": [
-      "ukraine",
+      "covid",
       "lol",
       "adult",
       "scared",
@@ -1235,15 +1235,15 @@
      "cafe"
     ],
     "event_words_removed": {
-     "words_removed": 24,
+     "words_removed": 23,
      "HC_plus": 13.27,
      "i_star": 15,
      "placebo_p_HC_plus": 0.0833,
-     "ratio_to_max_placebo": 1.23,
-     "HC_empirical_null": 8.92,
+     "ratio_to_max_placebo": 1.24,
+     "HC_empirical_null": 7.65,
      "placebo_p_empirical_null": 0.0833,
      "top_up": [
-      "ukraine",
+      "covid",
       "lol",
       "liminal",
       "context",
@@ -1254,7 +1254,7 @@
       "cops",
       "minecraft",
       "wanna",
-      "ofc"
+      "pandemic"
      ],
      "top_down": [
       "mobile",

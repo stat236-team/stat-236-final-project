@@ -1,6 +1,6 @@
 # Cross-review checklist (Thu Dec 3)
 
-Each section gets one reviewer who didn't write it (see `DIRECTION.md` §4). Leave comments in the section file as `> REVIEW (name): …` lines, or in the shared doc once we pick a format. Run `python report/build_draft.py` first to see the page budget.
+Each section gets one reviewer who didn't write it. Leave comments in the section file as `> REVIEW (name): …` lines, or in the shared doc once we pick a format. Run `python report/build_draft.py` first to see the page budget.
 
 ## For every section
 - [ ] **Answers its question.** Can you say in one sentence what the section concludes?

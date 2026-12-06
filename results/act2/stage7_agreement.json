@@ -1,0 +1,670 @@
+{
+ "rules": {
+  "recovered": "mutual best match AND above the 99th percentile of a 200-draw shuffle baseline",
+  "post_level": "Pearson r between Topic-SCORE K=12 weights and post-type indicators / Mixed-SCORE K=12 shares",
+  "word_level": "share of a topic's 20 anchor words (within the 1,000-word network) in each word community, minus that community's share of all 1,000 words"
+ },
+ "hard": {
+  "post_types_K4_vs_topics_K6": {
+   "ari": 0.1319,
+   "nmi": 0.1468,
+   "shuffle_p99_ari": 0.0011,
+   "shuffle_p99_nmi": 0.0001
+  },
+  "post_types_K4_vs_topics_K12": {
+   "ari": 0.066,
+   "nmi": 0.1183,
+   "shuffle_p99_ari": 0.0008,
+   "shuffle_p99_nmi": 0.0001
+  },
+  "blends_K12_vs_topics_K12": {
+   "ari": 0.076,
+   "nmi": 0.1283,
+   "shuffle_p99_ari": 0.0013,
+   "shuffle_p99_nmi": 0.0003
+  }
+ },
+ "ceiling": {
+  "note": "each method agreeing with itself on random subsamples (from Stages 3, 5, 6)",
+  "post_types_K4_ari": 0.8649
+ },
+ "shuffle_p99": {
+  "post_types": 0.01,
+  "blends": 0.0097,
+  "word_communities": 0.312
+ },
+ "themes": [
+  {
+   "topic": 0,
+   "anchor_words": [
+    "extra",
+    "color",
+    "era",
+    "sent",
+    "normal",
+    "resort",
+    "sea",
+    "tan"
+   ],
+   "avg_weight": 0.0059,
+   "post_type": {
+    "best": 1,
+    "r": 0.016,
+    "recovered": false
+   },
+   "blend_corner": {
+    "best": 0,
+    "r": 0.039,
+    "corner_words": [
+     "remembering",
+     "journal",
+     "lucid",
+     "vivid",
+     "rem",
+     "sleep"
+    ],
+    "recovered": false
+   },
+   "word_community": {
+    "best": 1,
+    "share": 0.25,
+    "excess": 0.162,
+    "expected": 0.088,
+    "hub_words": [
+     "life",
+     "real",
+     "having",
+     "does",
+     "usually",
+     "vivid"
+    ],
+    "recovered": false
+   },
+   "views_recovering": 1
+  },
+  {
+   "topic": 1,
+   "anchor_words": [
+    "heard",
+    "song",
+    "playing",
+    "hear",
+    "music",
+    "play",
+    "listening",
+    "listen"
+   ],
+   "avg_weight": 0.0201,
+   "post_type": {
+    "best": 1,
+    "r": 0.054,
+    "recovered": false
+   },
+   "blend_corner": {
+    "best": 2,
+    "r": 0.362,
+    "corner_words": [
+     "song",
+     "songs",
+     "lyrics",
+     "music",
+     "musical",
+     "singing"
+    ],
+    "recovered": true
+   },
+   "word_community": {
+    "best": 2,
+    "share": 0.45,
+    "excess": 0.371,
+    "expected": 0.079,
+    "hub_words": [
+     "did",
+     "help",
+     "took",
+     "kept",
+     "asked",
+     "turned"
+    ],
+    "recovered": true
+   },
+   "views_recovering": 3
+  },
+  {
+   "topic": 2,
+   "anchor_words": [
+    "car",
+    "driving",
+    "people",
+    "house",
+    "school",
+    "road",
+    "plane",
+    "crash"
+   ],
+   "avg_weight": 0.1842,
+   "post_type": {
+    "best": 0,
+    "r": 0.21,
+    "recovered": true
+   },
+   "blend_corner": {
+    "best": 8,
+    "r": 0.251,
+    "corner_words": [
+     "graduated",
+     "school",
+     "classes",
+     "class",
+     "college",
+     "high"
+    ],
+    "recovered": true
+   },
+   "word_community": {
+    "best": 4,
+    "share": 0.45,
+    "excess": 0.388,
+    "expected": 0.062,
+    "hub_words": [
+     "home",
+     "car",
+     "world",
+     "water",
+     "ground",
+     "live"
+    ],
+    "recovered": false
+   },
+   "views_recovering": 3
+  },
+  {
+   "topic": 3,
+   "anchor_words": [
+    "won",
+    "country",
+    "trump",
+    "fighting",
+    "america",
+    "president",
+    "beat",
+    "government"
+   ],
+   "avg_weight": 0.0308,
+   "post_type": {
+    "best": 0,
+    "r": 0.086,
+    "recovered": false
+   },
+   "blend_corner": {
+    "best": 7,
+    "r": 0.125,
+    "corner_words": [
+     "jaw",
+     "teeth",
+     "tooth",
+     "mouth",
+     "painful",
+     "pain"
+    ],
+    "recovered": false
+   },
+   "word_community": {
+    "best": 8,
+    "share": 0.25,
+    "excess": 0.218,
+    "expected": 0.032,
+    "hub_words": [
+     "weird",
+     "stuff",
+     "kinda",
+     "guys",
+     "basically",
+     "guess"
+    ],
+    "recovered": false
+   },
+   "views_recovering": 1
+  },
+  {
+   "topic": 4,
+   "anchor_words": [
+    "cat",
+    "cats",
+    "eating",
+    "snake",
+    "pet",
+    "water",
+    "bite",
+    "small"
+   ],
+   "avg_weight": 0.0462,
+   "post_type": {
+    "best": 0,
+    "r": 0.156,
+    "recovered": false
+   },
+   "blend_corner": {
+    "best": 6,
+    "r": 0.321,
+    "corner_words": [
+     "snake",
+     "snakes",
+     "bitten",
+     "bite",
+     "biting",
+     "bites"
+    ],
+    "recovered": true
+   },
+   "word_community": {
+    "best": 4,
+    "share": 0.25,
+    "excess": 0.188,
+    "expected": 0.062,
+    "hub_words": [
+     "home",
+     "car",
+     "world",
+     "water",
+     "ground",
+     "live"
+    ],
+    "recovered": false
+   },
+   "views_recovering": 2
+  },
+  {
+   "topic": 5,
+   "anchor_words": [
+    "falling",
+    "teeth",
+    "mouth",
+    "losing",
+    "fall",
+    "tooth",
+    "pulling",
+    "fell"
+   ],
+   "avg_weight": 0.0424,
+   "post_type": {
+    "best": 3,
+    "r": 0.516,
+    "recovered": true
+   },
+   "blend_corner": {
+    "best": 7,
+    "r": 0.301,
+    "corner_words": [
+     "jaw",
+     "teeth",
+     "tooth",
+     "mouth",
+     "painful",
+     "pain"
+    ],
+    "recovered": true
+   },
+   "word_community": {
+    "best": 3,
+    "share": 0.3,
+    "excess": 0.234,
+    "expected": 0.066,
+    "hub_words": [
+     "bad",
+     "scared",
+     "nightmare",
+     "dead",
+     "died",
+     "kill"
+    ],
+    "recovered": false
+   },
+   "views_recovering": 3
+  },
+  {
+   "topic": 6,
+   "anchor_words": [
+    "girl",
+    "crush",
+    "girlfriend",
+    "dating",
+    "kiss",
+    "met",
+    "kissed",
+    "sex"
+   ],
+   "avg_weight": 0.0904,
+   "post_type": {
+    "best": 2,
+    "r": 0.583,
+    "recovered": true
+   },
+   "blend_corner": {
+    "best": 9,
+    "r": 0.525,
+    "corner_words": [
+     "girl",
+     "crush",
+     "love",
+     "kissed",
+     "met",
+     "relationship"
+    ],
+    "recovered": true
+   },
+   "word_community": {
+    "best": 6,
+    "share": 0.6,
+    "excess": 0.56,
+    "expected": 0.04,
+    "hub_words": [
+     "mean",
+     "years",
+     "ago",
+     "past",
+     "love",
+     "year"
+    ],
+    "recovered": true
+   },
+   "views_recovering": 4
+  },
+  {
+   "topic": 7,
+   "anchor_words": [
+    "app",
+    "book",
+    "people",
+    "school",
+    "place",
+    "journal",
+    "old",
+    "page"
+   ],
+   "avg_weight": 0.157,
+   "post_type": {
+    "best": 0,
+    "r": 0.046,
+    "recovered": false
+   },
+   "blend_corner": {
+    "best": 7,
+    "r": 0.191,
+    "corner_words": [
+     "jaw",
+     "teeth",
+     "tooth",
+     "mouth",
+     "painful",
+     "pain"
+    ],
+    "recovered": false
+   },
+   "word_community": {
+    "best": 0,
+    "share": 0.8,
+    "excess": 0.328,
+    "expected": 0.472,
+    "hub_words": [
+     "night",
+     "people",
+     "room",
+     "wake",
+     "house",
+     "away"
+    ],
+    "recovered": true
+   },
+   "views_recovering": 2
+  },
+  {
+   "topic": 8,
+   "anchor_words": [
+    "sky",
+    "moon",
+    "sun",
+    "space",
+    "earth",
+    "water",
+    "stars",
+    "flying"
+   ],
+   "avg_weight": 0.0386,
+   "post_type": {
+    "best": 0,
+    "r": 0.125,
+    "recovered": false
+   },
+   "blend_corner": {
+    "best": 4,
+    "r": 0.17,
+    "corner_words": [
+     "nuclear",
+     "nuke",
+     "bomb",
+     "mushroom",
+     "explosion",
+     "cloud"
+    ],
+    "recovered": true
+   },
+   "word_community": {
+    "best": 4,
+    "share": 0.5,
+    "excess": 0.438,
+    "expected": 0.062,
+    "hub_words": [
+     "home",
+     "car",
+     "world",
+     "water",
+     "ground",
+     "live"
+    ],
+    "recovered": true
+   },
+   "views_recovering": 3
+  },
+  {
+   "topic": 9,
+   "anchor_words": [
+    "lucid",
+    "sleep",
+    "wake",
+    "nightmares",
+    "vivid",
+    "having",
+    "life",
+    "able"
+   ],
+   "avg_weight": 0.0731,
+   "post_type": {
+    "best": 1,
+    "r": 0.587,
+    "recovered": true
+   },
+   "blend_corner": {
+    "best": 0,
+    "r": 0.532,
+    "corner_words": [
+     "remembering",
+     "journal",
+     "lucid",
+     "vivid",
+     "rem",
+     "sleep"
+    ],
+    "recovered": true
+   },
+   "word_community": {
+    "best": 11,
+    "share": 0.3,
+    "excess": 0.276,
+    "expected": 0.024,
+    "hub_words": [
+     "feeling",
+     "times",
+     "body",
+     "lucid",
+     "experience",
+     "reality"
+    ],
+    "recovered": false
+   },
+   "views_recovering": 3
+  },
+  {
+   "topic": 10,
+   "anchor_words": [
+    "room",
+    "door",
+    "bed",
+    "house",
+    "open",
+    "eyes",
+    "window",
+    "away"
+   ],
+   "avg_weight": 0.1974,
+   "post_type": {
+    "best": 1,
+    "r": 0.076,
+    "recovered": false
+   },
+   "blend_corner": {
+    "best": 5,
+    "r": 0.317,
+    "corner_words": [
+     "paralysis",
+     "sleep",
+     "paralyzed",
+     "asleep",
+     "bed",
+     "hallucinations"
+    ],
+    "recovered": true
+   },
+   "word_community": {
+    "best": 0,
+    "share": 0.75,
+    "excess": 0.278,
+    "expected": 0.472,
+    "hub_words": [
+     "night",
+     "people",
+     "room",
+     "wake",
+     "house",
+     "away"
+    ],
+    "recovered": false
+   },
+   "views_recovering": 2
+  },
+  {
+   "topic": 11,
+   "anchor_words": [
+    "pregnant",
+    "baby",
+    "died",
+    "birth",
+    "death",
+    "people",
+    "family",
+    "die"
+   ],
+   "avg_weight": 0.114,
+   "post_type": {
+    "best": 0,
+    "r": 0.061,
+    "recovered": false
+   },
+   "blend_corner": {
+    "best": 11,
+    "r": 0.133,
+    "corner_words": [
+     "shot",
+     "gun",
+     "killed",
+     "murder",
+     "killing",
+     "murdered"
+    ],
+    "recovered": false
+   },
+   "word_community": {
+    "best": 10,
+    "share": 0.4,
+    "excess": 0.374,
+    "expected": 0.026,
+    "hub_words": [
+     "girl",
+     "family",
+     "mom",
+     "dad",
+     "parents",
+     "mother"
+    ],
+    "recovered": true
+   },
+   "views_recovering": 2
+  }
+ ],
+ "odd_topic": {
+  "K12": {
+   "topic": 0,
+   "avg_weight": 0.00585,
+   "posts_with_weight_over_half": 20,
+   "top200_median_words": 61.5,
+   "top200_distinctive_words": [
+    "color",
+    "era",
+    "extra",
+    "normal",
+    "colors",
+    "tan",
+    "sent",
+    "toes",
+    "sea",
+    "non",
+    "toe",
+    "decent"
+   ],
+   "top200_share_by_post_type": [
+    0.715,
+    0.21,
+    0.045,
+    0.03
+   ],
+   "top200_distinct_authors": 195
+  },
+  "K6": {
+   "topic": 4,
+   "avg_weight": 0.01154,
+   "posts_with_weight_over_half": 41,
+   "top200_median_words": 60.0,
+   "top200_distinctive_words": [
+    "color",
+    "era",
+    "normal",
+    "colors",
+    "sea",
+    "extra",
+    "sent",
+    "tan",
+    "final",
+    "orange",
+    "march",
+    "comic"
+   ],
+   "top200_share_by_post_type": [
+    0.76,
+    0.185,
+    0.05,
+    0.005
+   ],
+   "top200_distinct_authors": 196
+  }
+ }
+}

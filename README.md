@@ -2,7 +2,7 @@
 
 We study about 300,000 public dream reports from Reddit's r/Dreams (2016–2026) with STAT 236 methods.
 
-> **Key message: dream reports are strikingly stable; the way people write them is not.** The pandemic entered dream posts by name, the language of dreams barely moved beyond that, and the decade's biggest shift in dream writing came from AI writing tools. Key findings are in [`DIRECTION.md`](DIRECTION.md#0-key-message-and-key-findings).
+> **Key message: beyond event-specific words, dream vocabulary changed little relative to ordinary periods, while the way people write changed clearly.** The pandemic entered dream posts by name; from late 2024 a broad writing shift appears that is consistent with AI-assisted editing, although the data cannot attribute it to AI. The report's LaTeX source is in [`report/latex/`](report/latex/).
 
 The project is one story in **three acts**:
 
@@ -16,7 +16,7 @@ A methods thread runs through all three acts: **what course tools need in order 
 
 Starting point: [Das et al. 2025, *EPJ Data Science*](https://arxiv.org/abs/2307.04167) claim that r/Dreams content shifted after COVID, based on smoothed topic trends with no statistical test. Act 3 tests that claim.
 
-**→ The full plan, report section assignments and timeline are in [`DIRECTION.md`](DIRECTION.md).** Deadline: **Sun Dec 6, 2026.**
+**→ The report's LaTeX source (mirrored from Overleaf) is in [`report/latex/`](report/latex/).** Deadline: **Sun Dec 6, 2026.**
 
 ## Data
 - **Corpus:** r/Dreams submissions 2016–2026 from the Arctic Shift archive, already downloaded. **Don't re-download it:** get the monthly files from the team data folder on [Google Drive](https://drive.google.com/drive/folders/1aUGU5QwdWOwcRnI5l6hLxeiR-L3VNv8w?usp=sharing) and put them in `data/dreams/raw/` (one `YYYY-MM.jsonl.gz` per month, plus `YYYY-MM.flair.json` where present).
@@ -41,9 +41,9 @@ The older Dream Community Atlas builder, `src/build_dream_atlas.py`, also writes
 
 | Part | What it covers |
 |---|---|
-| **[`DIRECTION.md`](DIRECTION.md)** | Agreed direction, hypotheses, report sections and owners, timeline |
+| **[`report/latex/`](report/latex/)** | The report's LaTeX source, mirrored from Overleaf |
 | **[Part 1: Pilot study](#part-1-pilot-study-completed)** | The first event-study pilot (r/Dreams 2018–2021, Nov 12–13): the groundwork for Act 3 |
-| **[Part 2: Final project plan](#part-2-final-project-plan)** | Short summary of what remains; details in `DIRECTION.md` |
+| **[Part 2: Final project plan](#part-2-final-project-plan)** | The plan as agreed on Nov 28 |
 | **[Part 3: Starting your own analysis](#part-3-starting-your-own-analysis)** | Datasets, established facts, pitfalls |
 | **`pilot3/`** | Three-level event analysis (words, themes, meaning), SESTM nightmare index, topic emergence, community detection: see [`pilot3/RESULTS.md`](pilot3/RESULTS.md) |
 | **`results/report/`** | Data audit and long-run change findings (`dreams_findings.html`) |
@@ -140,7 +140,7 @@ Das et al. analyzed only dream-flaired posts, so we reran the COVID test on post
 
 # Part 2: Final project plan
 
-The agreed plan lives in **[`DIRECTION.md`](DIRECTION.md)**: headline, hypotheses, report sections with owners, website plan and timeline. In short:
+The plan as agreed on Nov 28 (now carried out; see the report in [`report/latex/`](report/latex/)):
 
 - **Act 1 (data and traps):** freeze the 2016–2026 corpus; final audit tables (removals, flair, the July 2023 archive change, post length, composition).
 - **Act 2 (structure):** final SCORE / Mixed-SCORE / Topic-SCORE / word-network comparison, with K chosen and justified.
@@ -223,6 +223,8 @@ Use this section if you want to run a new analysis, by hand or with an AI agent.
 | `src/quality_dreams.py` | Aggregate data-quality checks |
 | `src/act3_change.py` | **Act 3 main analysis:** HC over all calendar-matched year-pairs in 2016–Jun 2023, with placebo distribution, empirical null, event-vocabulary removal and composition checks |
 | `src/act3_extensions.py` | **Act 3 extensions:** equal-size and post-2023 placebos, largest single-word z, power simulation, robustness, nightmare/flair check, PC-adjusted diagnostic, r/Vent control, website data, main figure, appendix tables |
+| `src/act3_lfdr.py` | **Section 4, which words changed:** Efron local false discovery rate (Lindsey's method, empirical null) for each pre-specified event, calibrated against the placebo pairs and at placebo sample size |
+| `src/act3_latex_tables.py` | **Section 4 appendix:** writes Tables B.1–B.7 (events × post sample, local fdr words, sample size, robustness, power, PC diagnostic, context vs. dream) as LaTeX to `report/overleaf/B_tables_sumin.tex` |
 | `src/fetch_archive.py` | Fetcher for any subreddit and month range (2016-01 to 2026-09 by default; also control subreddits) |
 | `src/check_data.py` | Monthly data audit: removals, flair mix, narrative vs. question markers, length, event and AI-style vocabulary |
 | `src/explore.py`, `src/report_data.py`, `src/robustness_samples.py` | Act 1 descriptives and long-run (2016 → 2022) change, length-adjusted, across three post samples |
@@ -235,7 +237,6 @@ Use this section if you want to run a new analysis, by hand or with an AI agent.
 | `results/B_*.json, B_*.csv` | Every number quoted in Part 1 (aggregates and word lists only) |
 | `figures/B_*.png` | Figures |
 | `Project-Instruction-2026.pdf` | **Current** STAT 236 project guidelines (Fall 2026): requirements, rubric, timelines |
-| `project-description.pdf` | Older project instructions (Spring 2023), kept for reference only; superseded by the 2026 guidelines |
 
 ## Reproduce the pilot
 
@@ -287,7 +288,10 @@ python act3_extensions.py vent_ai         # AI-writing markers in r/Dreams vs r/
 python ai_hc_detector.py                  # Period-B HC detector, placebos, marker-removal sensitivity
 python ai_same_author.py                  # paired returning-author check for the em-dash shift
 python act3_extensions.py web             # website data: results/act3/web_covid_panel.json
-python act3_extensions.py figure          # report figure: results/act3/fig_act3_main.png
+python act3_lfdr.py --selftest            # local fdr recovers planted words (compared with the oracle)
+python act3_lfdr.py                       # which words changed: Efron local fdr per event vs placebos
+python act3_latex_tables.py               # appendix Tables B.1-B.7 as LaTeX (report/overleaf/B_tables_sumin.tex)
+python act3_extensions.py figure          # Section 4 figure (Period A only): results/act3/fig_act3_main.png
 python act3_extensions.py tables          # appendix tables: report/A_act3_tables.md
 ```
 

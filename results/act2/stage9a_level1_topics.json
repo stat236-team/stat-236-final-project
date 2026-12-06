@@ -1,0 +1,1443 @@
+{
+ "cutoff": 0.002,
+ "vocab": 4067,
+ "n_posts": 161702,
+ "dropped": {
+  "non_english": 27,
+  "sleep_fact_series": 179,
+  "empty": 12,
+  "username_words": [
+   "varzandeh"
+  ]
+ },
+ "singular_values": [
+  402.122,
+  189.577,
+  170.249,
+  166.348,
+  156.719,
+  154.997,
+  151.915,
+  149.956,
+  148.993,
+  148.112,
+  146.679,
+  145.345,
+  144.784,
+  143.575,
+  143.376,
+  141.491,
+  140.618,
+  139.857,
+  138.796,
+  138.29,
+  137.104,
+  136.586,
+  135.92,
+  135.056,
+  134.724,
+  134.262,
+  133.962,
+  133.492,
+  133.378,
+  132.217
+ ],
+ "drops": [
+  212.545,
+  19.327,
+  3.901,
+  9.63,
+  1.722,
+  3.082,
+  1.959,
+  0.963,
+  0.881,
+  1.433,
+  1.334,
+  0.561,
+  1.209,
+  0.199,
+  1.885,
+  0.873,
+  0.761,
+  1.061,
+  0.506,
+  1.185,
+  0.518,
+  0.666,
+  0.864,
+  0.332,
+  0.462,
+  0.3,
+  0.47,
+  0.114,
+  1.161
+ ],
+ "stability_by_K": {
+  "K": [
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "mean": [
+   0.7486,
+   0.7346,
+   0.7337,
+   0.725,
+   0.7184
+  ],
+  "se": [
+   0.0109,
+   0.0097,
+   0.0112,
+   0.0069,
+   0.0099
+  ]
+ },
+ "seed_choice": {
+  "3": {
+   "seed": 17,
+   "n_seeds": 20,
+   "agree_share": 1.0
+  },
+  "4": {
+   "seed": 17,
+   "n_seeds": 20,
+   "agree_share": 0.75
+  },
+  "5": {
+   "seed": 0,
+   "n_seeds": 20,
+   "agree_share": 0.7
+  },
+  "6": {
+   "seed": 12,
+   "n_seeds": 20,
+   "agree_share": 0.6
+  },
+  "7": {
+   "seed": 19,
+   "n_seeds": 20,
+   "agree_share": 0.3
+  }
+ },
+ "fits": {
+  "3": {
+   "topics": [
+    {
+     "topic": 0,
+     "top_words": [
+      "people",
+      "night",
+      "life",
+      "school",
+      "years",
+      "girl",
+      "mean",
+      "friend",
+      "having",
+      "friends",
+      "weird",
+      "does"
+     ],
+     "anchor_words": [
+      "school",
+      "girl",
+      "friend",
+      "friends",
+      "years",
+      "met",
+      "people",
+      "crush",
+      "love",
+      "sex",
+      "high",
+      "guy"
+     ],
+     "avg_weight": 0.3441,
+     "share_largest": 0.3525,
+     "pure_share": {
+      "0.5": 0.3171,
+      "0.6": 0.238,
+      "0.7": 0.1673
+     },
+     "median_words_pure": 134
+    },
+    {
+     "topic": 1,
+     "top_words": [
+      "wake",
+      "sleep",
+      "night",
+      "having",
+      "does",
+      "real",
+      "life",
+      "lucid",
+      "feeling",
+      "bed",
+      "vivid",
+      "mean"
+     ],
+     "anchor_words": [
+      "wake",
+      "sleep",
+      "lucid",
+      "nightmares",
+      "asleep",
+      "having",
+      "experience",
+      "waking",
+      "does",
+      "real",
+      "vivid",
+      "usually"
+     ],
+     "avg_weight": 0.2364,
+     "share_largest": 0.1742,
+     "pure_share": {
+      "0.5": 0.1533,
+      "0.6": 0.1047,
+      "0.7": 0.0697
+     },
+     "median_words_pure": 113
+    },
+    {
+     "topic": 2,
+     "top_words": [
+      "house",
+      "room",
+      "people",
+      "weird",
+      "door",
+      "black",
+      "night",
+      "away",
+      "looking",
+      "water",
+      "head",
+      "white"
+     ],
+     "anchor_words": [
+      "door",
+      "black",
+      "house",
+      "water",
+      "white",
+      "room",
+      "red",
+      "outside",
+      "inside",
+      "window",
+      "walking",
+      "small"
+     ],
+     "avg_weight": 0.4194,
+     "share_largest": 0.4733,
+     "pure_share": {
+      "0.5": 0.4342,
+      "0.6": 0.3377,
+      "0.7": 0.2402
+     },
+     "median_words_pure": 221
+    }
+   ],
+   "mixed_share": {
+    "0.5": 0.0955,
+    "0.6": 0.3196,
+    "0.7": 0.5228
+   },
+   "max_weight_quantiles": {
+    "0.1": 0.502,
+    "0.25": 0.568,
+    "0.5": 0.688,
+    "0.75": 0.832,
+    "0.9": 0.951
+   },
+   "max_weight_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    155,
+    2310,
+    5112,
+    7861,
+    18488,
+    17750,
+    16827,
+    16039,
+    14945,
+    13739,
+    12425,
+    10759,
+    9015,
+    16277
+   ]
+  },
+  "4": {
+   "topics": [
+    {
+     "topic": 0,
+     "top_words": [
+      "people",
+      "house",
+      "place",
+      "room",
+      "school",
+      "looking",
+      "game",
+      "world",
+      "weird",
+      "car",
+      "old",
+      "new"
+     ],
+     "anchor_words": [
+      "game",
+      "playing",
+      "people",
+      "movie",
+      "video",
+      "song",
+      "play",
+      "place",
+      "city",
+      "played",
+      "building",
+      "looking"
+     ],
+     "avg_weight": 0.2587,
+     "share_largest": 0.2783,
+     "pure_share": {
+      "0.5": 0.2127,
+      "0.6": 0.1348,
+      "0.7": 0.0739
+     },
+     "median_words_pure": 171
+    },
+    {
+     "topic": 1,
+     "top_words": [
+      "night",
+      "mean",
+      "having",
+      "life",
+      "does",
+      "years",
+      "girl",
+      "real",
+      "friend",
+      "school",
+      "weird",
+      "ago"
+     ],
+     "anchor_words": [
+      "mean",
+      "girl",
+      "years",
+      "sex",
+      "friend",
+      "boyfriend",
+      "love",
+      "crush",
+      "girlfriend",
+      "school",
+      "happy",
+      "having"
+     ],
+     "avg_weight": 0.2165,
+     "share_largest": 0.188,
+     "pure_share": {
+      "0.5": 0.1437,
+      "0.6": 0.0916,
+      "0.7": 0.054
+     },
+     "median_words_pure": 116
+    },
+    {
+     "topic": 2,
+     "top_words": [
+      "wake",
+      "sleep",
+      "real",
+      "life",
+      "night",
+      "lucid",
+      "having",
+      "does",
+      "vivid",
+      "experience",
+      "feeling",
+      "asleep"
+     ],
+     "anchor_words": [
+      "lucid",
+      "sleep",
+      "wake",
+      "experience",
+      "asleep",
+      "vivid",
+      "real",
+      "control",
+      "life",
+      "able",
+      "nightmares",
+      "waking"
+     ],
+     "avg_weight": 0.1581,
+     "share_largest": 0.1087,
+     "pure_share": {
+      "0.5": 0.0783,
+      "0.6": 0.0452,
+      "0.7": 0.0236
+     },
+     "median_words_pure": 106
+    },
+    {
+     "topic": 3,
+     "top_words": [
+      "room",
+      "night",
+      "house",
+      "weird",
+      "people",
+      "head",
+      "away",
+      "black",
+      "eyes",
+      "door",
+      "mean",
+      "looking"
+     ],
+     "anchor_words": [
+      "room",
+      "head",
+      "black",
+      "blood",
+      "skin",
+      "door",
+      "hand",
+      "eyes",
+      "face",
+      "house",
+      "legs",
+      "arm"
+     ],
+     "avg_weight": 0.3667,
+     "share_largest": 0.4249,
+     "pure_share": {
+      "0.5": 0.3637,
+      "0.6": 0.2766,
+      "0.7": 0.1935
+     },
+     "median_words_pure": 183
+    }
+   ],
+   "mixed_share": {
+    "0.5": 0.2015,
+    "0.6": 0.4518,
+    "0.7": 0.655
+   },
+   "max_weight_quantiles": {
+    "0.1": 0.443,
+    "0.25": 0.518,
+    "0.5": 0.622,
+    "0.75": 0.757,
+    "0.9": 0.881
+   },
+   "max_weight_hist": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    197,
+    1363,
+    5850,
+    10541,
+    14629,
+    21240,
+    19230,
+    17440,
+    15427,
+    13712,
+    11382,
+    9578,
+    7737,
+    5595,
+    7781
+   ]
+  },
+  "5": {
+   "topics": [
+    {
+     "topic": 0,
+     "top_words": [
+      "having",
+      "mean",
+      "does",
+      "night",
+      "life",
+      "years",
+      "girl",
+      "friend",
+      "real",
+      "school",
+      "friends",
+      "ago"
+     ],
+     "anchor_words": [
+      "girl",
+      "sex",
+      "having",
+      "crush",
+      "relationship",
+      "years",
+      "friend",
+      "mean",
+      "love",
+      "does",
+      "boyfriend",
+      "girlfriend"
+     ],
+     "avg_weight": 0.1626,
+     "share_largest": 0.1446,
+     "pure_share": {
+      "0.5": 0.087,
+      "0.6": 0.0476,
+      "0.7": 0.0242
+     },
+     "median_words_pure": 115
+    },
+    {
+     "topic": 1,
+     "top_words": [
+      "people",
+      "game",
+      "new",
+      "weird",
+      "school",
+      "place",
+      "playing",
+      "life",
+      "world",
+      "video",
+      "lucid",
+      "different"
+     ],
+     "anchor_words": [
+      "game",
+      "video",
+      "playing",
+      "song",
+      "music",
+      "play",
+      "movie",
+      "book",
+      "new",
+      "played",
+      "people",
+      "cool"
+     ],
+     "avg_weight": 0.1809,
+     "share_largest": 0.161,
+     "pure_share": {
+      "0.5": 0.0836,
+      "0.6": 0.0425,
+      "0.7": 0.0192
+     },
+     "median_words_pure": 107
+    },
+    {
+     "topic": 2,
+     "top_words": [
+      "mean",
+      "room",
+      "night",
+      "weird",
+      "head",
+      "house",
+      "black",
+      "does",
+      "face",
+      "hand",
+      "bed",
+      "teeth"
+     ],
+     "anchor_words": [
+      "teeth",
+      "mouth",
+      "hand",
+      "blood",
+      "head",
+      "snake",
+      "skin",
+      "black",
+      "room",
+      "falling",
+      "face",
+      "mirror"
+     ],
+     "avg_weight": 0.1968,
+     "share_largest": 0.2002,
+     "pure_share": {
+      "0.5": 0.1245,
+      "0.6": 0.0696,
+      "0.7": 0.0341
+     },
+     "median_words_pure": 110
+    },
+    {
+     "topic": 3,
+     "top_words": [
+      "wake",
+      "sleep",
+      "night",
+      "real",
+      "having",
+      "life",
+      "does",
+      "lucid",
+      "vivid",
+      "feeling",
+      "usually",
+      "people"
+     ],
+     "anchor_words": [
+      "sleep",
+      "wake",
+      "asleep",
+      "nightmares",
+      "vivid",
+      "happens",
+      "experience",
+      "lucid",
+      "waking",
+      "experienced",
+      "usually",
+      "awake"
+     ],
+     "avg_weight": 0.1676,
+     "share_largest": 0.1439,
+     "pure_share": {
+      "0.5": 0.0905,
+      "0.6": 0.0544,
+      "0.7": 0.0307
+     },
+     "median_words_pure": 118
+    },
+    {
+     "topic": 4,
+     "top_words": [
+      "house",
+      "room",
+      "people",
+      "car",
+      "away",
+      "door",
+      "night",
+      "walking",
+      "weird",
+      "black",
+      "looking",
+      "running"
+     ],
+     "anchor_words": [
+      "car",
+      "house",
+      "driving",
+      "door",
+      "room",
+      "running",
+      "road",
+      "outside",
+      "run",
+      "away",
+      "water",
+      "walking"
+     ],
+     "avg_weight": 0.2921,
+     "share_largest": 0.3503,
+     "pure_share": {
+      "0.5": 0.2478,
+      "0.6": 0.1668,
+      "0.7": 0.102
+     },
+     "median_words_pure": 239
+    }
+   ],
+   "mixed_share": {
+    "0.5": 0.3666,
+    "0.6": 0.6192,
+    "0.7": 0.7897
+   },
+   "max_weight_quantiles": {
+    "0.1": 0.388,
+    "0.25": 0.455,
+    "0.5": 0.548,
+    "0.75": 0.672,
+    "0.9": 0.799
+   },
+   "max_weight_hist": [
+    0,
+    0,
+    0,
+    0,
+    31,
+    1116,
+    5531,
+    13179,
+    18566,
+    20858,
+    22180,
+    18660,
+    15316,
+    12266,
+    10148,
+    7866,
+    6299,
+    4361,
+    2965,
+    2360
+   ]
+  },
+  "6": {
+   "topics": [
+    {
+     "topic": 0,
+     "top_words": [
+      "night",
+      "mean",
+      "life",
+      "having",
+      "does",
+      "years",
+      "real",
+      "people",
+      "weird",
+      "ago",
+      "girl",
+      "friend"
+     ],
+     "anchor_words": [
+      "girlfriend",
+      "boyfriend",
+      "crush",
+      "years",
+      "love",
+      "relationship",
+      "sex",
+      "girl",
+      "ago",
+      "friend",
+      "happy",
+      "life"
+     ],
+     "avg_weight": 0.2084,
+     "share_largest": 0.2356,
+     "pure_share": {
+      "0.5": 0.151,
+      "0.6": 0.0962,
+      "0.7": 0.0542
+     },
+     "median_words_pure": 137
+    },
+    {
+     "topic": 1,
+     "top_words": [
+      "people",
+      "weird",
+      "game",
+      "school",
+      "new",
+      "girl",
+      "room",
+      "playing",
+      "guy",
+      "did",
+      "friend",
+      "looking"
+     ],
+     "anchor_words": [
+      "game",
+      "video",
+      "playing",
+      "play",
+      "song",
+      "music",
+      "called",
+      "played",
+      "movie",
+      "book",
+      "new",
+      "heard"
+     ],
+     "avg_weight": 0.1658,
+     "share_largest": 0.1488,
+     "pure_share": {
+      "0.5": 0.0708,
+      "0.6": 0.036,
+      "0.7": 0.017
+     },
+     "median_words_pure": 111
+    },
+    {
+     "topic": 2,
+     "top_words": [
+      "people",
+      "water",
+      "car",
+      "house",
+      "place",
+      "night",
+      "away",
+      "end",
+      "school",
+      "different",
+      "life",
+      "years"
+     ],
+     "anchor_words": [
+      "car",
+      "water",
+      "sky",
+      "driving",
+      "ocean",
+      "flying",
+      "people",
+      "city",
+      "beach",
+      "bridge",
+      "train",
+      "place"
+     ],
+     "avg_weight": 0.2,
+     "share_largest": 0.2302,
+     "pure_share": {
+      "0.5": 0.1351,
+      "0.6": 0.0799,
+      "0.7": 0.0416
+     },
+     "median_words_pure": 175
+    },
+    {
+     "topic": 3,
+     "top_words": [
+      "mean",
+      "does",
+      "night",
+      "falling",
+      "mouth",
+      "teeth",
+      "having",
+      "weird",
+      "pain",
+      "means",
+      "fall",
+      "meaning"
+     ],
+     "anchor_words": [
+      "mouth",
+      "teeth",
+      "mean",
+      "falling",
+      "pain",
+      "does",
+      "pulling",
+      "snake",
+      "blood",
+      "snakes",
+      "mirror",
+      "fall"
+     ],
+     "avg_weight": 0.0701,
+     "share_largest": 0.035,
+     "pure_share": {
+      "0.5": 0.0138,
+      "0.6": 0.0057,
+      "0.7": 0.0019
+     },
+     "median_words_pure": 69
+    },
+    {
+     "topic": 4,
+     "top_words": [
+      "wake",
+      "lucid",
+      "life",
+      "having",
+      "real",
+      "sleep",
+      "does",
+      "night",
+      "vivid",
+      "different",
+      "years",
+      "experience"
+     ],
+     "anchor_words": [
+      "lucid",
+      "wake",
+      "experience",
+      "sleep",
+      "life",
+      "vivid",
+      "real",
+      "reality",
+      "happen",
+      "control",
+      "experienced",
+      "experiences"
+     ],
+     "avg_weight": 0.1094,
+     "share_largest": 0.0642,
+     "pure_share": {
+      "0.5": 0.0269,
+      "0.6": 0.0098,
+      "0.7": 0.0025
+     },
+     "median_words_pure": 93
+    },
+    {
+     "topic": 5,
+     "top_words": [
+      "room",
+      "bed",
+      "night",
+      "house",
+      "eyes",
+      "weird",
+      "sleep",
+      "head",
+      "wake",
+      "door",
+      "did",
+      "body"
+     ],
+     "anchor_words": [
+      "bed",
+      "eyes",
+      "room",
+      "door",
+      "loud",
+      "hear",
+      "open",
+      "house",
+      "screaming",
+      "body",
+      "closed",
+      "noise"
+     ],
+     "avg_weight": 0.2462,
+     "share_largest": 0.2863,
+     "pure_share": {
+      "0.5": 0.1764,
+      "0.6": 0.1073,
+      "0.7": 0.0566
+     },
+     "median_words_pure": 210
+    }
+   ],
+   "mixed_share": {
+    "0.5": 0.426,
+    "0.6": 0.6651,
+    "0.7": 0.8261
+   },
+   "max_weight_quantiles": {
+    "0.1": 0.371,
+    "0.25": 0.435,
+    "0.5": 0.527,
+    "0.75": 0.647,
+    "0.9": 0.769
+   },
+   "max_weight_hist": [
+    0,
+    0,
+    0,
+    1,
+    120,
+    1995,
+    8089,
+    15634,
+    20871,
+    22169,
+    21219,
+    17443,
+    14388,
+    11657,
+    9135,
+    6914,
+    5167,
+    3456,
+    1985,
+    1459
+   ]
+  },
+  "7": {
+   "topics": [
+    {
+     "topic": 0,
+     "top_words": [
+      "room",
+      "black",
+      "house",
+      "baby",
+      "head",
+      "white",
+      "face",
+      "eyes",
+      "cat",
+      "man",
+      "bed",
+      "dog"
+     ],
+     "anchor_words": [
+      "cat",
+      "baby",
+      "dog",
+      "black",
+      "cats",
+      "white",
+      "room",
+      "snake",
+      "pet",
+      "eyes",
+      "face",
+      "man"
+     ],
+     "avg_weight": 0.1089,
+     "share_largest": 0.0863,
+     "pure_share": {
+      "0.5": 0.0304,
+      "0.6": 0.0129,
+      "0.7": 0.0041
+     },
+     "median_words_pure": 118
+    },
+    {
+     "topic": 1,
+     "top_words": [
+      "people",
+      "weird",
+      "night",
+      "new",
+      "game",
+      "did",
+      "life",
+      "good",
+      "video",
+      "real",
+      "place",
+      "looking"
+     ],
+     "anchor_words": [
+      "game",
+      "video",
+      "book",
+      "new",
+      "movie",
+      "play",
+      "called",
+      "playing",
+      "episode",
+      "wrote",
+      "games",
+      "cool"
+     ],
+     "avg_weight": 0.1571,
+     "share_largest": 0.1594,
+     "pure_share": {
+      "0.5": 0.0643,
+      "0.6": 0.0331,
+      "0.7": 0.0157
+     },
+     "median_words_pure": 96
+    },
+    {
+     "topic": 2,
+     "top_words": [
+      "sleep",
+      "wake",
+      "night",
+      "real",
+      "life",
+      "asleep",
+      "bed",
+      "feeling",
+      "weird",
+      "having",
+      "nightmare",
+      "eyes"
+     ],
+     "anchor_words": [
+      "sleep",
+      "awake",
+      "wake",
+      "paralysis",
+      "asleep",
+      "sleeping",
+      "bed",
+      "nightmare",
+      "waking",
+      "real",
+      "feeling",
+      "lucid"
+     ],
+     "avg_weight": 0.1541,
+     "share_largest": 0.1567,
+     "pure_share": {
+      "0.5": 0.0901,
+      "0.6": 0.0608,
+      "0.7": 0.038
+     },
+     "median_words_pure": 148
+    },
+    {
+     "topic": 3,
+     "top_words": [
+      "mean",
+      "falling",
+      "teeth",
+      "does",
+      "night",
+      "mouth",
+      "weird",
+      "having",
+      "pain",
+      "fall",
+      "fell",
+      "means"
+     ],
+     "anchor_words": [
+      "teeth",
+      "falling",
+      "mouth",
+      "fall",
+      "pain",
+      "mean",
+      "pulling",
+      "losing",
+      "does",
+      "tooth",
+      "fell",
+      "loose"
+     ],
+     "avg_weight": 0.0557,
+     "share_largest": 0.0216,
+     "pure_share": {
+      "0.5": 0.0066,
+      "0.6": 0.0034,
+      "0.7": 0.0015
+     },
+     "median_words_pure": 78
+    },
+    {
+     "topic": 4,
+     "top_words": [
+      "people",
+      "water",
+      "life",
+      "night",
+      "having",
+      "does",
+      "place",
+      "different",
+      "mean",
+      "years",
+      "real",
+      "world"
+     ],
+     "anchor_words": [
+      "water",
+      "ocean",
+      "sky",
+      "flying",
+      "people",
+      "earth",
+      "sea",
+      "moon",
+      "swimming",
+      "place",
+      "beach",
+      "fly"
+     ],
+     "avg_weight": 0.1554,
+     "share_largest": 0.1516,
+     "pure_share": {
+      "0.5": 0.063,
+      "0.6": 0.0289,
+      "0.7": 0.0117
+     },
+     "median_words_pure": 134
+    },
+    {
+     "topic": 5,
+     "top_words": [
+      "night",
+      "having",
+      "life",
+      "does",
+      "mean",
+      "real",
+      "years",
+      "people",
+      "ago",
+      "friend",
+      "person",
+      "friends"
+     ],
+     "anchor_words": [
+      "years",
+      "relationship",
+      "girlfriend",
+      "boyfriend",
+      "love",
+      "life",
+      "ago",
+      "friend",
+      "having",
+      "crush",
+      "sex",
+      "friends"
+     ],
+     "avg_weight": 0.1623,
+     "share_largest": 0.1793,
+     "pure_share": {
+      "0.5": 0.0896,
+      "0.6": 0.0469,
+      "0.7": 0.0204
+     },
+     "median_words_pure": 124
+    },
+    {
+     "topic": 6,
+     "top_words": [
+      "house",
+      "room",
+      "car",
+      "away",
+      "door",
+      "man",
+      "friend",
+      "guy",
+      "walking",
+      "weird",
+      "old",
+      "left"
+     ],
+     "anchor_words": [
+      "car",
+      "house",
+      "gun",
+      "door",
+      "ran",
+      "police",
+      "room",
+      "run",
+      "walking",
+      "running",
+      "shot",
+      "dad"
+     ],
+     "avg_weight": 0.2066,
+     "share_largest": 0.245,
+     "pure_share": {
+      "0.5": 0.118,
+      "0.6": 0.0576,
+      "0.7": 0.0208
+     },
+     "median_words_pure": 246
+    }
+   ],
+   "mixed_share": {
+    "0.5": 0.5379,
+    "0.6": 0.7565,
+    "0.7": 0.8878
+   },
+   "max_weight_quantiles": {
+    "0.1": 0.34,
+    "0.25": 0.4,
+    "0.5": 0.486,
+    "0.75": 0.596,
+    "0.9": 0.713
+   },
+   "max_weight_hist": [
+    0,
+    0,
+    0,
+    8,
+    645,
+    5171,
+    13749,
+    20961,
+    23639,
+    22810,
+    19782,
+    15558,
+    12036,
+    9204,
+    6600,
+    4575,
+    3005,
+    1879,
+    1140,
+    940
+   ]
+  }
+ },
+ "lineage_cosine": {
+  "3->4": [
+   [
+    0.648,
+    0.944,
+    0.517,
+    0.651
+   ],
+   [
+    0.21,
+    0.636,
+    0.974,
+    0.551
+   ],
+   [
+    0.856,
+    0.467,
+    0.236,
+    0.956
+   ]
+  ],
+  "4->5": [
+   [
+    0.385,
+    0.808,
+    0.571,
+    0.228,
+    0.843
+   ],
+   [
+    0.995,
+    0.53,
+    0.523,
+    0.642,
+    0.521
+   ],
+   [
+    0.575,
+    0.416,
+    0.338,
+    0.985,
+    0.286
+   ],
+   [
+    0.535,
+    0.511,
+    0.929,
+    0.501,
+    0.933
+   ]
+  ],
+  "5->6": [
+   [
+    0.974,
+    0.444,
+    0.575,
+    0.505,
+    0.581,
+    0.452
+   ],
+   [
+    0.583,
+    0.854,
+    0.627,
+    0.189,
+    0.415,
+    0.452
+   ],
+   [
+    0.572,
+    0.553,
+    0.613,
+    0.699,
+    0.225,
+    0.857
+   ],
+   [
+    0.691,
+    0.207,
+    0.446,
+    0.497,
+    0.932,
+    0.52
+   ],
+   [
+    0.611,
+    0.686,
+    0.905,
+    0.282,
+    0.22,
+    0.862
+   ]
+  ],
+  "6->7": [
+   [
+    0.379,
+    0.644,
+    0.668,
+    0.497,
+    0.731,
+    0.968,
+    0.498
+   ],
+   [
+    0.546,
+    0.877,
+    0.318,
+    0.202,
+    0.378,
+    0.385,
+    0.742
+   ],
+   [
+    0.474,
+    0.612,
+    0.505,
+    0.323,
+    0.835,
+    0.596,
+    0.725
+   ],
+   [
+    0.418,
+    0.256,
+    0.46,
+    0.959,
+    0.455,
+    0.507,
+    0.181
+   ],
+   [
+    0.042,
+    0.404,
+    0.785,
+    0.383,
+    0.713,
+    0.732,
+    0.049
+   ],
+   [
+    0.789,
+    0.539,
+    0.739,
+    0.352,
+    0.429,
+    0.437,
+    0.831
+   ]
+  ]
+ }
+}

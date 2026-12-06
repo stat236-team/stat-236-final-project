@@ -1,3 +1,5 @@
+> **Superseded for the paper:** the Section 4 text now lives in `report/overleaf/section4_covid.tex` (Period A only, all four events, local fdr). The AI-writing material in §4.5 below moves to Section 5 (Keyu).
+
 # 4. Act 3: Did COVID change what people dream?
 
 **Owner:** Sumin (§4.1–4.5), Ingrid (§4.6) · **Pages:** proposed 3.0 (§4.1–4.5 ≈ 2.2 incl. figure; §4.6 ≈ 0.8) · **Reviewer:** Mert · **Draft due:** Tue Dec 1

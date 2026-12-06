@@ -1,0 +1,340 @@
+{
+ "K": 5,
+ "tau": 0.5,
+ "n_posts": 161702,
+ "mixed_posts": 33212,
+ "mixed_share": 0.2054,
+ "rule": "layer-1 K = 5; cutoff tau = 0.5 (one group holds the majority of a post's weight); layer-2 subtopics from each group's own elbow, kept only if every subtopic is stable (cosine >= 0.85 at tau 0.6) and readable",
+ "groups": [
+  {
+   "group": 0,
+   "name": "Nightmares & sleep paralysis",
+   "words": [
+    "paralysis",
+    "nightmares",
+    "sleep",
+    "nightmare",
+    "snake",
+    "snakes",
+    "wake",
+    "dying",
+    "scary",
+    "nuclear"
+   ],
+   "posts": 28446,
+   "share_of_posts": 0.1759,
+   "median_words": 140,
+   "elbow_drops": [
+    87.25,
+    2.94,
+    2.17,
+    3.21,
+    1.16,
+    1.19
+   ],
+   "n_subtopics": 3,
+   "why": "no clear elbow (drops 87, 2.9, 2.2, 3.2); 2 and 3 all stable (0.93-0.98), 4 fails (0.39): 3",
+   "subtopics": [
+    {
+     "name": "Snakes, spiders & explosions",
+     "words": [
+      "snake",
+      "snakes",
+      "black",
+      "sky",
+      "house",
+      "red",
+      "sun",
+      "big",
+      "hand",
+      "moon"
+     ],
+     "weight": 0.2793,
+     "pure_share": 0.2277,
+     "stable": 0.928
+    },
+    {
+     "name": "Sleep paralysis & false awakenings",
+     "words": [
+      "sleep",
+      "paralysis",
+      "asleep",
+      "wake",
+      "bed",
+      "awake",
+      "sleeping",
+      "eyes",
+      "nightmare",
+      "fall"
+     ],
+     "weight": 0.3269,
+     "pure_share": 0.2983,
+     "stable": 0.983
+    },
+    {
+     "name": "Murder & violence",
+     "words": [
+      "people",
+      "having",
+      "death",
+      "killed",
+      "dying",
+      "nightmares",
+      "life",
+      "kill",
+      "does",
+      "family"
+     ],
+     "weight": 0.3938,
+     "pure_share": 0.4004,
+     "stable": 0.938
+    }
+   ],
+   "mixed_within": 0.0736
+  },
+  {
+   "group": 1,
+   "name": "Lucid dreams & everyday places",
+   "words": [
+    "lucid",
+    "example",
+    "reality",
+    "experience",
+    "deja",
+    "experiences",
+    "places",
+    "remembering",
+    "journal",
+    "locations"
+   ],
+   "posts": 37929,
+   "share_of_posts": 0.2346,
+   "median_words": 133,
+   "elbow_drops": [
+    93.33,
+    7.94,
+    4.14,
+    1.34,
+    0.72,
+    1.18
+   ],
+   "n_subtopics": 2,
+   "why": "elbow 3 (drops 93, 7.9, 4.1, then 1.3), but one of 3 is unstable (0.78); 2 is stable (0.98, 0.89)",
+   "subtopics": [
+    {
+     "name": "Lucid dreaming & dream recall",
+     "words": [
+      "lucid",
+      "wake",
+      "sleep",
+      "vivid",
+      "life",
+      "does",
+      "real",
+      "experience",
+      "night",
+      "having"
+     ],
+     "weight": 0.4653,
+     "pure_share": 0.4589,
+     "stable": 0.982
+    },
+    {
+     "name": "School & everyday places",
+     "words": [
+      "house",
+      "room",
+      "weird",
+      "school",
+      "door",
+      "mom",
+      "bathroom",
+      "old",
+      "water",
+      "white"
+     ],
+     "weight": 0.5347,
+     "pure_share": 0.5411,
+     "stable": 0.892
+    }
+   ],
+   "mixed_within": 0.0
+  },
+  {
+   "group": 2,
+   "name": "Romance",
+   "words": [
+    "relationship",
+    "girl",
+    "love",
+    "crush",
+    "dating",
+    "met",
+    "romantic",
+    "feelings",
+    "girlfriend",
+    "kissed"
+   ],
+   "posts": 18670,
+   "share_of_posts": 0.1155,
+   "median_words": 147,
+   "elbow_drops": [
+    55.36,
+    17.52,
+    4.02,
+    2.52,
+    1.39,
+    0.91
+   ],
+   "n_subtopics": 2,
+   "why": "elbow 2 (drops 55, 17.5, then 4.0); both stable (0.91, 0.97); a 3rd is tiny and unstable (0.16)",
+   "subtopics": [
+    {
+     "name": "Love, marriage & heartbreak",
+     "words": [
+      "love",
+      "girl",
+      "wake",
+      "future",
+      "forget",
+      "wants",
+      "sure",
+      "away",
+      "realize",
+      "meet"
+     ],
+     "weight": 0.3772,
+     "pure_share": 0.3719,
+     "stable": 0.914
+    },
+    {
+     "name": "Crushes, dating & cheating",
+     "words": [
+      "mean",
+      "night",
+      "does",
+      "friend",
+      "having",
+      "people",
+      "sex",
+      "life",
+      "friends",
+      "girl"
+     ],
+     "weight": 0.6228,
+     "pure_share": 0.6281,
+     "stable": 0.967
+    }
+   ],
+   "mixed_within": 0.0
+  },
+  {
+   "group": 3,
+   "name": "Teeth",
+   "words": [
+    "teeth",
+    "tooth",
+    "mouth",
+    "jaw",
+    "loose",
+    "spit",
+    "tongue",
+    "falling",
+    "pulling",
+    "mirror"
+   ],
+   "posts": 1651,
+   "share_of_posts": 0.0102,
+   "median_words": 107,
+   "elbow_drops": [],
+   "n_subtopics": null,
+   "why": "1,651 posts, below the 2,000-post minimum: not split"
+  },
+  {
+   "group": 4,
+   "name": "Adventure & sci-fi stories",
+   "words": [
+    "people",
+    "inside",
+    "run",
+    "ran",
+    "outside",
+    "man",
+    "building",
+    "running",
+    "small",
+    "door"
+   ],
+   "posts": 41794,
+   "share_of_posts": 0.2585,
+   "median_words": 286,
+   "elbow_drops": [
+    99.76,
+    5.41,
+    4.06,
+    15.1,
+    0.26,
+    4.99
+   ],
+   "n_subtopics": 3,
+   "why": "elbow 4 (drops 100, 5.4, 4.1, 15.1, then 0.3), but two of 4 are unstable (0.69, 0.70); 3 all stable (0.92-0.96)",
+   "subtopics": [
+    {
+     "name": "Chases & being followed",
+     "words": [
+      "leave",
+      "gets",
+      "man",
+      "watch",
+      "good",
+      "kidnapped",
+      "months",
+      "hes",
+      "hear",
+      "ends"
+     ],
+     "weight": 0.2781,
+     "pure_share": 0.2354,
+     "stable": 0.921
+    },
+    {
+     "name": "Missions, ships & facilities",
+     "words": [
+      "future",
+      "attack",
+      "people",
+      "took",
+      "later",
+      "appeared",
+      "apparently",
+      "did",
+      "night",
+      "red"
+     ],
+     "weight": 0.2125,
+     "pure_share": 0.1158,
+     "stable": 0.944
+    },
+    {
+     "name": "Aliens, planets & fantasy",
+     "words": [
+      "people",
+      "weird",
+      "car",
+      "house",
+      "water",
+      "room",
+      "guy",
+      "mean",
+      "turned",
+      "small"
+     ],
+     "weight": 0.5093,
+     "pure_share": 0.5379,
+     "stable": 0.96
+    }
+   ],
+   "mixed_within": 0.1108
+  }
+ ]
+}

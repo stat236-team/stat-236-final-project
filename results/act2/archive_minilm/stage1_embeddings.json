@@ -1,0 +1,29 @@
+{
+ "posts": 161920,
+ "months": "2016-01 .. 2023-06",
+ "model": "sentence-transformers/all-MiniLM-L6-v2",
+ "device": "mps",
+ "reused_from_pilot": 102653,
+ "newly_embedded": 59267,
+ "embed_seconds": 166,
+ "reuse_check": {
+  "n": 500,
+  "cosine_min": 0.9999,
+  "cosine_mean": 1.0
+ },
+ "tokens": {
+  "window": 256,
+  "median": 203,
+  "p90": 607,
+  "share_truncated": 0.3928
+ },
+ "truncation_check": {
+  "n_long_posts": 5000,
+  "k": 15,
+  "cosine_trunc_vs_whole_mean": 0.926,
+  "cosine_trunc_vs_whole_p10": 0.829,
+  "neighbor_overlap_mean": 0.479,
+  "neighbor_overlap_median": 0.467,
+  "share_overlap_at_least_half": 0.477
+ }
+}

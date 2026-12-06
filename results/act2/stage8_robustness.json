@@ -1,0 +1,856 @@
+{
+ "full": {
+  "posts": 161920,
+  "largest_gap_K": 4,
+  "chosen_K": 4,
+  "type_shares": [
+   0.7482,
+   0.141,
+   0.0998,
+   0.011
+  ],
+  "K4_no_majority": 0.1264,
+  "K4_nearly_pure": 0.3621
+ },
+ "rules": "same as Stages 2-4: k = 20; largest eigengap; smallest K within 2 SE of the most reproducible (10 repeats here vs 15 in the full run); Mixed-SCORE default setting",
+ "variants": {
+  "one_post_per_author": {
+   "posts": 120501,
+   "giant_share": 1.0,
+   "components": 1,
+   "degree_median": 26.0,
+   "eigenvalues": [
+    65.711,
+    53.769,
+    52.922,
+    52.373,
+    48.304,
+    47.381,
+    47.295,
+    46.928,
+    46.606,
+    46.313,
+    45.922,
+    45.853,
+    45.663,
+    45.422,
+    44.904,
+    44.737,
+    44.665,
+    44.422,
+    44.249,
+    43.566
+   ],
+   "largest_gap_K": 4,
+   "stability": {
+    "K": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ],
+    "mean": [
+     0.8528,
+     0.6923,
+     0.6427,
+     0.6465,
+     0.6407,
+     0.6826,
+     0.6853,
+     0.6373,
+     0.6445,
+     0.6785,
+     0.6753,
+     0.7125,
+     0.6844,
+     0.6836,
+     0.6803,
+     0.6572,
+     0.6953
+    ],
+    "se": [
+     0.0293,
+     0.0438,
+     0.0431,
+     0.0353,
+     0.0272,
+     0.0309,
+     0.0239,
+     0.0217,
+     0.0214,
+     0.0241,
+     0.0157,
+     0.0203,
+     0.0157,
+     0.013,
+     0.0192,
+     0.0196,
+     0.0139
+    ],
+    "within_2se_of_best": [
+     4
+    ],
+    "chosen_K": 4,
+    "repeats": 10
+   },
+   "K4": {
+    "ari_vs_full": 0.9084,
+    "types": [
+     {
+      "matched_full_type": 0,
+      "share": 0.7406,
+      "full_share_same_posts": 0.7309,
+      "jaccard": 0.965,
+      "words": [
+       "house",
+       "outside",
+       "away",
+       "door",
+       "inside",
+       "people",
+       "black",
+       "running"
+      ]
+     },
+     {
+      "matched_full_type": 1,
+      "share": 0.1416,
+      "full_share_same_posts": 0.1493,
+      "jaccard": 0.884,
+      "words": [
+       "paralysis",
+       "sleep",
+       "lucid",
+       "wake",
+       "asleep",
+       "awake",
+       "experience",
+       "nightmares"
+      ]
+     },
+     {
+      "matched_full_type": 2,
+      "share": 0.1041,
+      "full_share_same_posts": 0.1081,
+      "jaccard": 0.911,
+      "words": [
+       "relationship",
+       "crush",
+       "girl",
+       "love",
+       "dating",
+       "met",
+       "romantic",
+       "feelings"
+      ]
+     },
+     {
+      "matched_full_type": 3,
+      "share": 0.0137,
+      "full_share_same_posts": 0.0117,
+      "jaccard": 0.794,
+      "words": [
+       "teeth",
+       "tooth",
+       "mouth",
+       "jaw",
+       "spit",
+       "loose",
+       "falling",
+       "tongue"
+      ]
+     }
+    ]
+   },
+   "mixed": {
+    "across_K": [
+     {
+      "K": 4,
+      "share_no_majority": 0.1066,
+      "share_nearly_pure": 0.3725,
+      "mean_purity": 0.7228
+     },
+     {
+      "K": 5,
+      "share_no_majority": 0.1089,
+      "share_nearly_pure": 0.3633,
+      "mean_purity": 0.7162
+     },
+     {
+      "K": 6,
+      "share_no_majority": 0.1926,
+      "share_nearly_pure": 0.143,
+      "mean_purity": 0.6369
+     },
+     {
+      "K": 7,
+      "share_no_majority": 0.2252,
+      "share_nearly_pure": 0.1313,
+      "mean_purity": 0.6231
+     },
+     {
+      "K": 8,
+      "share_no_majority": 0.6901,
+      "share_nearly_pure": 0.0405,
+      "mean_purity": 0.4912
+     },
+     {
+      "K": 9,
+      "share_no_majority": 0.8793,
+      "share_nearly_pure": 0.027,
+      "mean_purity": 0.382
+     },
+     {
+      "K": 10,
+      "share_no_majority": 0.8582,
+      "share_nearly_pure": 0.0427,
+      "mean_purity": 0.3886
+     },
+     {
+      "K": 11,
+      "share_no_majority": 0.8004,
+      "share_nearly_pure": 0.0467,
+      "mean_purity": 0.4374
+     },
+     {
+      "K": 12,
+      "share_no_majority": 0.8646,
+      "share_nearly_pure": 0.027,
+      "mean_purity": 0.4119
+     },
+     {
+      "K": 13,
+      "share_no_majority": 0.8378,
+      "share_nearly_pure": 0.0258,
+      "mean_purity": 0.4442
+     },
+     {
+      "K": 14,
+      "share_no_majority": 0.882,
+      "share_nearly_pure": 0.0252,
+      "mean_purity": 0.3784
+     },
+     {
+      "K": 15,
+      "share_no_majority": 0.9111,
+      "share_nearly_pure": 0.0161,
+      "mean_purity": 0.3416
+     },
+     {
+      "K": 16,
+      "share_no_majority": 0.9048,
+      "share_nearly_pure": 0.0165,
+      "mean_purity": 0.3061
+     },
+     {
+      "K": 17,
+      "share_no_majority": 0.915,
+      "share_nearly_pure": 0.0171,
+      "mean_purity": 0.2932
+     },
+     {
+      "K": 18,
+      "share_no_majority": 0.92,
+      "share_nearly_pure": 0.0142,
+      "mean_purity": 0.3037
+     },
+     {
+      "K": 19,
+      "share_no_majority": 0.9104,
+      "share_nearly_pure": 0.0148,
+      "mean_purity": 0.2692
+     },
+     {
+      "K": 20,
+      "share_no_majority": 0.9225,
+      "share_nearly_pure": 0.0115,
+      "mean_purity": 0.2804
+     }
+    ],
+    "K4_no_majority": 0.1066,
+    "K4_nearly_pure": 0.3725,
+    "K8plus_no_majority_range": [
+     0.6901,
+     0.9225
+    ]
+   },
+   "seconds": 354
+  },
+  "early_2016_2019": {
+   "posts": 58477,
+   "giant_share": 1.0,
+   "components": 1,
+   "degree_median": 26.0,
+   "eigenvalues": [
+    62.829,
+    49.675,
+    47.676,
+    47.312,
+    45.629,
+    44.523,
+    43.803,
+    43.164,
+    43.083,
+    42.065,
+    41.272,
+    40.957,
+    40.75,
+    40.32,
+    39.89,
+    39.628,
+    39.392,
+    39.302,
+    39.192,
+    39.17
+   ],
+   "largest_gap_K": 2,
+   "stability": {
+    "K": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ],
+    "mean": [
+     0.8267,
+     0.723,
+     0.6707,
+     0.6977,
+     0.6973,
+     0.7121,
+     0.7114,
+     0.721,
+     0.7375,
+     0.7031,
+     0.7331,
+     0.675,
+     0.6885,
+     0.7003,
+     0.697,
+     0.7311,
+     0.766
+    ],
+    "se": [
+     0.0414,
+     0.0209,
+     0.0284,
+     0.039,
+     0.0208,
+     0.0077,
+     0.0134,
+     0.0213,
+     0.0153,
+     0.0255,
+     0.0241,
+     0.0214,
+     0.0278,
+     0.0234,
+     0.0174,
+     0.019,
+     0.0152
+    ],
+    "within_2se_of_best": [
+     4,
+     14,
+     20
+    ],
+    "chosen_K": 4,
+    "repeats": 10
+   },
+   "K4": {
+    "ari_vs_full": 0.8363,
+    "types": [
+     {
+      "matched_full_type": 0,
+      "share": 0.744,
+      "full_share_same_posts": 0.7579,
+      "jaccard": 0.94,
+      "words": [
+       "house",
+       "door",
+       "outside",
+       "away",
+       "black",
+       "inside",
+       "people",
+       "man"
+      ]
+     },
+     {
+      "matched_full_type": 1,
+      "share": 0.1382,
+      "full_share_same_posts": 0.1321,
+      "jaccard": 0.8,
+      "words": [
+       "paralysis",
+       "lucid",
+       "sleep",
+       "asleep",
+       "wake",
+       "awake",
+       "experience",
+       "experienced"
+      ]
+     },
+     {
+      "matched_full_type": 2,
+      "share": 0.1066,
+      "full_share_same_posts": 0.0991,
+      "jaccard": 0.84,
+      "words": [
+       "relationship",
+       "girl",
+       "love",
+       "crush",
+       "dating",
+       "kissed",
+       "feelings",
+       "girlfriend"
+      ]
+     },
+     {
+      "matched_full_type": 3,
+      "share": 0.0112,
+      "full_share_same_posts": 0.0109,
+      "jaccard": 0.765,
+      "words": [
+       "teeth",
+       "tooth",
+       "mouth",
+       "spit",
+       "jaw",
+       "loose",
+       "tongue",
+       "falling"
+      ]
+     }
+    ]
+   },
+   "mixed": {
+    "across_K": [
+     {
+      "K": 4,
+      "share_no_majority": 0.2116,
+      "share_nearly_pure": 0.2256,
+      "mean_purity": 0.6483
+     },
+     {
+      "K": 5,
+      "share_no_majority": 0.1534,
+      "share_nearly_pure": 0.157,
+      "mean_purity": 0.6419
+     },
+     {
+      "K": 6,
+      "share_no_majority": 0.3832,
+      "share_nearly_pure": 0.1083,
+      "mean_purity": 0.5767
+     },
+     {
+      "K": 7,
+      "share_no_majority": 0.6186,
+      "share_nearly_pure": 0.0586,
+      "mean_purity": 0.5118
+     },
+     {
+      "K": 8,
+      "share_no_majority": 0.4239,
+      "share_nearly_pure": 0.098,
+      "mean_purity": 0.5524
+     },
+     {
+      "K": 9,
+      "share_no_majority": 0.5024,
+      "share_nearly_pure": 0.0828,
+      "mean_purity": 0.5277
+     },
+     {
+      "K": 10,
+      "share_no_majority": 0.7824,
+      "share_nearly_pure": 0.0504,
+      "mean_purity": 0.4277
+     },
+     {
+      "K": 11,
+      "share_no_majority": 0.7757,
+      "share_nearly_pure": 0.0331,
+      "mean_purity": 0.4294
+     },
+     {
+      "K": 12,
+      "share_no_majority": 0.8635,
+      "share_nearly_pure": 0.0239,
+      "mean_purity": 0.3605
+     },
+     {
+      "K": 13,
+      "share_no_majority": 0.8562,
+      "share_nearly_pure": 0.0236,
+      "mean_purity": 0.359
+     },
+     {
+      "K": 14,
+      "share_no_majority": 0.8721,
+      "share_nearly_pure": 0.0215,
+      "mean_purity": 0.3167
+     },
+     {
+      "K": 15,
+      "share_no_majority": 0.8916,
+      "share_nearly_pure": 0.0119,
+      "mean_purity": 0.3546
+     },
+     {
+      "K": 16,
+      "share_no_majority": 0.8897,
+      "share_nearly_pure": 0.0135,
+      "mean_purity": 0.3105
+     },
+     {
+      "K": 17,
+      "share_no_majority": 0.8879,
+      "share_nearly_pure": 0.0177,
+      "mean_purity": 0.3173
+     },
+     {
+      "K": 18,
+      "share_no_majority": 0.8197,
+      "share_nearly_pure": 0.021,
+      "mean_purity": 0.3707
+     },
+     {
+      "K": 19,
+      "share_no_majority": 0.8624,
+      "share_nearly_pure": 0.0143,
+      "mean_purity": 0.3501
+     },
+     {
+      "K": 20,
+      "share_no_majority": 0.9012,
+      "share_nearly_pure": 0.0145,
+      "mean_purity": 0.3257
+     }
+    ],
+    "K4_no_majority": 0.2116,
+    "K4_nearly_pure": 0.2256,
+    "K8plus_no_majority_range": [
+     0.4239,
+     0.9012
+    ]
+   },
+   "seconds": 159
+  },
+  "late_2020_2023": {
+   "posts": 103443,
+   "giant_share": 1.0,
+   "components": 1,
+   "degree_median": 26.0,
+   "eigenvalues": [
+    63.942,
+    52.4,
+    50.741,
+    50.219,
+    46.364,
+    45.844,
+    45.771,
+    45.566,
+    45.342,
+    45.244,
+    44.695,
+    44.613,
+    44.234,
+    44.043,
+    43.768,
+    43.466,
+    42.676,
+    42.282,
+    41.927,
+    41.822
+   ],
+   "largest_gap_K": 4,
+   "stability": {
+    "K": [
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ],
+    "mean": [
+     0.7968,
+     0.6821,
+     0.6564,
+     0.7295,
+     0.7405,
+     0.6968,
+     0.7271,
+     0.7715,
+     0.7147,
+     0.7154,
+     0.6776,
+     0.696,
+     0.6725,
+     0.7068,
+     0.6863,
+     0.7299,
+     0.716
+    ],
+    "se": [
+     0.0455,
+     0.0311,
+     0.0315,
+     0.0285,
+     0.0297,
+     0.0318,
+     0.0332,
+     0.0235,
+     0.0414,
+     0.0295,
+     0.0306,
+     0.0287,
+     0.0316,
+     0.0291,
+     0.0237,
+     0.0188,
+     0.0204
+    ],
+    "within_2se_of_best": [
+     4,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     15,
+     17,
+     19,
+     20
+    ],
+    "chosen_K": 4,
+    "repeats": 10
+   },
+   "K4": {
+    "ari_vs_full": 0.8645,
+    "types": [
+     {
+      "matched_full_type": 0,
+      "share": 0.7606,
+      "full_share_same_posts": 0.7427,
+      "jaccard": 0.95,
+      "words": [
+       "house",
+       "door",
+       "outside",
+       "inside",
+       "away",
+       "black",
+       "ran",
+       "running"
+      ]
+     },
+     {
+      "matched_full_type": 1,
+      "share": 0.1283,
+      "full_share_same_posts": 0.146,
+      "jaccard": 0.816,
+      "words": [
+       "sleep",
+       "paralysis",
+       "lucid",
+       "wake",
+       "asleep",
+       "awake",
+       "experience",
+       "nightmares"
+      ]
+     },
+     {
+      "matched_full_type": 2,
+      "share": 0.0979,
+      "full_share_same_posts": 0.1001,
+      "jaccard": 0.893,
+      "words": [
+       "relationship",
+       "crush",
+       "love",
+       "girl",
+       "dating",
+       "met",
+       "romantic",
+       "feelings"
+      ]
+     },
+     {
+      "matched_full_type": 3,
+      "share": 0.0132,
+      "full_share_same_posts": 0.0111,
+      "jaccard": 0.784,
+      "words": [
+       "teeth",
+       "tooth",
+       "mouth",
+       "jaw",
+       "loose",
+       "spit",
+       "falling",
+       "tongue"
+      ]
+     }
+    ]
+   },
+   "mixed": {
+    "across_K": [
+     {
+      "K": 4,
+      "share_no_majority": 0.1329,
+      "share_nearly_pure": 0.3329,
+      "mean_purity": 0.7035
+     },
+     {
+      "K": 5,
+      "share_no_majority": 0.152,
+      "share_nearly_pure": 0.1302,
+      "mean_purity": 0.6224
+     },
+     {
+      "K": 6,
+      "share_no_majority": 0.4705,
+      "share_nearly_pure": 0.0873,
+      "mean_purity": 0.5371
+     },
+     {
+      "K": 7,
+      "share_no_majority": 0.6664,
+      "share_nearly_pure": 0.0346,
+      "mean_purity": 0.4618
+     },
+     {
+      "K": 8,
+      "share_no_majority": 0.8555,
+      "share_nearly_pure": 0.0378,
+      "mean_purity": 0.3708
+     },
+     {
+      "K": 9,
+      "share_no_majority": 0.8652,
+      "share_nearly_pure": 0.0261,
+      "mean_purity": 0.3518
+     },
+     {
+      "K": 10,
+      "share_no_majority": 0.9149,
+      "share_nearly_pure": 0.0147,
+      "mean_purity": 0.3405
+     },
+     {
+      "K": 11,
+      "share_no_majority": 0.9113,
+      "share_nearly_pure": 0.0139,
+      "mean_purity": 0.3344
+     },
+     {
+      "K": 12,
+      "share_no_majority": 0.8717,
+      "share_nearly_pure": 0.0165,
+      "mean_purity": 0.3834
+     },
+     {
+      "K": 13,
+      "share_no_majority": 0.8335,
+      "share_nearly_pure": 0.0201,
+      "mean_purity": 0.4194
+     },
+     {
+      "K": 14,
+      "share_no_majority": 0.8122,
+      "share_nearly_pure": 0.0198,
+      "mean_purity": 0.3957
+     },
+     {
+      "K": 15,
+      "share_no_majority": 0.8233,
+      "share_nearly_pure": 0.0174,
+      "mean_purity": 0.4032
+     },
+     {
+      "K": 16,
+      "share_no_majority": 0.9222,
+      "share_nearly_pure": 0.0116,
+      "mean_purity": 0.3318
+     },
+     {
+      "K": 17,
+      "share_no_majority": 0.8961,
+      "share_nearly_pure": 0.0131,
+      "mean_purity": 0.3063
+     },
+     {
+      "K": 18,
+      "share_no_majority": 0.8873,
+      "share_nearly_pure": 0.0141,
+      "mean_purity": 0.3204
+     },
+     {
+      "K": 19,
+      "share_no_majority": 0.895,
+      "share_nearly_pure": 0.0123,
+      "mean_purity": 0.3128
+     },
+     {
+      "K": 20,
+      "share_no_majority": 0.8899,
+      "share_nearly_pure": 0.0108,
+      "mean_purity": 0.3185
+     }
+    ],
+    "K4_no_majority": 0.1329,
+    "K4_nearly_pure": 0.3329,
+    "K8plus_no_majority_range": [
+     0.8122,
+     0.9222
+    ]
+   },
+   "seconds": 355
+  }
+ }
+}
