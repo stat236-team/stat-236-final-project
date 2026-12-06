@@ -12,7 +12,7 @@ whether it is larger than the change between two ordinary periods of the same si
 - COVID entered dream reports by name; beyond such words, dream vocabulary changed little relative to ordinary years.
 - From late 2024, the way people write changed (for example, many more em dashes, also among returning authors). This is consistent with AI-assisted editing, but the data cannot attribute it to AI.
 
-**Report:** written on Overleaf; LaTeX for several sections is mirrored in [`report/latex/`](report/latex/).
+**Report:** written on Overleaf; the final PDF will be added to this repository.
 
 **Website:** <https://stat236-team.github.io/> (source in [`site/`](site/)).
 
@@ -47,9 +47,7 @@ Results are written to `results/` (by section: `act2/`, `act3/`, `ai/`, `report/
 
 | Path | Contents |
 |---|---|
-| `src/` | Analysis code |
-| `results/`, `figures/` | Committed aggregate results and figures |
-| `report/latex/` | Report LaTeX (partial mirror of Overleaf) |
+| `src/` | All analysis code |
+| `results/` | Committed aggregate results and figures, by section |
 | `site/` | Interactive website |
-| `pilot3/`, `analysis/`, `paper_drafts/`, `report/*.md` | Earlier pilot studies and drafts |
 | `Project-Instruction-2026.pdf` | Course project guidelines |

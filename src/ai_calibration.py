@@ -288,7 +288,7 @@ def part_flair(pa, t0):
     first_flair = str(fm.index[(fm > 0.01).to_numpy().argmax()])
     srt = sorted(rows, key=lambda r: -r["z_nightmare_word"])
     sestm = {}
-    path = os.path.join(A.ROOT, "pilot3", "results", "sestm_monthly.csv")
+    path = os.path.join(A.ROOT, "results", "ai", "sestm_monthly.csv")
     if os.path.exists(path):
         S = pd.read_csv(path, index_col=0)
         for col, lab in [("p", "sestm_index_excluding_word"), ("says", "share_saying_nightmare")]:
@@ -307,7 +307,7 @@ def part_flair(pa, t0):
             "second_largest_z": srt[1]["z_nightmare_word"], "second_largest_cutoff": srt[1]["cutoff"],
             "z_at_2020-03": next(r["z_nightmare_word"] for r in rows if r["cutoff"] == "2020-03"),
             "first_month_nightmare_flair_above_1pct": first_flair,
-            "monthly_step_t_from_pilot3_sestm": sestm,
+            "monthly_step_t_from_sestm": sestm,
             "nightmare_flair_share_by_month": {k: round(float(v), 4) for k, v in fm.items() if "2020-06" <= k <= "2021-03"}}
 
 

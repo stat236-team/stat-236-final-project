@@ -5956,7 +5956,7 @@
   "second_largest_cutoff": "2020-11",
   "z_at_2020-03": -1.66,
   "first_month_nightmare_flair_above_1pct": "2020-11",
-  "monthly_step_t_from_pilot3_sestm": {
+  "monthly_step_t_from_sestm": {
    "sestm_index_excluding_word": {
     "welch_t_at_2020-11": 1.31,
     "largest_abs_t_cutoff": "2019-10",

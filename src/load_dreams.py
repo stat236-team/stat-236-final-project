@@ -8,7 +8,7 @@ Uses the same cleaning rule as all of our analysis scripts:
 
 Put the Drive raw/ folder somewhere, set RAW_DIR below (or pass the path), then:
 
-    python load_dreams.py                 # prints the counts as a check
+    python src/load_dreams.py             # prints the counts as a check
 
 or in your own code / notebook:
 
