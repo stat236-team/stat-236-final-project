@@ -213,6 +213,11 @@ Overleaf draft. The notes are printed only while `\drafttrue` is set in `main.te
 3. Cut to about 8 pages. The draft is 22 pages with references, appendix and review notes,
    and about 17 before the References.
 4. Make `stat236-team/stat-236-final-project` public before submission (team decision, Dec 6).
-   Check first that no raw data, caches or `citation_pilot/` are tracked.
+   Checked Dec 6. No raw posts, caches or Arctic Shift downloads appear anywhere in the history.
+   The tracked `data/` files are aggregates; `data/raw/` holds the CC BY 4.0 Figshare files from
+   Das et al. (2025), with attribution in its README. Two things become public with the history:
+   - The unrelated `citation_pilot/` was committed to `main` on Nov 12 (89e7b17) and removed on
+     Nov 26, so it stays in the history.
+   - Every commit's author email becomes visible.
 5. Settle the title. Switch to `\draftfalse` for submission, which hides every red note and
    `\todo`.
