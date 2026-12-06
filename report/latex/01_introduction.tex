@@ -3,105 +3,62 @@
 \owner{Keyu (draft, Dec 6); Mert to approve}{1.0}{Why does the question need calibration, and what do we add?}
 
 Do world events change what we dream? The \emph{continuity hypothesis} holds that dreams reflect
-waking concerns \citep{schredl2003continuity}, and the COVID-19 pandemic offered a natural test:
-surveys during the first lockdowns found more anxious and pandemic-themed dreams than in
-pre-pandemic norms \citep{schredl2020covid,barrett2020covid,pesonen2020pandemic}. Such studies rest
-on reports collected by hand in sleep laboratories, diaries or surveys, usually a few hundred to a
-few thousand at a time and coded with fixed schemes \citep{hall1966content,domhoff2003scientific}.
-Online communities offer a far larger record. On r/Dreams, a Reddit community where people post
-their dreams, hundreds of thousands of time-stamped, first-person reports span a decade that
-includes a pandemic, a war and the arrival of AI chat assistants. \citet{das2025dreams}
-topic-modelled 44{,}213 of them and concluded that the outbreak coincided with a gradual,
-collective shift in dream content, with fewer dreams about relationships, feelings, vision,
-outdoor places and movement. Their evidence is smoothed topic trends, with no statistical test and
-no comparison with ordinary years.
+waking concerns \citep{schredl2003continuity}, and surveys during the first COVID-19 lockdowns
+found more anxious, pandemic-themed dreams than pre-pandemic norms
+\citep{schredl2020covid,barrett2020covid,pesonen2020pandemic}. Such studies collect a few hundred
+to a few thousand reports by hand \citep{hall1966content,domhoff2003scientific}. Online forums
+offer far more. On r/Dreams, a public Reddit community where people post their dreams, hundreds
+of thousands of time-stamped, first-person reports span a decade that includes a pandemic, a war
+and the arrival of AI chat assistants. \citet{das2025dreams} topic-modelled 44{,}213 of them and
+reported a gradual post-COVID shift in dream content, based on smoothed topic trends with no test
+and no comparison with ordinary years.
 
-\paragraph{Why ordinary years are the right comparison.} An online archive is not a fixed
-instrument \citep{ruths2014social,lazer2014parable}. Who posts, how long they write, which labels
-the platform offers, which posts survive deletion and which tools help people write all change
-over time \citep{proferes2021reddit}, and any of these can produce a trend that happens to follow an
-event. Sample size changes too: COVID-era months hold about 2.4 times as many posts as the years
-before, and most test statistics grow with sample size, so at this scale a test of ``no change''
-rejects even between two ordinary years. The question is therefore not whether dream posts changed
-after an event, because they change every year, but whether they changed \emph{more than between
-two ordinary periods of the same sample size and time span}.
+\paragraph{The problem.} An online archive is not a fixed instrument
+\citep{ruths2014social,lazer2014parable,proferes2021reddit}. Who posts, how long they write,
+which labels the platform offers, which posts survive deletion and which tools help people write
+all change over time, and any of these can produce a trend that happens to follow an event.
+Sample size changes too: COVID-era months hold about 2.4 times as many posts as the years before,
+and at this scale a test of ``no change'' rejects even between two ordinary years. We therefore
+ask not whether dream posts changed after an event, but whether they changed \emph{more than
+between two ordinary periods of the same sample size and time span}.
 
-\paragraph{Approach.} We use every r/Dreams post from January 2016 to September 2026 (399{,}952
-posts; 313{,}470 after cleaning). We measure change word by word: for each of 7{,}909 common words,
-a $z$-statistic compares the share of posts containing the word in two periods, adjusted for post
-length. A change can be \emph{sparse}, a few words changing a lot (\emph{quarantine} in 2020), or
-\emph{dense}, many words each changing a little (a new writing register). The largest $|z|$ is
-sensitive to sparse change. \emph{Higher Criticism} (HC) is built for change that is rare and
-weak: it asks whether the smallest of thousands of $p$-values are more numerous than chance allows
-\citep{donoho2004hc,donoho2015hc}. Both tests need a reference for ``no change''. The textbook null
-is wrong here, because words in the same post are correlated \citep{efron2007correlation} and
-language drifts every year, so we compare every event with \emph{placebos}: the same statistic
-computed for pairs of periods in which no event happened, matched to the event in sample size and,
-for the AI analysis, in time span. Placebo comparisons of this kind are a standard check in policy
-evaluation \citep{bertrand2004did,abadie2015synth}. Before testing change, we ask what dream
-reports are made of, with network and topic methods built for uneven, mixed data: SCORE
-\citep{jin2015score} finds communities in a network that links each post to its most similar posts,
-Mixed-SCORE \citep{jin2024mixedscore} lets a post belong partly to several communities, and
-Topic-SCORE \citep{ke2024svd} finds topics from word counts. This step tells us whether change is
-better measured in dream types or in words.
+\paragraph{Approach.} We use every r/Dreams post from January 2016 to September 2026 (313{,}470
+after cleaning) and measure change word by word, with a length-adjusted $z$-statistic for each of
+7{,}909 common words. A change can be \emph{sparse}, a few words changing a lot (\emph{quarantine}
+in 2020), or \emph{dense}, many words each changing a little (a new writing register). The largest
+$|z|$ detects the first; Higher Criticism (HC; \citealp{donoho2004hc,donoho2015hc}) also detects
+the second. We calibrate both against \emph{placebos}: the same statistic for pairs of periods in
+which no event happened, matched to the event in sample size and time span
+\citep{bertrand2004did,abadie2015synth}. Before testing change, network and topic models
+\citep{jin2015score,jin2024mixedscore,ke2024svd} tell us whether dream types or single words are
+the better unit of change.
 
-Our central finding is that \textbf{dream reports are strikingly stable, while the way people
-write them is not}. Four questions build the case.
+\paragraph{Findings.} Dream reports are stable; the way people write them is not.
 \begin{enumerate}
-  \item \textbf{Can the archive support longitudinal inference?} (\S\ref{sec:data}) Only under
-  explicit rules. Flair labels (tags that posters pick from a list set by the moderators),
-  deletions, post length and a July 2023 change in how the archive saves posts each manufacture
-  trends; adjusting for post length alone reverses 5 of 14 naive trends.
-  \item \textbf{Do dreams form distinct types?} (\S\ref{sec:structure}) At a coarse level. Five
-  network communities hold 79.5\% of posts as \emph{pure} members (one type carries at least half
-  of the post's weight), but the borders between types depend on how similarity is measured, so we
-  test change word by word.
-  \item \textbf{Did COVID change dream reports?} (\S\ref{sec:covid}) By name. A handful of pandemic
-  words beat every placebo, more often as waking-life context than inside the dream; beyond them,
-  dream vocabulary moved no more than in ordinary years, although the test would have detected a
-  20\% rise in 300 words.
-  \item \textbf{Did AI and platform changes alter dream writing?} (\S\ref{sec:ai}) In how dreams
-  are written. From late 2024 the em dash (---), a punctuation mark widely associated with chat-model
-  writing, rose from 0.79\% to 5.05\% of posts, also within returning authors. These posts carry a
-  dense vocabulary shift; without them, dream vocabulary drifts as in ordinary years. A new
-  ``Nightmare'' flair relabelled nightmares rather than revealing more of them.
+  \item \textbf{The archive} supports longitudinal inference only under explicit rules: flair
+  labels, deletions, post length and a July 2023 change in archiving each create trends
+  (\S\ref{sec:data}).
+  \item \textbf{Dream types} exist at a coarse level, but their borders depend on how similarity
+  is measured, so we test change in words (\S\ref{sec:structure}).
+  \item \textbf{COVID} entered dream reports by name, through a handful of words such as
+  \emph{quarantine}; beyond them, vocabulary moved no more than in ordinary years
+  (\S\ref{sec:covid}).
+  \item \textbf{Writing} changed most. From late 2024 the em dash (---), a punctuation mark
+  associated with chat-model writing, rose from 0.79\% to 5.05\% of posts, also within returning
+  authors, and at least about 5--6\% of later posts carry AI-style changes. Without the em-dash
+  posts, vocabulary drifts as in ordinary years (\S\ref{sec:ai}).
 \end{enumerate}
 
-\paragraph{Contributions.} The paper makes four contributions, each set against the work it
-builds on (\S\ref{sec:related}).
-\begin{enumerate}
-  \item \textbf{A calibrated re-test of the claim that COVID changed dream content.} Survey
-  studies compare pandemic reports with norms collected years earlier by other methods, and the
-  Reddit study reads smoothed trends without a test \citep{das2025dreams}. We test four events fixed
-  in advance against placebo years at equal sample size, separate sparse from dense change, and
-  report power, so that ``no broad change'' is a bound on what could be hidden rather than a failure
-  to reject.
-  \item \textbf{An audit of a decade-long Reddit archive and of dream structure.} We show how flair
-  use, deletions, post length and a 2023 change in archiving each create trends, turn them into five
-  rules that every later test follows, and show that dream types exist at a coarse level but with
-  method-dependent borders. Earlier automated analyses of dream reports
-  \citep{fogli2020dreams,das2025dreams} take both the archive and the topics as given.
-  \item \textbf{A practical lesson for sparse inference on text.} HC is usually calibrated by its
-  theoretical null or by an \emph{empirical null}, which re-estimates the centre and width of the
-  $z$-statistics from their bulk \citep{efron2004null}. We show that the two answer different
-  questions, because the empirical null absorbs change shared by many words, and that placebos must
-  match the event in time span as well as in sample size. Read side by side, the two calibrations
-  and the fitted width separate sparse from dense change; the empirical-null HC alone would have
-  missed the post-2024 shift.
-  \item \textbf{Detector-free evidence that AI-style writing has reached personal narratives.}
-  Population-scale studies of AI-assisted writing concern formal text such as peer reviews, press
-  releases and scientific abstracts \citep{liang2024monitoring,liang2025widespread,kobak2025excess},
-  and the Reddit estimate relies on a trained detector \citep{lacava2025machines}. We combine a
-  punctuation break calibrated against pre-ChatGPT placebos, returning authors compared with placebo
-  authors, a waking-life control community and an excess-vocabulary bound evaluated on held-out
-  authors: at least about 5--6\% of post-2024 dream reports carry AI-style changes. We also show
-  that such text, and a new flair, each manufacture apparent content trends (``eerier'' dreams,
-  more nightmares).
-\end{enumerate}
-Section~\ref{sec:related} reviews related work, \S\ref{sec:data}--\S\ref{sec:ai} answer the four
-questions, and \S\ref{sec:discussion} discusses what they add up to.
-
-\paragraph{Ethics and privacy.} We analyse aggregates only. No post text, usernames or post IDs
-appear in the report or on the website, and usernames were replaced by salted one-way hashes when
-the data were downloaded. Code, aggregate results and the script behind every number are at
-\repourl; an interactive website accompanies the report at \siteurl.
+\paragraph{Contributions.} We (i) re-test a published COVID claim against placebos at equal sample
+size, with power bounds on what a null result could hide; (ii) show that HC calibrated by its
+theoretical null and by an empirical null \citep{efron2004null} answer different questions, since
+the empirical null absorbs dense change and would have missed the post-2024 shift, and that
+placebos must match an event in time span as well as sample size; and (iii) give detector-free
+evidence that AI-style writing has reached personal narratives, which earlier population-scale
+studies measured in formal text \citep{liang2024monitoring,kobak2025excess} or with a trained
+detector \citep{lacava2025machines}. Section~\ref{sec:related} reviews related work. Each later section sets up the
+next: \S\ref{sec:data} fixes the rules that make years comparable, \S\ref{sec:structure} chooses the
+unit of change (words rather than dream types), \S\ref{sec:covid} tests a known event, and
+\S\ref{sec:ai} asks whether the writing itself changed; \S\ref{sec:discussion} discusses
+limitations. We report aggregates only: no post text, usernames or post IDs appear in the paper.
+Code and results are at \repourl; an interactive website is at \siteurl.

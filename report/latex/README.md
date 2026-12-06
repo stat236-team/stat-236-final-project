@@ -9,7 +9,8 @@ of truth for the full paper.
 - `B_tables_keyu.tex`: appendix Tables B.7 (`tab:ai-markers`), B.8 (`tab:ai-eerie`) and B.9
   (`tab:ai-calib`, from `results/ai/ai_calibration.json`).
 - `00_abstract.tex`, `01_introduction.tex`: Abstract and §1, drafted by Keyu on Dec 6 (owners:
-  all / Mert to approve). The introduction ends with four numbered contributions.
+  all / Mert to approve). The introduction ends with three contributions, (i)--(iii).
+- `06_discussion.tex`: Discussion and limitations (§7), drafted by Keyu on Dec 6 (all to approve).
 - `01b_related.tex`: the related-work section (§2, no takeaway box); its BibTeX entries are in
   the Overleaf `references.bib`.
 
