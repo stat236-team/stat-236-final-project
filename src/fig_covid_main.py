@@ -51,7 +51,8 @@ i = int(np.argmax(y))
 a.plot(m.iloc[i], y[i], "o", ms=5, color=DREAMS, mec="white", mew=1.2)
 a.annotate(f"{y[i]:.1f}% in {m.iloc[i]:%b %Y}", (m.iloc[i], y[i]), xytext=(7, -2), textcoords="offset points",
            fontsize=6.8, color=INK)
-a.annotate("0.1-0.5% every month in\n2016-2019 (words such as\n\"virus\" also appear in\nother contexts)",
+pre_max = y[(m < pd.Timestamp("2020-01-01")).to_numpy()].max()
+a.annotate(f"At most {pre_max:.1f}% of any month\nin 2016-2019 (words such as\n\"virus\" also appear in\nother contexts)",
            (pd.Timestamp("2017-07-01"), 0.4), xytext=(0, 22), textcoords="offset points", fontsize=6.3,
            color=MUTED, ha="center")
 a.set_ylabel("% of posts that name the pandemic\n(covid, coronavirus, lockdown, ...)")
@@ -73,12 +74,12 @@ b.scatter([ev["HC_plus"]], [cz], s=50, color=DREAMS, edgecolor="white", lw=1.2, 
 b.axhline(pl.max_abs_z.max(), color=GREY, lw=0.7, ls=(0, (3, 2)), zorder=1)
 b.axvline(pl.HC_plus.max(), color=GREY, lw=0.7, ls=(0, (3, 2)), zorder=1)
 b.text(0.3, pl.max_abs_z.max() + 0.2, "dashed: largest value in any placebo", fontsize=6, color=MUTED)
-b.set_xlabel("Broad shift: many words changing a little (HC+)")
+b.set_xlabel("Aggregate evidence of word-frequency change (HC+)")
 b.set_ylabel("Largest change in any single word (|z|)")
 b.set_xlim(0, 12); b.set_ylim(0, 12.5)
 b.legend(fontsize=6.2, loc="upper left", handletextpad=0.3)
 b.grid(color=GRID, lw=0.7); b.set_axisbelow(True)
-b.set_title("b  COVID beats every placebo in its top word, not in breadth", loc="left", fontsize=7.8, color=INK,
+b.set_title("b  COVID's top word beats every placebo, at any size", loc="left", fontsize=7.8, color=INK,
             fontweight="bold")
 
 # (c) words flagged by local fdr, each event vs its placebos, with and without the event vocabulary
@@ -105,9 +106,9 @@ c.set_title("c  How many words changed, event by event", loc="left", fontsize=7.
 
 # (d) control subreddit: statistic / largest placebo (above 1 = beats every placebo)
 groups = [("Largest single-\nword change", "all words", "covid_maxz_median", "placebo_maxz_max"),
-          ("Broad shift\n(HC+)", "all words", "covid_HC_median", "placebo_HC_max"),
+          ("Aggregate\nevidence (HC+)", "all words", "covid_HC_median", "placebo_HC_max"),
           ("Largest word,\npandemic words\nremoved", "pandemic words removed", "covid_maxz_median", "placebo_maxz_max"),
-          ("Broad shift,\npandemic words\nremoved", "pandemic words removed", "covid_HC_median", "placebo_HC_max")]
+          ("HC+, pandemic\nwords\nremoved", "pandemic words removed", "covid_HC_median", "placebo_HC_max")]
 for k, (sub, col, lab) in enumerate([("Dreams", DREAMS, "r/Dreams"), ("vent", VENT, "r/Vent (waking-life control)")]):
     vals = [ctl[sub][g][num] / ctl[sub][g][den] for _, g, num, den in groups]
     xs = np.arange(len(groups)) + (k - 0.5) * (w + 0.03)
@@ -120,10 +121,10 @@ d.set_ylabel("COVID onset / largest placebo\n(above 1 = beats every placebo)")
 d.set_ylim(0, 3.8)
 d.legend(fontsize=6.2, loc="upper right")
 d.grid(axis="y", color=GRID, lw=0.7); d.set_axisbelow(True)
-d.set_title("d  A waking-life subreddit shifted more broadly", loc="left", fontsize=7.8, color=INK,
+d.set_title("d  r/Vent, a waking-life subreddit, for comparison", loc="left", fontsize=7.8, color=INK,
             fontweight="bold")
 plt.tight_layout(h_pad=1.6, w_pad=2.0)
 for ext in ("pdf", "png"):
-    plt.savefig(os.path.join(OUT, f"fig_covid_main.{ext}"), dpi=250, facecolor="white")
+    plt.savefig(os.path.join(OUT, f"fig_covid_main.{ext}"), dpi=250, facecolor="white", bbox_inches="tight", pad_inches=0.03)
 plt.close()
 print("wrote", os.path.join(OUT, "fig_covid_main.pdf"))
