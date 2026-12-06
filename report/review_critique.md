@@ -147,6 +147,21 @@ Severity: **[M]** major (affects a claim), **[m]** minor (clarity, motivation or
 
 ## D. Remaining TODO list (after this pass)
 
+Dec 6, third pass (motivation and figures):
+- Every section now opens by saying why it is needed and ends by handing off to the next.
+  Insertions in teammates' sections (§3 Mert, §4 Ingrid, §5 Sumin) are wrapped in `\kadd{}`,
+  teal in draft mode and plain black in the final version: owners, please check, edit and
+  remove the wrapper.
+- Figures: Fig. 1 (`src/fig_data_monthly.py`) and Fig. 5 (`src/fig_covid_main.py`, same data
+  as `fig_act3_main.png`) were redrawn with plain-language axis labels; Fig. 6 relabelled. All
+  six captions now say how to read the panel. Fig. 5 is `[!tp]` and Fig. 6 sits before the §6
+  text, so both now land next to their sections, not after the References.
+- §6 was condensed on Overleaf by a parallel session (14.9k to 6.2k characters); the motivation
+  pass was applied to the condensed text, not by restoring the longer version.
+- New references: `liang2023detectors`, `sadasivan2023detect` (why no per-post detector),
+  `nielsen2003typical` (typical dreams, motivating §4).
+- Length: the PDF is 24 pages (References from p. 18) against an ~8-page target.
+
 Dec 6, second pass:
 - The Abstract and Introduction are rewritten. Terms are defined at first use (continuity
   hypothesis, sparse/dense change, HC, placebo, empirical null, flair, pure post, em dash).
@@ -197,7 +212,7 @@ Overleaf draft. The notes are printed only while `\drafttrue` is set in `main.te
    (percentage points or percent).
 5. Table 1 is now `table*` to fix float placement. Restyle it if wanted.
 6. ~~Website and repository URLs~~: done (`\siteurl`, `\repourl`). The repository is
-   private: make it public, or say "available on request", before submission.
+   still private; the team has decided to make it public before submission, so the link stays.
 
 **Keyu (§2, §6; Tables B.7–B.9)**
 1. The website (`site/`) still shows the old 57.3 headline. Rebuild it from
@@ -212,5 +227,12 @@ Overleaf draft. The notes are printed only while `\drafttrue` is set in `main.te
 2. The Abstract is drafted (Dec 6). Re-check its numbers once §4–§6 are final.
 3. Cut to about 8 pages. The draft is 22 pages with references, appendix and review notes,
    and about 17 before the References.
-4. Settle the title. Switch to `\draftfalse` for submission, which hides every red note and
+4. Make `stat236-team/stat-236-final-project` public before submission (team decision, Dec 6).
+   Checked Dec 6. No raw posts, caches or Arctic Shift downloads appear anywhere in the history.
+   The tracked `data/` files are aggregates; `data/raw/` holds the CC BY 4.0 Figshare files from
+   Das et al. (2025), with attribution in its README. Two things become public with the history:
+   - The unrelated `citation_pilot/` was committed to `main` on Nov 12 (89e7b17) and removed on
+     Nov 26, so it stays in the history.
+   - Every commit's author email becomes visible.
+5. Settle the title. Switch to `\draftfalse` for submission, which hides every red note and
    `\todo`.

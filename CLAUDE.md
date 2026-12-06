@@ -83,8 +83,13 @@ python src/ai_same_author.py
 python src/ai_rolling_cutoff.py
 python src/ai_composition.py      # also writes ai_excess_vocab.json
 python src/ai_calibration.py      # ~2.5 min; pre-ChatGPT calibration (current headline)
-python src/fig_ai_section5.py
+python src/fig_ai_section5.py   # Figure fig:ai (Section 6)
+python src/fig_data_monthly.py  # Figure fig:data (Section 3), from results/data_check_monthly.csv
+python src/fig_covid_main.py <dir>  # Figure fig:covid (Section 5); <dir> holds Sumin's act3 JSONs
 ```
+
+Figure labels and captions are written for a reader outside the field: every axis says what is
+counted, and every caption says how to read the panel and what it shows.
 
 The r/Vent marker comparison is already committed at
 `results/act3/ai_markers_vent.json`. To reproduce it, place the shared r/Vent monthly files

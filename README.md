@@ -24,15 +24,18 @@ Starting point: [Das et al. 2025, *EPJ Data Science*](https://arxiv.org/abs/2307
 - **Control subreddit (Act 3):** r/Vent, Jan 2017 to Jun 2021 plus Mar–Jun of 2022 and 2024–2026, is in the same Drive folder under `data/vent/raw/` (70 monthly files and a `manifest.json` with post counts); put them in `data/vent/raw/`. There is no 2023 and nothing from Jul 2021 to Feb 2022, so recent comparisons use the Mar–Jun windows. To re-fetch instead, run `python src/fetch_archive.py --subreddit Vent --start 2017-01 --end 2021-06` (about 75 minutes) and the loop in [Reproduce Act 3](#reproduce-act-3) (about 50 minutes).
 - **Privacy:** authors are salted hashes, raw posts stay in the gitignored `data/` folder, and everything committed is aggregates or word lists.
 
-## Website: Dream Community Atlas
-The interactive site in [`site/`](site/) presents Act 2 as a scroll-driven network story, with a COVID panel for Act 3 planned. Build its aggregate data and serve it with:
+## Website: Dreamspace
+The interactive site in [`site/`](site/) is the public voting site, mirrored from the deployment repository (<https://github.com/stat236-team/stat236-team.github.io>, live at <https://stat236-team.github.io/>). It tells the four acts as a scroll story: the archive, dream types, COVID and writing, plus a word search over the 7,909-word vocabulary. Every number comes from committed result files. Rebuild its data and serve it with:
 
 ```bash
-python3 src/build_dream_atlas.py
+python src/site_word_trends.py          # results/site/word_trends.json (needs the shared data)
+python src/build_site_data.py site/data.js   # writes site/data.js and site/words.js
 python3 -m http.server 8765 --directory site
 ```
 
-The map uses 620 sampled posts, 2,043 links, the fitted layout and twelve community hulls. It opens with a five-scene scroll journey (global graph → local focus → community separation → specialist islands → bridges), then continues with cohesion calculations, a Mixed-SCORE purity scrubber, a bridge explorer, clickable word ingredients, and the K = 5 vs. K = 12 modeling choice.
+`build_site_data.py` reads Section 3 results from `origin/ingrid-dream` and Section 4 results from `origin/sumin-paper`, so fetch those branches first.
+
+The older Dream Community Atlas builder, `src/build_dream_atlas.py`, also writes `site/data.js` in its own format; running it would break this site.
 
 ## How this repo is organized
 
@@ -225,7 +228,7 @@ Use this section if you want to run a new analysis, by hand or with an AI agent.
 | `src/explore.py`, `src/report_data.py`, `src/robustness_samples.py` | Act 1 descriptives and long-run (2016 → 2022) change, length-adjusted, across three post samples |
 | `src/hc_adjusted.py`, `src/test_hc_adjusted.py` | HC with an empirical null (Efron) for drift; simulation check |
 | `src/topic_methods.py`, `src/test_topic_methods.py`, `src/course_methods_check.py` | Topic-SCORE with the Lecture 13 length normalization, NMF anchor words, LDA; K by split-half stability |
-| `src/build_dream_atlas.py`, `site/` | Website data build and the Dream Community Atlas |
+| `src/build_site_data.py`, `src/site_word_trends.py`, `site/` | Website data build and the Dreamspace voting site |
 | `pilot3/` | Three-level event analysis (words, themes, meaning), SESTM nightmare index, topic emergence, community detection (SCORE, Mixed-SCORE, PPMI word network) |
 | `analysis/` | Single-week analysis of the Ukraine invasion (Feb 2022) |
 | `results/report/`, `results/explore/`, `results/course_methods/` | Act 1 findings page and aggregates |
